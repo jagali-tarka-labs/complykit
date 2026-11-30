@@ -1,0 +1,22 @@
+# Every checks/<domain>.yaml is a list of checks obeying tools/schema.json.
+# This file is the format anchor — domain writers copy this shape.
+- id: DP-01
+  domain: data-protection
+  title: Privacy policy reflects DPDP Act 2023, not only the IT Act
+  requirement: >
+    A data fiduciary must give a notice covering purpose, the rights of the data
+    principal, consent withdrawal, and grievance redress under the DPDP Act 2023.
+  test: >
+    Read the privacy policy. FAIL if it cites only the IT Act 2000 / SPDI Rules
+    and omits DPDP consent basis, withdrawal, and a data-protection contact.
+  evidence: Full privacy-policy text; any cookie/consent banner.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: ss. 5-6 (notice & consent), s. 13 (grievance)
+  severity: high
+  enforceable_from: "2027-05-13"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a DPDP-compliant notice; name a data-protection contact; wire consent withdrawal.
+  sources:
+    - https://www.meity.gov.in/data-protection-framework
+  verification: "verified 2026-12-01 (Rules notified Nov 2025, duties phased to ~May 2027)"

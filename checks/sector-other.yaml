@@ -1,0 +1,349 @@
+# checks/sector-other.yaml — cross-sector pack: deposits/gold-schemes (DEP),
+# food/FSSAI (FD), health/telemedicine (HL), edtech (ED).
+# Each check obeys tools/schema.json; copy the shape of checks/_EXAMPLE.yaml.
+# Not legal advice — verify with counsel.
+
+# ─── DEP: gold savings / instalment / deposit schemes ───
+- id: DEP-01
+  domain: gold-scheme
+  title: Gold savings/instalment scheme states its regulatory status
+  requirement: >
+    A "pay instalments, redeem only as jewellery" gold savings scheme is a money
+    collection whose lawfulness is structure-dependent — it may fall under the
+    BUDS Act 2019, the Companies (Acceptance of Deposits) Rules, or the Chit
+    Funds Act. The scheme must disclose under which framework it operates.
+  test: >
+    Read the scheme terms. FLAG if the scheme collects instalments but names no
+    governing framework (BUDS/Companies deposit rules/Chit Funds), or its legal
+    status is left unstated. Escalate to counsel.
+  evidence: Full scheme terms & conditions; tenure, refund and redemption clauses.
+  statute: Banning of Unregulated Deposit Schemes Act, 2019
+  citation: BUDS Act 2019, s. 3 (ban on unregulated deposit schemes)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [scheme, website, app]
+  remediation: State the governing framework and obtain a legal opinion that the structure is permitted.
+  sources:
+    - https://www.indiacode.nic.in/handle/123456789/11641
+    - https://www.livelaw.in/amp/articles/law-relating-to-jewellery-brands-gold-savings-schemes-279580
+  verification: "verified 2026-12-01 (BUDS Act 2019 bans unregulated deposit schemes; gold-scheme lawfulness is structure-dependent — escalate)"
+- id: DEP-02
+  domain: gold-scheme
+  title: Chit-structured gold schemes are registered under the Chit Funds Act
+  requirement: >
+    If a gold/savings scheme is in substance a chit (subscribers contribute
+    periodically to a common fund with draws/prizes), it must be registered and
+    run under the Chit Funds Act 1982 and the relevant state rules.
+  test: >
+    Assess the scheme mechanics. FLAG if it resembles a chit (periodic
+    subscriptions + draw/prize/auction) but shows no Chit Funds Act registration.
+    Escalate to counsel.
+  evidence: Scheme mechanics; any chit registration number; state registrar records.
+  statute: Chit Funds Act, 1982
+  citation: Chit Funds Act 1982 (registration of chits)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [scheme, website, app]
+  remediation: Where the scheme is a chit, register under the Chit Funds Act before operating.
+  sources:
+    - https://www.livelaw.in/amp/articles/law-relating-to-jewellery-brands-gold-savings-schemes-279580
+  verification: "unverified - Chit Funds Act registration specifics not confirmed against primary text; verify with counsel"
+- id: DEP-03
+  domain: gold-scheme
+  title: Deposit red flags — guaranteed returns, long tenure, no cash refund
+  requirement: >
+    Features such as guaranteed returns/bonuses, tenure beyond ~12 months, or
+    "no cash refund — redeem only as jewellery" push a scheme toward being an
+    unregulated deposit under the BUDS Act. These red flags must be reviewed.
+  test: >
+    Scan scheme terms for guaranteed returns, >12-month tenure, or cash-refund
+    bars. FLAG any present; combined, they strongly indicate an unregulated
+    deposit. Escalate to counsel.
+  evidence: "Scheme terms: return/bonus promises, tenure, refund and exit clauses."
+  statute: Banning of Unregulated Deposit Schemes Act, 2019
+  citation: BUDS Act 2019, ss. 2(4)/3 (deposit; ban)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [scheme, website, app]
+  remediation: Remove deposit-like features or restructure with counsel so the scheme is not an unregulated deposit.
+  sources:
+    - https://www.indiacode.nic.in/handle/123456789/11641
+    - https://www.livelaw.in/amp/articles/law-relating-to-jewellery-brands-gold-savings-schemes-279580
+  verification: "verified 2026-12-01 (schemes running beyond ~365 days / guaranteeing returns risk BUDS classification per LiveLaw analysis)"
+
+# ─── FD: food / FSSAI ───
+- id: FD-01
+  domain: food
+  title: Food business holds a valid FSSAI licence or registration
+  requirement: >
+    Every food business operator must obtain an FSSAI licence or registration
+    before commencing a food business. Selling food without one is an offence.
+  test: >
+    Verify a current FSSAI licence/registration number. FAIL if the business
+    sells food with no FSSAI number, or the number is expired/invalid.
+  evidence: FSSAI licence/registration certificate; the 14-digit number; validity dates.
+  statute: Food Safety and Standards Act, 2006
+  citation: FSS Act 2006, s. 31 (licensing)
+  severity: critical
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Obtain the correct tier of FSSAI licence/registration before selling food.
+  sources:
+    - https://mail.fssai.gov.in/upload/advisories/2021/10/6156936ac80bbOrder_License_Number_Print_01_10_2021.pdf
+    - https://cleartax.in/s/e-commerce-fssai-food-license-registration
+  verification: "verified 2026-12-01 (FSS Act 2006 s. 31 requires licence/registration before commencing a food business)"
+- id: FD-02
+  domain: food
+  title: 14-digit FSSAI number is displayed on invoices and receipts
+  requirement: >
+    By FSSAI order (Oct 2021) the 14-digit FSSAI licence/registration number must
+    be printed on receipts, invoices and cash memos issued to consumers.
+  test: >
+    Inspect a consumer receipt/invoice. FAIL if the 14-digit FSSAI number is not
+    printed on it.
+  evidence: A sample consumer invoice/receipt/cash memo.
+  statute: Food Safety and Standards Act, 2006 (FSSAI order, Oct 2021)
+  citation: FSSAI Order on printing of licence number (01.10.2021)
+  severity: high
+  enforceable_from: "2021-10-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Print the 14-digit FSSAI number on every consumer invoice/receipt.
+  sources:
+    - https://mail.fssai.gov.in/upload/advisories/2021/10/6156936ac80bbOrder_License_Number_Print_01_10_2021.pdf
+  verification: "verified 2026-12-01 (FSSAI order 01.10.2021: 14-digit number on receipts/invoices/cash memos)"
+- id: FD-03
+  domain: food
+  title: E-commerce platform lists only FSSAI-licensed sellers and shows their numbers
+  requirement: >
+    An e-commerce food business must not list a seller without a valid FSSAI
+    licence/registration, and should display the seller's FSSAI number on the
+    listing. Platforms have been directed to display these numbers to consumers.
+  test: >
+    Check seller listings. FAIL if a food seller is listed without a valid FSSAI
+    licence; FLAG if the FSSAI number is not shown on the listing.
+  evidence: Seller listing pages; the platform's seller-onboarding FSSAI checks.
+  statute: Food Safety and Standards Act, 2006 (e-commerce guidelines & advisories)
+  citation: FSSAI Guidelines for E-Commerce FBOs (2017) + later advisories
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [marketplace, website, app]
+  remediation: Block listings without a valid FSSAI number; surface the seller's FSSAI number on the listing.
+  sources:
+    - https://en.vikaspedia.in/viewcontent/health/nutrition/advisory-for-e-commerce-food-business-operators-on-strengthening-food-safety-compliance
+    - https://cleartax.in/s/e-commerce-fssai-food-license-registration
+  verification: "verified 2026-12-01 (e-commerce FBOs must list only FSSAI-licensed sellers; number-display reinforced by FSSAI advisories)"
+- id: FD-04
+  domain: food
+  title: Pre-packaged food carries the mandatory FSSAI labelling declarations
+  requirement: >
+    Pre-packaged food must carry the mandatory labelling declarations —
+    ingredients, veg/non-veg mark, nutritional information, FSSAI logo and number,
+    net quantity, best-before/expiry, and allergen/manufacturer details.
+  test: >
+    Inspect packaging and the product listing. FAIL if mandatory declarations
+    (veg/non-veg mark, ingredients, FSSAI logo+number, expiry, net quantity) are
+    missing.
+  evidence: Package label photos; the listing's label/declaration images.
+  statute: FSS (Labelling and Display) Regulations, 2020
+  citation: FSS (Labelling & Display) Regulations, 2020
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Add the full FSSAI labelling declaration set to packaging and listings.
+  sources:
+    - https://www.fssai.gov.in/
+    - https://cleartax.in/s/e-commerce-fssai-food-license-registration
+  verification: "unverified - exact 2020 Labelling & Display Regulation clauses not read against primary text; confirm on fssai.gov.in"
+
+# ─── HL: health / telemedicine / pharmacy ───
+- id: HL-01
+  domain: health
+  title: Teleconsultations are by a registered medical practitioner, not an AI platform
+  requirement: >
+    Under the Telemedicine Practice Guidelines 2020, only a registered medical
+    practitioner (RMP) enrolled on the State/Indian Medical Register may conduct
+    a consultation and prescribe. AI/software platforms may assist but must not
+    themselves consult or prescribe.
+  test: >
+    Review the teleconsultation flow. FAIL if an AI/chatbot issues a diagnosis or
+    prescription without an RMP, or the consulting practitioner's registration is
+    not identifiable.
+  evidence: Consultation flow screens; prescriptions; named RMP and registration number.
+  statute: Telemedicine Practice Guidelines, 2020 (Appendix 5, IMC Regulations 2002)
+  citation: Telemedicine Practice Guidelines 2020
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Route every consult/prescription through an identified RMP; confine software to assistance.
+  sources:
+    - https://covid19dashboard.mohfw.gov.in/pdf/Telemedicine.pdf
+    - https://www.ibanet.org/article/15234243-b534-45f6-b303-4919cfe9a2dc
+  verification: "verified 2026-12-01 (Telemedicine Practice Guidelines 2020: only RMPs consult/prescribe; AI platforms may not)"
+- id: HL-02
+  domain: health
+  title: Prescription-only drugs are sold only against a valid prescription, under licence
+  requirement: >
+    Schedule H, H1 and X drugs may be sold at retail only on the prescription of
+    a registered medical practitioner, and any retail sale of drugs requires a
+    licence. Online pharmacies are governed by the Drugs and Cosmetics Act/Rules.
+  test: >
+    Attempt to add a Schedule H/H1 medicine to cart. FAIL if the sale completes
+    without a valid prescription, or the seller holds no retail drug licence.
+  evidence: Checkout flow for a prescription drug; the seller's drug licence; prescription-upload step.
+  statute: Drugs and Cosmetics Act, 1940 + Drugs and Cosmetics Rules, 1945
+  citation: D&C Rules 1945, r. 65(9) (prescription); s. 18(c) (licence)
+  severity: critical
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Require a valid prescription for Schedule H/H1/X drugs; sell only under a retail drug licence.
+  sources:
+    - https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadCommitteeFiles/CommitteeReport_e-pharmacy_14.pdf
+    - https://www.scconline.com/blog/post/2023/11/02/regulation-of-online-pharmacies-in-india/
+  verification: "verified 2026-12-01 (D&C Rules r.65(9) prescription requirement; no dedicated e-pharmacy statute — existing D&C regime applies)"
+- id: HL-03
+  domain: health
+  title: Health data is handled as sensitive personal data (IT Act / SPDI Rules)
+  requirement: >
+    Medical records and health condition are sensitive personal data under the
+    SPDI Rules 2011 (IT Act s. 43A). Collecting them requires consent, a privacy
+    policy, reasonable security practices, and lawful-purpose limitation.
+  test: >
+    Review how health data is collected/stored. FAIL if there is no privacy
+    policy, no consent for health data, or no stated security practices.
+  evidence: Privacy policy; consent capture; data-security statement; data-sharing disclosures.
+  statute: Information Technology Act, 2000 (s. 43A) + SPDI Rules, 2011
+  citation: SPDI Rules 2011, r. 3 (sensitive personal data includes health records)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Treat health data as sensitive — consent, privacy policy, reasonable security practices.
+  sources:
+    - https://www.taxmann.com/post/blog/spdi-rules-vs-dpdp-act
+    - https://www.meity.gov.in/data-protection-framework
+  verification: "verified 2026-12-01 (SPDI Rules 2011 r.3 classes health records as sensitive; IT Act s.43A live until phased out ~May 2027)"
+- id: HL-04
+  domain: health
+  title: Health data processing meets DPDP consent and children's-data duties
+  requirement: >
+    Once DPDP duties are enforceable, health-data processing needs DPDP-standard
+    notice and consent (DPDP has no separate "sensitive" tier), and verifiable
+    parental consent for users under 18. This layers on top of the SPDI regime.
+  test: >
+    Review DPDP readiness for health data. FLAG if there is no DPDP-compliant
+    notice/consent path, or no verifiable parental consent for under-18 users.
+  evidence: Consent notice; age-gating; parental-consent flow; grievance contact.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: DPDP Act 2023, ss. 5-6 (notice/consent), s. 9 (children)
+  severity: high
+  enforceable_from: "2027-05-13"
+  type: hard
+  applies_to: [website, app]
+  remediation: Build DPDP notice/consent and verifiable parental consent for under-18 health users.
+  sources:
+    - https://www.meity.gov.in/data-protection-framework
+    - https://www.taxmann.com/post/blog/spdi-rules-vs-dpdp-act
+  verification: "verified 2026-12-01 (DPDP is a hard statute with no sensitive tier; children <18 need verifiable parental consent; duties phased to ~May 2027 — verify any healthcare carve-out in the DPDP Rules 2025)"
+- id: HL-05
+  domain: health
+  title: Medical devices are sold under the required CDSCO licence/registration
+  requirement: >
+    Notified medical devices are regulated under the Medical Devices Rules, 2017,
+    and online sale of medical devices requires registration of the sale premises
+    (CDSCO notification G.S.R. 754(E), 30.09.2022). Sellers must hold the right
+    licence/registration for the device class.
+  test: >
+    Check devices offered for sale. FLAG if a notified medical device is sold
+    without evidence of the seller's MDR 2017 licence / premises registration.
+  evidence: Device class; seller's CDSCO licence/registration; listing claims.
+  statute: Medical Devices Rules, 2017 (under Drugs and Cosmetics Act, 1940)
+  citation: MDR 2017; CDSCO G.S.R. 754(E) dt 30.09.2022 (sale premises registration)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Obtain the correct MDR 2017 licence/registration before selling notified devices online.
+  sources:
+    - https://cdsco.gov.in/opencms/opencms/en/Acts-and-rules/Medical-Devices-Rules/
+  verification: "unverified - MDR 2017 / G.S.R. 754(E) text not read against primary source; confirm current CDSCO requirements"
+
+# ─── ED: edtech ───
+- id: ED-01
+  domain: edtech
+  title: No false or guaranteed-outcome claims (100% selection, guaranteed rank)
+  requirement: >
+    False or exaggerated outcome claims — "100% selection", guaranteed rank or
+    job — are misleading advertisements. The CCPA's 2024 coaching-sector
+    guidelines (under the Consumer Protection Act) bar such claims and penalties
+    have been imposed.
+  test: >
+    Scan ads, landing pages and testimonials. FAIL if there are unsubstantiated
+    guarantees of selection/rank/placement or "100%" claims for non-quantifiable
+    outcomes.
+  evidence: Ad creatives; landing-page claims; testimonial/result pages; substantiation data.
+  statute: Consumer Protection Act, 2019 (misleading advertisement)
+  citation: CPA 2019 s. 2(28); supported by CCPA Coaching-Sector Guidelines, 2024
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Remove guaranteed-outcome claims; substantiate any result/selection claim with verifiable data.
+  sources:
+    - https://pib.gov.in/PressReleasePage.aspx?PRID=2073013
+    - https://livelaw.in/pdf_upload/guidelines-for-prevention-of-misleading-advertisement-in-coaching-sector-2024-571711.pdf
+  verification: "verified 2026-12-01 (misleading-ad bar is live under CPA 2019; CCPA Nov-2024 coaching guidelines support it and penalties imposed; applies to any advertiser — coaching-specific >50-student scope not independently confirmed for pure-online edtech)"
+- id: ED-02
+  domain: edtech
+  title: Fee-refund / course-exit policy is disclosed and fair
+  requirement: >
+    Fee, course duration, faculty credentials and the exit/refund policy must be
+    stated accurately. The Ministry of Education's 2024 model framework and ASCI
+    education guidelines expect a fair, pro-rata refund on exit.
+  test: >
+    Review the fee and refund/exit policy. FLAG if there is no clear refund
+    policy, refunds are barred outright, or advertised fee/faculty claims are
+    unsubstantiated.
+  evidence: Fee schedule; refund/exit policy; faculty-credential claims.
+  statute: Consumer Protection Act, 2019 + MoE Coaching Framework 2024 + ASCI Education Guidelines
+  citation: MoE Guidelines for Regulation of Coaching Centre 2024 (model) + ASCI Education Guidelines
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Publish a fair, pro-rata refund/exit policy; substantiate fee and faculty claims.
+  sources:
+    - https://www.ascionline.in/wp-content/uploads/2023/05/ASCI-GUIDELINES-FOR-EDUCATIONAL-INSTITUTIONS-PROGRAMMES-AND-PLATFORMS.pdf
+    - https://pib.gov.in/PressReleasePage.aspx?PRID=2073013
+  verification: "verified 2026-12-01 (MoE 2024 framework is a model for states — indicator; ASCI guidelines are self-regulatory)"
+- id: ED-03
+  domain: edtech
+  title: Children's data (<18) is processed with verifiable parental consent
+  requirement: >
+    Edtech serving minors must, once DPDP duties are enforceable, obtain
+    verifiable parental consent for users under 18, and must not undertake
+    tracking/behavioural monitoring or targeted advertising directed at children
+    except as the DPDP Rules permit.
+  test: >
+    Review sign-up and data practices for minors. FLAG if under-18 users are
+    onboarded without verifiable parental consent, or children are behaviourally
+    tracked / targeted with ads outside any permitted exemption.
+  evidence: Sign-up/age-gating flow; parental-consent mechanism; ad-targeting and tracking settings.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: DPDP Act 2023, s. 9 (processing of children's data)
+  severity: high
+  enforceable_from: "2027-05-13"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add verifiable parental consent for under-18 users; disable child tracking and targeted ads unless exempt.
+  sources:
+    - https://www.meity.gov.in/data-protection-framework
+  verification: "verified 2026-12-01 (DPDP s.9: verifiable parental consent for <18, tracking/targeted-ad bar; duties phased to ~May 2027 — verify any education carve-out in the DPDP Rules 2025)"

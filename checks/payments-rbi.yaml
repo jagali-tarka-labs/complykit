@@ -1,0 +1,319 @@
+# checks/payments-rbi.yaml — PAYMENTS / RBI domain. Obeys tools/schema.json.
+# A merchant using a licensed gateway inherits some obligations; the gateway holds
+# the PA licence. See docs/payments-rbi.md for the duty-holder map.
+- id: PAY-01
+  domain: payments-rbi
+  title: Payments routed through an RBI-authorised Payment Aggregator
+  requirement: >
+    A non-bank entity that collects payments from customers and settles them to
+    merchants (a payment aggregator, PA) needs RBI authorisation under the
+    Master Direction on Regulation of Payment Aggregators (RBI/DPSS/2025-26/141,
+    15 Sep 2025). Banks do not need separate authorisation. A merchant using a
+    licensed gateway inherits onboarding and card-data duties but does not hold
+    the PA licence. A marketplace that pools and settles other sellers' funds
+    may itself need PA authorisation. Duty-holder: the PA (and any marketplace
+    acting as one).
+  test: >
+    Identify the gateway/PA used at checkout and confirm it appears on RBI's list
+    of authorised PAs. FAIL/flag if the merchant or marketplace itself receives
+    and settles buyer funds to third-party sellers without PA authorisation.
+  evidence: Checkout gateway name; RBI authorised-PA list; who holds settled funds.
+  statute: Payment and Settlement Systems Act, 2007 & RBI Master Direction on PAs
+  citation: RBI/DPSS/2025-26/141 dated 15.09.2025, paras 5-6
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Use an RBI-authorised PA; if pooling third-party funds, obtain PA authorisation or use an escrow-based model.
+  sources:
+    - https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
+  verification: "verified 2026-12-01 (read primary: Master Direction RBI/DPSS/2025-26/141, paras 5-6; updated 11 Nov 2026)"
+
+- id: PAY-02
+  domain: payments-rbi
+  title: Customer card credentials (CoF) not stored by the merchant or aggregator
+  requirement: >
+    From 1 October 2022, no entity in the card transaction chain other than the
+    card issuer and card network may store Card-on-File (CoF) data; previously
+    stored card data had to be purged (RBI circular dated 24 Jun 2022). The PA
+    Master Direction reinforces this: card credentials "shall not be stored
+    within the database or the server accessed by the merchant" (Annexure 1,
+    para 2.1). Duty-holder: the merchant and the PA.
+  test: >
+    Inspect the checkout/DB, saved-card flow and any API payloads. FAIL (hard)
+    if full PAN, CVV or expiry are stored in the merchant's or aggregator's
+    database or logs rather than tokenised via the network.
+  evidence: Saved-card flow; stored fields in DB/logs; network calls at checkout.
+  statute: RBI circular on Card-on-File (tokenisation / storage) & PA Master Direction
+  citation: RBI circular 24.06.2022 (CoF storage, eff 01.10.2022); PA MD Annexure 1 para 2.1
+  severity: critical
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Purge stored card data; rely on network tokens / the PA; never store PAN or CVV.
+  sources:
+    - https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
+    - https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12211&Mode=0
+  verification: "verified 2026-12-01 (RBI-domain sources: 24.06.2022 CoF circular eff 01.10.2022; PA MD Annexure 1 para 2.1 read in primary)"
+
+- id: PAY-03
+  domain: payments-rbi
+  title: Card-on-File tokenisation with explicit consent, AFA and de-registration
+  requirement: >
+    Where a saved-card facility is offered, it must use CoF tokenisation under
+    RBI's framework (circular dated 7 Sep 2021): the token is created only with
+    the cardholder's explicit consent and Additional Factor Authentication
+    (AFA), and the cardholder must be able to view and de-register tokens.
+    Duty-holder: the merchant / PA / token requestor.
+  test: >
+    Trigger the save-card flow. Flag if a card is saved without explicit consent
+    and AFA, or if there is no way to de-register a saved card/token.
+  evidence: Save-card consent screen; AFA step; token management / delete option.
+  statute: RBI circular on Tokenisation of Card Transactions (Card-on-File)
+  citation: RBI circular dated 07.09.2021 (CoFT framework)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Implement network CoF tokenisation with consent + AFA and a de-register option.
+  sources:
+    - https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12159&Mode=0
+  verification: "verified 2026-12-01 (RBI-domain source: CoFT framework circular 07.09.2021)"
+
+- id: PAY-04
+  domain: payments-rbi
+  title: Payment infrastructure meets PCI-DSS / PCI-SSF expectations
+  requirement: >
+    A PA must ensure that the infrastructure of the merchants it onboards is
+    compliant with applicable security standards such as PCI-DSS and PCI-SSF
+    (PA Master Direction para 9(a)). This is an RBI-mandated / contractual
+    security expectation, not a statute. Duty-holder: the PA, flowing to the
+    merchant by contract.
+  test: >
+    For a merchant handling card data entry, confirm the PA's onboarding
+    requires PCI-DSS SAQ and that card fields are served from PCI-compliant
+    infrastructure (hosted fields / iframe). Flag self-hosted card capture
+    without attestation.
+  evidence: PA merchant agreement security clauses; SAQ; how card fields are served.
+  statute: RBI Master Direction on Payment Aggregators (security requirement, not statute)
+  citation: RBI/DPSS/2025-26/141, para 9(a)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Complete PCI-DSS SAQ; serve card fields from PCI-compliant hosted fields.
+  sources:
+    - https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
+  verification: "verified 2026-12-01 (read primary: PA MD para 9(a); PCI-DSS is an RBI/contractual expectation, not statute)"
+
+- id: PAY-05
+  domain: payments-rbi
+  title: Merchant funds held in escrow; settlement timeline disclosed
+  requirement: >
+    A PA must maintain the amounts collected from customers in a designated
+    escrow account with a scheduled commercial bank, and may not use the core
+    balance for its own operations; settlement timelines to merchants must be
+    transparently stated in the PA-merchant agreement (PA Master Direction;
+    escrow instructions effective by 31 Dec 2025). Duty-holder: the PA (the
+    merchant verifies its disclosed settlement terms).
+  test: >
+    Check the PA-merchant agreement states where funds are held and the
+    settlement timeline. Flag if a non-bank intermediary holds buyer funds
+    outside an escrow account or does not disclose settlement timing.
+  evidence: PA-merchant agreement settlement/escrow clauses; settlement reports.
+  statute: RBI Master Direction on Payment Aggregators
+  citation: RBI/DPSS/2025-26/141 (escrow & settlement)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Ensure the PA holds funds in escrow and discloses settlement timelines in the agreement.
+  sources:
+    - https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
+  verification: "verified 2026-12-01 (read primary: PA MD escrow provisions; escrow compliance by 31.12.2025)"
+
+- id: PAY-06
+  domain: payments-rbi
+  title: KYC / customer due diligence performed under PMLA and RBI KYC Direction
+  requirement: >
+    A regulated entity (bank, NBFC, PA, PPI issuer, lender) must carry out
+    customer due diligence / KYC under the Prevention of Money-Laundering Act
+    2002 and the RBI Master Direction on KYC (2016, as amended through 2025).
+    This binds the regulated entity, not an ordinary merchant; a merchant's
+    duties arise through its PA/lender. A jeweller may separately be a reporting
+    entity under PMLA as a dealer in precious metals/stones — treat as a lead to
+    verify. Duty-holder: the regulated entity.
+  test: >
+    For any PA / lending / wallet flow, confirm a KYC step exists at the regulated
+    entity. Flag a merchant-operated wallet or stored-value product that onboards
+    users with no KYC. For a jeweller, flag high-value cash dealings for PMLA
+    review.
+  evidence: KYC/onboarding flow of the regulated entity; wallet/stored-value terms.
+  statute: Prevention of Money-Laundering Act, 2002 & RBI Master Direction on KYC
+  citation: RBI Master Direction - KYC (2016, amended 2025)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [app, website, marketplace]
+  remediation: Rely on the regulated entity's KYC; assess PMLA reporting-entity status for high-value jewellery sales.
+  sources:
+    - https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12866
+  verification: "verified 2026-12-01 (RBI KYC Master Direction 2016 under PMLA, amended Jun & Aug 2025; some entity-wise KYC directions now separate - confirm applicable version)"
+
+- id: PAY-07
+  domain: payments-rbi
+  title: Credit / BNPL / EMI offerings comply with the RBI Digital Lending Directions
+  requirement: >
+    If the storefront or app offers credit, BNPL, pay-later or EMI, the
+    arrangement must comply with the RBI (Digital Lending) Directions, 2025
+    (RBI/2025-26/36 dated 8 May 2025), which consolidate the 2022 Digital
+    Lending Guidelines: loan disbursal/repayment flow directly between borrower
+    and the regulated entity's (RE) bank accounts, a Key Fact Statement with
+    the all-in APR, no automatic credit-limit increase without consent, and a
+    cooling-off period. Duty-holder: the RE and its Lending Service Provider (LSP).
+  test: >
+    If credit/BNPL is offered, check for a Key Fact Statement with APR, the
+    lender's identity, and that money flows via the RE (not the LSP's pool).
+    Flag BNPL where fees/interest are opaque or the RE is undisclosed.
+  evidence: BNPL/EMI checkout flow; Key Fact Statement; named RE/NBFC.
+  statute: RBI (Digital Lending) Directions, 2025
+  citation: RBI/2025-26/36 dated 08.05.2025 (para 6 eff 01.11.2025)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Partner only with an RBI-regulated lender; show a KFS with APR; route funds through the RE.
+  sources:
+    - https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12848
+  verification: "verified 2026-12-01 (RBI-domain: Digital Lending Directions 2025 consolidate 2022 guidelines; confirm repeal annex applies to your arrangement)"
+
+- id: PAY-08
+  domain: payments-rbi
+  title: Default Loss Guarantee (DLG/FLDG) within the RBI cap for partner-lending
+  requirement: >
+    Where a merchant/platform provides a Default Loss Guarantee (first-loss
+    default guarantee) on a partner-lending / BNPL portfolio, it is governed by
+    Chapter VI of the RBI (Digital Lending) Directions, 2025 — DLG is capped (at
+    5% of the loan portfolio under the 2023 guidance) and only forms permitted
+    by RBI (cash deposit, fixed deposit lien, bank guarantee) are allowed.
+    Duty-holder: the RE and the DLG provider.
+  test: >
+    If the platform guarantees lender losses, confirm the DLG is within the cap
+    and in a permitted form, and disclosed to the RE. Flag uncapped or synthetic
+    guarantees.
+  evidence: DLG agreement; guarantee form and percentage.
+  statute: RBI (Digital Lending) Directions, 2025
+  citation: Chapter VI (Default Loss Guarantee)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [app, website]
+  remediation: Keep any DLG within the RBI cap and in a permitted form; disclose to the RE.
+  sources:
+    - https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12848
+  verification: "unverified - Chapter VI text not read; 5% cap per secondary sources (2023 DLG guidance) - confirm current cap in the 2025 Directions"
+
+- id: PAY-09
+  domain: payments-rbi
+  title: Gold / instalment savings-scheme debits use compliant recurring e-mandates
+  requirement: >
+    A gold or instalment "savings scheme" that auto-collects monthly payments
+    must run the recurring debit through RBI's e-mandate framework (Digital
+    Payments - E-mandate Framework, 21 Apr 2026): one-time AFA registration, a
+    pre-debit notification at least 24 hours before each charge, and an opt-out /
+    cancel facility; AFA is required above the per-transaction limit (Rs 15,000
+    for most, higher for specified categories). The deposit nature of such
+    schemes is also governed by the BUDS Act — see the consumer-protection /
+    gold-scheme domain. Duty-holder: the merchant and the PA/bank.
+  test: >
+    For a recurring gold-scheme debit, confirm AFA at registration, a 24-hour
+    pre-debit notice, and an easy cancel. Flag auto-debits set up without
+    e-mandate registration or pre-debit notice.
+  evidence: Scheme enrolment flow; mandate registration; pre-debit SMS/email; cancel option.
+  statute: RBI Digital Payments - E-mandate Framework (and cross-ref BUDS Act, 2019)
+  citation: RBI E-mandate Framework dated 21.04.2026; BUDS Act (deposit nature)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [scheme, app, website]
+  remediation: Register recurring debits via e-mandate with AFA + 24h pre-debit notice; confirm BUDS position for the scheme.
+  sources:
+    - https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13374
+  verification: "verified 2026-12-01 (RBI-domain: E-mandate Framework 21.04.2026, AFA + 24h pre-debit notice + Rs 15,000 limit; BUDS deposit analysis is separate domain)"
+
+- id: PAY-10
+  domain: payments-rbi
+  title: Cross-border collections use a PA-CB authorised entity
+  requirement: >
+    If the business accepts payments from or makes payments to overseas
+    customers for import/export of goods and services online, the collection
+    must run through an entity authorised as a Payment Aggregator -
+    Cross Border (PA-CB) under RBI's PA-CB circular (31 Oct 2023), in addition
+    to FEMA requirements. Duty-holder: the PA-CB / AD bank.
+  test: >
+    If the checkout accepts international cards or foreign-currency settlement,
+    confirm the provider is PA-CB authorised (or a bank). Flag informal
+    cross-border collection outside the PA-CB / FEMA channels.
+  evidence: International payment provider; PA-CB authorisation status; FEMA documentation.
+  statute: RBI Regulation of Payment Aggregator - Cross Border (PA-CB) & FEMA, 1999
+  citation: RBI circular dated 31.10.2023 (PA-CB)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Route cross-border collections through a PA-CB authorised provider or AD bank.
+  sources:
+    - https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
+  verification: "unverified - PA-CB circular not read in full; existence per secondary knowledge - confirm RBI PA-CB circular 31.10.2023"
+
+- id: PAY-11
+  domain: payments-rbi
+  title: Additional Factor Authentication applied to card / digital transactions
+  requirement: >
+    Card-not-present and other digital payment transactions must carry an
+    Additional Factor of Authentication (AFA / 2FA) unless specifically exempted
+    (e.g. small-value recurring debits below the notified limit, or RBI's
+    alternative-authentication framework). An ECO/PA must not offer ATM PIN as
+    the AFA for card-not-present transactions (PA MD para 10(e)). Duty-holder:
+    the issuer, acquirer and PA.
+  test: >
+    Run a test card payment and confirm an OTP/AFA step appears (or a valid
+    exemption applies). Flag any card flow that completes with no AFA and no
+    recognised exemption.
+  evidence: Checkout authentication step; any no-AFA flows and their basis.
+  statute: RBI directions on securing card / digital payment transactions (AFA)
+  citation: RBI AFA mandate; PA MD para 10(e) (no ATM PIN as AFA for CNP)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Enforce AFA/2FA on card transactions except within notified exemptions.
+  sources:
+    - https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
+  verification: "verified 2026-12-01 (PA MD para 10(e) read in primary; AFA regime longstanding - confirm current alternative-authentication framework)"
+
+- id: PAY-12
+  domain: payments-rbi
+  title: Payment-system data stored only in India (data localisation)
+  requirement: >
+    All data relating to payment systems operated in India must be stored only
+    in India (RBI circular "Storage of Payment System Data", 6 Apr 2018). End-
+    to-end transaction details and the information collected/carried/processed as
+    part of the payment must reside on systems located in India. Duty-holder:
+    the payment system operator / PA (a merchant should confirm its provider
+    complies).
+  test: >
+    Confirm the PA/gateway attests to India-only storage of payment data. Flag a
+    provider that stores Indian payment-system data abroad without the permitted
+    processing/return arrangement.
+  evidence: Provider data-localisation attestation; data-flow / hosting region.
+  statute: RBI circular on Storage of Payment System Data
+  citation: RBI/2017-18/153 dated 06.04.2018
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Use a provider that stores all payment-system data in India per the 2018 circular.
+  sources:
+    - https://rbi.org.in/Scripts/NotificationUser.aspx?Id=11244&Mode=0
+  verification: "unverified - circular not re-read this session; well-established RBI 06.04.2018 data-localisation rule - confirm circular text"

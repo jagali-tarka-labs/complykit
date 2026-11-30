@@ -1,0 +1,378 @@
+# ADVERTISING / DARK PATTERNS domain. Checks obey tools/schema.json. ID prefix AD-.
+# "CCPA" here = Central Consumer Protection Authority (India), NOT the California statute.
+# AD-01..AD-13 are the 13 dark patterns named in Annexure 1 of the CCPA "Guidelines for
+# Prevention and Regulation of Dark Patterns, 2023" (notified 30 Nov 2023 under s. 18 of the
+# Consumer Protection Act, 2019; Guideline 4 prohibits them). Names below are taken verbatim
+# from the notified Annexure 1. They are enforceable now (CCPA has already penalised platforms,
+# e.g. FirstCry); the Consumer Protection (E-Commerce) (Amendment) Rules, 2026 add a binding
+# annual self-audit + displayed compliance certificate from 1 Jan 2027 (see AD-14).
+- id: AD-01
+  domain: advertising-dark-patterns
+  title: False urgency (fabricated scarcity or countdowns)
+  requirement: >
+    No false or misleading representation of urgency or scarcity to pressure a purchase,
+    e.g. invented "only 2 left" stock claims or deadline timers that are not real.
+  test: >
+    Reload the product/checkout page. FAIL if a countdown timer resets to full on reload,
+    if "X left" / "N people viewing" figures are unverifiable or static across sessions,
+    or if a "sale ends" deadline rolls forward perpetually.
+  evidence: Screenshots across reloads; timer behaviour; stock/viewer counters over time.
+  statute: Guidelines for Prevention and Regulation of Dark Patterns, 2023 (CCPA, under Consumer Protection Act, 2019)
+  citation: Annexure 1, item 1 (False Urgency)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove fabricated timers/scarcity; show real stock and genuine, non-resetting deadlines only.
+  sources:
+    - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
+    - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
+  verification: "verified 2026-12-01 (name per notified Annexure 1; Guidelines enforced)"
+
+- id: AD-02
+  domain: advertising-dark-patterns
+  title: Basket sneaking (items or charges added without consent)
+  requirement: >
+    An entity must not add items, services, donations, insurance or fees to the cart without
+    the user's explicit consent.
+  test: >
+    Add a single product and proceed to the cart. FAIL if any extra item, add-on, donation,
+    protection plan or fee appears pre-added or pre-ticked without an affirmative user action.
+  evidence: Cart screenshots before/after; pre-ticked add-on controls.
+  statute: Guidelines for Prevention and Regulation of Dark Patterns, 2023 (CCPA, under Consumer Protection Act, 2019)
+  citation: Annexure 1, item 2 (Basket sneaking)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Default all add-ons/donations/fees to unticked; require opt-in.
+  sources:
+    - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
+    - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
+  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+
+- id: AD-03
+  domain: advertising-dark-patterns
+  title: Confirm shaming (guilt-tripping the decline option)
+  requirement: >
+    An entity must not use language or emotion to shame or guilt a user into an action,
+    e.g. a decline button reading "No, I don't want to save money".
+  test: >
+    Inspect opt-out/decline controls on pop-ups, newsletters and offers. Flag if the decline
+    wording shames or blames the user rather than stating a neutral choice.
+  evidence: Screenshots of modal/opt-out button copy.
+  statute: Guidelines for Prevention and Regulation of Dark Patterns, 2023 (CCPA, under Consumer Protection Act, 2019)
+  citation: Annexure 1, item 3 (Confirm shaming)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Use neutral decline copy (e.g. "No thanks").
+  sources:
+    - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
+    - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
+  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+
+- id: AD-04
+  domain: advertising-dark-patterns
+  title: Forced action (coercing extra purchase, sign-up or data to proceed)
+  requirement: >
+    An entity must not force a user into an unrelated action - buying an extra product,
+    subscribing, or sharing personal information - as a condition of getting what they came for.
+  test: >
+    Attempt the core task (buy / read / use). Flag if completion is blocked behind an unrelated
+    purchase, a mandatory subscription, or data collection not needed for the transaction.
+  evidence: Flow where the primary action is gated; mandatory fields/sign-up walls.
+  statute: Guidelines for Prevention and Regulation of Dark Patterns, 2023 (CCPA, under Consumer Protection Act, 2019)
+  citation: Annexure 1, item 4 (Forced action)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Decouple the core task from unrelated purchases, sign-ups or data demands.
+  sources:
+    - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
+    - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
+  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+
+- id: AD-05
+  domain: advertising-dark-patterns
+  title: Subscription trap (hard-to-cancel / opaque auto-renewal)
+  requirement: >
+    Cancelling a subscription must be as easy as subscribing; auto-renewal, the renewal price
+    and the charge date must be disclosed clearly, and a free trial must not silently convert
+    without clear prior notice.
+  test: >
+    Subscribe (or inspect a subscription/trial flow). FAIL if there is no self-serve cancel
+    path at least as easy as sign-up, if auto-renewal/charge-date is not disclosed up front,
+    or if trial-to-paid conversion lacks clear advance notice.
+  evidence: Subscribe flow; cancellation path; trial terms; renewal/price disclosures.
+  statute: Guidelines for Prevention and Regulation of Dark Patterns, 2023 (CCPA, under Consumer Protection Act, 2019)
+  citation: Annexure 1, item 5 (Subscription trap)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Add one-click/self-serve cancel; disclose auto-renewal, price and date; notify before trial conversion.
+  sources:
+    - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
+    - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
+  verification: "verified 2026-12-01 (name per notified Annexure 1; auto-renewal transparency folded in)"
+
+- id: AD-06
+  domain: advertising-dark-patterns
+  title: Interface interference (design that hides or misdirects)
+  requirement: >
+    The interface must not manipulate the user by visually obscuring, hiding or disguising
+    important information or the less-profitable option (e.g. a near-invisible close button,
+    a pre-selected costlier choice made to look like the default).
+  test: >
+    Inspect pop-ups, plan selectors and consent dialogs. Flag if the close/decline/cheaper
+    option is visually suppressed (low contrast, tiny, off-screen) relative to the push option.
+  evidence: Screenshots of dialogs/plan pickers; contrast and size of competing controls.
+  statute: Guidelines for Prevention and Regulation of Dark Patterns, 2023 (CCPA, under Consumer Protection Act, 2019)
+  citation: Annexure 1, item 6 (Interface interference)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Give competing options equal visual weight; make close/decline clearly visible.
+  sources:
+    - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
+    - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
+  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+
+- id: AD-07
+  domain: advertising-dark-patterns
+  title: Bait and switch (advertise one outcome, deliver another)
+  requirement: >
+    An entity must not advertise a particular product, price or outcome and then deliver a
+    different one on the user's action.
+  test: >
+    Compare advertised offer (ad, listing, banner) with what the checkout/landing actually
+    provides. Flag if the promised item/price/outcome is unavailable and a costlier or
+    different one is substituted.
+  evidence: Ad/listing vs resulting page; price or item mismatch.
+  statute: Guidelines for Prevention and Regulation of Dark Patterns, 2023 (CCPA, under Consumer Protection Act, 2019)
+  citation: Annexure 1, item 7 (Bait and switch)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Ensure the advertised product/price/outcome is the one actually delivered.
+  sources:
+    - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
+    - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
+  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+
+- id: AD-08
+  domain: advertising-dark-patterns
+  title: Drip pricing (mandatory charges hidden until checkout)
+  requirement: >
+    The total price, inclusive of all mandatory taxes and charges, must be disclosed up front;
+    unavoidable fees must not be revealed only at a later checkout stage.
+  test: >
+    Compare the displayed/listing price with the final payable amount at checkout. FAIL if
+    mandatory fees, taxes, convenience or platform charges increase the total and were not
+    shown on the product page.
+  evidence: Product-page price vs checkout total; itemised fee breakdown.
+  statute: Guidelines for Prevention and Regulation of Dark Patterns, 2023 (CCPA, under Consumer Protection Act, 2019)
+  citation: Annexure 1, item 8 (Drip pricing)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Show the all-inclusive price up front; no mandatory fee introduced only at checkout.
+  sources:
+    - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
+    - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
+  verification: "verified 2026-12-01 (name per Annexure 1; CCPA fined FirstCry Rs 2 lakh for hidden/drip charges)"
+
+- id: AD-09
+  domain: advertising-dark-patterns
+  title: Disguised advertisement (ads or sponsored listings not labelled)
+  requirement: >
+    Advertisements and sponsored/paid-placement content must be distinctly identified and not
+    passed off as organic content. Under the Dark Patterns Guidelines this is enforceable now;
+    the CP (E-Commerce) (Amendment) Rules, 2026 add an explicit sponsored-listing disclosure
+    duty for e-commerce platforms from 1 Jan 2027.
+  test: >
+    Inspect feeds, search results and content pages. FAIL if sponsored/paid listings or ads
+    carry no clear "Ad"/"Sponsored"/"Promoted" label, or the label is hidden/ambiguous.
+  evidence: Screenshots of listings/feeds; presence and prominence of ad labels.
+  statute: Guidelines for Prevention and Regulation of Dark Patterns, 2023 (CCPA); CP (E-Commerce) (Amendment) Rules, 2026
+  citation: Annexure 1, item 9 (Disguised advertisement); sponsored-listing disclosure (2026 Amendment, eff 2027-01-01)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Label every ad/sponsored/paid listing clearly and prominently.
+  sources:
+    - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
+    - https://www.scconline.com/blog/post/2026/09/14/consumer-protection-e-commerce-amendment-rules-2026-explained/
+  verification: "verified 2026-12-01 (2023 Guideline live now; 2026 Amendment adds explicit sponsored-listing disclosure from 2027-01-01)"
+
+- id: AD-10
+  domain: advertising-dark-patterns
+  title: Nagging (persistent, unwanted repeat prompts)
+  requirement: >
+    An entity must not persistently nag the user with repeated requests (notifications,
+    upsells, permission prompts) after the user has declined or ignored them.
+  test: >
+    Decline a prompt (notifications, app-rating, upsell) and continue using the product. Flag
+    if the same request reappears repeatedly within a session despite the decline.
+  evidence: Session recording/screenshots showing repeated prompts after a decline.
+  statute: Guidelines for Prevention and Regulation of Dark Patterns, 2023 (CCPA, under Consumer Protection Act, 2019)
+  citation: Annexure 1, item 10 (Nagging)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Respect a decline; cap and space out repeat prompts.
+  sources:
+    - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
+    - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
+  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+
+- id: AD-11
+  domain: advertising-dark-patterns
+  title: Trick question (confusing or double-negative wording to misdirect)
+  requirement: >
+    An entity must not use confusing phrasing, double negatives, or deliberately ambiguous
+    wording to trick a user into an action they did not intend (e.g. an "untick to not opt out"
+    checkbox).
+  test: >
+    Read consent checkboxes, opt-in/opt-out toggles and confirmation copy. Flag any double
+    negative or ambiguous phrasing where the plain reading is opposite to the actual effect.
+  evidence: Screenshots of checkbox/toggle copy and resulting state.
+  statute: Guidelines for Prevention and Regulation of Dark Patterns, 2023 (CCPA, under Consumer Protection Act, 2019)
+  citation: Annexure 1, item 11 (Trick Question)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Use plain, single-meaning wording so the control's effect matches its reading.
+  sources:
+    - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
+    - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
+  verification: "verified 2026-12-01 (official name 'Trick Question' per Annexure 1; brief said 'trick wording')"
+
+- id: AD-12
+  domain: advertising-dark-patterns
+  title: SaaS billing (recurring charges extracted through opaque billing)
+  requirement: >
+    An entity must not exploit a user by using opaque or hidden recurring billing to keep
+    charging for a service the user is no longer actively using, without clear ongoing disclosure.
+  test: >
+    Inspect recurring-billing/SaaS plans. Flag if recurring charges continue without periodic
+    disclosure, usage prompts, or an obvious way to see and stop ongoing billing.
+  evidence: Billing settings; renewal notices; usage-vs-charge disclosures.
+  statute: Guidelines for Prevention and Regulation of Dark Patterns, 2023 (CCPA, under Consumer Protection Act, 2019)
+  citation: Annexure 1, item 12 (SaaS billing)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Disclose recurring charges periodically; make ongoing billing visible and stoppable.
+  sources:
+    - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
+    - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
+  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+
+- id: AD-13
+  domain: advertising-dark-patterns
+  title: Rogue malware (ad/UI used to push malware or scareware)
+  requirement: >
+    An entity must not use ransomware or scareware, or disguise malware as an advertisement or
+    legitimate UI, to mislead a user into downloading harmful software or incurring charges.
+  test: >
+    Inspect ad slots, download buttons and interstitials. FAIL if any "ad"/button triggers an
+    unexpected download, fake virus/scareware warning, or deceptive install prompt.
+  evidence: Ad/interstitial behaviour; downloads triggered; scareware warnings.
+  statute: Guidelines for Prevention and Regulation of Dark Patterns, 2023 (CCPA, under Consumer Protection Act, 2019)
+  citation: Annexure 1, item 13 (Rogue Malwares)
+  severity: critical
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Remove scareware/deceptive-install ad units; vet ad networks for malvertising.
+  sources:
+    - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
+    - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
+  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+
+- id: AD-14
+  domain: advertising-dark-patterns
+  title: Annual dark-pattern self-audit and displayed compliance certificate
+  requirement: >
+    From 1 January 2027, every e-commerce entity must comply with the Dark Patterns Guidelines,
+    conduct a yearly self-audit confirming its platform is free of dark patterns, and prominently
+    display a certificate of compliance.
+  test: >
+    From the enforcement date, flag if the entity cannot evidence an annual dark-pattern
+    self-audit or does not prominently display a compliance certificate. Before then, treat as
+    an advisory/preparedness flag. (The Rules prescribe no audit format, scope or auditor
+    qualification, so this stays an indicator rather than a hard pass/fail.)
+  evidence: Self-audit report; displayed compliance certificate; audit cadence.
+  statute: Consumer Protection (E-Commerce) (Amendment) Rules, 2026 (amending the CP (E-Commerce) Rules, 2020)
+  citation: "2026 Amendment (notified 9 Sep 2026); sub-rule reported as r. 4(15) - verify against gazette"
+  severity: medium
+  enforceable_from: "2027-01-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Run an annual dark-pattern self-audit and publish a compliance certificate before 1 Jan 2027.
+  sources:
+    - https://www.scconline.com/blog/post/2026/09/14/consumer-protection-e-commerce-amendment-rules-2026-explained/
+    - https://internetfreedom.in/a-certificate-is-not-compliance-and-the-e-commerce-amendment-rules-2026-forget-that/
+  verification: "verified 2026-12-01 (duty confirmed from Khaitan client alert; effective 1 Jan 2027; no audit format prescribed; exact sub-rule unconfirmed)"
+
+- id: AD-15
+  domain: advertising-dark-patterns
+  title: Influencer / paid endorsements carry a clear material-connection disclosure
+  requirement: >
+    Where a material connection exists between an advertiser and an endorser (payment, free
+    product, barter, equity, family/employment ties), it must be disclosed clearly and upfront
+    on each promotional post; a virtual/AI influencer must also disclose that it is not a real
+    human. A disclosure buried in a bio or hashtags, or relying only on a platform's built-in
+    tag, is not sufficient.
+  test: >
+    Inspect promotional posts/reviews/endorsements. Flag if a paid/incentivised post lacks a
+    clear upfront label (e.g. "#ad", "#sponsored", "paid partnership") on the post itself, or
+    if an AI/virtual influencer does not disclose its non-human nature.
+  evidence: Influencer posts; placement/prominence of disclosure; platform-tag vs in-post label.
+  statute: CCPA Guidelines for Prevention of Misleading Advertisements and Endorsements, 2022 (under Consumer Protection Act, 2019); ASCI Influencer Guidelines (self-regulatory)
+  citation: 2022 Guidelines (due diligence by endorsers; disclosure of material connection); ASCI influencer disclosure
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: 'Require an upfront in-post label such as "#ad" on every incentivised post; disclose virtual influencers as non-human.'
+  sources:
+    - https://www.mondaq.com/india/advertising-marketing-branding/1201534/ccpa-releases-guidelines-for-prevention-of-misleading-advertisements-and-endorsements-for-misleading-advertisements-2022
+    - https://www.ascionline.in/social/wp-content/uploads/2025/04/ASCI-Influencer-Guidelines.pdf
+  verification: "verified 2026-12-01 (2022 CCPA Guidelines are statutory and require material-connection disclosure; ASCI adds self-reg detail)"
+
+- id: AD-16
+  domain: advertising-dark-patterns
+  title: Advertising claims are truthful and substantiated (no misleading advertisement)
+  requirement: >
+    An advertisement must not make false or misleading claims about a product/service, and
+    claims about objectively ascertainable facts (efficacy, "No. 1", savings, comparatives)
+    must be capable of substantiation if required by the CCPA. A disclaimer may clarify a claim
+    but must not contradict it, hide material information, or cure a fundamentally false claim.
+  test: >
+    Inspect headline marketing claims, comparatives and superlatives. Flag unsubstantiated or
+    exaggerated claims, "free"/"lowest price" claims contradicted by conditions, or disclaimers
+    too small/fleeting to read or that contradict the main claim.
+  evidence: Ad creatives and landing copy; claim substantiation; disclaimer legibility.
+  statute: CCPA Guidelines for Prevention of Misleading Advertisements and Endorsements, 2022 (notified 9 Jun 2022, under Consumer Protection Act, 2019)
+  citation: 2022 Guidelines (non-misleading advertisements; substantiation; disclaimers); CPA 2019 s. 2(28) & s. 21
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Hold evidence for every material claim; make disclaimers legible and consistent with the claim.
+  sources:
+    - https://www.mondaq.com/india/advertising-marketing-branding/1201534/ccpa-releases-guidelines-for-prevention-of-misleading-advertisements-and-endorsements-for-misleading-advertisements-2022
+    - https://taxguru.in/corporate-law/centre-releases-endorsement-guidelines-celebs-social-media-influencers.html
+  verification: "verified 2026-12-01 (2022 CCPA Guidelines: substantiation + disclaimer rules; CCPA may penalise/order corrective ads)"

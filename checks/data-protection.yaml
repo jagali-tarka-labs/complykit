@@ -1,0 +1,457 @@
+# Data Protection & Privacy domain — checks obey tools/schema.json.
+# ID prefix: DP-. Dual regime: IT Act s.43A + SPDI Rules 2011 is the LIVE
+# baseline; DPDP Act 2023 + DPDP Rules 2025 substantive duties phase in.
+# DPDP Rules 2025 = G.S.R. 846(E), published 13 Nov 2025: Rules 3 and 5-16, 22,
+# 23 come into force eighteen months after publication = 2027-05-13; Rule 4
+# (Consent Manager) one year after = 2026-11-13 (now in force); s.43A/SPDI
+# omitted by DPDP s.44(2) on the same 18-month date.
+# Rule numbers verified against the primary gazette; Act section numbers follow
+# the Act's standard structure (and _EXAMPLE.yaml). See docs/data-protection.md.
+# Verified 2026-12-01. Not legal advice.
+
+- id: DP-01
+  domain: data-protection
+  title: "Privacy policy reflects DPDP Act 2023, not only the IT Act"
+  requirement: >
+    A data fiduciary must give a notice covering the purpose of processing, the
+    rights of the data principal, the manner of consent withdrawal, and how to
+    complain to the Data Protection Board, under the DPDP Act 2023. Until the
+    18-month date the live baseline is a published privacy policy under SPDI Rule 4.
+  test: >
+    Read the privacy policy. FAIL if it cites only the IT Act 2000 / SPDI Rules
+    and omits the DPDP consent basis, the right to withdraw consent, the data
+    principal rights, and a named data-protection / grievance contact.
+  evidence: Full privacy-policy text; any cookie or consent banner; footer links.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: Act s. 5 (notice), s. 6 (consent), s. 13 (grievance); DPDP Rules 2025 r. 3
+  severity: high
+  enforceable_from: "2027-05-13"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a DPDP-compliant notice; name a data-protection contact; wire consent withdrawal and grievance redress.
+  sources:
+    - https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+    - https://www.meity.gov.in/data-protection-framework
+  verification: "verified 2026-12-01 (DPDP Rules 2025 r. 3 confirmed vs gazette G.S.R. 846(E))"
+
+- id: DP-02
+  domain: data-protection
+  title: "Consent is free, specific, informed and by clear affirmative action"
+  requirement: >
+    Consent must be a free, specific, informed, unconditional and unambiguous
+    indication by a clear affirmative action, limited to the data necessary for
+    the stated purpose. The notice must itemise the personal data and the goods /
+    services, and be available in English and the 22 Eighth-Schedule languages.
+  test: >
+    Walk the signup / checkout / consent flow. FAIL if consent is pre-ticked,
+    bundled with terms acceptance, forced for unrelated purposes (e.g. marketing
+    required to buy), or inferred from mere use. PASS if each purpose is opt-in.
+  evidence: Screenshots of signup/consent UI; the consent request wording.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: Act s. 6(1)-(3); DPDP Rules 2025 r. 3 (notice contents, item-wise)
+  severity: high
+  enforceable_from: "2027-05-13"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Un-bundle consents; make each purpose a separate opt-in; remove pre-ticked boxes.
+  sources:
+    - https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+    - https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+  verification: "verified 2026-12-01 (r. 3 confirmed vs gazette; Act subsection per standard structure)"
+
+- id: DP-03
+  domain: data-protection
+  title: "Consent withdrawal is as easy as giving consent"
+  requirement: >
+    A data principal may withdraw consent at any time, and the ease of doing so
+    must be comparable to the ease with which consent was given. On withdrawal
+    the fiduciary (and its processors) must cease processing within a reasonable
+    time unless another legal ground applies.
+  test: >
+    Look for a withdraw-consent / manage-preferences control reachable from the
+    account or privacy page. FAIL if there is none, or if withdrawal needs an
+    email/offline request while consent was a one-tap action.
+  evidence: Account/privacy settings screens; the stated withdrawal process.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: Act s. 6(4)-(6)
+  severity: high
+  enforceable_from: "2027-05-13"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a self-service consent-withdrawal control mirroring the consent step.
+  sources:
+    - https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+  verification: "verified 2026-12-01 (Act section per standard structure / _EXAMPLE.yaml)"
+
+- id: DP-04
+  domain: data-protection
+  title: "Purpose limitation and data minimisation at collection"
+  requirement: >
+    Personal data may be processed only for the lawful purpose for which the
+    principal has consented, and only data necessary for that purpose may be
+    collected. Over-collection beyond the stated purpose is not permitted.
+  test: >
+    Compare the signup/checkout fields against the stated purpose. FLAG if the
+    form collects data not needed for the transaction (e.g. date of birth,
+    gender, full address for a digital-only purchase) with no stated purpose.
+  evidence: Field list of each collection form; the matching purpose in the notice.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: Act s. 4, s. 6(1)
+  severity: medium
+  enforceable_from: "2027-05-13"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Drop fields not tied to a stated purpose; justify each remaining field in the notice.
+  sources:
+    - https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+  verification: "verified 2026-12-01 (Act sections per standard structure)"
+
+- id: DP-05
+  domain: data-protection
+  title: "Data principal rights are published and exercisable"
+  requirement: >
+    A data fiduciary must enable the rights to access a summary of personal data
+    and processing, to correction / completion / erasure, to grievance redressal,
+    and to nominate another person to exercise rights on death or incapacity.
+    The Rules require the fiduciary to publish the means to exercise these rights.
+  test: >
+    Read the privacy policy / help centre. FAIL if it does not tell the principal
+    how to request access, correction, erasure and nomination, or gives no route
+    (form, email, in-app) to exercise them.
+  evidence: Privacy policy sections on rights; any data-request form or page.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: Act ss. 11-14; DPDP Rules 2025 r. 14 (means to exercise rights)
+  severity: high
+  enforceable_from: "2027-05-13"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a rights section with access/correction/erasure/nomination routes and timelines.
+  sources:
+    - https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+    - https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+  verification: "verified 2026-12-01 (r. 14 'Rights of Data Principals' confirmed vs gazette)"
+
+- id: DP-06
+  domain: data-protection
+  title: "Grievance redressal mechanism is named with escalation to the Board"
+  requirement: >
+    A data fiduciary (and a consent manager) must provide a readily available
+    grievance-redressal mechanism and publish the contact of a person who can
+    answer questions about the processing. The principal may escalate an
+    unresolved grievance to the Data Protection Board.
+  test: >
+    FAIL if no grievance officer / contact and response route is published, or
+    if there is no mention of escalating unresolved grievances to the Board.
+  evidence: Grievance/contact section of the policy; response-time commitment.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: Act s. 8(10), s. 13; DPDP Rules 2025 r. 9 (contact person)
+  severity: high
+  enforceable_from: "2027-05-13"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Name a grievance officer, publish a response route, and reference the Board as the next step.
+  sources:
+    - https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+    - https://www.meity.gov.in/data-protection-framework
+  verification: "verified 2026-12-01 (r. 9 confirmed vs gazette; Act sections per standard structure)"
+
+- id: DP-07
+  domain: data-protection
+  title: "Children's data needs verifiable parental consent; no targeting"
+  requirement: >
+    Before processing a child's (under-18) personal data a fiduciary must obtain
+    verifiable consent of a parent / lawful guardian, and must not undertake
+    tracking, behavioural monitoring or targeted advertising directed at children.
+    Rule 12 lists narrow exempted classes (e.g. health services, educational
+    institutions, child-safety) with lighter obligations.
+  test: >
+    FAIL if an explicitly child-directed service, or a service that knows a user
+    is under 18, has no verifiable parental-consent step, or runs targeted ads /
+    behavioural tracking on under-18 accounts, outside the Rule 12 exemptions.
+  evidence: Age-gate / parental-consent UI; ad-targeting and tracking settings.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: Act s. 9; DPDP Rules 2025 r. 10 (verifiable parental consent), r. 12 (exemptions)
+  severity: critical
+  enforceable_from: "2027-05-13"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add verifiable guardian consent; disable child-directed tracking and targeted ads.
+  sources:
+    - https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+    - https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+  verification: "verified 2026-12-01 (r. 10 and r. 12 confirmed vs gazette G.S.R. 846(E))"
+
+- id: DP-08
+  domain: data-protection
+  title: "Significant Data Fiduciary extra duties (if so notified)"
+  requirement: >
+    An entity notified by Government as a Significant Data Fiduciary must, once
+    every 12 months, undertake a Data Protection Impact Assessment and an audit
+    and report significant observations to the Board, verify that its algorithmic
+    software does not risk data-principal rights, and keep any Government-specified
+    personal data (and its traffic data) from being transferred outside India.
+  test: >
+    Applies only if the entity is notified as an SDF. If so, FLAG absence of the
+    annual DPIA + audit, Board reporting, algorithmic-risk due diligence, or the
+    localisation measure for specified data. If not notified, record as N/A.
+  evidence: SDF notification status; DPIA/audit records; algorithmic review notes.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: Act s. 10; DPDP Rules 2025 r. 13 (DPIA, audit, algorithmic, localisation)
+  severity: high
+  enforceable_from: "2027-05-13"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: If notified an SDF, run 12-monthly DPIA + independent audit, report to the Board, document algorithmic review, localise specified data.
+  sources:
+    - https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+    - https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+  verification: "verified 2026-12-01 (SDF duties = r. 13, confirmed vs gazette — resolves secondary-source r.14/15 confusion)"
+
+- id: DP-09
+  domain: data-protection
+  title: "CERT-In 6-hour cyber-incident reporting and log retention (live)"
+  requirement: >
+    Under the CERT-In Directions of 28 Apr 2022, any body corporate /
+    intermediary / service provider must report listed cyber incidents to CERT-In
+    within 6 hours of noticing them, keep ICT logs for 180 days within India, and
+    synchronise clocks to NIC/NPL. This is in force now, independent of the DPDP.
+  test: >
+    Confirm an incident-response process names CERT-In and the 6-hour window, and
+    that logs are retained 180 days in India. FLAG if the entity has no reporting
+    runbook or retains no logs.
+  evidence: Incident-response policy; log-retention configuration; SOC runbook.
+  statute: CERT-In Directions, 2022 (under IT Act s. 70B(6))
+  citation: Directions dated 28 Apr 2022 (in force 27 Jun 2022)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Adopt a CERT-In reporting runbook (6h), retain ICT logs 180 days in India, sync clocks.
+  sources:
+    - https://www.cert-in.org.in/Directions70B.jsp
+  verification: "verified 2026-12-01 (in force since 27 Jun 2022; CERT-In page reachable)"
+
+- id: DP-10
+  domain: data-protection
+  title: "DPDP personal-data-breach intimation to Board and affected persons"
+  requirement: >
+    On becoming aware of a personal data breach the fiduciary must intimate each
+    affected data principal without delay (via their user account / registered
+    channel) with prescribed content, intimate the Board without delay, and give
+    the Board a detailed report within 72 hours (extendable on written request).
+  test: >
+    FLAG if the breach-response plan does not cover notifying affected individuals
+    without delay and the Board (initial + 72-hour detailed report). This overlaps
+    with but does not replace the live CERT-In duty (DP-09).
+  evidence: Breach-response plan; notification templates; affected-user channel.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: Act s. 8(6); DPDP Rules 2025 r. 7 (affected principal + Board; 72h)
+  severity: high
+  enforceable_from: "2027-05-13"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Add data-principal (without delay) and Board (initial + 72h) breach-notification steps.
+  sources:
+    - https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+  verification: "verified 2026-12-01 (r. 7 text confirmed vs gazette: affected principal without delay; Board +72h)"
+
+- id: DP-11
+  domain: data-protection
+  title: "Data retention limited; erasure on withdrawal or purpose served"
+  requirement: >
+    Personal data must be erased when consent is withdrawn or the purpose is no
+    longer served, unless retention is required by law. For classes in the Third
+    Schedule (e-commerce, online gaming, social media over notified thresholds)
+    data is erased after the specified inactivity period, with 48 hours' advance
+    notice; Seventh-Schedule processing must be retained at least one year.
+  test: >
+    FLAG if the policy states indefinite retention, no deletion-on-withdrawal, or
+    no retention schedule. For covered platforms, check for a retention cap tied
+    to user inactivity and the 48-hour pre-erasure notice to the user.
+  evidence: Retention/deletion section of the policy; account-deletion flow.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: Act s. 8(7); DPDP Rules 2025 r. 8 + Third & Seventh Schedules
+  severity: medium
+  enforceable_from: "2027-05-13"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Define retention periods, erase on withdrawal/purpose-end, give the 48-hour pre-erasure notice where required.
+  sources:
+    - https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+  verification: "verified 2026-12-01 (r. 8 + 48h notice + Third/Seventh Schedule confirmed vs gazette; exact Third-Schedule class thresholds not transcribed)"
+
+- id: DP-12
+  domain: data-protection
+  title: "Cross-border transfer respects Government restrictions"
+  requirement: >
+    Transfer of personal data outside India is permitted subject to any
+    requirements the Central Government specifies, by general or special order,
+    for making the data available to a foreign State or to a person/entity under
+    its control. SDFs also face localisation of Government-specified data (r. 13).
+  test: >
+    FLAG if the policy transfers data abroad with no reference to the DPDP
+    cross-border regime, or if processing occurs for a recipient the Government
+    has restricted. Confirm contracts bind overseas processors.
+  evidence: Sub-processor / hosting locations; transfer clauses in the policy/DPA.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: Act s. 16; DPDP Rules 2025 r. 15 (cross-border); r. 13(4) (SDF localisation)
+  severity: medium
+  enforceable_from: "2027-05-13"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Map data locations, honour Government requirements/restriction orders, bind overseas processors by contract.
+  sources:
+    - https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+  verification: "verified 2026-12-01 (r. 15 text confirmed vs gazette; SDF localisation r. 13(4) confirmed)"
+
+- id: DP-13
+  domain: data-protection
+  title: "No clause disclaiming responsibility for data breaches"
+  requirement: >
+    A data fiduciary is responsible for compliance for all personal data in its
+    control, including processing done by a processor on its behalf, and must take
+    reasonable security safeguards and give breach intimation. A terms clause
+    waiving breach liability does not displace these statutory duties.
+  test: >
+    Read the terms of service / user agreement. FAIL if it states the entity is
+    "not responsible / not liable for any data breach" or disclaims the duty to
+    notify, presenting the waiver as removing the DPDP obligation.
+  evidence: Terms of service / user-agreement liability and disclaimer clauses.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: Act s. 8(1)-(2) (responsible incl. via processor); DPDP Rules 2025 r. 6 (safeguards), r. 7 (intimation)
+  severity: high
+  enforceable_from: "2027-05-13"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove breach-liability disclaimers; state the entity meets its DPDP security and notification duties.
+  sources:
+    - https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+    - https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+  verification: "verified 2026-12-01 (r. 6 and r. 7 duties confirmed vs gazette; s. 8 responsibility per standard structure — blanket statutory no-waiver clause not separately verified)"
+
+- id: DP-14
+  domain: data-protection
+  title: "Published privacy policy under SPDI Rule 4 (live baseline)"
+  requirement: >
+    Until s. 43A is omitted (on the DPDP 18-month date), a body corporate handling
+    sensitive personal data must publish a privacy policy (SPDI Rule 4) stating
+    the types of data collected, purpose, disclosure practices and security
+    measures, and obtain consent before collecting sensitive data (SPDI Rule 5).
+  test: >
+    FAIL if no privacy policy is published, or it omits sensitive-data types,
+    purpose, disclosure and security. This is the enforceable baseline today,
+    before the DPDP duties commence.
+  evidence: Published privacy-policy URL and text.
+  statute: IT Act 2000 s. 43A + SPDI Rules 2011
+  citation: SPDI Rules r. 4 (policy), r. 5 (consent/notice)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish an SPDI-compliant privacy policy now; upgrade to DPDP notice before the 18-month date.
+  sources:
+    - https://prsindia.org/files/bills_acts/bills_parliament/2011/IT_Rules_2011.pdf
+    - https://www.meity.gov.in/content/information-technology-act-2000
+  verification: "verified 2026-12-01 (s. 43A omitted by DPDP s. 44(2) — Act text 'section 43A shall be omitted' confirmed; effective 2027-05-13)"
+
+- id: DP-15
+  domain: data-protection
+  title: "Reasonable security practices (SPDI Rule 8 now; DPDP r. 6 from 2027)"
+  requirement: >
+    A body corporate must maintain reasonable security practices; IS/ISO/IEC
+    27001 is a recognised standard under SPDI Rule 8. From the 18-month date DPDP
+    Rule 6 adds minimum safeguards — encryption / masking / tokenisation, access
+    control, logging with one-year retention, backups and processor-contract terms.
+  test: >
+    FLAG if there is no documented security standard or certification, no
+    encryption of data in transit/at rest, no access control or logging. Negligent
+    security causing wrongful loss is actionable under s. 43A today.
+  evidence: Security policy / certifications; TLS and at-rest encryption; access logs.
+  statute: IT Act 2000 s. 43A + SPDI Rules 2011; DPDP Rules 2025
+  citation: SPDI Rules r. 8 (ISO 27001); DPDP Rules 2025 r. 6 (minimum safeguards)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Adopt ISO 27001-aligned controls now; add DPDP r. 6 safeguards (encryption, access control, 1-year logs, backups) before 2027.
+  sources:
+    - https://prsindia.org/files/bills_acts/bills_parliament/2011/IT_Rules_2011.pdf
+    - https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+  verification: "verified 2026-12-01 (DPDP r. 6 safeguards confirmed vs gazette; SPDI r. 8 ISO 27001 per secondary sources)"
+
+- id: DP-16
+  domain: data-protection
+  title: "Cookie / consent banner meets DPDP consent quality"
+  requirement: >
+    India has no cookie-specific statute; consent for non-essential cookies and
+    trackers must meet DPDP consent standards — affirmative, unbundled, with a
+    reject option as easy as accept, and withdrawal via preferences. A registered
+    Consent Manager may mediate consent; Rule 4 is in force from 2026-11-13.
+  test: >
+    Inspect the cookie / consent banner. FLAG if non-essential cookies load before
+    consent, boxes are pre-ticked, there is no equally-prominent reject, or no way
+    to change the choice later.
+  evidence: Cookie banner UI; network trace of pre-consent tracker loads; cookie policy.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: Act s. 6 (consent standard); DPDP Rules 2025 r. 4 (Consent Manager)
+  severity: medium
+  enforceable_from: "2027-05-13"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Block non-essential trackers until opt-in; add an equal reject; expose a preferences centre.
+  sources:
+    - https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+    - https://www.meity.gov.in/data-protection-framework
+  verification: "verified 2026-12-01 (Consent Manager r. 4 in force from 2026-11-13, one year after publication)"
+
+- id: DP-17
+  domain: data-protection
+  title: "No forced Aadhaar; no over-collection of Aadhaar / PAN"
+  requirement: >
+    A private entity cannot compel Aadhaar to authenticate a contract — Aadhaar
+    Act s. 57 was struck down insofar as it permitted body corporates / private
+    entities to demand Aadhaar (Puttaswamy, 26 Sep 2018). Identity numbers
+    (Aadhaar, PAN) should be collected only where a law requires it (e.g. PAN
+    quoting under the Income-tax Rules above the specified transaction threshold).
+  test: >
+    FLAG if checkout / KYC mandates Aadhaar for an ordinary purchase, or collects
+    Aadhaar / PAN with no legal basis or stated purpose. Routine retail
+    over-collection of Aadhaar/PAN is an indicator-level flag for counsel.
+  evidence: KYC / checkout fields requesting Aadhaar or PAN; the stated legal basis.
+  statute: Aadhaar Act 2016 s. 57 (partly struck down); Income-tax Rules (PAN quoting)
+  citation: K.S. Puttaswamy v. Union of India, judgment 26 Sep 2018; Income-tax Rules r. 114B (re-numbered r. 159 under the 2026 Rules)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace, scheme]
+  remediation: Make Aadhaar optional; collect PAN only where the tax rule requires; justify any identity-number field.
+  sources:
+    - https://indiankanoon.org/doc/127517806/
+    - https://www.incometaxindia.gov.in/w/rule-114b
+  verification: "verified 2026-12-01 (Puttaswamy 2018 judgment at Indian Kanoon discusses s. 57; PAN goods/services threshold may have changed under the 2026 Income-tax Rules — verify current figure)"
+
+- id: DP-18
+  domain: data-protection
+  title: "White-label / platform: processor vs fiduciary roles are contracted"
+  requirement: >
+    Where a platform processes personal data on a merchant's behalf (white-label
+    SaaS, marketplace), a contract must define the fiduciary (merchant) and
+    processor (platform) roles — a fiduciary may engage a processor only under a
+    valid contract. If the platform uses merchants' customer data for its own
+    purposes it becomes a fiduciary itself and needs its own consent basis.
+  test: >
+    FLAG if there is no data-processing contract between platform and merchant, if
+    roles are undefined, or if the platform reuses merchants' end-customer data
+    (cross-marketing, model training) without its own consent basis.
+  evidence: Platform-merchant contract / DPA; data-use terms; any secondary-use clauses.
+  statute: Digital Personal Data Protection Act, 2023
+  citation: Act s. 2 (fiduciary/processor definitions), s. 8(2) (processor only under contract)
+  severity: medium
+  enforceable_from: "2027-05-13"
+  type: indicator
+  applies_to: [marketplace, website, app]
+  remediation: Sign a contract fixing roles; bar platform secondary use of merchant data without a separate consent basis.
+  sources:
+    - https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+    - https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+  verification: "verified 2026-12-01 (processor-under-contract and reasonable-safeguards-via-processor confirmed vs gazette r. 6; Act s. 8(2) per standard structure)"

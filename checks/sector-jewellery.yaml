@@ -1,0 +1,269 @@
+# checks/sector-jewellery.yaml — jewellery / BIS hallmarking sector pack.
+# Each check obeys tools/schema.json; copy the shape of checks/_EXAMPLE.yaml.
+# Prefix: JW-. Not legal advice — verify with counsel.
+- id: JW-01
+  domain: jewellery
+  title: Gold jewellery is hallmarked where hallmarking is notified
+  requirement: >
+    In districts notified under the mandatory hallmarking order, gold jewellery
+    and artefacts may be sold only if hallmarked by a BIS-recognised assaying
+    and hallmarking centre. Coverage expands district-by-district — check the
+    current BIS district list rather than assuming nationwide reach.
+  test: >
+    Confirm the store/listing operates in a notified district and that every
+    gold item carries a BIS hallmark. FAIL if gold is sold without a hallmark
+    in a notified district, or if "hallmarked" is claimed but no mark is shown.
+    Account for exemptions first — exemptions exist (e.g. small-turnover
+    jewellers and certain item categories); confirm the current BIS exemption
+    list before treating an unmarked item as a violation.
+  evidence: Store address/pincode; product photos of the hallmark; product pages; invoices.
+  statute: BIS Act 2016 + Hallmarking of Gold Jewellery and Gold Artefacts Order
+  severity: critical
+  enforceable_from: "2021-06-23"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Sell only hallmarked gold in notified districts; verify your district and any exemption on the BIS list.
+  sources:
+    - https://www.bis.gov.in/hallmarking-jewellers/
+    - https://services.bis.gov.in/php/BIS_2.0/BISBlog/?p=560
+  verification: "verified 2026-12-01 (mandatory hallmarking w.e.f. 23 Jun 2021 per BIS blog; district + exemption lists change — do not hard-code a count; exemption list not read against primary order)"
+- id: JW-02
+  domain: jewellery
+  title: Each hallmarked article carries a 6-digit HUID
+  requirement: >
+    Since 1 July 2021 the hallmark consists of three marks — the BIS logo, the
+    purity/fineness grade, and a 6-digit alphanumeric Hallmark Unique ID (HUID).
+    The HUID lets a buyer verify the piece in the BIS Care app.
+  test: >
+    Inspect the hallmark on the article (and any product imagery). FAIL if the
+    6-digit HUID is absent, or the item shows only the old pre-2021 marks, or the
+    HUID cannot be verified in the BIS Care app.
+  evidence: Macro photo of the hallmark showing the HUID; BIS Care app verification result.
+  statute: BIS Act 2016 + Hallmarking of Gold Jewellery and Gold Artefacts Order
+  citation: Hallmarking Regulations (HUID introduced 1 Jul 2021)
+  severity: high
+  enforceable_from: "2021-07-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Hallmark through a BIS centre so every piece bears a verifiable 6-digit HUID.
+  sources:
+    - https://services.bis.gov.in/php/BIS_2.0/BISBlog/?p=560
+    - https://en.vikaspedia.in/viewcontent/social-welfare/social-awareness/consumer-education/hallmarking-of-jewellery/sale-of-hallmarked-gold-without-huid-prohibited
+  verification: "verified 2026-12-01 (3 marks incl. 6-digit HUID from 1 Jul 2021 per BIS blog; sale of hallmarked gold without HUID reportedly barred ~Apr 2023 per secondary sources — date not confirmed against the BIS order)"
+- id: JW-03
+  domain: jewellery
+  title: Invoice records the hallmark details of each article
+  requirement: >
+    The sale bill/invoice for hallmarked articles must state a description of
+    each article, the net weight of precious metal, purity in carat and fineness,
+    and the hallmarking charges.
+  test: >
+    Read a sample invoice. FAIL if it omits the per-article description, net
+    precious-metal weight, carat+fineness purity, or the hallmarking charge line.
+  evidence: A full sample tax invoice for a gold purchase.
+  statute: BIS Act 2016 + Hallmarking Regulations
+  citation: BIS Hallmarking Regulations (bill/invoice contents)
+  severity: high
+  enforceable_from: "2021-06-23"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Add per-article description, net weight, carat/fineness and hallmark charge to invoices.
+  sources:
+    - https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq
+    - https://lakshmisri.com/insights/articles/hallmarking-scheme-of-bis-safeguarding-the-purity-of-precious-metals
+  verification: "verified 2026-12-01 (BIS FAQ Q18: invoice must show description, net weight, carat+fineness, hallmarking charges)"
+- id: JW-04
+  domain: jewellery
+  title: Purity grade is one of the six permitted caratages, stated accurately
+  requirement: >
+    Gold jewellery is hallmarked in six caratages — 14K, 18K, 20K, 22K, 23K and
+    24K — each with a corresponding fineness. The caratage marked and advertised
+    must match the actual purity.
+  test: >
+    Cross-check the advertised caratage against the hallmark grade and fineness.
+    FAIL if a non-standard grade is claimed, or the advertised purity differs
+    from the hallmarked fineness.
+  evidence: Product listing purity claims; hallmark fineness mark; invoice purity line.
+  statute: BIS Act 2016 + IS 1417 (grades of gold)
+  citation: IS 1417 (14/18/20/22/23/24K)
+  severity: high
+  enforceable_from: "2021-06-23"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Advertise only the hallmarked caratage; align listing, mark and invoice.
+  sources:
+    - https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq
+  verification: "verified 2026-12-01 (BIS FAQ: six caratages 14/18/20/22/23/24K per IS 1417)"
+- id: JW-05
+  domain: jewellery
+  title: Purity marks used correctly — "916" is 22K gold, "92.5" is sterling silver
+  requirement: >
+    Fineness marks must describe the actual metal. 916 denotes 22-carat gold;
+    925 (92.5%) denotes sterling silver. A "92.5% BIS Hallmarked" badge on a gold
+    product is a misleading representation about purity.
+  test: >
+    Compare any numeric purity badge against the metal and hallmark. FAIL if a
+    gold product is marketed as "92.5" / sterling fineness, or any purity badge
+    contradicts the hallmark.
+  evidence: Screenshots of purity badges/banners; product metal type; hallmark fineness.
+  statute: Consumer Protection Act 2019 (misleading advertisement) + BIS Act 2016
+  citation: CPA 2019 s. 2(28)/s. 2(47) (misleading ad / unfair trade practice)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove incorrect fineness badges; mark gold by its real caratage/fineness.
+  sources:
+    - https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq
+  verification: "verified 2026-12-01 (916=22K gold vs 925=sterling silver — metallurgical fact; false purity claim reasoned as a CPA misleading representation)"
+- id: JW-06
+  domain: jewellery
+  title: Making charges and wastage are disclosed before purchase
+  requirement: >
+    Making charges and any wastage percentage must be disclosed transparently so
+    the buyer sees the basis of the price before paying. Hidden or post-hoc
+    wastage/making loading is an unfair trade practice.
+  test: >
+    Check product pages and quotations. FLAG if making charges / wastage are not
+    disclosed before checkout, or appear only after the sale.
+  evidence: Product pricing breakdown; checkout screens; quotation slips.
+  statute: Consumer Protection Act 2019 (unfair trade practice)
+  citation: CPA 2019 s. 2(47)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Show making charge and wastage as explicit line items before purchase.
+  sources:
+    - https://razorpay.com/learn/gst-rates-on-gold/
+  verification: "unverified - no primary source reviewed; reasoned under CPA 2019 unfair-trade-practice — escalate"
+- id: JW-07
+  domain: jewellery
+  title: Gold value, making charge, hallmark charge and GST are itemised on the invoice
+  requirement: >
+    The invoice must break out the gold value, the making charge, the hallmarking
+    charge and the GST so the buyer can see each component, rather than a single
+    opaque total.
+  test: >
+    Read a sample invoice. FLAG if gold value, making charge, hallmarking charge
+    and GST are not separately itemised. (The hallmarking-charge line itself is a
+    hard requirement — see JW-03.)
+  evidence: A full sample tax invoice.
+  statute: Consumer Protection Act 2019 + CGST Act 2017 (tax invoice)
+  citation: CGST Rules (tax invoice contents)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Itemise gold value, making charge, hallmark charge and GST on every invoice.
+  sources:
+    - https://razorpay.com/learn/gst-rates-on-gold/
+    - https://cleartax.in/s/gst-impact-on-gold
+  verification: "unverified - full component itemisation is good practice, not a confirmed statutory duty; BIS hallmark-charge line is the hard part (JW-03)"
+- id: JW-08
+  domain: jewellery
+  title: GST is applied at the correct rate on gold and making charges
+  requirement: >
+    GST on gold is 3%. The treatment of making charges is contested — many
+    sources apply 5% to a separately-billed making/job-work charge, while others
+    treat the sale as a 3% composite supply of gold. Confirm against the current
+    CBIC rate notification for your billing structure.
+  test: >
+    Recompute GST on a sample invoice. FLAG if the gold GST rate is not 3%, or
+    if the making-charge GST treatment cannot be reconciled to a CBIC entry.
+  evidence: Sample invoices; CBIC rate notification (HSN 7113 vs job-work service entry).
+  statute: CGST Act 2017 + CBIC rate notifications
+  citation: CBIC GST rate schedule (gold 3%)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Have a tax adviser confirm the GST treatment of gold and making charges; cite the CBIC entry.
+  sources:
+    - https://razorpay.com/learn/gst-rates-on-gold/
+    - https://cleartax.in/s/gst-impact-on-gold
+  verification: "verified 2026-12-01 (gold 3% consistent; making-charge rate 5% vs 3%-composite disputed across sources — escalate)"
+- id: JW-09
+  domain: jewellery
+  title: Pre-packed jewellery sold online carries Legal Metrology declarations
+  requirement: >
+    Pre-packaged commodities, including packaged jewellery sold online, must
+    carry the mandatory declarations — net quantity, MRP (inclusive of taxes),
+    maker/importer and consumer-care details — and e-commerce listings must
+    display them.
+  test: >
+    Inspect packaging and the listing. FLAG if net quantity/weight, MRP,
+    maker/importer and consumer-care details are missing from the pack or listing.
+  evidence: Package label photos; the e-commerce listing's declaration block.
+  statute: Legal Metrology (Packaged Commodities) Rules, 2011
+  citation: LMPC Rules 2011, rr. 6 & 10 (declarations; e-commerce)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Add the LMPC declaration block to packaging and to online listings.
+  sources:
+    - https://consumeraffairs.nic.in/organisation-and-units/division/legal-metrology/updated-package-commodity-rule
+  verification: "verified 2026-12-01 (LMPC Rules 2011; applicability to custom/loose jewellery is fact-specific — treat as indicator)"
+- id: JW-10
+  domain: jewellery
+  title: Bill confirms the buyer can verify purity at a BIS centre
+  requirement: >
+    The bill should inform the consumer that the purity of hallmarked jewellery
+    can be verified at any BIS-recognised assaying and hallmarking centre.
+  test: >
+    Read a sample invoice. FAIL if it omits the statement that purity can be
+    verified at a BIS-recognised assaying and hallmarking centre.
+  evidence: A full sample tax invoice.
+  statute: BIS Act 2016 + Hallmarking Regulations
+  citation: BIS Hallmarking FAQ (bill statement on purity verification)
+  severity: low
+  enforceable_from: "2021-07-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Add the BIS purity-verification statement to the invoice template.
+  sources:
+    - https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq
+  verification: "verified 2026-12-01 (BIS FAQ Q18: bill must state consumer may verify purity at a BIS-recognised centre)"
+- id: JW-11
+  domain: jewellery
+  title: Buy-back, exchange and old-gold deduction terms are disclosed
+  requirement: >
+    Buy-back, exchange and old-gold valuation terms — deductions for purity
+    testing, melting loss, and the price basis — should be disclosed up front so
+    the customer is not surprised at exchange time.
+  test: >
+    Review buy-back/exchange policy pages. FLAG if deduction basis, purity-test
+    method or price reference is undisclosed or one-sided.
+  evidence: Buy-back/exchange policy page; exchange receipts.
+  statute: Consumer Protection Act 2019 (unfair trade practice)
+  citation: CPA 2019 s. 2(47)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Publish a clear buy-back/exchange policy with the deduction basis stated.
+  sources:
+    - https://razorpay.com/learn/gst-rates-on-gold/
+  verification: "unverified - no primary source reviewed; opaque buy-back terms reasoned under CPA unfair-trade-practice — indicator"
+- id: JW-12
+  domain: jewellery
+  title: Stone/bead weight is not billed as gold weight
+  requirement: >
+    For stone-/kundan-/bead-studded jewellery, the non-gold weight must not be
+    priced as gold. The net gold weight used for pricing should be stated
+    separately from gross and stone weight.
+  test: >
+    Compare gross, stone and net gold weight on the invoice. FLAG if gold is
+    priced on gross weight, or stone weight is not broken out.
+  evidence: Invoice showing gross/stone/net-gold weights and the pricing basis.
+  statute: Consumer Protection Act 2019 (unfair trade practice)
+  citation: CPA 2019 s. 2(47)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Break out gross, stone and net-gold weights; price gold on net weight only.
+  sources:
+    - https://razorpay.com/learn/gst-rates-on-gold/
+  verification: "unverified - no primary source reviewed; pricing stone weight as gold reasoned as an unfair trade practice — indicator, fact-specific"

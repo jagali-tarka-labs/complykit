@@ -1,0 +1,297 @@
+# IT ACT / INTERMEDIARY domain. Checks obey tools/schema.json. ID prefix IT-.
+# "Intermediary" = any entity that stores or transmits user content on another's behalf
+# (IT Act 2000, s. 2(1)(w)). A pure first-party seller is usually NOT an intermediary;
+# it becomes one only for the user-generated content it hosts (reviews, Q&A, seller listings,
+# community posts). Several checks below are gated on "hosts user content".
+# IMPORTANT: timelines reflect the IT (Intermediary Guidelines) AMENDMENT RULES, 2026
+# (notified 10 Feb 2026, effective 20 Feb 2026), which cut the earlier 2021 figures
+# (36h lawful takedown -> 3h; 15-day grievance disposal -> 7 days; faster intimate-imagery
+# removal) and added AI/synthetic-content duties. Sub-rule citations drawn from commentary
+# differ between sources after the renumbering; verify against the gazette.
+- id: IT-01
+  domain: it-intermediary
+  title: Rules, privacy policy and user agreement are published and accessible
+  requirement: >
+    An intermediary must prominently publish its rules and regulations, privacy policy
+    and user agreement, and make them available to users in a language accessible to them.
+  test: >
+    N/A unless the site/app hosts user content. Otherwise look for linked, reachable
+    Terms/User Agreement, Privacy Policy, and community/content rules. FAIL if any is
+    missing, dead-linked, or login-gated so a prospective user cannot read it.
+  evidence: Footer links; Terms, Privacy Policy and user/community guidelines pages.
+  statute: Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended 2026)
+  citation: r. 3(1)(a)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish Terms, Privacy Policy and content rules as reachable, un-gated pages.
+  sources:
+    - https://trilegal.com/knowledge-repository/information-technology-rules-2021/
+    - https://wilmap.stanford.edu/entries/information-technology-intermediary-guidelines-and-digital-media-ethics-code-rules-2021
+  verification: "verified 2026-12-01 (2021 Rules, in force; sub-rule letter from commentary)"
+
+- id: IT-02
+  domain: it-intermediary
+  title: Rules inform users of the categories of content they may not host
+  requirement: >
+    The rules/privacy policy/user agreement must inform users not to host, display, upload,
+    or share content that is, among other things, defamatory, obscene, infringing, unlawful,
+    harmful to children, impersonating another, or synthetically generated and passed off as
+    real, and the consequences of doing so.
+  test: >
+    N/A unless the site/app hosts user content. Read the Terms/content rules. FAIL if they
+    do not state the prohibited-content categories and the consequence (removal/termination).
+  evidence: Terms / Acceptable Use / content rules text.
+  statute: Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended 2026)
+  citation: r. 3(1)(b)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Add an Acceptable Use clause mirroring the r. 3(1)(b) prohibited categories.
+  sources:
+    - https://trilegal.com/knowledge-repository/information-technology-rules-2021/
+    - https://www.cyrilshroff.com/wp-content/uploads/2021/02/Client-Alert-Information-Technology.pdf
+  verification: "verified 2026-12-01 (sub-rule letter from commentary)"
+
+- id: IT-03
+  domain: it-intermediary
+  title: A named, India-based Grievance Officer is published with contact details
+  requirement: >
+    An intermediary must publish the name and contact details of a Grievance Officer and
+    the mechanism by which a user or victim can complain about content or rule violations.
+  test: >
+    N/A unless the site/app hosts user content. Look for a named Grievance Officer with a
+    working contact (email/address) and a complaint mechanism. FAIL if absent, or if only a
+    generic "support" address is given with no named officer.
+  evidence: Grievance/Contact page; Terms grievance clause.
+  statute: Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended 2026)
+  citation: r. 3(2) (grievance officer)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish a named Grievance Officer (India-based) with email/address and complaint route.
+  sources:
+    - https://trilegal.com/knowledge-repository/information-technology-rules-2021/
+    - https://static-ai.asianetnews.com/FAQ_Intermediary_Rules_2021.pdf
+  verification: "verified 2026-12-01"
+
+- id: IT-04
+  domain: it-intermediary
+  title: Grievance mechanism meets the current acknowledgement and 7-day resolution window
+  requirement: >
+    The Grievance Officer must acknowledge a complaint promptly (24 hours under the 2021 Rules)
+    and dispose of it within 7 days of receipt. The 2026 Amendment cut the disposal window from
+    the earlier 15 days to 7 days; certain intimate-imagery complaints are handled far faster.
+  test: >
+    N/A unless the site/app hosts user content. Read the grievance clause. Flag if it does not
+    commit to prompt acknowledgement and resolution within 7 days (sites still quoting a 15-day
+    SLA are relying on the superseded 2021 figure). Running the live SLA needs a test complaint.
+  evidence: Grievance clause / help-centre SLA text; optionally a test complaint and timestamps.
+  statute: Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended 2026)
+  citation: "grievance disposal (reported r. 4(2)(d) post-amendment); verify sub-rule"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: State and operationalise prompt acknowledgement and a 7-day resolution SLA.
+  sources:
+    - https://www.livelaw.in/articles/ai-generated-content-deepfakes-524064
+    - https://www.mondaq.com/india/social-media/1747176/meity-notifies-the-it-amendment-rules-2026
+  verification: "verified 2026-12-01 (2026 Amendment cut disposal 15d->7d; exact ack figure post-amendment unconfirmed)"
+
+- id: IT-05
+  domain: it-intermediary
+  title: Users are periodically informed of the rules and consequences of non-compliance
+  requirement: >
+    An intermediary must inform its users at least once a year, and on every significant
+    change to its rules, that non-compliance can lead to removal of content or termination
+    of access.
+  test: >
+    N/A unless the site/app hosts user content. Flag if there is no evidence of annual/change
+    notices (in Terms, onboarding, or periodic emails) about the rules and consequences.
+  evidence: Onboarding copy; periodic user notices; Terms-change notifications.
+  statute: Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended 2026)
+  citation: r. 3(1)(f)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Add an annual/on-change notice reminding users of the rules and consequences.
+  sources:
+    - https://trilegal.com/knowledge-repository/information-technology-rules-2021/
+  verification: "verified 2026-12-01 (sub-rule letter from commentary)"
+
+- id: IT-06
+  domain: it-intermediary
+  title: Unlawful content is removed within 3 hours of a court or government order
+  requirement: >
+    On a court order or a written notification from an authorised government officer, an
+    intermediary must remove or disable access to the unlawful content as early as possible.
+    The 2026 Amendment cut this window from 36 hours (2021 Rules) to 3 hours, with a
+    multi-level internal review of such notices.
+  test: >
+    N/A unless the site/app hosts user content. Process/responsiveness check: confirm a
+    documented takedown workflow and intake able to act within 3 hours of a valid order.
+    Flag if no such process or contact exists, or if the SOP still assumes the old 36 hours.
+  evidence: Takedown SOP; legal-request intake channel; prior response timestamps if available.
+  statute: Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended 2026)
+  citation: "lawful-takedown window (reported r. 3(1)(b)(ii) post-amendment); verify sub-rule"
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Stand up a legal-order intake and a 3-hour takedown workflow.
+  sources:
+    - https://www.livelaw.in/articles/ai-generated-content-deepfakes-524064
+    - https://www.barandbench.com/news/law-policy/centre-amends-it-rules-to-regulate-ai-generated-content-takedown-timelines-reduced
+  verification: "verified 2026-12-01 (2026 Amendment cut 36h->3h; pre-amendment figure was 36h)"
+
+- id: IT-07
+  domain: it-intermediary
+  title: Non-consensual intimate imagery / deepfakes are removed on an expedited basis
+  requirement: >
+    On a complaint about content in the nature of non-consensual intimate imagery,
+    impersonation, or morphed/artificially-generated such material, the intermediary must act
+    on a strongly expedited basis. The 2021 Rules required removal within 24 hours; the 2026
+    Amendment accelerated this (reported as ~2 hours / near-immediate for such material).
+  test: >
+    N/A unless the site/app hosts user content. Flag if the grievance mechanism does not
+    provide a dedicated, expedited route for intimate-imagery/impersonation/deepfake complaints
+    (a flow still quoting only 24 hours relies on the superseded figure).
+  evidence: Grievance/report flow; category options for intimate-imagery, impersonation, deepfakes.
+  statute: Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended 2026)
+  citation: "expedited intimate-imagery removal (2021: r. 3(2)(b), 24h); accelerated by 2026 Amendment"
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Add a dedicated expedited report-and-remove path for intimate-imagery/impersonation/deepfakes.
+  sources:
+    - https://www.livelaw.in/articles/ai-generated-content-deepfakes-524064
+    - https://static-ai.asianetnews.com/FAQ_Intermediary_Rules_2021.pdf
+  verification: "unverified exact figure - 2021 Rules said 24h; 2026 Amendment accelerated (reported ~2h); confirm against gazette"
+
+- id: IT-08
+  domain: it-intermediary
+  title: User and registration records are retained for 180 days after cancellation
+  requirement: >
+    An intermediary must retain information collected for registration for 180 days after
+    cancellation or withdrawal of registration, and retain removed content and associated
+    records for 180 days for investigation purposes (or longer if required by law/court).
+  test: >
+    N/A unless the site/app hosts user content. Internal-process check: confirm a retention
+    policy that keeps registration and removed-content records for 180 days. Flag if data is
+    purged sooner or the policy is silent.
+  evidence: Data-retention policy; deletion/purge schedules.
+  statute: Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended 2026)
+  citation: r. 3(1)(g)-(h) (180-day retention)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Set a 180-day retention for registration and removed-content records.
+  sources:
+    - https://trilegal.com/knowledge-repository/information-technology-rules-2021/
+    - https://static-ai.asianetnews.com/FAQ_Intermediary_Rules_2021.pdf
+  verification: "verified 2026-12-01 (180-day retention; sub-rule letter from commentary)"
+
+- id: IT-09
+  domain: it-intermediary
+  title: Intermediary vs seller classification is assessed, not assumed
+  requirement: >
+    A business must correctly classify itself: a first-party seller is not an "intermediary"
+    for its own listings, but it IS an intermediary for user-generated content it hosts
+    (reviews, Q&A, third-party seller listings). The wrong classification invokes the wrong
+    compliance regime and forfeits the safe-harbour conditions of IT Act s. 79.
+  test: >
+    Determine whether the site hosts any third-party/user content. Flag if the entity hosts
+    user content but has adopted none of the intermediary due-diligence obligations
+    (IT-01 to IT-08), or conversely claims safe harbour while actually selling as first party.
+  evidence: Site model (marketplace vs own-inventory); presence of reviews/Q&A/third-party listings.
+  statute: Information Technology Act, 2000 (s. 2(1)(w) definition; s. 79 safe harbour)
+  citation: IT Act s. 2(1)(w), s. 79
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Map which content is user-generated; apply intermediary diligence to that content only.
+  sources:
+    - https://wilmap.stanford.edu/entries/information-technology-intermediary-guidelines-and-digital-media-ethics-code-rules-2021
+    - https://trilegal.com/knowledge-repository/information-technology-rules-2021/
+  verification: "verified 2026-12-01"
+
+- id: IT-10
+  domain: it-intermediary
+  title: Significant social media intermediary additional diligence (CCO, RGO, monthly report)
+  requirement: >
+    A Significant Social Media Intermediary (more than 50 lakh registered users in India)
+    must appoint a Chief Compliance Officer, a Nodal Contact Person and a Resident Grievance
+    Officer (all India-resident employees), publish monthly compliance reports, and enable
+    traceability of the first originator where lawfully required.
+  test: >
+    N/A unless the entity is a threshold-crossing SSMI. Otherwise flag if any of the three
+    officers is unnamed, if monthly compliance reports are not published, or if no traceability
+    mechanism exists.
+  evidence: "Transparency/compliance report page; officer appointments; user-count disclosures."
+  statute: Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended 2026)
+  citation: r. 4(1)-(2) (SSMI additional diligence)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Appoint CCO/Nodal/RGO, publish monthly compliance reports, enable lawful traceability.
+  sources:
+    - https://www.mondaq.com/india/social-media/1050302/highlights-information-technology-intermediary-guidelines-and-digital-media-ethics-code-rules-2021
+    - https://trilegal.com/knowledge-repository/information-technology-rules-2021/
+  verification: "verified 2026-12-01 (threshold 50 lakh users; sub-rule letters from commentary)"
+
+- id: IT-11
+  domain: it-intermediary
+  title: Users are told they can appeal a grievance decision to a Grievance Appellate Committee
+  requirement: >
+    Since the 2022 amendment (Rule 3A), a user dissatisfied with the Grievance Officer's
+    decision may appeal to a Grievance Appellate Committee within 30 days. Intermediaries
+    should enable and not obstruct this appeal route.
+  test: >
+    N/A unless the site/app hosts user content. Flag if the grievance clause makes the
+    Grievance Officer the final word and does not mention the right of appeal to the GAC.
+  evidence: Grievance clause; help-centre escalation text.
+  statute: Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended 2026)
+  citation: r. 3A (inserted by the 2022 Amendment)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Reference the 30-day GAC appeal right in the grievance clause.
+  sources:
+    - https://egov.eletsonline.com/2022/10/amendments-to-it-rules-2021-notified-provides-for-creation-of-grievance-appellate-committee/
+    - https://sflc.in/?p=13477
+  verification: "verified 2026-12-01 (GACs established 27 Jan 2023 via S.O. 442(E); in force 2026)"
+
+- id: IT-12
+  domain: it-intermediary
+  title: Synthetically generated / AI content is labelled and traceable
+  requirement: >
+    The 2026 Amendment brought AI/synthetically generated information into the intermediary
+    framework. Significant social media and community-facing online gaming intermediaries must
+    label or embed traceable technical markers/metadata on synthetically generated content,
+    and deploy mechanisms to detect and flag such content, so users can tell it is AI-generated.
+  test: >
+    N/A unless the entity is an SSMI or community online-gaming intermediary that hosts
+    user-generated media. Flag if there is no labelling/metadata mechanism for AI-generated
+    content, or no user declaration/detection step for synthetically generated uploads.
+  evidence: Upload flow; AI-content labels/watermark/metadata; detection and flagging systems.
+  statute: Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended 2026)
+  citation: "synthetic-content duties (reported r. 4(4)); verify sub-rule"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add AI-content labelling + traceable metadata and a detection/flagging mechanism.
+  sources:
+    - https://www.livelaw.in/articles/ai-generated-content-deepfakes-524064
+    - https://www.mondaq.com/india/social-media/1747176/meity-notifies-the-it-amendment-rules-2026
+  verification: "verified 2026-12-01 (2026 Amendment added synthetic-content duties; exact sub-rules to confirm)"

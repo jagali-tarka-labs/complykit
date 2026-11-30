@@ -1,0 +1,89 @@
+# White-label / template residue — quality + misleading-conduct checks.
+# These are the defects that appear when a SaaS platform ships the same policy
+# template to every tenant and nobody adapts it. Mostly CPA 2019 quality/
+# misleading-conduct risk rather than a single named section — hence most are
+# 'indicator'. They were the origin of this kit (a real jeweller audit).
+- id: TM-01
+  domain: white-label-quality
+  title: Policies adapted to the actual channel (not "mobile application" only)
+  requirement: >
+    Published policies must describe the service the customer actually uses. A
+    website carrying terms that only ever say "mobile application" misdescribes
+    the offering.
+  test: >
+    Read each policy. FLAG if a website's policies reference only an "App" /
+    "mobile application" and never the website, or vice versa.
+  evidence: All policy texts; the channels actually operated (web / app / both).
+  statute: Consumer Protection Act, 2019 (misleading / deficient description)
+  citation: s. 2(28) misleading advertisement; s. 2(11) deficiency
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Rewrite policies for every channel actually operated.
+  sources:
+    - https://consumeraffairs.nic.in/theconsumerprotection/consumer-protection-act-2019
+  verification: "reasoned under CPA 2019; no section expressly on point - indicator"
+- id: TM-02
+  domain: white-label-quality
+  title: No copy-paste / template bleed between policies
+  requirement: >
+    Each policy should be self-contained. Fragments of one policy pasted inside
+    another (e.g. a "Shipping Policy" section inside the Privacy Policy) signal an
+    unreviewed template and can mislead.
+  test: >
+    FLAG if a policy contains a stray section belonging to a different policy, or
+    duplicated/boilerplate headings that do not match the document.
+  evidence: Full policy texts.
+  statute: Consumer Protection Act, 2019 (quality of disclosure)
+  citation: s. 2(28)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: De-duplicate; give each policy its own clean document.
+  sources:
+    - https://consumeraffairs.nic.in/theconsumerprotection/consumer-protection-act-2019
+  verification: "reasoned under CPA 2019 - indicator"
+- id: TM-03
+  domain: white-label-quality
+  title: No blank or placeholder template fields in published policies
+  requirement: >
+    A published policy with empty required sections (account deletion, FAQ,
+    grievance contact) is non-compliant where that section is itself mandated,
+    and misleading regardless.
+  test: >
+    FLAG any live policy field that is empty, a placeholder, or "[TBD]" — in
+    particular account-deletion and grievance contact (cross-ref PL-01, MD-03).
+  evidence: Rendered policy pages; any admin config showing empty fields.
+  statute: Consumer Protection (E-Commerce) Rules 2020 + platform policy
+  citation: r. 4 (disclosures); Google Play account-deletion policy
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Fill every published section before go-live; remove empty pages.
+  sources:
+    - https://support.google.com/googleplay/android-developer/answer/13327111
+  verification: "reasoned; account-deletion limb is a hard Play requirement (see PL-01)"
+- id: TM-04
+  domain: white-label-quality
+  title: Merchant's data role (fiduciary vs processor) stated on a white-label platform
+  requirement: >
+    When a business runs on a white-label SaaS, the privacy policy should state
+    who the data fiduciary is and the platform's role, so the data principal
+    knows who answers for their data (DPDP).
+  test: >
+    FLAG if the policy is silent on the merchant-vs-platform data roles where the
+    site is visibly a hosted/white-label tenant.
+  evidence: Privacy policy; platform/tenant indicators (shared backend, branding).
+  statute: Digital Personal Data Protection Act, 2023 (fiduciary accountability)
+  citation: s. 2(i) data fiduciary; s. 8 obligations
+  severity: medium
+  enforceable_from: "2027-05-13"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Name the data fiduciary and describe the platform's processing role.
+  sources:
+    - https://www.meity.gov.in/data-protection-framework
+  verification: "cross-refs DP-18; indicator"

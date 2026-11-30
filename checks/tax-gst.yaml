@@ -1,0 +1,309 @@
+# checks/tax-gst.yaml — TAX / GST domain. Obeys tools/schema.json.
+# Rates and thresholds change; see verification field per check and docs/tax-gst.md.
+- id: TX-01
+  domain: tax-gst
+  title: GST registration obtained where threshold crossed or supply is inter-state / via e-commerce
+  requirement: >
+    A supplier must register under GST once aggregate turnover crosses the
+    threshold (generally Rs 40 lakh for goods, Rs 20 lakh for services; Rs 20
+    lakh / Rs 10 lakh in special-category states). Registration is mandatory
+    regardless of turnover for any inter-state supply of goods and for persons
+    supplying through an e-commerce operator (ECO), except small suppliers
+    making only intra-state supplies of goods through an ECO (Notification
+    34/2023-CT). Duty-holder: the seller/merchant.
+  test: >
+    Find the GSTIN on the site/app and verify it on the GST portal. FAIL if the
+    business ships goods inter-state, or sells through a marketplace that
+    collects TCS, yet shows no valid GSTIN. Below-threshold intra-state-only
+    sellers may be exempt — treat as a flag, not a hard fail.
+  evidence: GSTIN shown on site/footer/invoice; states shipped to; marketplace vs own store.
+  statute: Central Goods and Services Tax Act, 2017
+  citation: ss. 22 & 24; Notification 34/2023-Central Tax
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Register for GST before making inter-state or e-commerce supplies; display the GSTIN.
+  sources:
+    - https://cleartax.in/s/gst-registration-limits-increased
+    - https://cleartax.in/s/gst-registration-for-ecommerce
+  verification: "verified 2026-12-01 (secondary sources; confirm thresholds against CGST Act ss.22-24 & Notif 34/2023-CT)"
+
+- id: TX-02
+  domain: tax-gst
+  title: GSTIN displayed on the storefront and on tax invoices
+  requirement: >
+    A registered person must display the GSTIN on the name board / business
+    premises and on every tax invoice. An online seller is expected to show the
+    GSTIN so buyers can verify it. From 1 Jan 2027 the Consumer Protection
+    (E-Commerce) Amendment Rules 2026 also require sellers to provide GSTIN /
+    MSME details to the marketplace (r. 6(5)(j)). Duty-holder: the seller.
+  test: >
+    Search the website/app footer, About, contact and invoice for a GSTIN
+    (15-char). FAIL (hard) if the seller is GST-registered and transacting
+    online but no GSTIN appears anywhere a buyer can see.
+  evidence: Footer / legal page / sample tax invoice; GSTIN string.
+  statute: CGST Act 2017 & CGST Rules 2017
+  citation: s. 25; Rule 18 (display of GSTIN); r. 46 (invoice)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish the GSTIN in the footer / legal pages and on all tax invoices.
+  sources:
+    - https://cbic-gst.gov.in/
+    - https://cleartax.in/s/gst-registration-for-ecommerce
+  verification: "verified 2026-12-01 (Rule 18 display duty; CP E-Commerce Amendment r.6(5)(j) per task brief, primary URL not located)"
+
+- id: TX-03
+  domain: tax-gst
+  title: Tax invoice carries all mandatory particulars (GSTIN, HSN, place of supply, tax split)
+  requirement: >
+    A tax invoice must contain the supplier and recipient GSTIN/name, invoice
+    number and date, HSN/SAC code, description, taxable value, the rate and
+    amount of CGST/SGST/IGST, and the place of supply for inter-state supplies.
+    HSN reporting is mandatory (min 4 or 6 digits by turnover, Notification
+    78/2020-CT). Duty-holder: the seller.
+  test: >
+    Obtain a sample invoice. FAIL if it omits GSTIN, HSN/SAC, taxable value, the
+    tax rate/amount split, or (for inter-state) place of supply. A "receipt"
+    with a lump-sum tax-inclusive total and no breakup is not a tax invoice.
+  evidence: A real tax invoice / order confirmation PDF.
+  statute: CGST Rules, 2017
+  citation: Rule 46; Notification 78/2020-Central Tax (HSN)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Issue Rule 46-compliant tax invoices with HSN, tax split and place of supply.
+  sources:
+    - https://cbic-gst.gov.in/
+    - https://cleartax.in/s/tcs-under-goods-and-services-tax
+  verification: "verified 2026-12-01 (Rule 46 particulars; confirm current HSN-digit thresholds on GST portal)"
+
+- id: TX-04
+  domain: tax-gst
+  title: Prices shown inclusive of all taxes — no drip pricing
+  requirement: >
+    The retail price displayed to a consumer must be the all-inclusive price
+    (inclusive of GST). Showing a lower pre-tax headline and adding GST only at
+    checkout ("drip pricing") is an unfair trade practice. The CCPA fined
+    FirstCry Rs 2 lakh for adding GST on top of the displayed price.
+    Duty-holder: the seller / marketplace.
+  test: >
+    Compare the price on the product listing with the final payable amount at
+    checkout. FAIL (hard) if GST or any tax is added after the headline price,
+    or if the listing shows an ex-tax price as the main price.
+  evidence: Listing-page price screenshot vs checkout breakdown screenshot.
+  statute: Legal Metrology (Packaged Commodities) Rules, 2011 & Consumer Protection Act, 2019
+  citation: LMPC r. 6 (retail sale price inclusive of all taxes); CP Act ss. 2(47), 18 (CCPA)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Display the all-inclusive price up front; do not add GST at checkout.
+  sources:
+    - https://consumeraffairs.nic.in/
+    - https://cleartax.in/s/gst-impact-on-gold
+  verification: "verified 2026-12-01 (MRP-inclusive-of-tax rule; FirstCry CCPA fine per task brief, primary URL not located)"
+
+- id: TX-05
+  domain: tax-gst
+  title: TCS under GST s.52 collected and remitted by the e-commerce operator
+  requirement: >
+    An e-commerce operator (ECO) must collect Tax Collected at Source on the net
+    value of taxable supplies made through its platform and deposit it, and file
+    GSTR-8. The rate is 0.5% (0.25% CGST + 0.25% SGST, or 0.5% IGST), reduced
+    from 1% by Notification 15/2024-CT with effect from 10 July 2024.
+    Duty-holder: the e-commerce operator (not the individual seller).
+  test: >
+    For a marketplace operator, confirm TCS is collected at 0.5% of net taxable
+    supplies and GSTR-8 is filed. For a seller, confirm the TCS credit appears
+    in GSTR-2A/2B. Flag for counsel if an operator pools seller payments but
+    does not collect TCS.
+  evidence: GSTR-8 filings (operator); TCS credit in seller's returns.
+  statute: CGST Act, 2017
+  citation: s. 52; Notification 15/2024-Central Tax (rate 0.5% from 10.07.2024)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, app]
+  remediation: Register as ECO, collect TCS at 0.5%, deposit and file GSTR-8 monthly.
+  sources:
+    - https://cleartax.in/s/tcs-under-goods-and-services-tax
+    - https://www.taxmann.com/post/blog/what-is-tcs-tax-collected-at-source-under-gst/
+  verification: "verified 2026-12-01 (0.5% per secondary sources citing Notif 15/2024-CT eff 10.07.2024; confirm notification text)"
+
+- id: TX-06
+  domain: tax-gst
+  title: E-invoicing (IRN) generated where turnover exceeds the threshold
+  requirement: >
+    A registered person whose aggregate turnover exceeded Rs 5 crore in any
+    financial year since 2017-18 must generate an Invoice Reference Number (IRN)
+    from the IRP for B2B supplies, exports and credit/debit notes (e-invoicing
+    threshold since 1 Aug 2023). Duty-holder: the supplier.
+  test: >
+    If the business's turnover exceeds Rs 5 crore, verify B2B invoices carry an
+    IRN and signed QR code. Flag for counsel if above threshold but issuing
+    plain invoices without IRN.
+  evidence: Turnover band; sample B2B invoice showing IRN + QR.
+  statute: CGST Rules, 2017
+  citation: Rule 48(4); Notification 13/2020-Central Tax as amended (Rs 5 cr from 01.08.2023)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Onboard to the IRP; generate IRN + QR for all B2B/export invoices.
+  sources:
+    - https://tallysolutions.com/gst/e-invoicing-threshold/
+    - https://busy.in/gst/e-invoicing-turnover-limit-vs-gst-threshold-whats-the-difference-and-why-it-matters/
+  verification: "verified 2026-12-01 (Rs 5 cr threshold per secondary sources; a Rs 2 cr cut is proposed but not notified — confirm on GST portal)"
+
+- id: TX-07
+  domain: tax-gst
+  title: GST on gold / jewellery charged at the correct rate (3% gold, making charges)
+  requirement: >
+    Gold and gold jewellery (HSN Chapter 71) attract 3% GST; this 3% rate was
+    retained under the GST 2.0 slab reform effective 22 Sep 2025. Making /
+    labour (job-work) charges are commonly billed at 5%. Treatment of making
+    charges is contested: several sources apply 5% to separately-shown making
+    charges, while CBIC guidance cited by others treats the 3% as applying to
+    the whole jewellery value whether or not making charges are shown
+    separately. Duty-holder: the jeweller.
+  test: >
+    On a jewellery invoice, confirm 3% GST on the metal value. Flag for counsel
+    (do not hard-fail) if making charges are taxed at 5% shown separately, since
+    the correct treatment is unsettled — verify against the current CBIC rate
+    notification.
+  evidence: Jewellery tax invoice showing metal value, making charges and GST lines.
+  statute: Notification 1/2017-Central Tax (Rate) as amended
+  citation: Schedule V (3% on Chapter 71); job-work rate for making charges
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Charge 3% on gold value; confirm making-charge GST treatment with the current CBIC notification.
+  sources:
+    - https://razorpay.com/learn/gst-rates-on-gold/
+    - https://tallysolutions.com/gst/how-to-calculate-gst-on-gold/
+  verification: "verified 2026-12-01 (3% gold rate confirmed; making-charge 5% treatment DISPUTED across sources — flagged, confirm CBIC circular)"
+
+- id: TX-08
+  domain: tax-gst
+  title: TDS on e-commerce payments under s.194-O deducted by the operator
+  requirement: >
+    An e-commerce operator must deduct income-tax at source on the gross amount
+    of sales of goods/services facilitated through its platform. The rate is
+    0.1% (reduced from 1% w.e.f. 1 Oct 2024). No TDS applies to a resident
+    individual/HUF seller whose gross sales through the platform do not exceed
+    Rs 5 lakh in the year and who has furnished PAN/Aadhaar. From 1 Apr 2026 the
+    Income-tax Act 2025 carries this duty under s. 393(1). Duty-holder: the ECO.
+  test: >
+    For a marketplace operator, confirm 0.1% TDS is deducted and reflected in
+    Form 26AS / seller TDS certificates. Flag for counsel if an operator
+    facilitates sales but does not deduct s.194-O / s.393 TDS.
+  evidence: TDS certificates / 26AS entries for platform sellers.
+  statute: Income-tax Act, 1961 (s.194-O) / Income-tax Act, 2025 (s.393 from 01.04.2026)
+  citation: s. 194-O; mapped to s. 393(1) Table Sl. 8(v) from 01.04.2026
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, app]
+  remediation: Deduct 0.1% TDS on gross platform sales; issue TDS certificates; respect the Rs 5 lakh individual exemption.
+  sources:
+    - https://www.incometaxindia.gov.in/w/section-194-o-6
+    - https://blog.tdsman.com/2026/11/tds-on-e-commerce-transactions-section-3931-194o/
+  verification: "verified 2026-12-01 (0.1% rate & Rs 5 lakh exemption per sources; s.393 renumbering per secondary sources — confirm Income-tax Act 2025 text)"
+
+- id: TX-09
+  domain: tax-gst
+  title: Seller GSTIN / MSME disclosure to marketplace (CP E-Commerce Amendment Rules 2026)
+  requirement: >
+    From 1 January 2027, the Consumer Protection (E-Commerce) Amendment Rules
+    2026 require marketplace sellers to provide, and marketplaces to collect and
+    make available, the seller's GSTIN and MSME registration details (r.
+    6(5)(j)), in addition to existing seller-identity disclosures. Duty-holder:
+    the seller provides; the marketplace surfaces.
+  test: >
+    On a marketplace listing, check the seller information panel for GSTIN and
+    MSME/Udyam details. Flag if absent for a seller on/after 1 Jan 2027.
+  evidence: Seller-details panel on a product listing.
+  statute: Consumer Protection (E-Commerce) Amendment Rules, 2026
+  citation: r. 6(5)(j)
+  severity: medium
+  enforceable_from: "2027-01-01"
+  type: indicator
+  applies_to: [marketplace]
+  remediation: Collect and display seller GSTIN and MSME/Udyam details before 1 Jan 2027.
+  sources:
+    - https://consumeraffairs.nic.in/
+  verification: "unverified - per task brief (eff. 1 Jan 2027); primary notification URL not located"
+
+- id: TX-10
+  domain: tax-gst
+  title: Place of supply determined correctly — IGST vs CGST+SGST
+  requirement: >
+    The tax charged must follow the place of supply: an inter-state supply bears
+    IGST, an intra-state supply bears CGST + SGST. Charging CGST+SGST on an
+    inter-state order (or vice versa) mis-states the tax. Duty-holder: the
+    seller.
+  test: >
+    Place or inspect orders shipped to a different state than the seller's
+    registration and confirm IGST is charged (not CGST+SGST). Flag mismatches.
+  evidence: Invoices for inter-state vs intra-state orders.
+  statute: Integrated Goods and Services Tax Act, 2017
+  citation: ss. 7, 10-12 (place of supply)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Configure tax engine to apply IGST / CGST+SGST by place of supply.
+  sources:
+    - https://cbic-gst.gov.in/
+  verification: "verified 2026-12-01 (IGST Act place-of-supply rules)"
+
+- id: TX-11
+  domain: tax-gst
+  title: Composition-scheme taxpayers do not sell through e-commerce operators
+  requirement: >
+    A person paying tax under the composition scheme cannot supply goods through
+    an e-commerce operator that is required to collect TCS. A composition dealer
+    also cannot make inter-state supplies. Duty-holder: the seller.
+  test: >
+    If a seller advertises composition-scheme pricing (no GST charged, below
+    turnover limit) yet sells on a TCS marketplace or ships inter-state, flag
+    for counsel.
+  evidence: Seller GST status; marketplace / inter-state activity.
+  statute: CGST Act, 2017
+  citation: s. 10(2)(c)-(d)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, website]
+  remediation: Exit the composition scheme before selling via a TCS e-commerce operator or inter-state.
+  sources:
+    - https://cleartax.in/s/gst-registration-for-ecommerce
+  verification: "verified 2026-12-01 (CGST s.10 composition restrictions)"
+
+- id: TX-12
+  domain: tax-gst
+  title: GST rate applied matches the notified slab for the product's HSN
+  requirement: >
+    The GST rate charged must match the rate notified for the goods'/services'
+    HSN/SAC. Under the GST 2.0 reform (eff. 22 Sep 2025) most goods fall in 5%,
+    18% or 40% slabs, with special rates (e.g. 3% on gold). Charging an
+    incorrect slab under- or over-collects tax. Duty-holder: the seller.
+  test: >
+    Spot-check a few products against the notified rate for their HSN. Flag
+    obvious mismatches (e.g. an 18% item billed at 5%).
+  evidence: Product HSN codes and GST rate charged on invoices.
+  statute: Notification 1/2017-Central Tax (Rate) as amended (GST 2.0 slabs)
+  citation: rate schedules I-VII
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Map each SKU to its correct HSN and notified GST rate.
+  sources:
+    - https://www.angelone.in/news/market-updates/why-gold-is-taxed-at-3-gst-under-gst-2-0-when-slabs-are-5-and-18
+  verification: "verified 2026-12-01 (GST 2.0 slabs eff 22.09.2025 per secondary sources; confirm per-HSN rate on GST portal)"

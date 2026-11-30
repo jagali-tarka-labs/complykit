@@ -1,0 +1,456 @@
+# Consumer Protection & E-Commerce domain.
+# Each check obeys tools/schema.json.
+# ID prefixes: MD- = mandatory disclosures, CP- = consumer protection.
+# Rule numbers for the 2026 Amendment are from law-firm analysis — verify against the Gazette (GSR) text.
+
+- id: MD-01
+  domain: consumer-ecommerce
+  title: Seller/entity legal identity and address disclosed
+  requirement: >
+    An e-commerce entity must prominently display its legal name, the address of
+    its headquarters and branches, and its website details so a consumer knows who
+    they are contracting with.
+  test: >
+    Open the About / Contact / footer pages. FAIL if the registered legal name and
+    a full postal/registered-office address are absent, or only a generic brand
+    name and a web form are given.
+  evidence: Footer, About Us, Contact Us, Terms pages; any "Legal"/"Company info" page.
+  statute: Consumer Protection (E-Commerce) Rules, 2020 (amended 2026)
+  citation: 2020 rule no. not confirmed; 2026 amendment r. 4(4) (identity & address display)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish registered legal name, principal and branch addresses, and website contact on an easily reachable page.
+  sources:
+    - https://www.barandbench.com/law-firms/view-point/consumer-protection-e-commerce-amendment-rules-2026-from-consumer-disclosure-to-platform-governance
+    - https://www.scconline.com/blog/post/2026/09/14/consumer-protection-e-commerce-amendment-rules-2026-explained/
+  verification: "verified 2026-12-01 (identity disclosure is a baseline 2020 duty; 2020 rule number not confirmed; 2026 amendment r.4(4) tightens it from 2027-01-01 — verify against Gazette GSR)"
+
+- id: MD-02
+  domain: consumer-ecommerce
+  title: Customer-care contact details published
+  requirement: >
+    The entity must display customer-care contact details — a phone number and a
+    valid email — so consumers can reach it about orders, returns and refunds.
+  test: >
+    Check Contact/Help pages. FAIL if there is no working customer-care phone and
+    email (a chatbot or ticket form alone is not sufficient).
+  evidence: Contact Us, Help/Support pages, order-confirmation emails.
+  statute: Consumer Protection (E-Commerce) Rules, 2020 (amended 2026)
+  citation: 2020 rule no. not confirmed (customer-care contact disclosure)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish a customer-care phone number and email on the contact/help page.
+  sources:
+    - https://www.barandbench.com/law-firms/view-point/consumer-protection-e-commerce-amendment-rules-2026-from-consumer-disclosure-to-platform-governance
+    - https://nyaaya.org/legal-explainer/consumer-complaints-against-e-commerce-platforms/
+  verification: "verified 2026-12-01 (Consumer Protection (E-Commerce) Rules 2020; exact rule number not confirmed)"
+
+- id: MD-03
+  domain: consumer-ecommerce
+  title: Grievance officer named with contact and statutory timelines
+  requirement: >
+    The entity must appoint a grievance officer and display their name, contact and
+    designation. The officer must acknowledge a complaint within 48 hours and
+    redress it within one month of receipt.
+  test: >
+    Look for a named grievance officer with contact details and the 48-hour /
+    one-month commitment. FAIL if no officer is named, or no contact/timelines are
+    stated.
+  evidence: Grievance/Contact page, Terms, privacy policy grievance section.
+  statute: Consumer Protection (E-Commerce) Rules, 2020
+  citation: r. 4(4) (grievance mechanism & displayed officer) + r. 4(5) (48h ack / 1 month redress)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Name a grievance officer with phone/email and state the 48-hour acknowledgement and one-month redress timelines.
+  sources:
+    - https://nyaaya.org/legal-explainer/consumer-complaints-against-e-commerce-platforms/
+    - https://www.barandbench.com/law-firms/view-point/consumer-protection-e-commerce-amendment-rules-2026-from-consumer-disclosure-to-platform-governance
+  verification: "verified 2026-12-01 (Consumer Protection (E-Commerce) Rules 2020, r.4(4)-(5) per Nyaaya explainer)"
+
+- id: MD-04
+  domain: consumer-ecommerce
+  title: Grievance process gives complainant a copy of the recorded complaint
+  requirement: >
+    From the 2026 amendment, the grievance duty expands so the entity must give the
+    complainant a copy of the complaint as recorded, in addition to the 48-hour
+    acknowledgement and one-month redress.
+  test: >
+    Check whether the complaint flow issues the consumer a recorded copy / reference
+    of the complaint as logged. Report as an upcoming requirement before
+    2027-01-01, not as a failure; after that date, FAIL if no recorded copy is given.
+  evidence: Grievance/complaint submission flow; acknowledgement emails.
+  statute: Consumer Protection (E-Commerce) Amendment Rules, 2026
+  citation: r. 4(5) (copy of complaint as recorded)
+  severity: medium
+  enforceable_from: "2027-01-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Issue the consumer a copy/reference of their complaint as recorded at the time of lodging.
+  sources:
+    - https://www.barandbench.com/law-firms/view-point/consumer-protection-e-commerce-amendment-rules-2026-from-consumer-disclosure-to-platform-governance
+    - https://www.livelaw.in/consumer-cases/government-amends-e-commerce-rules-to-strengthen-consumer-protection-550184
+  verification: "verified 2026-12-01 as notified 9 Sep 2026, effective 1 Jan 2027 — verify rule number against Gazette (GSR)"
+
+- id: MD-05
+  domain: consumer-ecommerce
+  title: Sellers furnish GSTIN / MSME registration identifiers
+  requirement: >
+    From the 2026 amendment, sellers on a marketplace must furnish government-issued
+    identifiers such as a GSTIN or MSME registration number to the e-commerce entity.
+  test: >
+    For a marketplace, check that seller onboarding and seller-info pages capture and
+    (where required) display GSTIN/MSME identifiers. Report as upcoming before
+    2027-01-01; after that date, FAIL if not collected.
+  evidence: Seller onboarding terms; seller-info / "Sold by" pages; marketplace policy.
+  statute: Consumer Protection (E-Commerce) Amendment Rules, 2026
+  citation: r. 6(5)(j) (seller GSTIN/MSME identifiers)
+  severity: medium
+  enforceable_from: "2027-01-01"
+  type: hard
+  applies_to: [marketplace]
+  remediation: Collect GSTIN/MSME registration from sellers at onboarding and surface seller tax identity per the rule.
+  sources:
+    - https://www.barandbench.com/law-firms/view-point/consumer-protection-e-commerce-amendment-rules-2026-from-consumer-disclosure-to-platform-governance
+  verification: "verified 2026-12-01 as notified 9 Sep 2026, effective 1 Jan 2027; GSTIN/MSME provision attributed to law-firm analysis — verify r.6(5)(j) against Gazette (GSR)"
+
+- id: MD-06
+  domain: consumer-ecommerce
+  title: Country of origin disclosed for goods
+  requirement: >
+    The entity/seller must disclose the country of origin of goods (and, for
+    imported goods, the importer), so consumers can make an informed choice. The
+    2026 amendment makes this an express seller disclosure.
+  test: >
+    On product pages, check for a country-of-origin field. FAIL for imported goods
+    where no country of origin / importer is shown; flag missing origin on other
+    listings as an indicator.
+  evidence: Product detail pages; "Additional information" / specification tabs.
+  statute: Consumer Protection (E-Commerce) Rules, 2020 (amended 2026)
+  citation: 2020 rule no. not confirmed; 2026 amendment r. 6(5)(d) seller origin & r. 4(6) imported-goods importer/origin
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Add a country-of-origin field to product listings and name the importer for imported goods.
+  sources:
+    - https://www.barandbench.com/law-firms/view-point/consumer-protection-e-commerce-amendment-rules-2026-from-consumer-disclosure-to-platform-governance
+    - https://www.livelaw.in/consumer-cases/government-amends-e-commerce-rules-to-strengthen-consumer-protection-550184
+  verification: "verified 2026-12-01 (country-of-origin disclosure; 2026 express rule numbers r.6(5)(d)/4(6) from law-firm analysis — verify against Gazette GSR)"
+
+- id: MD-07
+  domain: consumer-ecommerce
+  title: Return, refund, exchange, cancellation and warranty terms published
+  requirement: >
+    The entity must provide, in a clear and accessible manner, its terms for return,
+    refund, exchange, warranty/guarantee, delivery and shipment, and modes of
+    payment and grievance redress — before the consumer transacts.
+  test: >
+    Locate the return/refund/cancellation/exchange policy. FAIL if any of return,
+    refund, cancellation or exchange terms are missing, or are unreachable before
+    checkout.
+  evidence: Returns/Refunds/Cancellation/Shipping policy pages; checkout flow links.
+  statute: Consumer Protection (E-Commerce) Rules, 2020
+  citation: 2020 rule no. not confirmed (mandatory return/refund/cancellation/warranty disclosures)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish clear return, refund, cancellation, exchange, warranty and shipping policies, linked before checkout.
+  sources:
+    - https://nyaaya.org/legal-explainer/consumer-complaints-against-e-commerce-platforms/
+    - https://www.lkslaw.com/insights/news/e-commerce-consumer-protection-e-commerce-rules-2020-notified
+  verification: "verified 2026-12-01 (substance per LKS/Nyaaya; 2020 Rules; exact rule number not confirmed)"
+
+- id: MD-08
+  domain: consumer-ecommerce
+  title: Total price shown with a breakup of all charges
+  requirement: >
+    The entity must display the total price of goods/services with a breakup,
+    including all compulsory and incidental charges (taxes, delivery, convenience
+    fees), so the consumer sees the real payable amount.
+  test: >
+    Compare the listed price with the final payable amount at checkout. FAIL if the
+    listed price omits mandatory charges that appear only at checkout without a prior
+    breakup.
+  evidence: Product page price, cart, checkout summary screenshots.
+  statute: Consumer Protection (E-Commerce) Rules, 2020
+  citation: 2020 rule no. not confirmed (total price with breakup of charges)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Show a full price breakup (base, taxes, delivery, fees) at or before the point the price is first displayed.
+  sources:
+    - https://www.lkslaw.com/insights/news/e-commerce-consumer-protection-e-commerce-rules-2020-notified
+    - https://inc42.com/buzz/ccpa-penalises-firstcry-for-misleading-ads-unfair-trade-practices/
+  verification: "verified 2026-12-01 (Consumer Protection (E-Commerce) Rules 2020; exact rule number not confirmed)"
+
+- id: MD-09
+  domain: consumer-ecommerce
+  title: Price reductions show the lowest price of the prior 30 days
+  requirement: >
+    From the 2026 amendment, where a price reduction is announced, the entity/seller
+    must display, alongside the reduced price, the lowest price at which the item was
+    offered in the thirty days before the reduction.
+  test: >
+    On discounted listings, check that the "prior price" shown is the lowest price in
+    the last 30 days, not an inflated MRP/strike-through. Report as upcoming before
+    2027-01-01; after that date, FAIL if the prior price is unsubstantiated or inflated.
+  evidence: Discounted product pages with strike-through/"was" prices; price history.
+  statute: Consumer Protection (E-Commerce) Amendment Rules, 2026
+  citation: r. 4(13) (30-day lowest prior price)
+  severity: high
+  enforceable_from: "2027-01-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Display the true 30-day lowest price as the reference price on any discount, and retain price-history records.
+  sources:
+    - https://www.businesstoday.in/latest/corporate/story/new-e-commerce-rules-how-online-discounts-and-search-rankings-will-change-556704-2026-09-21
+    - https://dailypioneer.com/news/slug-lite/ecommerce-rules-from-january-2027-show-price-history-label-ads-ban-dark-patterns?year=2026
+  verification: "verified 2026-12-01 as notified 9 Sep 2026, effective 1 Jan 2027 — verify r.4(13) against Gazette (GSR)"
+
+- id: MD-10
+  domain: consumer-ecommerce
+  title: Sponsored / advertised listings clearly labelled
+  requirement: >
+    From the 2026 amendment, sponsored or paid listings must be clearly and
+    prominently identified as such and distinguished from organic results, so
+    consumers are not misled about why an item ranks or appears.
+  test: >
+    On search/category pages, check whether paid placements carry a clear
+    "Sponsored"/"Ad" label. Report as upcoming before 2027-01-01; after that date,
+    flag unlabelled paid placements.
+  evidence: Search results, category pages, home-page carousels; advertising policy.
+  statute: Consumer Protection (E-Commerce) Amendment Rules, 2026
+  citation: r. 4(12) (identification of sponsored listings)
+  severity: medium
+  enforceable_from: "2027-01-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Label all paid placements as Sponsored/Ad and distinguish them visibly from organic listings.
+  sources:
+    - https://www.barandbench.com/law-firms/view-point/consumer-protection-e-commerce-amendment-rules-2026-from-consumer-disclosure-to-platform-governance
+    - https://dailypioneer.com/news/slug-lite/ecommerce-rules-from-january-2027-show-price-history-label-ads-ban-dark-patterns?year=2026
+  verification: "verified 2026-12-01 as notified 9 Sep 2026, effective 1 Jan 2027 — verify r.4(12) against Gazette (GSR)"
+
+- id: CP-01
+  domain: consumer-ecommerce
+  title: No drip pricing — advertised price must be inclusive of all taxes
+  requirement: >
+    An advertised or displayed price claimed to be "inclusive of all taxes" must be
+    the real payable price. Adding GST or other charges at checkout after an
+    all-inclusive claim is drip pricing — a dark pattern and an unfair trade
+    practice; disclaimers do not cure it.
+  test: >
+    Add an item claiming tax-inclusive pricing/discount to cart and reach payment.
+    FAIL if GST or other charges are added at checkout on top of an "inclusive of all
+    taxes" claim, or if a claimed discount shrinks once tax is applied.
+  evidence: Listing price claim, cart, final payment screen; any "taxes extra" disclaimer.
+  statute: Consumer Protection Act, 2019 + Guidelines for Prevention of Dark Patterns, 2023
+  citation: CPA ss. 2(28) misleading ad & 2(47) unfair trade practice; Dark Patterns Guidelines (drip pricing)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Make the displayed price genuinely all-inclusive; disclose any genuinely separate charge (shipping) up front, not after an inclusive claim.
+  sources:
+    - https://inc42.com/buzz/ccpa-penalises-firstcry-for-misleading-ads-unfair-trade-practices/
+    - https://www.storyboard18.com/advertising/ccpa-slaps-rs-2-lakh-fine-on-firstcry-for-misleading-ads-unfair-trade-practices-81643.htm
+  verification: "verified 2026-12-01 (CCPA order fining FirstCry Rs 2 lakh, Sept 2025, for drip pricing)"
+
+- id: CP-02
+  domain: consumer-ecommerce
+  title: No dark patterns in the interface
+  requirement: >
+    The platform must not deploy dark patterns — e.g. false urgency, basket
+    sneaking, confirm shaming, forced action, subscription traps, interface
+    interference, bait-and-switch, disguised ads, drip pricing or nagging — as
+    listed in the 2023 Dark Patterns Guidelines, given statutory force by the 2026
+    amendment.
+  test: >
+    Walk a purchase and signup flow. FAIL/flag if countdown timers lack real basis,
+    extra items are pre-added, cancel/decline is shamed or hidden, or consent is
+    pre-ticked. Note each pattern observed.
+  evidence: Screen recordings of product, cart, checkout, signup and cancel flows.
+  statute: Guidelines for Prevention and Regulation of Dark Patterns, 2023 (statutory force via 2026 amendment)
+  citation: Dark Patterns Guidelines 2023 (13 specified patterns); 2026 amendment r. 4(15)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove manipulative UI; make timers truthful, decline paths equal to accept, and all consents opt-in.
+  sources:
+    - https://www.outlookbusiness.com/news/inside-indias-dark-pattern-crackdown-why-zepto-bookmyshow-and-others-are-under-ccpa-scanner
+    - https://asiaiplaw.com/index.php/section/in-depth/misleading-ads-and-dark-patterns-evolving-jurisprudence-in-india
+  verification: "verified 2026-12-01 (Dark Patterns Guidelines 2023; CCPA enforcement actions through 2025)"
+
+- id: CP-03
+  domain: consumer-ecommerce
+  title: Annual dark-patterns self-audit with displayed certificate
+  requirement: >
+    From the 2026 amendment, every e-commerce entity must conduct a yearly self-audit
+    for freedom from dark patterns and prominently display a compliance certificate.
+  test: >
+    Look for a displayed dark-patterns self-audit certificate / compliance statement.
+    Report as upcoming before 2027-01-01; after that date, flag absence. Note: a
+    certificate alone is not proof the interface is clean — pair with CP-02.
+  evidence: Footer/compliance page; any published self-audit certificate or statement.
+  statute: Consumer Protection (E-Commerce) Amendment Rules, 2026
+  citation: r. 4(15) (annual self-audit + displayed certificate)
+  severity: high
+  enforceable_from: "2027-01-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Run an annual dark-patterns self-audit and publish the certificate; keep audit records.
+  sources:
+    - https://internetfreedom.in/a-certificate-is-not-compliance-and-the-e-commerce-amendment-rules-2026-forget-that/
+    - https://www.moneylife.in/article/new-ecommerce-rules-to-rein-in-dark-patterns-misleading-listings-and-hidden-charges-from-1st-january/81643.html
+  verification: "verified 2026-12-01 as notified 9 Sep 2026, effective 1 Jan 2027 — verify r.4(15) against Gazette (GSR)"
+
+- id: CP-04
+  domain: consumer-ecommerce
+  title: Trust badges match the actual policy
+  requirement: >
+    Badges and claims shown on listings or site chrome (e.g. "free shipping",
+    "easy returns", "lowest price", "100% genuine") must be consistent with the
+    binding policy; a badge contradicted by the policy is a misleading claim / unfair
+    trade practice.
+  test: >
+    Cross-check each prominent badge against the governing policy. FAIL if a "free
+    shipping" badge coexists with a shipping charge or "no delivery", or "easy
+    returns" with a blanket non-returnable policy.
+  evidence: Badges/banners on home, listing and PDP; the matching return/shipping policy text.
+  statute: Consumer Protection Act, 2019
+  citation: s. 2(28) misleading advertisement; s. 2(47) unfair trade practice
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Reconcile every badge with the binding policy, or remove the badge.
+  sources:
+    - https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf
+    - https://asiaiplaw.com/index.php/section/in-depth/misleading-ads-and-dark-patterns-evolving-jurisprudence-in-india
+  verification: "verified 2026-12-01 (Consumer Protection Act 2019, misleading ad / unfair trade practice)"
+
+- id: CP-05
+  domain: consumer-ecommerce
+  title: No misleading advertisement or false discount claims
+  requirement: >
+    Advertisements, discount claims and endorsements must not give a false
+    description or false guarantee, or mislead about price, quality or savings. CCPA
+    can penalise misleading ads and order corrective action.
+  test: >
+    Check discount/"save X%", "lowest ever", "MRP" and endorsement claims against
+    reality. Flag strike-through prices that overstate savings or unsubstantiated
+    superlatives.
+  evidence: Promotional banners, discount claims, influencer/endorsement content, MRP vs sale price.
+  statute: Consumer Protection Act, 2019
+  citation: s. 2(28) misleading advertisement (CCPA may penalise; section no. for CCPA power not confirmed)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Substantiate every discount/superlative claim; base strike-through on a genuine prior selling price.
+  sources:
+    - https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf
+    - https://inc42.com/buzz/ccpa-penalises-firstcry-for-misleading-ads-unfair-trade-practices/
+  verification: "verified 2026-12-01 (Consumer Protection Act 2019)"
+
+- id: CP-06
+  domain: consumer-ecommerce
+  title: No blanket non-refundable / denial of return for defective goods
+  requirement: >
+    A blanket "all sales final / non-refundable" term, or refusal to accept return of
+    defective, damaged or not-as-described goods, can be an unfair contract term and
+    denies the consumer's remedy for a defect/deficiency.
+  test: >
+    Read the returns/terms policy. Flag a blanket non-refundable clause, or one that
+    excludes returns even for defective/wrong/damaged items.
+  evidence: Returns policy, Terms & Conditions, product-level "non-returnable" flags.
+  statute: Consumer Protection Act, 2019
+  citation: s. 2(46) unfair contract; defect/deficiency definitions (section nos. not confirmed)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Allow returns/refunds for defective, damaged or not-as-described goods regardless of any "final sale" label.
+  sources:
+    - https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf
+    - https://consumerhelpline.gov.in/public/knowledgebasedetails/Consumer%20Protection%20Act%202019
+  verification: "verified 2026-12-01 (Consumer Protection Act 2019, s.2(46))"
+
+- id: CP-07
+  domain: consumer-ecommerce
+  title: Mandatory-arbitration clause does not bar the consumer forum
+  requirement: >
+    A term forcing a consumer into binding arbitration cannot oust the jurisdiction
+    of the consumer commissions; the consumer's statutory right to approach a
+    consumer forum survives such a clause.
+  test: >
+    Read dispute-resolution terms. Flag any clause presented as the consumer's sole
+    or mandatory remedy that purports to bar recourse to a consumer commission.
+  evidence: Dispute-resolution / governing-law / arbitration sections of Terms.
+  statute: Consumer Protection Act, 2019 + Emaar MGF Land Ltd v. Aftab Singh (SC, 2018)
+  citation: s. 2(46) unfair contract; Emaar MGF v Aftab Singh — arbitration clause does not oust consumer forum
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: State that mandatory arbitration does not remove the consumer's right to approach the consumer commission.
+  sources:
+    - https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf
+    - https://www.mondaq.com/india/arbitration-dispute-resolution/765814/arbitration-and-conciliation-act-1996-arbitration-clause-cannot-oust-the-jurisdiction-of-consumer-courts
+  verification: "verified 2026-12-01 (Emaar MGF Land v Aftab Singh, SC — arbitration clause does not bar consumer forum; CPA s.2(46))"
+
+- id: CP-08
+  domain: consumer-ecommerce
+  title: Jurisdiction-ouster clause does not bind the consumer
+  requirement: >
+    A consumer may file where they reside or work for gain; a term fixing an
+    exclusive forum/city that ousts the consumer's home jurisdiction does not bind the
+    consumer.
+  test: >
+    Read the jurisdiction/governing-law clause. Flag any "courts of <city> only" /
+    exclusive-forum term that would deny the consumer their place-of-residence
+    jurisdiction.
+  evidence: Governing-law / jurisdiction section of Terms.
+  statute: Consumer Protection Act, 2019
+  citation: s. 34(2)(d) (complaint where complainant resides/works for gain); s. 2(46) unfair contract
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Remove exclusive-forum wording, or state it does not override the consumer's statutory place-of-residence jurisdiction.
+  sources:
+    - https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf
+    - https://www.taxmann.com/post/blog/consumer-protection-act/
+  verification: "verified 2026-12-01 (Consumer Protection Act 2019, s.34(2)(d) per ipleaders analysis)"
+
+- id: CP-09
+  domain: consumer-ecommerce
+  title: Liability-cap clause void for deficiency / defect
+  requirement: >
+    A term capping or excluding the entity's liability (e.g. "liability limited to
+    order value" / "no liability for any damages") can be an unfair contract term and
+    does not shield it from liability for defect or deficiency under the Act.
+  test: >
+    Read limitation-of-liability terms. Flag blanket exclusions or caps that purport
+    to remove liability for defective goods or deficient service.
+  evidence: Limitation-of-liability / disclaimer sections of Terms.
+  statute: Consumer Protection Act, 2019
+  citation: s. 2(46) unfair contract (unreasonable liability limit; inference — section does not name liability caps expressly)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Remove or qualify liability caps so they do not exclude liability for defect/deficiency; counsel to review.
+  sources:
+    - https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf
+    - https://consumerhelpline.gov.in/public/knowledgebasedetails/Consumer%20Protection%20Act%202019
+  verification: "verified 2026-12-01 (Consumer Protection Act 2019; liability-cap as unfair term is an inference from s.2(46) — counsel to confirm)"

@@ -1,0 +1,302 @@
+# App-store / platform-policy checks (Google Play + Apple App Store).
+# These are PLATFORM POLICY, not statute. In this file 'statute' holds the
+# platform policy name, and type: hard = a clear policy violation that risks
+# listing rejection/removal (a store-blocker), not a breach of law. Several
+# checks are conditional; each has an explicit N/A = pass branch so a plain
+# storefront app without accounts/loans/kids-content is not false-failed.
+
+- id: PL-01
+  domain: app-store
+  title: "Google Play: working in-app account-deletion path"
+  requirement: >
+    An app that lets users create an account in-app must provide an in-app way
+    to request deletion of the account and its associated data (temporary
+    deactivation is not enough). Google Play User Data / account-deletion policy.
+  test: >
+    If the app supports in-app account creation, open it and look for an in-app
+    'delete account' flow. FAIL if account creation exists but no in-app deletion
+    path does, or if only deactivation is offered. PASS if a working in-app
+    deletion exists, or N/A (pass) if the app has no user accounts.
+  evidence: App build / account settings screens; the deletion flow; store listing login capability.
+  statute: Google Play Developer Program Policy - account deletion requirements
+  citation: Play Console Help 13327111 (app account-deletion)
+  severity: critical
+  enforceable_from: "2023-12-07"
+  type: hard
+  applies_to: [app]
+  remediation: Add an in-app 'Delete account' option that removes the account and its data (not just disables it).
+  sources:
+    - https://support.google.com/googleplay/android-developer/answer/13327111
+  verification: "verified 2026-12-01 (policy live since Dec 2023; extensions ran to 31 May 2024)"
+
+- id: PL-02
+  domain: app-store
+  title: "Google Play: public web URL for account & data deletion that actually works"
+  requirement: >
+    Alongside in-app deletion, the developer must provide a publicly accessible
+    web URL where users (including those who uninstalled) can request account and
+    data deletion. The page must load, prominently show the deletion steps, and
+    reference the app/developer name as on the listing.
+  test: >
+    Open the account-deletion web URL from the store listing / Data safety form.
+    FAIL if it is missing, returns an error, is blank/empty, hides the deletion
+    steps, or does not name the app/developer. PASS when it resolves and clearly
+    describes how to request deletion. N/A (pass) only if the app has no accounts.
+  evidence: The web deletion URL; a live fetch of it; the listing's Data safety entry; the app/developer name.
+  statute: Google Play Developer Program Policy - account deletion requirements
+  citation: Play Console Help 13327111 (web deletion resource)
+  severity: critical
+  enforceable_from: "2023-12-07"
+  type: hard
+  applies_to: [app]
+  remediation: Publish a working public deletion page describing the steps and naming the app/developer; put its URL in the Data safety form.
+  sources:
+    - https://support.google.com/googleplay/android-developer/answer/13327111
+  verification: "verified 2026-12-01 (observed real case: blank cancellation/deletion page = Play listing risk)"
+
+- id: PL-03
+  domain: app-store
+  title: "Google Play: Data safety form complete and consistent with actual data use"
+  requirement: >
+    The Data safety section must be filled out completely and must accurately
+    match the data the app actually collects, shares and secures, and must
+    disclose whether account deletion is offered plus the deletion web link.
+  test: >
+    Compare the Data safety declarations against the app's real behaviour
+    (permissions, SDKs, network calls) and its privacy policy. FAIL if the form
+    is incomplete, contradicts observed collection/sharing, or omits the deletion
+    disclosure/link. PASS when complete and consistent.
+  evidence: Data safety form export; app permissions/SDK/network inventory; privacy policy.
+  statute: Google Play Developer Program Policy - Data safety section
+  citation: Play Console Help 10787469 (Data safety); 13327111 (deletion link location)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [app]
+  remediation: Reconcile the Data safety form with actual data flows and the privacy policy; declare account deletion and its link.
+  sources:
+    - https://support.google.com/googleplay/android-developer/answer/10787469
+    - https://support.google.com/googleplay/android-developer/answer/13327111
+  verification: "verified 2026-12-01 (Data safety page answer 10787469 title confirmed; deletion disclosure+link live in that form)"
+
+- id: PL-04
+  domain: app-store
+  title: "Google Play: app targets a current Android API level"
+  requirement: >
+    New apps and updates must target a recent Android API level; apps not
+    targeting within two years of the latest major Android release become
+    unavailable to new users on recent devices. As of 2026, existing apps must
+    target Android 15 (API 35) or higher, and new apps/updates target Android 16
+    (API 36).
+  test: >
+    Check targetSdkVersion in the manifest / App Bundle. FAIL if below the
+    current required level for the submission type (update vs new). PASS when it
+    meets or exceeds the required API level.
+  evidence: AndroidManifest / bundle targetSdkVersion; submission type (new vs update).
+  statute: Google Play target API level requirement
+  citation: Play Console Help 11926878 (target API level)
+  severity: high
+  enforceable_from: "2026-08-31"
+  type: hard
+  applies_to: [app]
+  remediation: Raise targetSdkVersion to the current Play-required API level and retest.
+  sources:
+    - https://support.google.com/googleplay/android-developer/answer/11926878
+  verification: "verified 2026-12-01 (API 35 existing-app & API 36 new-app deadlines both 31 Aug 2026)"
+
+- id: PL-05
+  domain: app-store
+  title: "Google Play: sensitive-permission prominent disclosure and consent"
+  requirement: >
+    Before requesting access to sensitive data/permissions, the app must show an
+    in-app prominent disclosure of what is collected and why, and obtain clear
+    affirmative consent. Navigating away or auto-dismissing cannot count as
+    consent; the disclosure is separate from the privacy policy/Data safety.
+  test: >
+    Trigger each sensitive-permission request. FAIL if a runtime permission or
+    background data access occurs without a prior in-app disclosure + affirmative
+    consent, or if consent is inferred from dismissal. PASS when each has a
+    compliant prominent-disclosure prompt. N/A (pass) if no sensitive permissions
+    are requested.
+  evidence: Permission-request flows; disclosure-screen screenshots; manifest permission list.
+  statute: Google Play Developer Program Policy - User Data (Prominent Disclosure & Consent)
+  citation: Play Console Help 10144311 (User Data / prominent disclosure)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [app]
+  remediation: Add an in-app prominent-disclosure prompt before each sensitive request; record affirmative consent via a distinct action.
+  sources:
+    - https://support.google.com/googleplay/android-developer/answer/10144311
+  verification: "verified 2026-12-01 (prominent-disclosure & affirmative-consent wording confirmed on answer 10144311)"
+
+- id: PL-06
+  domain: app-store
+  title: "Google Play: SMS/Call Log permissions restricted to default handler + declaration"
+  requirement: >
+    Access to the SMS or Call Log permission groups is limited to apps actively
+    registered as the device's default handler (Phone/SMS/Assistant) for a core
+    feature, and requires an approved Permissions Declaration in Play Console.
+  test: >
+    If the manifest requests SMS or Call Log permissions, verify the app is an
+    eligible default handler and has a submitted/approved Permissions Declaration
+    with a core-use justification. FAIL otherwise. PASS, or N/A (pass) if neither
+    permission group is requested.
+  evidence: Manifest permissions; default-handler eligibility; Permissions Declaration Form status.
+  statute: Google Play Developer Program Policy - SMS and Call Log permissions
+  citation: Play Console Help 10208820 (SMS/Call Log permissions)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [app]
+  remediation: Drop SMS/Call Log permissions unless the app is a default handler with core need; file the Permissions Declaration Form.
+  sources:
+    - https://support.google.com/googleplay/android-developer/answer/10208820
+  verification: "verified 2026-12-01 (default-handler restriction & Permissions Declaration Form confirmed; answer 10208820 resolves)"
+
+- id: PL-07
+  domain: app-store
+  title: "Google Play: Families / child-directed policy and content rating"
+  requirement: >
+    Apps targeting children must comply with the Families policy: an appropriate
+    target-age/content rating, no collection of precise location, and ad/SDK
+    practices suitable for children. Apps must also carry an accurate IARC
+    content rating.
+  test: >
+    Determine the app's target audience. If it targets or appeals to children,
+    FAIL on Families breaches (e.g. precise-location collection, missing/incorrect
+    rating, non-compliant ads). PASS, or N/A (pass) if the app is not
+    child-directed and has a correct content rating.
+  evidence: Target-audience/content-rating declarations; ad SDKs; location usage.
+  statute: Google Play Developer Program Policy - Families / Designed for Families
+  citation: Play Console Help 9893335 (Families policy)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [app]
+  remediation: Set the correct target audience and content rating; for kids apps remove precise location and use compliant ads/SDKs.
+  sources:
+    - https://support.google.com/googleplay/android-developer/answer/9893335
+  verification: "verified 2026-12-01 (Families Policies page answer 9893335 title confirmed; 2025 update bars precise location for child-only apps)"
+
+- id: PL-08
+  domain: app-store
+  title: "Google Play: India personal-loan apps on RBI list + NBFC/bank disclosure"
+  requirement: >
+    Personal-loan apps distributed in India must correspond to a regulated entity
+    on the RBI's published list (or be a registered facilitator), and facilitators
+    must prominently disclose in the app description the names of all partner NBFCs
+    and banks.
+  test: >
+    If the app offers or facilitates personal loans in India, verify it maps to an
+    RBI-listed regulated entity and that partner NBFCs/banks are named in the
+    description. FAIL otherwise. PASS, or N/A (pass) if the app offers no personal
+    lending.
+  evidence: App's lending functionality; RBI digital-lending app list; description's NBFC/bank disclosure; declaration status.
+  statute: Google Play Personal Loan Apps policy (India)
+  citation: Play Console Help 9876821 (financial services / personal loans - India)
+  severity: high
+  enforceable_from: "2025-10-30"
+  type: hard
+  applies_to: [app]
+  remediation: Ensure the lender is on the RBI list or register as a facilitator; list all partner NBFCs/banks in the description.
+  sources:
+    - https://support.google.com/googleplay/android-developer/answer/9876821
+  verification: "verified 2026-12-01 (new apps on RBI list from 30 Oct 2025; existing apps deadline 28 Jan 2026 - both passed)"
+
+- id: PL-09
+  domain: app-store
+  title: "Google Play: financial-features / UPI declaration completed"
+  requirement: >
+    Apps providing financial services or facilitating payments (including UPI
+    flows) must complete Play's Financial Features declaration and meet the
+    applicable regional licensing/registration requirements for those features.
+  test: >
+    If the app offers financial services or payments (e.g. UPI, wallets, investing,
+    lending), verify the Financial Features declaration is completed and any
+    required licence/registration is held. FAIL otherwise. PASS, or N/A (pass) if
+    the app has no financial features.
+  evidence: Financial-features functionality; Play Console Financial features declaration; licensing/registration evidence.
+  statute: Google Play Developer Program Policy - Financial Services / Financial features declaration
+  citation: Google Play Financial Services policy (financial features declaration)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [app]
+  remediation: Complete the Financial features declaration and attach the licences/registrations required for the offered features.
+  sources:
+    - https://support.google.com/googleplay/android-developer/answer/9876821
+  verification: "unverified - recalled: Financial features declaration & UPI specifics not retrieved (prior help-article id 11609850 404s); confirm scope/id in Play Console"
+
+- id: PL-10
+  domain: app-store
+  title: "Apple App Store: in-app account deletion (Guideline 5.1.1(v))"
+  requirement: >
+    Apps submitted to the App Store that support account creation must also let
+    people initiate deletion of their account within the app (not merely
+    deactivation); a web link may be used only if it opens directly on the
+    deletion page.
+  test: >
+    If the iOS app supports in-app account creation, verify an in-app flow
+    initiates account deletion. FAIL if there is only deactivation, a
+    support-only route, or no deletion path. PASS, or N/A (pass) if the app has no
+    account creation.
+  evidence: iOS build / account settings; the deletion flow; any web-deletion deep link.
+  statute: Apple App Store Review Guidelines
+  citation: Guideline 5.1.1(v) - Data Collection and Storage / account deletion
+  severity: high
+  enforceable_from: "2022-06-30"
+  type: hard
+  applies_to: [app]
+  remediation: Add an in-app 'Delete account' flow in account settings that fully deletes the account and data.
+  sources:
+    - https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion
+  verification: "verified 2026-12-01 (5.1.1(v) wording + 'starting June 30, 2022' effective date confirmed on Apple reference/news pages)"
+
+- id: PL-11
+  domain: app-store
+  title: "Apple App Store: accurate App Privacy ('nutrition label') details"
+  requirement: >
+    Every app submission must provide App Privacy details disclosing the data the
+    app and its third-party SDKs collect and how it is used/linked/tracked; the
+    disclosures must be accurate and kept up to date.
+  test: >
+    Compare the App Privacy answers against the app's real data collection
+    (SDKs, analytics, ad networks, network traffic). FAIL if categories are
+    missing, understated or contradicted by observed behaviour. PASS when accurate
+    and complete.
+  evidence: App Privacy details from App Store Connect; SDK/analytics inventory; network capture.
+  statute: Apple App Store Review Guidelines / App Privacy Details
+  citation: Guideline 5.1 (Privacy); App Privacy details on the App Store
+  severity: high
+  enforceable_from: "2020-12-08"
+  type: hard
+  applies_to: [app]
+  remediation: Update App Privacy answers to match all first- and third-party data collection, including SDKs.
+  sources:
+    - https://developer.apple.com/support/app-privacy-on-the-app-store
+  verification: "unverified - recalled: label mandate date (Dec 2020) from memory; requirement confirmed, date to verify at the cited Apple page"
+
+- id: PL-12
+  domain: app-store
+  title: "Apple App Store: App Tracking Transparency consent before tracking"
+  requirement: >
+    Apps that track users across apps/websites owned by other companies, or share
+    data with data brokers, must request permission via the App Tracking
+    Transparency (ATT) framework before tracking; tracking without the prompt is a
+    rejection/removal risk.
+  test: >
+    Inspect for cross-app/website tracking or data-broker sharing. FAIL if such
+    tracking occurs without an ATT authorization request (AppTrackingTransparency
+    prompt). PASS, or N/A (pass) if the app performs no such tracking.
+  evidence: SDK/ad inventory; network capture of tracking calls; presence of the ATT prompt.
+  statute: Apple App Store Review Guidelines - App Tracking Transparency
+  citation: Guideline 5.1 (Privacy, Data Use & Sharing) / AppTrackingTransparency framework
+  severity: medium
+  enforceable_from: "2021-04-26"
+  type: hard
+  applies_to: [app]
+  remediation: Gate cross-app/website tracking behind an ATT permission request; do not track before the user authorizes.
+  sources:
+    - https://developer.apple.com/documentation/apptrackingtransparency
+  verification: "unverified - recalled: ATT enforcement date (iOS 14.5, Apr 2021) from memory; requirement confirmed, date to verify at Apple docs"

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "India compliance check",
+  "type": "object",
+  "required": ["id","domain","title","requirement","test","statute","severity","enforceable_from","type","sources"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type":"string","pattern":"^[A-Z]{2,4}-[0-9]{2,3}$","description":"Stable ID, domain prefix + number, e.g. DP-01"},
+    "domain": {"type":"string"},
+    "title": {"type":"string"},
+    "requirement": {"type":"string","description":"What the law requires, plainly."},
+    "test": {"type":"string","description":"How to evaluate pass/fail against a real site/app."},
+    "evidence": {"type":"string","description":"What to collect to run the test."},
+    "statute": {"type":"string","description":"Act / Rules name."},
+    "citation": {"type":"string","description":"Section / rule number if known."},
+    "severity": {"enum":["critical","high","medium","low"]},
+    "enforceable_from": {"type":"string","description":"'live' or ISO date, e.g. 2027-01-01"},
+    "type": {"enum":["hard","indicator"],"description":"hard = clear violation; indicator = flag for counsel"},
+    "applies_to": {"type":"array","items":{"enum":["website","app","both","marketplace","scheme"]}},
+    "remediation": {"type":"string"},
+    "sources": {"type":"array","items":{"type":"string"},"minItems":1},
+    "verification": {"type":"string","description":"'verified YYYY-MM-DD' or 'unverified - pre-2026 law' etc."}
+  }
+}

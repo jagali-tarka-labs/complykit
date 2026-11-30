@@ -1,0 +1,221 @@
+# Accessibility checks for Indian websites & apps.
+# Legal spine: RPwD Act 2016 s.40/42/46 + RPwD Rules 2017 r.15 (which notifies
+# IS 17802 Part 1:2021 and Part 2:2022, the BIS ICT-accessibility standard) and
+# GIGW 3.0 (which conforms to WCAG 2.1 Level AA). WCAG 2.1 AA is the practical
+# pass/fail yardstick used below.
+#
+# Enforceability note: a binding, non-negotiable accessibility-conformance regime
+# for PRIVATE actors is still unsettled. The Supreme Court in Rajive Raturi v.
+# Union of India (8 Nov 2024) directed the Centre to carve mandatory s.40 rules
+# out of the softer r.15 guidelines within 3 months; the Draft RPwD (Amendment)
+# Rules, 2026 (draft notification S.O. 3962(E) dated 16 Jul 2026, gazetted
+# 20 Jul 2026) would make IS 17802 Part 1:2021 & Part 2:2022 mandatory for EVERY
+# establishment (incl. private), on a turnover-based timeline (>=Rs 500cr: 1 year
+# from publication; smaller: 18 months; full s.46 compliance within 2 years),
+# with penalties under RPwD s.89. As of 2026-12-01 it is still DRAFT (open to
+# objections), not notified. So the technical WCAG/IS-17802 checks are typed
+# 'indicator' (flag for counsel), not 'hard'. Note the contrary view: the Supreme
+# Court (Pragya Prasun / Amar Jain, 30 Apr 2025) and CCPD directions to private
+# platforms treat accessible ICT as already mandatory under the Act; counsel
+# should weigh that against the still-pending conformance rules. Government ICT is
+# the strongest case (GIGW 3.0 + s.46 timelines).
+
+- id: AX-01
+  domain: accessibility
+  title: Images and non-text content have text alternatives (alt text)
+  requirement: >
+    Every informative image, icon and chart must carry a meaningful text
+    alternative; decorative images must be marked so assistive tech can skip
+    them. WCAG 2.1 AA SC 1.1.1; mirrored in IS 17802 and GIGW 3.0.
+  test: >
+    Inspect the DOM / accessibility tree. FAIL if informative <img>, icon
+    buttons, or CSS-background content conveying meaning lack alt / aria-label /
+    accessible name, or if decorative images are announced as content. PASS if
+    all meaningful images have equivalents and decorative ones use alt="".
+  evidence: Rendered pages; HTML source; an automated axe/Lighthouse a11y scan; screen-reader spot-check.
+  statute: Rights of Persons with Disabilities Act, 2016 (read with WCAG 2.1 AA / IS 17802)
+  citation: RPwD s.40 & Rules 2017 r.15 (IS 17802); WCAG 2.1 SC 1.1.1
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add concise alt text to informative images; set alt="" (or aria-hidden) on decorative ones.
+  sources:
+    - https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html
+    - https://guidelines.india.gov.in/accessibility-guidelines-and-attributes/
+  verification: "verified 2026-12-01 (WCAG 1.1.1 current; IS 17802 notified under r.15 - private-sector binding force unsettled, Raturi 2024)"
+
+- id: AX-02
+  domain: accessibility
+  title: Text and UI colour contrast meets WCAG AA ratios
+  requirement: >
+    Normal text must meet a 4.5:1 contrast ratio against its background; large
+    text (>=18pt or 14pt bold) and essential UI/graphical components must meet
+    3:1. WCAG 2.1 AA SC 1.4.3 and 1.4.11.
+  test: >
+    Measure computed foreground/background colours. FAIL if body text < 4.5:1,
+    large text < 3:1, or interactive-control boundaries/focus indicators < 3:1.
+    PASS when all ratios meet or exceed the threshold.
+  evidence: Screenshots; computed colour values; a contrast-checker or axe/Lighthouse report.
+  statute: Rights of Persons with Disabilities Act, 2016 (read with WCAG 2.1 AA / IS 17802)
+  citation: WCAG 2.1 SC 1.4.3 (contrast) & 1.4.11 (non-text contrast); IS 17802
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Adjust palette so text and control contrast meet 4.5:1 / 3:1; do not rely on colour alone to convey state.
+  sources:
+    - https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html
+    - https://guidelines.india.gov.in/accessibility-guidelines-and-attributes/
+  verification: "verified 2026-12-01 (WCAG 1.4.3/1.4.11 current)"
+
+- id: AX-03
+  domain: accessibility
+  title: All functionality is keyboard operable with a visible focus order
+  requirement: >
+    Every interactive control must be reachable and operable by keyboard alone,
+    with no keyboard traps, a logical focus order and a visible focus indicator.
+    WCAG 2.1 AA SC 2.1.1, 2.1.2, 2.4.3, 2.4.7.
+  test: >
+    Tab through each page/screen using only the keyboard. FAIL if any control
+    cannot be reached or activated, if focus gets trapped, if order is illogical,
+    or if the focused element has no visible indicator. PASS otherwise.
+  evidence: Keyboard-only walkthrough notes/recording; focus-indicator screenshots.
+  statute: Rights of Persons with Disabilities Act, 2016 (read with WCAG 2.1 AA / IS 17802)
+  citation: WCAG 2.1 SC 2.1.1, 2.1.2, 2.4.3, 2.4.7; IS 17802
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Make custom controls focusable and operable; remove keyboard traps; restore a visible focus ring.
+  sources:
+    - https://www.w3.org/WAI/WCAG21/Understanding/keyboard.html
+    - https://guidelines.india.gov.in/accessibility-guidelines-and-attributes/
+  verification: "verified 2026-12-01 (WCAG 2.1.1 family current)"
+
+- id: AX-04
+  domain: accessibility
+  title: Form fields have programmatic labels and name/role/value
+  requirement: >
+    Inputs must have persistent, programmatically associated labels; errors must
+    be identified in text; custom widgets must expose correct name, role and
+    value to assistive tech. WCAG 2.1 AA SC 3.3.2, 3.3.1, 1.3.1, 4.1.2.
+  test: >
+    Inspect forms with a screen reader / accessibility tree. FAIL if fields rely
+    on placeholder-only labels, labels are not linked (for/id or aria), errors
+    are signalled by colour alone, or custom controls report no role/value.
+    PASS when every field is labelled and errors are described in text.
+  evidence: Form HTML; screen-reader output; checkout/login/contact flows.
+  statute: Rights of Persons with Disabilities Act, 2016 (read with WCAG 2.1 AA / IS 17802)
+  citation: WCAG 2.1 SC 3.3.2, 3.3.1, 1.3.1, 4.1.2; IS 17802
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Associate a visible <label>/aria-label with each field; describe errors in text; set ARIA name/role/value on custom widgets.
+  sources:
+    - https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html
+    - https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html
+  verification: "verified 2026-12-01 (WCAG 3.3.2/4.1.2 current)"
+
+- id: AX-05
+  domain: accessibility
+  title: Audio and video have captions and text alternatives
+  requirement: >
+    Pre-recorded video with audio must carry synchronised captions; pre-recorded
+    audio/video-only content must have a transcript or text alternative. WCAG
+    2.1 AA SC 1.2.1, 1.2.2, 1.2.5. Supports RPwD s.42 (access to information in
+    accessible formats).
+  test: >
+    Review each media asset (product videos, explainers, ads). FAIL if spoken
+    video lacks captions or an audio-only clip lacks a transcript. PASS, or N/A,
+    when there is no time-based media on the property.
+  evidence: List of media assets; caption/transcript availability per asset.
+  statute: Rights of Persons with Disabilities Act, 2016 (read with WCAG 2.1 AA / IS 17802)
+  citation: RPwD s.42; WCAG 2.1 SC 1.2.1, 1.2.2, 1.2.5
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add synchronised captions to videos and transcripts to audio-only media.
+  sources:
+    - https://www.w3.org/WAI/WCAG21/Understanding/captions-prerecorded.html
+  verification: "verified 2026-12-01 (WCAG 1.2.x current; RPwD s.42 recalled, confirm wording at indiacode.nic.in)"
+
+- id: AX-06
+  domain: accessibility
+  title: Mobile app screens work with the platform screen reader and gestures
+  requirement: >
+    App screens must be usable with TalkBack/VoiceOver: controls expose
+    accessible names/roles, content reflows and supports both orientations, and
+    no action depends on a single multipoint/path gesture without an alternative.
+    WCAG 2.1 AA SC 4.1.2, 1.3.4, 1.4.10, 2.5.1; GIGW 3.0 mobile guidance.
+  test: >
+    Navigate the app with TalkBack (Android) or VoiceOver (iOS). FAIL if controls
+    are unlabelled to the screen reader, the layout breaks on rotation/reflow, or
+    a core action needs a complex gesture with no simple alternative. PASS, or
+    N/A for a website-only property.
+  evidence: Screen-reader walkthrough on a device/emulator; rotation and reflow checks.
+  statute: Rights of Persons with Disabilities Act, 2016 (read with WCAG 2.1 AA / IS 17802)
+  citation: WCAG 2.1 SC 4.1.2, 1.3.4, 1.4.10, 2.5.1; IS 17802; GIGW 3.0
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [app]
+  remediation: Label controls for the accessibility API; support both orientations and reflow; provide single-pointer alternatives to complex gestures.
+  sources:
+    - https://www.w3.org/WAI/WCAG21/Understanding/pointer-gestures.html
+    - https://guidelines.india.gov.in/accessibility-guidelines-and-attributes/
+  verification: "verified 2026-12-01 (WCAG 2.5.1/1.3.4/1.4.10 are AA; note touch-target size 2.5.5 is AAA, not required here)"
+
+- id: AX-07
+  domain: accessibility
+  title: Accessibility statement and a reachable grievance/nodal contact
+  requirement: >
+    An organisation should publish an accessibility statement describing
+    conformance (e.g. to WCAG 2.1 AA / IS 17802) and offer a reachable channel to
+    report accessibility barriers, consistent with RPwD grievance expectations
+    and GIGW 3.0. Mandatory for government ICT; good practice for private.
+  test: >
+    Look for an accessibility statement and a working feedback/grievance contact
+    (email or form). FAIL (for a government/public-body site) if neither exists;
+    for a private site, flag as an indicator when absent.
+  evidence: Accessibility-statement URL; grievance/contact details; footer links.
+  statute: Rights of Persons with Disabilities Act, 2016; GIGW 3.0
+  citation: RPwD s.40/s.46; GIGW 3.0
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Publish an accessibility statement naming the target standard and add a monitored channel to report barriers.
+  sources:
+    - https://guidelines.india.gov.in/scope-and-objective/
+  verification: "verified 2026-12-01 (GIGW 3.0 covers sites+apps; statement is binding for govt ICT, indicator for private)"
+
+- id: AX-08
+  domain: accessibility
+  title: Private-sector digital property conforms to notified ICT accessibility standards
+  requirement: >
+    Private providers of goods/services delivered via websites and apps are
+    increasingly expected to conform to India's notified ICT accessibility
+    standards (IS 17802 Parts 1 & 2, via RPwD Rules 2017 r.15; WCAG 2.1 AA). The
+    Supreme Court (Rajive Raturi, 8 Nov 2024; Pragya Prasun / e-KYC accessibility,
+    30 Apr 2025) pushed toward mandatory conformance, and Draft RPwD (Amendment)
+    Rules, 2026 would make IS 17802 binding on private establishments.
+  test: >
+    Run an overall WCAG 2.1 AA / IS 17802 conformance assessment (AX-01..AX-06).
+    Because a binding private-sector regime is not yet notified (as of 2026-12-01),
+    report the result as an indicator for counsel rather than a hard violation,
+    noting the pending Draft Amendment Rules, 2026.
+  evidence: Consolidated a11y audit (axe/Lighthouse + manual); the entity's sector and whether it is a public body.
+  statute: Rights of Persons with Disabilities Act, 2016; Draft RPwD (Amendment) Rules, 2026
+  citation: RPwD s.40, s.46; Rules 2017 r.15 (IS 17802 Pt 1:2021 & Pt 2:2022)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Treat WCAG 2.1 AA / IS 17802 as the compliance target now; monitor notification of the Draft RPwD (Amendment) Rules, 2026 for a hard deadline.
+  sources:
+    - https://www.indialaw.in/blog/regulatory/rpwd-amendment-rules-2026/
+    - https://www.scconline.com/blog/post/2024/11/12/union-mandate-rules-under-rpwd-act-ensure-accessibility-of-public-places-supreme-court/
+  verification: "verified 2026-12-01 (Raturi 2024 + Pragya Prasun 2025 confirmed; 2026 Amendment Rules = draft S.O. 3962(E) 16 Jul 2026, still DRAFT/not notified - IS 17802 Pt 1&2 would bind every establishment on turnover timeline)"
