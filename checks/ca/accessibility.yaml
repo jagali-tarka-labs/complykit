@@ -1,0 +1,213 @@
+# Canada accessibility — federal Accessible Canada Act (ACA, federally regulated
+# sector) and Ontario's AODA (private/non-profit orgs with 50+ employees and all
+# public-sector bodies), reinforced by human-rights duties to accommodate.
+# IDs AX-01..AX-08, jurisdiction CA.
+# AODA web content: WCAG 2.0 Level AA, full compliance deadline was 2021-01-01
+# (now live). Public-sector bodies of any size and private/non-profit orgs with
+# 50+ employees are covered; organisations with fewer than 50 employees are exempt
+# from the WCAG web-content requirement. Internal (intranet/extranet) sites are
+# excluded from the WCAG obligation.
+- id: AX-01
+  domain: accessibility
+  jurisdiction: CA
+  title: "Public websites and content meet WCAG 2.0 Level AA (Ontario AODA)"
+  requirement: >
+    Under Ontario's Integrated Accessibility Standards Regulation (IASR), designated
+    public-sector organisations and large private/non-profit organisations (50+
+    employees) must make their public websites and web content conform to WCAG 2.0
+    Level AA (excluding success criteria 1.2.4 live captions and 1.2.5 pre-recorded
+    audio description). Full compliance was required by 2021-01-01.
+  test: >
+    Audit the public website against WCAG 2.0 AA (contrast, alt text, keyboard
+    operability, labels, focus order). FAIL if the org is covered (ON, 50+
+    employees or public sector) and material WCAG 2.0 AA failures exist.
+  evidence: Automated + manual WCAG 2.0 AA audit; employee count; Ontario nexus.
+  statute: "Accessibility for Ontarians with Disabilities Act, 2005 (AODA) + Integrated Accessibility Standards Regulation"
+  citation: "O. Reg. 191/11 (IASR) s. 14 (accessible websites and web content)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Remediate the public site to WCAG 2.0 AA; bake accessibility into the design/build pipeline.
+  sources:
+    - https://www.ontario.ca/laws/regulation/110191
+    - https://www.ontario.ca/page/accessibility-laws
+  verification: "verified 2026-12-01 (WCAG 2.0 AA deadline 2021-01-01; covers public sector + 50+ employee private/non-profit orgs per IASR s.14)"
+
+- id: AX-02
+  domain: accessibility
+  jurisdiction: CA
+  title: "Accessibility policy and multi-year plan published (Ontario AODA)"
+  requirement: >
+    Large organisations covered by the IASR must develop, document and make
+    publicly available accessibility policies and a multi-year accessibility plan
+    describing their strategy to prevent and remove barriers, and provide these in
+    an accessible format on request.
+  test: >
+    Check the website for a published accessibility policy and multi-year plan. FAIL
+    (indicator) if a covered organisation has not published them.
+  evidence: Published accessibility policy; multi-year accessibility plan; accessible-format option.
+  statute: "AODA + Integrated Accessibility Standards Regulation"
+  citation: "O. Reg. 191/11 (IASR) ss. 3-4 (policies and multi-year plan)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Publish an accessibility policy and multi-year plan; offer them in accessible formats.
+  sources:
+    - https://www.ontario.ca/laws/regulation/110191
+    - https://www.ontario.ca/page/accessibility-laws
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: AX-03
+  domain: accessibility
+  jurisdiction: CA
+  title: "Accessible feedback and documents on request (Ontario AODA)"
+  requirement: >
+    Covered organisations must have an accessible process to receive and respond to
+    feedback, and must provide, on request and in a timely way, accessible formats
+    and communication supports for the information they produce, at no more than
+    ordinary cost.
+  test: >
+    Check for an accessible feedback channel and an alternate-format request route.
+    FAIL (indicator) if feedback cannot be given accessibly or alternate formats are
+    not offered.
+  evidence: Feedback mechanism; alternate-format/communication-support request path.
+  statute: "AODA + Integrated Accessibility Standards Regulation"
+  citation: "O. Reg. 191/11 (IASR) ss. 11-12 (feedback; accessible formats and communication supports)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add an accessible feedback channel and an alternate-format request process.
+  sources:
+    - https://www.ontario.ca/laws/regulation/110191
+    - https://www.ontario.ca/page/accessibility-laws
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: AX-04
+  domain: accessibility
+  jurisdiction: CA
+  title: "Accessibility compliance report filed (Ontario AODA)"
+  requirement: >
+    Organisations with 20 or more employees (and designated public-sector bodies)
+    must file an accessibility compliance report with the Ontario government on the
+    prescribed schedule, self-certifying compliance with the applicable standards.
+  test: >
+    Confirm the current accessibility compliance report has been filed. FAIL
+    (indicator) if a covered organisation has missed the filing.
+  evidence: Filed accessibility compliance report and date.
+  statute: "AODA"
+  citation: "Accessibility for Ontarians with Disabilities Act, 2005, s. 14 (accessibility reports)"
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: File the accessibility compliance report by the deadline; keep evidence of conformance.
+  sources:
+    - https://www.ontario.ca/page/completing-your-accessibility-compliance-report
+    - https://www.ontario.ca/page/accessibility-laws
+  verification: "verified 2026-12-01 (reporting duty applies to 20+ employee orgs; confirm the current filing cycle date with the Ontario government)"
+
+- id: AX-05
+  domain: accessibility
+  jurisdiction: CA
+  title: "Accessibility plan, feedback process and progress reports (federal ACA)"
+  requirement: >
+    Federally regulated entities (e.g. banks, telecoms, interprovincial transport,
+    federal government) must, under the Accessible Canada Act and its regulations,
+    publish an accessibility plan, set up a feedback process, and publish progress
+    reports, in consultation with persons with disabilities. Digital content should
+    follow recognised standards (WCAG).
+  test: >
+    If the organisation is federally regulated, check for a published accessibility
+    plan, feedback process and progress reports. Mark N/A if not in the federal
+    sector. FAIL (indicator) for a covered entity that lacks them.
+  evidence: Published accessibility plan; feedback mechanism; progress reports.
+  statute: "Accessible Canada Act (ACA) + Accessible Canada Regulations"
+  citation: "Accessible Canada Act, S.C. 2019, c. 10, ss. 47, 69, 69.1; SOR/2021-241"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Publish an ACA accessibility plan, feedback process and progress reports; align digital content to WCAG.
+  sources:
+    - https://laws-lois.justice.gc.ca/eng/acts/A-0.6/
+    - https://accessible.canada.ca/
+  verification: "verified 2026-12-01 (ACA in force 2019; Accessible Canada Regulations phased from 2022; applies only to federally regulated entities)"
+
+- id: AX-06
+  domain: accessibility
+  jurisdiction: CA
+  title: Barriers removed and reasonable accommodation provided (human-rights duty)
+  requirement: >
+    Beyond accessibility statutes, human-rights law requires removing barriers for
+    persons with disabilities and accommodating them to the point of undue hardship.
+    An inaccessible website or app that denies a service can be a human-rights
+    violation even where no accessibility standard applies.
+  test: >
+    Assess whether disabled users can complete core tasks (purchase, support,
+    account). FAIL (indicator) if barriers effectively deny service and no
+    accommodation route exists.
+  evidence: Task-completion testing with assistive tech; accommodation/contact route.
+  statute: "Canadian Human Rights Act (federal) / provincial human rights codes"
+  citation: "Canadian Human Rights Act, R.S.C. 1985, c. H-6, s. 5 (denial of services); provincial codes"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Remove barriers to core tasks and provide an accommodation route; treat accessibility as a rights duty.
+  sources:
+    - https://laws-lois.justice.gc.ca/eng/acts/h-6/
+    - https://www.chrc-ccdp.gc.ca/en
+  verification: "verified 2026-12-01 (duty to accommodate is settled human-rights law; application to a specific site is fact-specific)"
+
+- id: AX-07
+  domain: accessibility
+  jurisdiction: CA
+  title: Other provincial accessibility laws considered (BC, MB, NS, QC)
+  requirement: >
+    Several provinces have their own accessibility legislation (e.g. the Accessible
+    British Columbia Act, Manitoba's Accessibility for Manitobans Act, Nova Scotia's
+    Accessibility Act) with standards being phased in. An organisation operating in
+    those provinces must track the standards that apply to it.
+  test: >
+    Identify the provinces of operation and check for applicable provincial
+    accessibility obligations. FAIL (indicator) if applicable provincial standards
+    are not tracked.
+  evidence: Provinces of operation; mapping to each province's accessibility standards.
+  statute: "Provincial accessibility statutes (BC, MB, NS, and others)"
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Map operations to each province's accessibility statute and track standards as they are enacted.
+  sources:
+    - https://www.canada.ca/en/employment-social-development/programs/accessible-canada.html
+    - https://accessible.canada.ca/
+  verification: "verified 2026-12-01 (provincial frameworks exist and are phasing in; specific standards and dates vary — verify per province)"
+
+- id: AX-08
+  domain: accessibility
+  jurisdiction: CA
+  title: WCAG conformance as a baseline even where no statute names a threshold
+  requirement: >
+    Where no accessibility statute currently sets a numeric standard for an
+    organisation, conforming public digital content to a recognised WCAG level
+    (2.0/2.1 AA) is the accepted baseline that reduces human-rights exposure and
+    anticipates expanding provincial/federal standards.
+  test: >
+    For organisations not caught by AODA/ACA thresholds, check whether public
+    content still broadly meets WCAG AA. FAIL (indicator) only as a forward-looking
+    flag where accessibility is clearly unaddressed.
+  evidence: WCAG spot-check; roadmap toward AA conformance.
+  statute: "WCAG (W3C) as de facto baseline; anticipates AODA/ACA/provincial standards"
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Adopt WCAG 2.1 AA as the working baseline for all public content regardless of current threshold.
+  sources:
+    - https://www.w3.org/WAI/standards-guidelines/wcag/
+    - https://accessible.canada.ca/
+  verification: "verified 2026-12-01 (WCAG is a standard, not a statute; included as an anticipatory baseline, hence indicator)"

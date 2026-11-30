@@ -1,0 +1,218 @@
+# E-marketing / direct-marketing domain (KR) — checks obey tools/schema.json.
+# ID prefix: EM-. Primary statute: Act on Promotion of Information and Communications
+# Network Utilization and Information Protection ("Network Act"), Art 50 (transmission
+# of commercial advertising information). Marketing USE of personal data is governed by
+# PIPA Art 22(4) (separate consent). Regulators: Korea Communications Commission (KCC)
+# and KISA for spam; PIPC for the personal-data consent.
+# Art 50(1)-(8) (opt-in, night-time separate consent with the 9 p.m.-8 a.m. hours stated
+# in the Act, sender identity + opt-out in the message, no-cost/effective opt-out,
+# Art 50(5) anti-evasion, and periodic reconfirmation) were VERIFIED 2026-12-01 against
+# the Network Act English text on elaw.klri.re.kr (hseq=55570). Two items sit in the
+# Enforcement Decree, not the Act body, and are NOT re-read here: the "(광고)" ad-label
+# requirement (EM-04) and the exact reconfirmation interval (EM-07, commonly 2 years).
+# Enforcer: the broadcasting/communications regulator (KCC, under reorganisation in 2026)
+# with KISA for spam; PIPC for the PIPA marketing-consent duty (EM-08).
+# Not legal advice. See docs/kr/e-marketing.md.
+
+- id: EM-01
+  domain: e-marketing
+  jurisdiction: KR
+  title: "Prior opt-in consent is obtained before sending commercial advertising"
+  requirement: >
+    A person who transmits commercial advertising information by an electronic medium
+    (email, SMS, messenger, app push) must obtain the recipient's prior explicit
+    consent (opt-in) (Network Act Art 50(1)). Consent must be for marketing and must
+    be distinguishable from consent to the service.
+  test: >
+    Walk the sign-up and any marketing-opt-in flow. FAIL if marketing messages are
+    sent with no prior opt-in, or opt-in is pre-ticked / bundled into service consent.
+  evidence: Marketing-consent UI; consent records; sample marketing messages and their basis.
+  statute: Act on Promotion of Information and Communications Network Utilization (Network Act)
+  citation: Art 50(1) (prior consent to commercial advertising)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Collect explicit, unbundled marketing opt-in before sending; log it; never pre-tick.
+  sources:
+    - https://elaw.klri.re.kr/eng_service/lawViewTitle.do?hseq=55570
+    - https://www.law.go.kr/
+  verification: "verified 2026-12-01 (Network Act Art 50(1): prior express consent + existing-customer exception, KLRI English statute text)"
+
+- id: EM-02
+  domain: e-marketing
+  jurisdiction: KR
+  title: "Soft opt-in to existing customers stays within its statutory limits"
+  requirement: >
+    An exception to prior consent allows marketing to an existing customer about the
+    SAME kind of goods/services the seller already provided, obtained directly in a
+    transaction, within the limits set by the Act/Decree (and still with easy opt-out).
+    It does not cover new customers, unrelated products, or indefinite use.
+  test: >
+    If marketing relies on the existing-customer exception, check it is limited to the
+    seller's own comparable goods and recent transactional relationship. FLAG if it is
+    used for prospects, unrelated products, or long-dormant contacts.
+  evidence: Basis claimed for each marketing stream; the product match and recency of the relationship.
+  statute: Act on Promotion of Information and Communications Network Utilization (Network Act)
+  citation: Art 50(1) proviso (existing-customer exception)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Confine the soft opt-in to your own comparable goods and recent customers; opt-in everyone else.
+  sources:
+    - https://elaw.klri.re.kr/eng_service/lawViewTitle.do?hseq=55570
+    - https://www.law.go.kr/
+  verification: "verified 2026-12-01 (Art 50(1) existing-customer exception: same kind of goods, within a period set by Presidential Decree, KLRI English statute text)"
+
+- id: EM-03
+  domain: e-marketing
+  jurisdiction: KR
+  title: "Night-time advertising has separate, specific consent"
+  requirement: >
+    Sending commercial advertising during the night-time hours of 9 p.m. to 8 a.m. the
+    following day requires the recipient's separate express prior consent, over and
+    above ordinary marketing consent (Art 50(3) states the hours in the Act body).
+    Certain media prescribed by Presidential Decree are excepted.
+  test: >
+    Check whether marketing sends occur during night-time hours and whether a separate
+    night-time consent was captured. FAIL if night-time messages go out on ordinary
+    marketing consent alone.
+  evidence: Send-time logs; the consent captured for night-time sending; channel used.
+  statute: Act on Promotion of Information and Communications Network Utilization (Network Act)
+  citation: Art 50(3) (separate consent for night-time transmission)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Capture separate night-time consent, or hold marketing sends to daytime hours.
+  sources:
+    - https://elaw.klri.re.kr/eng_service/lawViewTitle.do?hseq=55570
+    - https://www.law.go.kr/
+  verification: "verified 2026-12-01 (Art 50(3): night-time 9 p.m.-8 a.m. requires separate express consent; hours stated in the Act body, KLRI English statute text)"
+
+- id: EM-04
+  domain: e-marketing
+  jurisdiction: KR
+  title: "Every ad message identifies the sender, carries an opt-out, and is labelled"
+  requirement: >
+    Commercial advertising information must state, in the message itself, the sender's
+    name and contact details and the means by which the recipient can readily express a
+    refusal/withdrawal of consent (Art 50(4)). In addition, the Enforcement Decree
+    requires the message to be marked as an advertisement (the "(광고)" label in the
+    subject line) and to carry the mandatory sender/opt-out details.
+  test: >
+    Inspect sent messages. FAIL if a message hides the sender, lacks sender contact and
+    an opt-out method within the message, or (per the Decree) is not marked "(광고)".
+  evidence: Sample marketing emails/SMS/push; their subject line, sender ID and opt-out footer.
+  statute: Act on Promotion of Information and Communications Network Utilization (Network Act)
+  citation: Art 50(4) (sender identity + opt-out in the message); Enforcement Decree ("(광고)" label)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add sender identity and an in-message opt-out (Art 50(4)); add the "(광고)" subject-line label per the Decree.
+  sources:
+    - https://elaw.klri.re.kr/eng_service/lawViewTitle.do?hseq=55570
+    - https://www.law.go.kr/
+  verification: "verified 2026-12-01 (Art 50(4) requires sender name/contact + easy opt-out in the message, KLRI English statute text); the '(광고)' label requirement sits in the Enforcement Decree, not re-read - confirm on law.go.kr"
+
+- id: EM-05
+  domain: e-marketing
+  jurisdiction: KR
+  title: "Recipients can refuse or withdraw consent freely, at no cost"
+  requirement: >
+    Once a recipient refuses or withdraws consent, the sender must not send further
+    advertising (Art 50(2)), and must take the measures needed so the recipient incurs
+    no cost (e.g. call charges) in refusing or withdrawing (Art 50(6)). Opting out must
+    be easy and effective.
+  test: >
+    Test the opt-out. FAIL if unsubscribing is hard, costs the recipient money, or is
+    not honoured on subsequent sends.
+  evidence: The opt-out mechanism; proof it is free; suppression after an unsubscribe.
+  statute: Act on Promotion of Information and Communications Network Utilization (Network Act)
+  citation: Art 50(2) (no sending after refusal/revocation); Art 50(6) (no cost to opt out)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Provide a free one-step opt-out; suppress opted-out recipients immediately.
+  sources:
+    - https://elaw.klri.re.kr/eng_service/lawViewTitle.do?hseq=55570
+    - https://www.law.go.kr/
+  verification: "verified 2026-12-01 (Art 50(2) no sending after refusal/revocation; Art 50(6) recipient bears no cost to opt out, KLRI English statute text)"
+
+- id: EM-06
+  domain: e-marketing
+  jurisdiction: KR
+  title: "No evasion of opt-out and no auto-harvested contact details"
+  requirement: >
+    A sender must not take measures to avoid or interfere with the recipient's refusal
+    or withdrawal of consent, automatically generate recipients' contact details (e.g.
+    by combining figures/codes/letters), automatically register numbers/emails to send
+    ads, hide the sender's identity, or deceive recipients into replying (Art 50(5)).
+  test: >
+    Review how the marketing list was built and whether any anti-blocking tactics are
+    used. FAIL if contacts were machine-harvested/auto-generated or opt-out is actively
+    circumvented.
+  evidence: List-sourcing records; sending-number practices; any opt-out circumvention tooling.
+  statute: Act on Promotion of Information and Communications Network Utilization (Network Act)
+  citation: Art 50(5) (prohibited evasion / auto-generated contacts / sender concealment)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Build lists only from consented contacts; never auto-generate numbers; do not rotate numbers or hide identity to evade blocks.
+  sources:
+    - https://elaw.klri.re.kr/eng_service/lawViewTitle.do?hseq=55570
+    - https://www.law.go.kr/
+  verification: "verified 2026-12-01 (Art 50(5) bans evading opt-out, auto-generating contacts, auto-registering numbers, hiding the sender, and deceptive reply inducement, KLRI English statute text)"
+
+- id: EM-07
+  domain: e-marketing
+  jurisdiction: KR
+  title: "Marketing consent is reconfirmed periodically"
+  requirement: >
+    A sender relying on marketing consent must regularly confirm, at the interval set
+    by Presidential Decree (commonly cited as every 2 years), whether the recipient
+    still consents to receive advertising (Art 50(8)), and must act on any withdrawal.
+  test: >
+    Check whether a periodic consent-reconfirmation process exists. FLAG for counsel if
+    marketing consent is used indefinitely with no reconfirmation cycle.
+  evidence: Consent-reconfirmation schedule/logs; the last reconfirmation date per segment.
+  statute: Act on Promotion of Information and Communications Network Utilization (Network Act)
+  citation: Art 50(8) (periodic confirmation of consent)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Run a 2-yearly marketing-consent reconfirmation; drop recipients who do not re-consent.
+  sources:
+    - https://elaw.klri.re.kr/eng_service/lawViewTitle.do?hseq=55570
+    - https://www.law.go.kr/
+  verification: "verified 2026-12-01 (Art 50(8) requires periodic reconfirmation; interval left to Presidential Decree, not in the Act body, KLRI English statute text). 2-year figure from practitioner summaries, unverified"
+
+- id: EM-08
+  domain: e-marketing
+  jurisdiction: KR
+  title: "Personal data is used for marketing only on separate PIPA consent"
+  requirement: >
+    Using personal data to send marketing, or to profile for marketing, requires the
+    data subject's SEPARATE consent under PIPA Art 22(4), distinct from consent to the
+    service, with the Art 15(2)-style disclosures and a right to refuse without losing
+    the service. This sits alongside the Network Act opt-in for the sending itself.
+  test: >
+    Check the consent architecture. FAIL if personal data is used for marketing/
+    advertising personalisation without a separate PIPA marketing consent.
+  evidence: Consent screens distinguishing service vs marketing use of personal data.
+  statute: Personal Information Protection Act (PIPA)
+  citation: Art 22(4) (separate consent for marketing/optional use)
+  severity: medium
+  enforceable_from: "2023-09-15"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a separate, optional PIPA marketing-use consent; do not gate the service on it.
+  sources:
+    - https://www.pipc.go.kr/eng/
+    - https://www.law.go.kr/
+  verification: "verified substance 2026-12-01 (separate consent for optional/marketing use, PIPC summary); Art 22(4) number from recall - confirm on law.go.kr"

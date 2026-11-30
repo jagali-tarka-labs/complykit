@@ -1,0 +1,248 @@
+# Consumer & e-commerce domain (CH) — checks obey tools/schema.json.
+# ID prefix: CP-. Instruments:
+#   - Unfair Competition Act (UWG / LCD, SR 241) Art 3(1)(s): the e-commerce
+#     disclosure rule — a trader offering goods/services electronically must give
+#     clear/complete identity and contact details (incl. email), the steps leading
+#     to the contract, technical means to detect and correct input errors before
+#     the order is sent, and confirm the order without delay.
+#   - Price Indication Ordinance (PBV / OIP, SR 942.211): the ACTUAL price to be
+#     paid in Swiss francs, including all non-optional surcharges and VAT, must be
+#     shown (total-price rule).
+#   - Code of Obligations (OR, SR 220): general contract/warranty rules. NOTE:
+#     Swiss law gives NO general cooling-off / withdrawal right for ordinary online
+#     purchases — the Art 40a ff. CO withdrawal right covers doorstep/phone-type
+#     sales only. This is the big contrast with the EU 14-day right; it is stated
+#     explicitly so the EU template does not bleed in.
+# Verified 2026-12-01 (Art 3(1)(s) elements and the PBV total-price rule —
+# kmu.admin.ch / seco.admin.ch; no general online withdrawal right — kmu.admin.ch).
+# Not legal advice. See docs/ch/consumer-ecommerce.md.
+
+- id: CP-01
+  domain: consumer-ecommerce
+  jurisdiction: CH
+  title: "Trader identity and contact details are clear and complete (UWG Art 3(1)(s))"
+  requirement: >
+    A trader offering goods, works or services in electronic commerce must provide
+    clear and complete details of its identity and contact address, INCLUDING a valid
+    email address. False, misleading or incomplete identity/contact details, or
+    omitting them, is an act of unfair competition.
+  test: >
+    FAIL if the site has no legal-entity identity and contact address reachable from
+    the shop, or no valid email address, or the details given are incomplete/misleading.
+  evidence: Imprint / legal-notice / contact page; the email address; the legal entity named.
+  statute: Unfair Competition Act (UWG / LCD, SR 241)
+  citation: Art 3(1)(s)(1) (clear, complete identity and contact details incl. email)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish a complete legal identity and contact address with a valid email, reachable from the storefront.
+  sources:
+    - https://www.kmu.admin.ch/kmu/en/home/savoir-pratique/gestion-pme/e-commerce/creer-son-site/obligations-legales-en-ch-et-dans-lue.html
+    - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
+  verification: "verified 2026-12-01 (UWG Art 3(1)(s) requires clear/complete identity, contact address and a valid email for e-commerce — kmu.admin.ch / seco.admin.ch)"
+
+- id: CP-02
+  domain: consumer-ecommerce
+  jurisdiction: CH
+  title: "The steps to conclude the contract are indicated (UWG Art 3(1)(s))"
+  requirement: >
+    The trader must indicate the individual technical steps that lead to the
+    conclusion of a contract, so the customer understands the ordering process before
+    committing.
+  test: >
+    FAIL if the checkout gives no indication of the ordering steps (e.g. cart ->
+    details -> review -> confirm) before the binding order, or jumps straight to a
+    charge with no step overview.
+  evidence: The checkout flow; any "how ordering works" / steps description.
+  statute: Unfair Competition Act (UWG / LCD, SR 241)
+  citation: Art 3(1)(s)(2) (indication of the technical steps to conclude the contract)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Show the ordering steps before the binding order (progress indicator or a described process).
+  sources:
+    - https://www.kmu.admin.ch/kmu/en/home/savoir-pratique/gestion-pme/e-commerce/creer-son-site/obligations-legales-en-ch-et-dans-lue.html
+    - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
+  verification: "verified 2026-12-01 (UWG Art 3(1)(s) requires indicating the technical steps to the contract — kmu.admin.ch / seco.admin.ch); sub-paragraph numbering from recall"
+
+- id: CP-03
+  domain: consumer-ecommerce
+  jurisdiction: CH
+  title: "Means to detect and correct input errors before the order is sent"
+  requirement: >
+    The trader must provide appropriate technical tools that let the customer detect
+    and correct input errors before the order is submitted (e.g. an editable order
+    review / confirmation step).
+  test: >
+    FAIL if the checkout has no review/edit step allowing the customer to catch and
+    fix mistakes (quantity, address, item) before the order becomes binding.
+  evidence: The pre-submit order-review/edit step in checkout.
+  statute: Unfair Competition Act (UWG / LCD, SR 241)
+  citation: Art 3(1)(s)(3) (technical means to detect and correct input errors)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Add an editable order-review step before final submission so customers can correct input errors.
+  sources:
+    - https://www.kmu.admin.ch/kmu/en/home/savoir-pratique/gestion-pme/e-commerce/creer-son-site/obligations-legales-en-ch-et-dans-lue.html
+    - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
+  verification: "verified 2026-12-01 (UWG Art 3(1)(s) requires technical means to detect/correct input errors before ordering — kmu.admin.ch / seco.admin.ch); sub-paragraph numbering from recall"
+
+- id: CP-04
+  domain: consumer-ecommerce
+  jurisdiction: CH
+  title: "Order confirmed to the customer without delay"
+  requirement: >
+    The trader must confirm the customer's order immediately by electronic means
+    (e.g. an order-confirmation email), so the customer has a record of what was
+    ordered.
+  test: >
+    FAIL if placing an order produces no prompt electronic confirmation of the order
+    to the customer.
+  evidence: The order-confirmation message after a test order.
+  statute: Unfair Competition Act (UWG / LCD, SR 241)
+  citation: Art 3(1)(s)(4) (confirm the order without delay by electronic means)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Send an immediate electronic order confirmation summarising the order.
+  sources:
+    - https://www.kmu.admin.ch/kmu/en/home/savoir-pratique/gestion-pme/e-commerce/creer-son-site/obligations-legales-en-ch-et-dans-lue.html
+    - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
+  verification: "verified 2026-12-01 (UWG Art 3(1)(s) requires confirming the order without delay by electronic means — kmu.admin.ch / seco.admin.ch); sub-paragraph numbering from recall"
+
+- id: CP-05
+  domain: consumer-ecommerce
+  jurisdiction: CH
+  title: "Total price in Swiss francs incl. all non-optional surcharges and VAT (PBV)"
+  requirement: >
+    For goods offered to consumers, the actual price to be paid must be indicated in
+    Swiss francs, including VAT and all non-optional surcharges of any kind (the
+    retail/total price). Services follow the same logic. A card-payment surcharge
+    counts as optional only if a free, commonly used alternative payment method is
+    available; otherwise it must be included.
+  test: >
+    FAIL if headline prices exclude VAT or mandatory surcharges, or if unavoidable
+    fees appear only late in checkout so the displayed price is not the actual price
+    payable.
+  evidence: Product and checkout prices; VAT handling; any surcharges and when they appear.
+  statute: Price Indication Ordinance (PBV / OIP, SR 942.211)
+  citation: Arts 3-4 (actual retail price, incl. non-optional supplements, for goods); Art 10 (services)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Display the all-in price in CHF including VAT and every non-optional surcharge; include unavoidable card fees in the price.
+  sources:
+    - https://www.kmu.admin.ch/en/price-labeling
+    - https://www.fedlex.admin.ch/eli/cc/1979/80_80_80/en
+  verification: "verified 2026-12-01 (PBV/OIP: actual price in CHF incl. VAT and all non-optional supplements, Arts 3-4 goods / Art 10 services — kmu.admin.ch / seco.admin.ch)"
+
+- id: CP-06
+  domain: consumer-ecommerce
+  jurisdiction: CH
+  title: "Delivery and other unavoidable costs shown with the price"
+  requirement: >
+    Where delivery or other charges apply, the total including delivery must be
+    shown; if space prevents showing it next to the price, it may be given via a
+    clearly linked page. The price and price information must be clearly visible and
+    legible alongside the goods.
+  test: >
+    FAIL if delivery/handling charges are not disclosed with the price (at least via
+    a clear link) before the customer commits, or appear only as a surprise at the
+    final step.
+  evidence: Where shipping/handling costs are stated; the product/checkout pages.
+  statute: Price Indication Ordinance (PBV / OIP, SR 942.211)
+  citation: Arts 7-8 (clear, legible display; delivery total; link where space is limited)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Disclose delivery and other unavoidable costs with the price (inline or a clear link) before the order is placed.
+  sources:
+    - https://www.kmu.admin.ch/en/price-labeling
+    - https://www.fedlex.admin.ch/eli/cc/1979/80_80_80/en
+  verification: "verified 2026-12-01 (PBV/OIP: delivery total shown with the price, link allowed where space is limited; clear/legible display — kmu.admin.ch / seco.admin.ch); Arts 7-8 numbering from recall"
+
+- id: CP-07
+  domain: consumer-ecommerce
+  jurisdiction: CH
+  title: "No general online withdrawal right — returns policy states the real position"
+  requirement: >
+    Swiss law gives NO general cooling-off / right of withdrawal for ordinary online
+    purchases. The statutory withdrawal right (CO Art 40a ff.) covers doorstep and
+    telephone-type sales, not standard web orders. Any return/refund window a shop
+    offers is voluntary and governed by its own terms. The shop must not misrepresent
+    a voluntary return policy as a legal right, nor imply an EU-style 14-day right it
+    does not grant.
+  test: >
+    FLAG if the site claims a statutory online withdrawal right that Swiss law does
+    not provide, or if its voluntary return terms are unclear or contradictory.
+  evidence: The returns/refund policy; any claims of a "statutory" or "14-day" withdrawal right; the sales channel (web vs doorstep/phone).
+  statute: Code of Obligations (OR / CO, SR 220) + Unfair Competition Act (UWG, SR 241)
+  citation: CO Arts 40a-40f (withdrawal for doorstep/phone-type sales only); UWG Art 3 (no misleading claims)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: State returns accurately as a voluntary policy; do not claim a statutory online withdrawal right; honour whatever window you advertise.
+  sources:
+    - https://www.kmu.admin.ch/en/statutory-obligations-swiss-and-european-e-commerce-laws
+    - https://www.fedlex.admin.ch/eli/cc/27/317_321_377/en
+  verification: "verified 2026-12-01 (no general online withdrawal right in CH; CO Art 40a ff. covers doorstep/phone sales only — kmu.admin.ch, ch.ch); Art 40a-40f numbering from recall"
+
+- id: CP-08
+  domain: consumer-ecommerce
+  jurisdiction: CH
+  title: "General terms and conditions are accessible and not abusive"
+  requirement: >
+    If the shop uses general terms and conditions, they must be made available to the
+    customer before the contract is concluded. Under UWG Art 8, pre-formulated general
+    terms that, contrary to good faith, create a significant and unjustified imbalance
+    to the consumer's detriment are unfair and unenforceable.
+  test: >
+    FLAG if the GTCs are not accessible before ordering, or contain clauses that
+    appear to create a significant, unjustified imbalance against the consumer
+    (e.g. sweeping liability exclusions, unilateral change rights).
+  evidence: The GTCs and where they are presented in the flow; notable one-sided clauses.
+  statute: Unfair Competition Act (UWG / LCD, SR 241)
+  citation: Art 8 (abusive general terms and conditions)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Present the GTCs before the order; review them for abusive clauses under UWG Art 8 and rebalance.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
+    - https://www.kmu.admin.ch/en/statutory-obligations-swiss-and-european-e-commerce-laws
+  verification: "unverified - UWG Art 8 abusive-GTC control and pre-contract availability from recall and commentary; article number not re-read this session - confirm on fedlex"
+
+- id: CP-09
+  domain: consumer-ecommerce
+  jurisdiction: CH
+  title: "Warranty for defects not unlawfully excluded; delivery expectations honest"
+  requirement: >
+    Sold goods carry the Code of Obligations warranty for defects; the default
+    limitation period for consumer goods is two years. While B2C warranty terms can
+    be varied by contract within limits, a shop must not misrepresent that no warranty
+    exists, and must not make misleading claims about availability or delivery times.
+  test: >
+    FLAG if the site states "no warranty / no returns for defects" in a way that
+    misrepresents the statutory position, or advertises delivery/availability it
+    does not meet.
+  evidence: Warranty/defect terms; stated delivery times vs actual; availability claims.
+  statute: Code of Obligations (OR / CO, SR 220) + Unfair Competition Act (UWG, SR 241)
+  citation: CO Arts 197-210 (warranty for defects; 2-year period, Art 210); UWG Art 3 (misleading claims)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: State warranty rights accurately (2-year default for consumer goods); keep delivery and availability claims truthful.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/27/317_321_377/en
+    - https://www.kmu.admin.ch/en/statutory-obligations-swiss-and-european-e-commerce-laws
+  verification: "unverified - CO warranty for defects and the 2-year consumer period (Art 210) from recall and commentary; article numbers not re-read this session - confirm on fedlex"

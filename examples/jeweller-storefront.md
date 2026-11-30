@@ -9,7 +9,7 @@ policy text, the GSTIN field, payment config, and footer badges).
 *template's* defects, shipped to every tenant. Below, each finding maps to the
 check ID that catches it, so you can see the checklist doing real work.
 
-> Not legal advice — verify with counsel. IDs reference `../checks/*.yaml`.
+> Not legal advice — verify with counsel. IDs reference `../checks/in/*.yaml`.
 
 | # | What was wrong | Check(s) | Statute | Severity |
 |---|---|---|---|---|

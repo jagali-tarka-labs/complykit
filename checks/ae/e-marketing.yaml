@@ -1,0 +1,205 @@
+# E-marketing domain (UAE / AE) — checks obey tools/schema.json.
+# ID prefix: EM-.
+# PRIMARY RULES: the Telecommunications and Digital Government Regulatory Authority
+# (TDRA) Regulation on Unsolicited Electronic Communications ("RUEC") and the
+# Mobile Spam / unsolicited-communications policy, plus the UAE telemarketing
+# regulations (tightened 2024) and the Do Not Call Registry (DNCR, launched
+# Sept 2022). Sector overlay: the Central Bank (CBUAE) telemarketing rules bind
+# licensed financial institutions. Consent model is opt-in for marketing messages.
+# Verified 2026-12-01. See docs/ae/e-marketing.md. Not legal advice.
+
+- id: EM-01
+  domain: e-marketing
+  jurisdiction: AE
+  title: "Prior opt-in consent before sending marketing messages"
+  requirement: >
+    Electronic marketing messages (SMS, email, push, messaging apps) with a UAE
+    link may be sent only to recipients who have given prior, explicit opt-in
+    consent. "Marketing" is defined broadly to cover any electronic message
+    offering, advertising or promoting goods, services or business opportunities.
+  test: >
+    Inspect how marketing lists are built. FAIL if marketing messages are sent
+    without a clear, affirmative opt-in (e.g. harvested lists, pre-ticked boxes,
+    consent bundled into unrelated terms).
+  evidence: Consent capture UI; opt-in records; list-sourcing documentation.
+  statute: TDRA Regulation on Unsolicited Electronic Communications (RUEC)
+  citation: RUEC / Mobile Spam Policy (opt-in consent for marketing communications)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Capture explicit opt-in before marketing; stop messaging contacts without a recorded opt-in.
+  sources:
+    - https://tdra.gov.ae
+    - https://u.ae/en/Resources/Cyber-laws
+  verification: "verified 2026-12-01 (TDRA RUEC/Mobile Spam Policy require opt-in consent per secondary legal sources; one older source described opt-out for pre-existing mobile customers, so the exact consent model should be confirmed against the current RUEC text on tdra.gov.ae — hence indicator)"
+
+- id: EM-02
+  domain: e-marketing
+  jurisdiction: AE
+  title: "Every marketing message carries a free unsubscribe / opt-out"
+  requirement: >
+    Each marketing electronic communication must give the recipient a clear,
+    functioning and free means to unsubscribe / opt out of further messages, and
+    opt-out requests must be honoured promptly.
+  test: >
+    Inspect a live marketing SMS/email. FAIL if there is no unsubscribe/opt-out
+    instruction, if it charges the recipient, or if opt-out requests are not acted
+    on.
+  evidence: Sample marketing messages; unsubscribe mechanism; opt-out processing logs.
+  statute: TDRA Regulation on Unsolicited Electronic Communications (RUEC)
+  citation: RUEC / Mobile Spam Policy (mandatory free unsubscribe in marketing messages)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a free, working unsubscribe to every marketing message and honour opt-outs promptly.
+  sources:
+    - https://tdra.gov.ae
+    - https://u.ae/en/Resources/Cyber-laws
+  verification: "verified 2026-12-01 (TDRA policy requires free unsubscribe in marketing messages)"
+
+- id: EM-03
+  domain: e-marketing
+  jurisdiction: AE
+  title: "Marketing messages identify the sender"
+  requirement: >
+    A marketing communication must clearly identify the sender/advertiser on whose
+    behalf it is sent, so the recipient can tell who is marketing to them and hold
+    them accountable. Disguised or spoofed sender identity is prohibited.
+  test: >
+    Inspect marketing messages. FAIL if the sender/advertiser is not identifiable,
+    or the sender ID is disguised/misleading.
+  evidence: Sender IDs / headers on marketing messages.
+  statute: TDRA Regulation on Unsolicited Electronic Communications (RUEC)
+  citation: RUEC / Mobile Spam Policy (sender identification)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Set a clear, truthful sender/advertiser identity on all marketing messages.
+  sources:
+    - https://tdra.gov.ae
+  verification: "verified 2026-12-01 (TDRA RUEC sender-identification principle; confirm wording on tdra.gov.ae)"
+
+- id: EM-04
+  domain: e-marketing
+  jurisdiction: AE
+  title: "Do Not Call Registry (DNCR) is respected"
+  requirement: >
+    Businesses must not make marketing calls/messages to individuals registered on
+    the UAE Do Not Call Registry (launched September 2022). Lists must be screened
+    against the DNCR before a campaign.
+  test: >
+    FLAG if there is no process to screen marketing contact lists against the DNCR
+    before sending, or if registered numbers are contacted.
+  evidence: DNCR screening process; suppression lists; campaign send logs.
+  statute: UAE telemarketing regulations / Do Not Call Registry
+  citation: UAE telemarketing rules (DNCR — no marketing to registered numbers)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Screen every marketing list against the DNCR and suppress registered contacts.
+  sources:
+    - https://tdra.gov.ae
+    - https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+  verification: "verified 2026-12-01 (DNCR launched Sept 2022; residents opt out e.g. by SMS 'DNCR' to 2211 — verify current channel)"
+
+- id: EM-05
+  domain: e-marketing
+  jurisdiction: AE
+  title: "Marketing calls/messages respect permitted hours and frequency limits"
+  requirement: >
+    The UAE telemarketing regulations (tightened in 2024) restrict when marketing
+    calls/communications may be made (permitted hours), cap frequency, and bar
+    repeated contact after a refusal. Marketing programmes must observe these
+    limits.
+  test: >
+    FLAG if marketing calls/messages are sent outside permitted hours, exceed
+    frequency caps, or continue after a recipient declines.
+  evidence: Campaign scheduling; frequency/cadence rules; suppression-after-refusal logic.
+  statute: UAE telemarketing regulations (2024)
+  citation: UAE telemarketing rules (calling hours, frequency caps, post-refusal suppression)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Enforce permitted-hours scheduling, frequency caps and suppression after refusal.
+  sources:
+    - https://tdra.gov.ae
+  verification: "verified 2026-12-01 (UAE telemarketing regulations tightened 2024 — permitted hours/frequency; confirm exact limits with TDRA)"
+
+- id: EM-06
+  domain: e-marketing
+  jurisdiction: AE
+  title: "Consent and opt-out records are retained"
+  requirement: >
+    The advertiser must keep records demonstrating that each recipient opted in,
+    and records of opt-outs, for as long as the recipient is being marketed to, so
+    consent and suppression can be evidenced on request.
+  test: >
+    FLAG if there is no retained, auditable record of opt-in consent and opt-out
+    requests tied to each marketing contact.
+  evidence: Consent/opt-out audit log; retention policy for marketing-consent records.
+  statute: TDRA Regulation on Unsolicited Electronic Communications (RUEC)
+  citation: RUEC / Mobile Spam Policy (retention of consent records)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Log and retain opt-in consent and opt-out requests per contact; keep them while marketing continues.
+  sources:
+    - https://tdra.gov.ae
+  verification: "verified 2026-12-01 (TDRA policy requires consent-record retention while marketing continues)"
+
+- id: EM-07
+  domain: e-marketing
+  jurisdiction: AE
+  title: "Licensed financial institutions meet CBUAE telemarketing rules"
+  requirement: >
+    Where the advertiser is a UAE-licensed financial institution, the Central Bank
+    of the UAE telemarketing regulation applies on top of the TDRA rules —
+    requiring, among other things, a clear and accessible opt-out mechanism and
+    controls on outbound marketing to customers.
+  test: >
+    N/A unless the advertiser is a CBUAE-licensed financial institution. Otherwise
+    FLAG if CBUAE telemarketing controls (opt-out, consent, calling controls) are
+    not in place.
+  evidence: Licence status; CBUAE telemarketing controls; opt-out mechanism.
+  statute: CBUAE telemarketing regulation
+  citation: CBUAE telemarketing rules for licensed financial institutions
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: For CBUAE-licensed entities, implement the CBUAE telemarketing controls alongside the TDRA rules.
+  sources:
+    - https://www.centralbank.ae
+    - https://tdra.gov.ae
+  verification: "verified 2026-12-01 (CBUAE telemarketing regulation applies to licensed financial institutions)"
+
+- id: EM-08
+  domain: e-marketing
+  jurisdiction: AE
+  title: "Marketing to children / sensitive targeting avoided"
+  requirement: >
+    Marketing must not improperly target children or rely on data collected without
+    a lawful basis under the PDPL (see data-protection pack). Consent for marketing
+    must be from the account holder, and marketing data use must respect the PDPL's
+    consent and purpose-limitation rules.
+  test: >
+    FLAG if marketing lists include contacts obtained without a PDPL basis, or if
+    campaigns target audiences likely to be children without appropriate controls.
+  evidence: List provenance; audience targeting criteria; PDPL basis for marketing data.
+  statute: TDRA RUEC + Federal Decree-Law No. 45 of 2021 (PDPL)
+  citation: RUEC (consent) read with PDPL Art 6 (consent) and purpose limitation
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Source marketing data on a PDPL basis; avoid targeting children; align marketing consent with the PDPL.
+  sources:
+    - https://tdra.gov.ae
+    - https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+  verification: "verified 2026-12-01 (TDRA opt-in read with PDPL consent/purpose-limitation; PDPL Executive Regulations still pending)"

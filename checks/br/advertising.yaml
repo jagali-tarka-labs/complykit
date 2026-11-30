@@ -1,0 +1,207 @@
+# Advertising domain (BR) — checks obey tools/schema.json.
+# ID prefix: AD-. Statutory base: CDC = Lei nº 8.078/1990 (Código de Defesa do
+# Consumidor), Arts 30-38, in force, so statutory duties are enforceable_from
+# "live". CDC Arts 30/31/36/37/38 verified against primary text on planalto.gov.br
+# on 2026-12-01. Self-regulation: the Código Brasileiro de Autorregulamentação
+# Publicitária and the CONAR Guia de Publicidade por Influenciadores (2021, updated
+# edition in force from 1 Jun 2026) — CONAR is private self-regulation, not statute,
+# so those checks are indicators. Not legal advice. See docs/br/advertising.md.
+
+- id: AD-01
+  domain: advertising
+  jurisdiction: BR
+  title: "Advertising is readily identifiable as advertising"
+  requirement: >
+    Advertising must be conveyed so that the consumer easily and immediately
+    recognises it as advertising (CDC Art 36). Hidden or disguised advertising
+    (merchandising, native ads with no label) breaches this identification principle.
+  test: >
+    Review promotional content, sponsored posts and native placements. FAIL where
+    paid/sponsored content is presented as neutral editorial, reviews or organic
+    content with no label.
+  evidence: Sponsored content; native ads; "editorial" pages that are actually paid; social posts.
+  statute: Lei nº 8.078/1990 (CDC)
+  citation: Art 36 (identificação da publicidade)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Label all paid/sponsored content clearly as advertising.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm
+  verification: "verified 2026-12-01 (primary: planalto, CDC Art 36)"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: BR
+  title: "No misleading advertising (publicidade enganosa)"
+  requirement: >
+    Misleading advertising is prohibited: any wholly or partly false advertising
+    message, or one that by any means (including omission of essential data) is
+    capable of misleading the consumer about the nature, characteristics, quality,
+    quantity, price, origin or other data of the product/service (CDC Art 37 §1, §3).
+  test: >
+    Compare claims against reality: prices, "free", discounts vs. reference price,
+    product attributes, availability. FLAG claims that are false or omit essential
+    conditions (e.g. "free" with hidden fees, inflated "from" prices).
+  evidence: Banners; promo emails; product claims; discount/"de-por" pricing; landing pages.
+  statute: Lei nº 8.078/1990 (CDC)
+  citation: Art 37 §1 (enganosa); Art 37 §3 (enganosa por omissão)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Remove false claims; disclose essential conditions; use truthful reference prices.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm
+  verification: "verified 2026-12-01 (primary: planalto, CDC Art 37)"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: BR
+  title: "No abusive advertising (publicidade abusiva)"
+  requirement: >
+    Abusive advertising is prohibited: among others, discriminatory advertising,
+    advertising that incites violence, exploits fear or superstition, takes advantage
+    of a child's lack of judgement/experience, disregards environmental values, or
+    induces harmful behaviour (CDC Art 37 §2).
+  test: >
+    Review creative and targeting. FLAG advertising that exploits fear/urgency
+    abusively, targets children's inexperience, or is discriminatory.
+  evidence: Ad creative; campaigns aimed at children; fear/urgency messaging.
+  statute: Lei nº 8.078/1990 (CDC)
+  citation: Art 37 §2 (publicidade abusiva)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Remove abusive creative; avoid exploiting children, fear or discrimination.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm
+  verification: "verified 2026-12-01 (primary: planalto, CDC Art 37 §2)"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: BR
+  title: "Advertising claims can be substantiated by the advertiser"
+  requirement: >
+    The burden of proving the truthfulness and correctness of advertising information
+    lies with whoever sponsors it (CDC Art 38). The advertiser must hold evidence for
+    performance, comparative and superlative claims.
+  test: >
+    For strong/comparative/superlative claims ("the best", "nº 1", "clinically
+    proven", specific results), check whether substantiation is cited or available.
+    FLAG unsupported superlative or comparative claims.
+  evidence: Claim copy; cited studies/certifications; comparative-advertising material.
+  statute: Lei nº 8.078/1990 (CDC)
+  citation: Art 38 (ônus da prova da veracidade cabe ao anunciante)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Hold documented substantiation for every performance/comparative/superlative claim.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm
+  verification: "verified 2026-12-01 (primary: planalto, CDC Art 38)"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: BR
+  title: "Influencer / paid-partnership content is disclosed (#publi)"
+  requirement: >
+    Paid partnerships and influencer advertising must be identifiable as advertising
+    (CDC Art 36). The CONAR Guia de Publicidade por Influenciadores requires explicit,
+    prominent, foregrounded disclosure (e.g. #publicidade / #publi / "parceria paga")
+    separating advertising, activated messages (gifts/experiences) and spontaneous
+    content; the updated edition applies from 1 Jun 2026 and adds rules for AI-created
+    influencers.
+  test: >
+    Review influencer and brand-partnership posts promoting the business. FLAG posts
+    that fail to disclose a paid/gifted relationship with a clear, foregrounded label.
+  evidence: Influencer posts; affiliate/ambassador content; brand social accounts; gifted-product posts.
+  statute: Lei nº 8.078/1990 (CDC); CONAR — Guia de Publicidade por Influenciadores
+  citation: CDC Art 36 (identification); CONAR influencer guide (updated ed. reported in force mid-2026)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Require clear #publi disclosure in all paid/gifted influencer content.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm
+    - http://www.conar.org.br
+  verification: "CDC Art 36 verified 2026-12-01 (primary: planalto); CONAR influencer guide is self-regulation (not statute) — updated edition reported in force mid-2026, exact date unconfirmed (press sources conflicted)"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: BR
+  title: "Prices are displayed correctly, clearly and in full"
+  requirement: >
+    Offers must give correct, clear, precise and prominent information in Portuguese
+    about price (CDC Art 31). Price display to the consumer must be accurate, with
+    the total cash price and any instalment/finance conditions clearly shown
+    (price-transparency rules, incl. Lei nº 10.962/2004 and Decreto nº 5.903/2006).
+  test: >
+    Inspect price presentation. FLAG prices that hide the total, bury mandatory fees,
+    or advertise instalment prices more prominently than the cash price without the
+    total and conditions.
+  evidence: Product pricing; instalment ("Nx de") displays; checkout totals; promo pricing.
+  statute: Lei nº 8.078/1990 (CDC); Lei nº 10.962/2004; Decreto nº 5.903/2006
+  citation: CDC Art 31 (price information); price-display regulation
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Show the full cash price and instalment conditions clearly; disclose all mandatory charges.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm
+  verification: "verified 2026-12-01 (CDC Art 31 primary: planalto; Lei 10.962/2004 & Decreto 5.903/2006 cited from recall — verify on planalto)"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: BR
+  title: "Advertised offers are binding and honoured at checkout"
+  requirement: >
+    Sufficiently precise advertising binds the supplier and forms part of the
+    contract (CDC Art 30); if the supplier refuses to honour it, the consumer may
+    demand performance, an equivalent substitute, or rescission with refund (CDC
+    Art 35).
+  test: >
+    Compare advertised promotions against what the cart/checkout applies. FAIL where
+    an advertised price or promotional condition is not honoured at purchase.
+  evidence: Promo banners/emails vs. checkout; coupon terms; price at add-to-cart vs. payment.
+  statute: Lei nº 8.078/1990 (CDC)
+  citation: Art 30 (oferta vincula); Art 35 (remédios do consumidor)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Honour every advertised offer at checkout, or provide the Art 35 remedies.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm
+  verification: "verified 2026-12-01 (primary: planalto, CDC Arts 30/35)"
+
+- id: AD-08
+  domain: advertising
+  jurisdiction: BR
+  title: "Advertising follows the CONAR self-regulatory code"
+  requirement: >
+    Advertising directed at the Brazilian market is expected to follow the Código
+    Brasileiro de Autorregulamentação Publicitária (truthfulness, respect, social
+    responsibility, special care for ads to children/adolescents, and sector-specific
+    annexes). CONAR is self-regulatory: breaches lead to recommendations to alter or
+    suspend the ad rather than statutory fines, but carry reputational and evidentiary
+    weight.
+  test: >
+    Review campaigns against CONAR principles (special-category products, children's
+    advertising, testimonials). FLAG for review where creative may breach the code.
+  evidence: Campaign creative; ads for alcohol/food/finance; children-directed ads; testimonials.
+  statute: CONAR — Código Brasileiro de Autorregulamentação Publicitária
+  citation: Código Brasileiro de Autorregulamentação Publicitária (self-regulation)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Pre-clear sensitive campaigns against the CONAR code and its sector annexes.
+  sources:
+    - http://www.conar.org.br
+  verification: "unverified - CONAR code is private self-regulation, not statute; principles from public CONAR materials"

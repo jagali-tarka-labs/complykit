@@ -1,0 +1,235 @@
+# ACCESSIBILITY domain (United States). Checks obey tools/schema.json. ID prefix AX-.
+# jurisdiction: US on every check.
+#
+# There is NO federal regulation that sets an explicit technical web-accessibility
+# standard for ordinary private commercial websites. The landscape:
+#  * ADA Title III (public accommodations): courts are split on whether/when it covers
+#    websites and what standard applies (circuit split; DOJ has issued guidance but no
+#    Title III web rule). -> private-web ADA items are `indicator`.
+#  * WCAG 2.1 Level AA is the de-facto benchmark courts/settlements use for private sites.
+#  * Section 508 (federal agencies and their contractors) DOES set a standard: the Revised
+#    508 Standards incorporate WCAG 2.0 Level AA (36 CFR Part 1194). Note 2.0, not 2.1.
+#  * DOJ's 2024 ADA Title II rule sets WCAG 2.1 AA for STATE/LOCAL GOVERNMENT web/apps —
+#    that is Title II (public entities), not private businesses.
+#  * State analogs (e.g., California Unruh Civil Rights Act) tie to ADA violations.
+
+- id: AX-01
+  domain: accessibility
+  jurisdiction: US
+  title: "ADA Title III applied to a commercial website (circuit split)"
+  requirement: >
+    ADA Title III prohibits discrimination in the goods/services of places of public
+    accommodation. Many courts hold that a business's website must be accessible to
+    people with disabilities — some requiring a nexus to a physical location, others
+    treating the website itself as a public accommodation — but the circuits are split
+    and there is no DOJ Title III web regulation setting a technical standard. Private
+    web accessibility is therefore a litigation-risk / counsel question, not a bright-line
+    federal rule.
+  test: >
+    Assess whether the business is a public accommodation and how accessible its site is.
+    Flag material accessibility barriers as ADA Title III litigation risk; the precise
+    obligation depends on the governing circuit and facts. Route to counsel.
+  evidence: Nature of the business; physical-location nexus; accessibility audit findings; jurisdiction.
+  statute: "Americans with Disabilities Act, Title III"
+  citation: "42 U.S.C. 12181-12189; 28 CFR Part 36 (no Title III web technical standard adopted)"
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Treat WCAG 2.1 AA as the working target; get a counsel assessment given the circuit split and demand-letter risk.
+  sources:
+    - https://www.ada.gov/resources/web-guidance/
+    - https://www.ada.gov/topics/intro-to-ada/
+  verification: "verified 2026-12-01 (circuit split; DOJ 2022 web guidance but no Title III web rule; hence indicator)"
+
+- id: AX-02
+  domain: accessibility
+  jurisdiction: US
+  title: "WCAG 2.1 Level AA as the de-facto conformance target"
+  requirement: >
+    In the absence of a private-sector federal technical standard, WCAG 2.1 Level AA is
+    the benchmark most courts, DOJ settlements, and consent decrees use to judge whether a
+    website/app is accessible. Conforming to WCAG 2.1 AA (perceivable, operable,
+    understandable, robust) is the practical way to reduce ADA Title III risk.
+  test: >
+    Run a WCAG 2.1 AA evaluation (automated + manual). Flag failures against 2.1 AA
+    success criteria (contrast, keyboard operability, labels, focus order, error
+    identification, etc.) as accessibility gaps and litigation risk.
+  evidence: Automated scan results; manual keyboard/screen-reader testing; WCAG 2.1 AA conformance findings.
+  statute: "WCAG 2.1 (W3C) — de-facto standard under ADA Title III enforcement/settlements"
+  citation: "W3C WCAG 2.1 Level AA; applied via ADA Title III (42 U.S.C. 12182)"
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Target WCAG 2.1 AA; fix contrast, keyboard, labelling, focus, and error-handling failures.
+  sources:
+    - https://www.w3.org/WAI/standards-guidelines/wcag/
+    - https://www.ada.gov/resources/web-guidance/
+  verification: "verified 2026-12-01 (WCAG 2.1 AA is the de-facto benchmark; not a private-sector statute, hence indicator)"
+
+- id: AX-03
+  domain: accessibility
+  jurisdiction: US
+  title: "Section 508: federal agencies and contractors must meet WCAG 2.0 AA"
+  requirement: >
+    Section 508 of the Rehabilitation Act requires information and communication
+    technology (ICT) developed, procured, maintained, or used by federal agencies — and
+    ICT delivered to them by contractors/vendors — to be accessible. The Revised 508
+    Standards incorporate WCAG 2.0 Level AA (36 CFR Part 1194). This binds federal
+    agencies and those selling ICT to the federal government, not ordinary private sites.
+  test: >
+    If the operator builds or sells ICT to a federal agency (or is a federal agency),
+    FAIL if the product does not conform to the Revised 508 Standards (WCAG 2.0 AA plus
+    the hardware/software/support provisions). For purely private/commercial sites with no
+    federal nexus, note 508 does not apply.
+  evidence: Federal contract/agency nexus; Accessibility Conformance Report (VPAT); WCAG 2.0 AA conformance.
+  statute: "Section 508 of the Rehabilitation Act; Revised 508 Standards"
+  citation: "29 U.S.C. 794d; 36 CFR Part 1194 (incorporates WCAG 2.0 Level AA)"
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: For federal-facing ICT, conform to WCAG 2.0 AA / Revised 508 Standards and provide a current VPAT/ACR.
+  sources:
+    - https://www.section508.gov/develop/applicability-conformance/
+    - https://www.access-board.gov/ict/
+  verification: "verified 2026-12-01 (Revised 508 Standards incorporate WCAG 2.0 AA — NOT 2.1; applies to federal ICT/contractors)"
+
+- id: AX-04
+  domain: accessibility
+  jurisdiction: US
+  title: "State accessibility analogs (e.g., California Unruh Civil Rights Act)"
+  requirement: >
+    Several states have their own disability-access laws that reach websites. California's
+    Unruh Civil Rights Act provides statutory damages and treats an ADA violation as an
+    Unruh violation, making California a hotspot for web-accessibility suits; New York,
+    among others, sees frequent claims under state and local human-rights laws. Exposure
+    is state-specific.
+  test: >
+    If the business serves California (or other high-activity states), flag material
+    accessibility barriers as exposure under the state analog (e.g., Unruh statutory
+    damages per the ADA-violation hook). Route to counsel for state-specific risk.
+  evidence: States served; accessibility-audit findings; any demand letters; applicable state statute.
+  statute: "California Unruh Civil Rights Act; state/local disability-access and human-rights laws"
+  citation: "Cal. Civ. Code s. 51, 52 (Unruh); state analogs vary"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Assess state-specific accessibility exposure (Unruh damages, etc.) with counsel; remediate to WCAG 2.1 AA.
+  sources:
+    - https://oag.ca.gov/consumers
+    - https://www.ada.gov/resources/web-guidance/
+  verification: "verified 2026-12-01 (Unruh ties to ADA violations with statutory damages; state exposure varies, hence indicator)"
+
+- id: AX-05
+  domain: accessibility
+  jurisdiction: US
+  title: "Accessibility statement and a feedback / barrier-reporting mechanism"
+  requirement: >
+    A published accessibility statement describing conformance target (e.g., WCAG 2.1 AA),
+    known limitations, and a contact method for reporting barriers is a recognized good
+    practice in DOJ settlements and reduces risk. It is not itself a federal mandate for
+    private sites, but its absence is a common finding in accessibility audits and demand
+    letters.
+  test: >
+    Look for an accessibility statement and a working way to report accessibility problems
+    (email/phone/form). Flag if there is none, or if the stated commitment is not matched
+    by the site's actual accessibility.
+  evidence: Accessibility statement page; reporting contact; responsiveness to reports.
+  statute: "ADA Title III (best practice from DOJ settlements); state analogs"
+  citation: "42 U.S.C. 12182 (practice drawn from consent decrees; no standalone statute)"
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Publish an accessibility statement (target standard + known issues) and a monitored barrier-reporting contact.
+  sources:
+    - https://www.ada.gov/resources/web-guidance/
+    - https://www.w3.org/WAI/planning/statements/
+  verification: "verified 2026-12-01 (recognized best practice, not a private-sector mandate; hence indicator)"
+
+- id: AX-06
+  domain: accessibility
+  jurisdiction: US
+  title: "DOJ ADA Title II web rule (state/local government) — WCAG 2.1 AA"
+  requirement: >
+    DOJ's 2024 ADA Title II rule requires state and local government web content and
+    mobile apps to conform to WCAG 2.1 Level AA, phased by entity population. A DOJ interim
+    final rule (Apr 2026) EXTENDED the deadlines by one year: entities serving populations
+    of 50,000+ must comply by 26 Apr 2027; smaller entities and special district
+    governments by 26 Apr 2028. This governs PUBLIC ENTITIES and their contractors/vendors
+    delivering covered web/app content — not purely private commerce.
+  test: >
+    If the operator is a state/local government entity, or provides covered web content/
+    apps to one, FAIL if the content does not meet WCAG 2.1 AA by its applicable
+    compliance date (26 Apr 2027 for 50,000+ population; 26 Apr 2028 for smaller/special
+    districts). For private businesses with no public-entity nexus, note this rule does not apply.
+  evidence: Public-entity nexus; entity size/population tier; WCAG 2.1 AA conformance; compliance deadline.
+  statute: "Americans with Disabilities Act, Title II; DOJ 2024 Title II web/app rule (deadlines extended by 2026 interim final rule)"
+  citation: "42 U.S.C. 12131-12134; 28 CFR Part 35 (2024 amendments; WCAG 2.1 AA; compliance extended one year in 2026)"
+  severity: medium
+  enforceable_from: "2027-04-26"
+  type: indicator
+  applies_to: [website, app]
+  remediation: For public-entity web/apps, meet WCAG 2.1 AA by the size-based compliance date in the Title II rule.
+  sources:
+    - https://www.ada.gov/resources/2024-03-08-web-rule/
+    - https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state
+  verification: "verified 2026-12-01 (DOJ Title II web rule = WCAG 2.1 AA for public entities; deadlines extended by 2026 interim final rule to 2027-04-26 (50k+) and 2028-04-26 (smaller); not private businesses)"
+
+- id: AX-07
+  domain: accessibility
+  jurisdiction: US
+  title: "Core objective accessibility failures (contrast, keyboard, alt text, labels)"
+  requirement: >
+    Independent of the legal theory, a set of objective, high-frequency barriers recur in
+    accessibility audits and demand letters: images without text alternatives, controls
+    not operable by keyboard, insufficient colour contrast, form fields without
+    programmatic labels, missing focus indicators, and improper heading/landmark
+    structure. These map directly to WCAG 2.1 AA success criteria and are testable.
+  test: >
+    Run keyboard-only navigation, a screen reader, and automated contrast/label checks.
+    Flag any images lacking alt text, controls unreachable/unusable by keyboard,
+    text/background contrast below WCAG AA ratios, or unlabeled form inputs.
+  evidence: Automated scan output; keyboard/screen-reader walk-through; contrast measurements; DOM labels/alt.
+  statute: "WCAG 2.1 Level AA (applied under ADA Title III enforcement); Section 508 for federal ICT"
+  citation: "W3C WCAG 2.1 (1.1.1, 1.4.3, 2.1.1, 2.4.7, 4.1.2); 42 U.S.C. 12182"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add alt text and labels, ensure full keyboard operability and visible focus, and meet AA contrast ratios.
+  sources:
+    - https://www.w3.org/WAI/standards-guidelines/wcag/
+    - https://www.ada.gov/resources/web-guidance/
+  verification: "verified 2026-12-01 (objective WCAG 2.1 AA criteria; legal weight depends on circuit, hence indicator)"
+
+- id: AX-08
+  domain: accessibility
+  jurisdiction: US
+  title: "Third-party widgets, PDFs, and overlays do not create or mask barriers"
+  requirement: >
+    Accessibility obligations extend to third-party content the business incorporates —
+    payment widgets, booking/chat tools, embedded media, and document downloads (PDFs).
+    Automated "accessibility overlay" plug-ins are not a recognized substitute for
+    conformance and have themselves drawn lawsuits; DOJ and advocates have cautioned
+    against relying on them.
+  test: >
+    Test embedded third-party components, downloadable PDFs/documents, and any
+    accessibility-overlay widget. Flag inaccessible third-party flows (e.g., a checkout
+    or booking widget unusable by keyboard/screen reader) and reliance on an overlay in
+    place of real remediation.
+  evidence: Third-party widget/flow testing; PDF/document accessibility; presence of an overlay tool.
+  statute: "ADA Title III (and Section 508 for federal ICT); WCAG 2.1 AA"
+  citation: "42 U.S.C. 12182; 29 U.S.C. 794d; W3C WCAG 2.1 AA"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Choose accessible third-party components, remediate PDFs, and fix the site itself rather than relying on an overlay.
+  sources:
+    - https://www.ada.gov/resources/web-guidance/
+    - https://www.w3.org/WAI/standards-guidelines/wcag/
+  verification: "verified 2026-12-01 (third-party/PDF scope recognized; overlays not a recognized substitute; hence indicator)"

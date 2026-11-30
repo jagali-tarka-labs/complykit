@@ -1,0 +1,201 @@
+# Accessibility domain (BR) — checks obey tools/schema.json.
+# ID prefix: AX-. Statute: LBI = Lei nº 13.146/2015 (Lei Brasileira de Inclusão da
+# Pessoa com Deficiência / Estatuto da Pessoa com Deficiência), in force since 2016,
+# so the Art 63 duty is enforceable_from "live".
+# IMPORTANT — private-web applicability: Art 63 makes web accessibility mandatory for
+# sites maintained by companies with their seat OR a commercial representation in
+# Brazil, not only government sites (verified 2026-12-01 via primary-text reporting).
+# Brazil now has a dedicated technical standard — ABNT NBR 17225:2025 (web
+# accessibility, published 11 Mar 2025, aligned to WCAG 2.2) — but the government act
+# that would make Art 63 compliance mandatorily enforceable is still NOT published
+# (the MPF is litigating in 2026 to force it), so NBR 17225 / eMAG / WCAG conformance
+# is the defensible benchmark rather than a decreed rule, and those checks are
+# indicators. Not legal advice. See docs/br/accessibility.md.
+
+- id: AX-01
+  domain: accessibility
+  jurisdiction: BR
+  title: "Web accessibility duty applies (private sites with a Brazil presence)"
+  requirement: >
+    Accessibility is mandatory for internet sites maintained by companies with their
+    seat or a commercial representation in Brazil, and by government bodies, following
+    international accessibility practices and guidelines (LBI Art 63). This is a legal
+    duty on private businesses, not only the public sector.
+  test: >
+    Confirm the operator has a Brazil seat/commercial representation and that the
+    site makes a genuine accessibility effort. FAIL if an in-scope commercial site
+    has no meaningful accessibility provision at all.
+  evidence: Company's Brazil presence; overall accessibility of the site/app; accessibility statement.
+  statute: Lei nº 13.146/2015 (LBI / Estatuto da Pessoa com Deficiência)
+  citation: Art 63 (acessibilidade obrigatória dos sítios da internet)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Treat accessibility as a legal duty; build the site to recognised accessibility guidelines.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm
+  verification: "verified 2026-12-01 (LBI Art 63 private-web applicability confirmed via primary-text/MPF reporting)"
+
+- id: AX-02
+  domain: accessibility
+  jurisdiction: BR
+  title: "Accessibility symbol is displayed prominently"
+  requirement: >
+    Sites subject to Art 63 must contain an accessibility symbol displayed in a
+    prominent position (LBI Art 63 §1).
+  test: >
+    Look for a prominent accessibility symbol/statement on the site. FAIL for an
+    in-scope commercial site that shows no accessibility symbol or statement.
+  evidence: Homepage/footer; accessibility page; any accessibility symbol/badge.
+  statute: Lei nº 13.146/2015 (LBI)
+  citation: Art 63 §1 (símbolo de acessibilidade em destaque)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a prominent accessibility symbol and an accessibility statement.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm
+  verification: "verified 2026-12-01 (LBI Art 63 §1 accessibility-symbol duty confirmed via reporting)"
+
+- id: AX-03
+  domain: accessibility
+  jurisdiction: BR
+  title: "Site conforms to ABNT NBR 17225 / WCAG 2.x / eMAG at a defensible level"
+  requirement: >
+    Brazil's dedicated web-accessibility standard is ABNT NBR 17225:2025 (aligned to
+    WCAG 2.2). With Art 63's mandatory regulation still pending, NBR 17225 — and, for
+    the public reference model, the eMAG (Modelo de Acessibilidade em Governo
+    Eletrônico), both tracking WCAG — are the defensible benchmark; WCAG 2.1 AA /
+    NBR 17225 conformance is the target.
+  test: >
+    Run an automated accessibility audit (e.g. axe/Lighthouse) and spot-check against
+    WCAG 2.1 AA / ABNT NBR 17225. FLAG material conformance failures for remediation.
+  evidence: Automated audit report; NBR 17225 / WCAG / eMAG conformance notes; accessibility statement.
+  statute: Lei nº 13.146/2015 (LBI) — technical benchmark ABNT NBR 17225:2025 / WCAG / eMAG
+  citation: Art 63 (international guidelines); ABNT NBR 17225:2025; WCAG 2.1 AA; eMAG
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Target ABNT NBR 17225 / WCAG 2.1 AA; fix audit failures and publish a conformance statement.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm
+    - https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/acessibilidade-digital
+  verification: "verified 2026-12-01 (LBI Art 63 live; ABNT NBR 17225:2025 published 2025-03-11 but Art 63 mandatory regulation still pending — benchmark, not decreed rule)"
+
+- id: AX-04
+  domain: accessibility
+  jurisdiction: BR
+  title: "Interface is keyboard-operable and screen-reader compatible"
+  requirement: >
+    Core journeys (navigation, forms, checkout) must be operable by keyboard and
+    exposed correctly to assistive technology, consistent with Art 63 and WCAG 2.1
+    (Operable/Robust).
+  test: >
+    Navigate key flows by keyboard only and with a screen reader. FLAG focus traps,
+    unreachable controls, missing roles/names, or elements that only work with a
+    mouse.
+  evidence: Keyboard-only walkthrough; screen-reader test; focus-order inspection.
+  statute: Lei nº 13.146/2015 (LBI) — WCAG 2.1 benchmark
+  citation: Art 63; WCAG 2.1 (2.1 Keyboard, 4.1 Name/Role/Value)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Ensure full keyboard operability and correct ARIA roles/names on interactive elements.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm
+  verification: "verified 2026-12-01 (LBI Art 63 live; WCAG mapping is benchmark guidance)"
+
+- id: AX-05
+  domain: accessibility
+  jurisdiction: BR
+  title: "Images and non-text content have text alternatives"
+  requirement: >
+    Informative images, icons and controls must carry meaningful text alternatives so
+    that assistive technology can convey them (Art 63; WCAG 1.1.1).
+  test: >
+    Inspect product images, icon buttons and banners. FLAG missing/empty alt text on
+    informative images and unlabelled icon-only controls.
+  evidence: alt attributes on product/informative images; aria-labels on icon buttons.
+  statute: Lei nº 13.146/2015 (LBI) — WCAG 2.1 benchmark
+  citation: Art 63; WCAG 1.1.1 (Non-text Content)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add descriptive alt text and accessible labels to informative images and icon controls.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm
+  verification: "verified 2026-12-01 (LBI Art 63 live; WCAG mapping is benchmark guidance)"
+
+- id: AX-06
+  domain: accessibility
+  jurisdiction: BR
+  title: "Text and interface colours meet contrast minimums"
+  requirement: >
+    Text and essential UI elements must have sufficient colour contrast against their
+    background so low-vision users can perceive them (Art 63; WCAG 1.4.3 — 4.5:1 for
+    normal text).
+  test: >
+    Measure contrast on body text, buttons and form labels. FLAG text or controls
+    below the WCAG 1.4.3 ratio.
+  evidence: Contrast measurements; design tokens; computed styles on key text.
+  statute: Lei nº 13.146/2015 (LBI) — WCAG 2.1 benchmark
+  citation: Art 63; WCAG 1.4.3 (Contrast Minimum)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Adjust palette so text/controls meet the 4.5:1 (3:1 large-text) contrast minimum.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm
+  verification: "verified 2026-12-01 (LBI Art 63 live; WCAG mapping is benchmark guidance)"
+
+- id: AX-07
+  domain: accessibility
+  jurisdiction: BR
+  title: "Forms have labels and accessible error handling"
+  requirement: >
+    Form fields must have programmatic labels, and errors must be identified and
+    described in text so all users can complete and correct them (Art 63; WCAG 3.3.1,
+    3.3.2).
+  test: >
+    Inspect signup/checkout/contact forms. FLAG inputs with no associated label,
+    placeholder-only labels, or validation errors shown only by colour.
+  evidence: Form markup (label/for, aria-describedby); error messages; required-field cues.
+  statute: Lei nº 13.146/2015 (LBI) — WCAG 2.1 benchmark
+  citation: Art 63; WCAG 3.3.1 (Error Identification), 3.3.2 (Labels/Instructions)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Associate labels with every field and describe validation errors in text.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm
+  verification: "verified 2026-12-01 (LBI Art 63 live; WCAG mapping is benchmark guidance)"
+
+- id: AX-08
+  domain: accessibility
+  jurisdiction: BR
+  title: "Audio and video content offers captions/alternatives"
+  requirement: >
+    Pre-recorded audio/video used for information (product videos, onboarding,
+    marketing with speech) should provide captions or an equivalent text alternative
+    (Art 63; WCAG 1.2).
+  test: >
+    Review informational video/audio. FLAG speech-bearing media with no captions or
+    transcript.
+  evidence: Product/onboarding videos; captions/transcripts; media player controls.
+  statute: Lei nº 13.146/2015 (LBI) — WCAG 2.1 benchmark
+  citation: Art 63; WCAG 1.2 (Time-based Media)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add captions or transcripts to informational audio/video content.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm
+  verification: "verified 2026-12-01 (LBI Art 63 live; WCAG mapping is benchmark guidance)"

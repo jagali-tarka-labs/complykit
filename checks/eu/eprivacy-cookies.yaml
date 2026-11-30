@@ -1,0 +1,267 @@
+# ePrivacy & Cookies domain (EU) — checks obey tools/schema.json.
+# ID prefix: EP-. Statute: ePrivacy Directive 2002/58/EC (as amended by
+# 2009/136/EC) — a DIRECTIVE, so it bites through each Member State's national
+# implementing law (e.g. the German TDDDG, the French Code des postes et des communications
+# electroniques enforced by the CNIL, and equivalent national cookie rules). Consent takes its meaning from the GDPR.
+# Key CJEU authority: Planet49 (C-673/17, 1 Oct 2019) — active, specific consent,
+# pre-ticked boxes invalid. "No cookie wall" is the EDPB position (Guidelines
+# 05/2020 on consent). Enforcement is live.
+# Pending: the Digital Omnibus (proposal 19 Nov 2025) would move cookie consent
+# into the GDPR and add exemptions. STATUS (web search, Dec 2026): Council agreed its
+# negotiating position in 2026, Parliament not yet; NOT adopted / not in the Official
+# Journal. These checks encode the current Art 5(3) regime.
+# Art 5(3)/Art 13 numbers and the Planet49 holding are from recall and were NOT
+# re-read against the primary text/judgment this session (confirm on eur-lex/curia);
+# only the Digital Omnibus status above was verified by web search 2026-12-01.
+# ELI: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+# Not legal advice. See docs/eu/eprivacy-cookies.md.
+
+- id: EP-01
+  domain: eprivacy-cookies
+  jurisdiction: EU
+  title: "Prior consent before storing/reading non-essential cookies or trackers"
+  requirement: >
+    Storing information, or gaining access to information already stored, in a user's
+    terminal equipment is allowed only with the user's prior, GDPR-standard consent,
+    after clear and comprehensive information — except where strictly necessary to
+    provide a service the user explicitly requested (EP-02). This covers cookies,
+    pixels, local storage, SDKs and device fingerprinting alike.
+  test: >
+    Load the site with a fresh profile and inspect the network/storage before any
+    interaction. FAIL if analytics, advertising or other non-essential cookies/
+    trackers are set or read before consent is given.
+  evidence: Network trace and cookie/storage dump on first load; the consent banner.
+  statute: ePrivacy Directive 2002/58/EC (as amended by 2009/136/EC)
+  citation: Art 5(3) (consent to store/access); CJEU C-673/17 Planet49
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Block all non-essential tags until opt-in via a consent management platform; audit SDKs for pre-consent calls.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2002/58/oj
+    - https://curia.europa.eu/juris/liste.jsf?num=C-673/17
+  verification: "unverified - Art 5(3) ePrivacy and Planet49 (C-673/17, said 1 Oct 2019) from recall, not re-read this session - confirm on eur-lex/curia"
+
+- id: EP-02
+  domain: eprivacy-cookies
+  jurisdiction: EU
+  title: "Strictly-necessary exemption is scoped correctly"
+  requirement: >
+    Consent is not required for cookies/storage that are strictly necessary to
+    transmit a communication or to provide a service the user explicitly requested —
+    e.g. a session/basket cookie, authentication, load-balancing, a consent-choice
+    cookie. Analytics, advertising, A/B testing and social plugins are not strictly
+    necessary and fall outside the exemption.
+  test: >
+    Review the cookie inventory's categorisation. FLAG if analytics, marketing or
+    personalisation cookies are labelled "necessary / essential" to avoid consent.
+  evidence: Cookie inventory with per-cookie purpose and category; CMP configuration.
+  statute: ePrivacy Directive 2002/58/EC (as amended by 2009/136/EC)
+  citation: Art 5(3), second sentence (strictly-necessary exemption)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Re-categorise non-essential cookies out of "necessary"; gate them behind consent.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2002/58/oj
+    - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en
+  verification: "unverified - Art 5(3) strictly-necessary exemption from recall; WP29 opinion 04/2012 not re-read this session - confirm on eur-lex"
+
+- id: EP-03
+  domain: eprivacy-cookies
+  jurisdiction: EU
+  title: "No cookie wall — access not conditioned on accepting non-essential cookies"
+  requirement: >
+    Per the EDPB, consent is not freely given if access to a service is made
+    conditional on consent to non-essential cookies ("take it or leave it" cookie
+    walls). The user must be able to refuse without being denied the service. Some
+    national authorities permit "consent or pay" models under conditions, so the line
+    is contested and enforcement varies by Member State.
+  test: >
+    FLAG if the site blocks content entirely unless the user accepts cookies, with
+    no equivalent reject path to the same content.
+  evidence: Banner behaviour on reject; whether content is accessible after refusal.
+  statute: ePrivacy Directive 2002/58/EC + GDPR consent standard
+  citation: EDPB Guidelines 05/2020 on consent, para on conditionality/cookie walls
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Remove the cookie wall; give refusing users access; if using "consent or pay", obtain local legal advice.
+  sources:
+    - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en
+  verification: "unverified - cookie-wall position from EDPB consent guidelines 05/2020 (not re-read this session); 'consent or pay' is DPA-dependent - confirm with the relevant authority"
+
+- id: EP-04
+  domain: eprivacy-cookies
+  jurisdiction: EU
+  title: "Reject is as easy and prominent as accept"
+  requirement: >
+    The first consent layer must let the user refuse non-essential cookies as easily
+    as accept them — a "Reject all" control of equal prominence to "Accept all", not
+    buried behind extra clicks or styled to nudge acceptance (CNIL and other DPAs
+    have fined missing/obscured reject buttons).
+  test: >
+    Inspect the first banner layer. FAIL if there is no equally prominent reject
+    control, or refusing takes materially more steps/clicks than accepting.
+  evidence: Screenshot of the first banner layer; click-count to accept vs reject.
+  statute: ePrivacy Directive 2002/58/EC + GDPR consent standard
+  citation: Art 5(3) read with GDPR Art 4(11)/7; EDPB Guidelines 03/2022 on dark patterns
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add an equally prominent "Reject all" on the first layer; remove visual nudging.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2002/58/oj
+    - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-032022-deceptive-design-patterns-social-media_en
+  verification: "unverified - reject-as-easy-as-accept from EDPB deceptive-design guidelines 03/2022 and CNIL practice, not re-read this session - confirm on edpb.europa.eu"
+
+- id: EP-05
+  domain: eprivacy-cookies
+  jurisdiction: EU
+  title: "No pre-ticked boxes; consent by active choice"
+  requirement: >
+    Consent requires an active, unambiguous choice. Pre-ticked boxes, sliders
+    defaulted to "on", or inferring consent from continued scrolling/browsing do not
+    constitute valid consent (Planet49).
+  test: >
+    Open the banner's preferences. FAIL if any non-essential category is toggled on
+    by default, or the banner states that continued use implies consent.
+  evidence: Preference-centre default states; banner copy on "by using this site…".
+  statute: ePrivacy Directive 2002/58/EC (as amended by 2009/136/EC)
+  citation: Art 5(3); CJEU C-673/17 Planet49 (pre-ticked box invalid)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Default all non-essential toggles to off; remove "continued use = consent" wording.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2002/58/oj
+    - https://curia.europa.eu/juris/liste.jsf?num=C-673/17
+  verification: "unverified - Planet49 (C-673/17) holding on pre-ticked boxes from recall, not re-read this session - confirm on curia.europa.eu"
+
+- id: EP-06
+  domain: eprivacy-cookies
+  jurisdiction: EU
+  title: "Granular consent by purpose, not one all-or-nothing switch"
+  requirement: >
+    The user must be able to consent separately to distinct purposes (e.g.
+    analytics, advertising, personalisation) rather than being forced into a single
+    bundled accept. Each purpose and the controllers/third parties involved must be
+    identifiable.
+  test: >
+    Open the preference centre. FLAG if the only options are "accept all / reject
+    all" with no per-purpose granularity, or if third parties are undisclosed.
+  evidence: Preference-centre purpose breakdown; vendor/third-party list.
+  statute: ePrivacy Directive 2002/58/EC + GDPR consent standard
+  citation: Art 5(3) read with GDPR Art 7; EDPB Guidelines 05/2020 (granularity)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Provide per-purpose toggles and a disclosed vendor list in the preference centre.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2002/58/oj
+    - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en
+  verification: "unverified - granularity from EDPB consent guidelines 05/2020, not re-read this session - confirm on edpb.europa.eu"
+
+- id: EP-07
+  domain: eprivacy-cookies
+  jurisdiction: EU
+  title: "Consent is withdrawable at any time, as easily as given"
+  requirement: >
+    The user must be able to withdraw cookie consent at any time and as easily as it
+    was given — typically a persistent link or icon that reopens the preference
+    centre. Withdrawal must be free of detriment.
+  test: >
+    FAIL if there is no persistent way to change/withdraw cookie choices after the
+    banner is dismissed (e.g. no footer "Cookie settings" link or equivalent).
+  evidence: Presence/location of a persistent cookie-settings control.
+  statute: ePrivacy Directive 2002/58/EC + GDPR consent standard
+  citation: GDPR Art 7(3) (withdrawal) applied to Art 5(3) consent
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a persistent "Cookie settings" control (footer link or floating icon) that reopens the preference centre.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2002/58/oj
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  verification: "unverified - GDPR Art 7(3) withdrawal applied to cookie consent from recall - confirm on eur-lex"
+
+- id: EP-08
+  domain: eprivacy-cookies
+  jurisdiction: EU
+  title: "Clear and comprehensive cookie information before consent"
+  requirement: >
+    Before consent, the user must receive clear, comprehensive information: the
+    identity of the controller(s) and third parties, the purposes of each cookie, the
+    duration/retention, and whether third parties will access the data. This is
+    usually delivered via a cookie policy linked from the banner.
+  test: >
+    FAIL if there is no cookie policy, or it omits purposes, retention/duration, or
+    the third parties receiving data.
+  evidence: Cookie policy text; per-cookie purpose/duration/third-party table.
+  statute: ePrivacy Directive 2002/58/EC (as amended by 2009/136/EC)
+  citation: Art 5(3) ("clear and comprehensive information"); GDPR Arts 13-14
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a cookie policy listing each cookie's purpose, duration and third-party recipients; link it in the banner.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2002/58/oj
+  verification: "unverified - Art 5(3) information requirement and GDPR Arts 13-14 from standard structure - confirm on eur-lex"
+
+- id: EP-09
+  domain: eprivacy-cookies
+  jurisdiction: EU
+  title: "Email marketing uses prior consent or the soft opt-in, with opt-out"
+  requirement: >
+    Unsolicited electronic marketing (email/SMS) requires the recipient's prior
+    consent, except the limited "soft opt-in": where contact details were obtained in
+    the context of a sale, for the trader's own similar products, provided the user
+    was given an easy opt-out at collection and in every message. The sender's
+    identity must not be disguised and a valid opt-out must be present each time.
+  test: >
+    FLAG if marketing emails go to users who neither consented nor fall within the
+    soft opt-in, or if any message lacks a working unsubscribe or hides the sender.
+  evidence: Marketing-list opt-in records; a sample marketing email's unsubscribe/sender.
+  statute: ePrivacy Directive 2002/58/EC (as amended by 2009/136/EC)
+  citation: Art 13 (unsolicited communications; soft opt-in; opt-out)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Collect consent or document the soft opt-in conditions; include a working unsubscribe and real sender in every message.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2002/58/oj
+  verification: "unverified - Art 13 ePrivacy soft opt-in from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: EP-10
+  domain: eprivacy-cookies
+  jurisdiction: EU
+  title: "Consent logged and renewed; no indefinite 'consent' persistence"
+  requirement: >
+    The controller must be able to demonstrate valid consent was obtained (who,
+    when, what information, what was consented to) and should re-seek consent
+    periodically (DPAs commonly expect re-prompting around every 6-12 months, and on
+    material change to purposes/vendors). Consent/choice records must be retained.
+  test: >
+    FLAG if consent is not logged, if the consent cookie's lifetime is effectively
+    indefinite with no renewal, or if adding new vendors does not re-trigger consent.
+  evidence: CMP consent-log sample; consent-cookie lifetime; re-prompt policy.
+  statute: ePrivacy Directive 2002/58/EC + GDPR consent standard
+  citation: GDPR Art 7(1) (demonstrate consent); national DPA guidance on renewal
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Log consent via the CMP; set a reasonable consent lifetime and re-prompt on expiry or vendor change.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    - https://eur-lex.europa.eu/eli/dir/2002/58/oj
+  verification: "unverified - GDPR Art 7(1) demonstrability from recall; renewal cadence is DPA guidance, not a fixed statutory figure"

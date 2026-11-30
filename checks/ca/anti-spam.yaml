@@ -1,0 +1,208 @@
+# Canada anti-spam — CASL (Canada's Anti-Spam Legislation). IDs CASL-01..CASL-08,
+# jurisdiction CA. CEM provisions in force 2014-07-01; software-installation
+# provisions in force 2015-01-15. Enforced by the CRTC (with the Competition
+# Bureau and OPC) through administrative monetary penalties (AMPs): up to
+# $10M per violation for an organization, $1M for an individual. The private
+# right of action was suspended indefinitely by Order in Council on 2017-06-02
+# and has not been brought into force since.
+- id: CASL-01
+  domain: anti-spam
+  jurisdiction: CA
+  title: Consent obtained before sending a commercial electronic message
+  requirement: >
+    CASL prohibits sending a commercial electronic message (CEM) — email, SMS and
+    similar — to an electronic address unless the recipient has given express
+    consent, or an exception providing implied consent applies. The sender bears
+    the burden of proving consent.
+  test: >
+    Review how marketing lists are built. FAIL if CEMs (promotional email/SMS) are
+    sent with no record of express or validly implied consent, or to purchased
+    lists with no relationship.
+  evidence: Opt-in records; list-acquisition method; sample marketing messages.
+  statute: "An Act to promote the efficiency and adaptability of the Canadian economy (CASL)"
+  citation: "CASL s. 6(1) (consent to send CEMs); s. 13 (burden of proof)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Collect and log express consent; stop messaging addresses with no consent or valid implied basis.
+  sources:
+    - https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en
+    - https://laws-lois.justice.gc.ca/eng/acts/E-1.6/
+  verification: "verified 2026-12-01 (CASL CEM provisions in force since 2014-07-01)"
+
+- id: CASL-02
+  domain: anti-spam
+  jurisdiction: CA
+  title: Every CEM identifies the sender and gives contact information
+  requirement: >
+    A CEM must clearly identify the person who sent it (and anyone on whose behalf
+    it is sent) and include a mailing address plus a telephone number, email or web
+    address at which the sender can be contacted, valid for at least 60 days.
+  test: >
+    Inspect marketing emails/SMS. FAIL if the sender is not clearly identified or
+    there is no mailing address and working contact method.
+  evidence: Sample CEMs with headers and footers.
+  statute: "An Act to promote the efficiency and adaptability of the Canadian economy (CASL)"
+  citation: "CASL s. 6(2)(a)-(b); Electronic Commerce Protection Regs (CRTC) s. 2"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add sender identity, mailing address and a valid contact to every commercial message.
+  sources:
+    - https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en
+    - https://laws-lois.justice.gc.ca/eng/acts/E-1.6/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: CASL-03
+  domain: anti-spam
+  jurisdiction: CA
+  title: Every CEM has a working unsubscribe mechanism honoured within 10 business days
+  requirement: >
+    A CEM must set out a readily usable unsubscribe mechanism, at no cost, that the
+    recipient can use without difficulty; the sender must give effect to an
+    unsubscribe request within 10 business days. The unsubscribe path must remain
+    valid for at least 60 days after the message is sent.
+  test: >
+    Click the unsubscribe link in a marketing message. FAIL if there is none, it is
+    broken, it demands login or extra data, or messages continue beyond 10 business
+    days after opting out.
+  evidence: Unsubscribe link behaviour; suppression-list timing.
+  statute: "An Act to promote the efficiency and adaptability of the Canadian economy (CASL)"
+  citation: "CASL s. 6(2)(c), s. 11 (unsubscribe); 10-business-day rule"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Provide a one-click, no-cost unsubscribe; process opt-outs within 10 business days.
+  sources:
+    - https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en
+    - https://laws-lois.justice.gc.ca/eng/acts/E-1.6/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: CASL-04
+  domain: anti-spam
+  jurisdiction: CA
+  title: Implied consent is relied on only within its defined limits
+  requirement: >
+    Implied consent under CASL is narrow: an existing business relationship (e.g. a
+    purchase) supports CEMs for up to 24 months; an inquiry supports CEMs for up to
+    6 months; conspicuous publication or disclosure of a business address supports
+    messages relevant to that role. Outside these, express consent is required.
+  test: >
+    Review the basis claimed for each segment. FAIL (indicator) if implied consent
+    is relied on beyond its time limits, or a published address is used for
+    unrelated marketing.
+  evidence: Segmentation rules; dates of last transaction/inquiry; consent basis per list.
+  statute: "An Act to promote the efficiency and adaptability of the Canadian economy (CASL)"
+  citation: "CASL s. 10(9)-(10) (implied consent; existing business/non-business relationship)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Track the basis and expiry per contact; convert expiring implied consent to express consent.
+  sources:
+    - https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en
+    - https://laws-lois.justice.gc.ca/eng/acts/E-1.6/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: CASL-05
+  domain: anti-spam
+  jurisdiction: CA
+  title: Sender, subject and message content are not false or misleading
+  requirement: >
+    CASL (and the Competition Act) prohibit sending an electronic message with
+    false or misleading sender or subject-line information, or that otherwise
+    misrepresents the message, including in the header and the locator (URL) used.
+  test: >
+    Review sender names, subject lines and links in CEMs. FAIL if the sender/subject
+    misrepresents origin or content, or links disguise their destination.
+  evidence: Sample CEM headers, subjects and link targets.
+  statute: "CASL + Competition Act (misleading electronic messages)"
+  citation: "Competition Act s. 52.01 (false or misleading electronic messages); CASL identification/content rules"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Use truthful sender and subject fields; show real link destinations.
+  sources:
+    - https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en
+    - https://laws-lois.justice.gc.ca/eng/acts/C-34/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: CASL-06
+  domain: anti-spam
+  jurisdiction: CA
+  title: Express consent and disclosure before installing software on a user's device
+  requirement: >
+    CASL prohibits installing or causing the installation of a computer program on
+    another person's device in the course of commercial activity without express
+    consent, with enhanced disclosure where the program performs specified functions
+    (e.g. collecting personal data, changing settings, running covertly).
+  test: >
+    Review any app/installer/SDK that runs code on the user's device. FAIL
+    (indicator) if software is installed without clear, informed consent and
+    disclosure of what it does.
+  evidence: Install/consent screens; SDK and tracker inventory; permission prompts.
+  statute: "An Act to promote the efficiency and adaptability of the Canadian economy (CASL)"
+  citation: "CASL s. 8 (installation of computer programs); in force 2015-01-15"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Obtain express, informed consent before installation; disclose data-collecting or system-altering functions.
+  sources:
+    - https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en
+    - https://laws-lois.justice.gc.ca/eng/acts/E-1.6/
+  verification: "verified 2026-12-01 (software-installation provisions in force 2015-01-15)"
+
+- id: CASL-07
+  domain: anti-spam
+  jurisdiction: CA
+  title: Records of consent are kept to discharge the burden of proof
+  requirement: >
+    Because the sender bears the onus of proving consent, an organization should
+    retain records of when and how each consent (express or implied) was obtained,
+    including the source, wording and date.
+  test: >
+    Ask for proof of consent for a sample of contacts. FAIL (indicator) if consent
+    cannot be evidenced (no date, source or wording retained).
+  evidence: Consent database fields (source, date, wording); audit trail.
+  statute: "An Act to promote the efficiency and adaptability of the Canadian economy (CASL)"
+  citation: "CASL s. 13 (burden of proof on the person who sent the message)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Log source, date and wording for every consent; retain the evidence.
+  sources:
+    - https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en
+    - https://laws-lois.justice.gc.ca/eng/acts/E-1.6/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: CASL-08
+  domain: anti-spam
+  jurisdiction: CA
+  title: AMP exposure managed with a documented CASL compliance program
+  requirement: >
+    CASL violations expose an organization to administrative monetary penalties of
+    up to CAD 10 million per violation (CAD 1 million for an individual), and
+    officers/directors and those who aid violations can be liable. A documented
+    compliance program is the basis of the statutory due-diligence defence.
+  test: >
+    Check for a CASL compliance program (policies, training, consent management,
+    complaint handling). FAIL (indicator) if none exists where CEMs are sent at
+    scale.
+  evidence: CASL compliance policy; training records; complaint log.
+  statute: "An Act to promote the efficiency and adaptability of the Canadian economy (CASL)"
+  citation: "CASL s. 20 (AMPs; max $10M/$1M), s. 33 (due-diligence defence)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Implement and document a CASL compliance program to support the due-diligence defence.
+  sources:
+    - https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en
+    - https://laws-lois.justice.gc.ca/eng/acts/E-1.6/
+  verification: "verified 2026-12-01 (private right of action suspended 2017-06-02; AMP regime live)"

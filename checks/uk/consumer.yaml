@@ -1,0 +1,318 @@
+# UK consumer protection — Consumer Rights Act 2015 (CRA), Consumer Contracts
+# (Information, Cancellation and Additional Charges) Regulations 2013 (CCRs), and
+# the Digital Markets, Competition and Consumers Act 2024 (DMCCA). IDs CP-01..CP-13.
+- id: CP-01
+  domain: consumer
+  jurisdiction: UK
+  title: Goods are of satisfactory quality, fit for purpose and as described
+  requirement: >
+    In consumer sales of goods, the CRA implies that goods are of satisfactory
+    quality, fit for any purpose made known, and as described; consumers have
+    short-term reject, repair/replacement and price-reduction remedies.
+  test: >
+    Read returns/warranty terms and product pages. FAIL if terms try to exclude the
+    statutory quality rights or deny the 30-day short-term right to reject.
+  evidence: Terms & conditions; returns/refunds policy; product descriptions.
+  statute: Consumer Rights Act 2015
+  citation: CRA 2015 ss.9-24
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: State the statutory quality rights; do not exclude them; honour the 30-day reject right.
+  sources:
+    - https://www.legislation.gov.uk/ukpga/2015/15/part/1/chapter/2
+  verification: "verified 2026-12-01"
+
+- id: CP-02
+  domain: consumer
+  jurisdiction: UK
+  title: Digital content is of satisfactory quality and fit for purpose
+  requirement: >
+    Paid-for digital content must be of satisfactory quality, fit for purpose and
+    as described, with repair/replacement, price-reduction and a right to a remedy
+    where defective digital content damages a device or other content.
+  test: >
+    Review digital-product terms. FAIL if terms exclude CRA digital-content rights
+    or disclaim all liability for defective digital content/downloads.
+  evidence: Digital-product terms; licence/EULA; refund policy for digital goods.
+  statute: Consumer Rights Act 2015
+  citation: CRA 2015 ss.33-47
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Apply CRA digital-content standards; provide repair/replacement/refund remedies; drop blanket exclusions.
+  sources:
+    - https://www.legislation.gov.uk/ukpga/2015/15/part/1/chapter/3
+  verification: "verified 2026-12-01"
+
+- id: CP-03
+  domain: consumer
+  jurisdiction: UK
+  title: Services performed with reasonable care and skill
+  requirement: >
+    Services supplied to consumers must be performed with reasonable care and
+    skill, within a reasonable time, and for a reasonable price where not agreed;
+    information said about the service is binding.
+  test: >
+    Review service terms. FAIL (indicator) if terms disclaim the reasonable
+    care-and-skill standard or allow unilateral, open-ended performance times.
+  evidence: Service terms; SLAs; pre-contract statements.
+  statute: Consumer Rights Act 2015
+  citation: CRA 2015 ss.49-57
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Keep the statutory service standards; do not exclude the care-and-skill duty.
+  sources:
+    - https://www.legislation.gov.uk/ukpga/2015/15/part/1/chapter/4
+  verification: "verified 2026-12-01"
+
+- id: CP-04
+  domain: consumer
+  jurisdiction: UK
+  title: Contract terms are fair and transparent
+  requirement: >
+    Consumer contract terms must be fair and transparent (plain, intelligible
+    language); an unfair term that causes a significant imbalance to the detriment
+    of the consumer is not binding, and the core-exemption only applies to
+    transparent, prominent terms.
+  test: >
+    Read the terms for unfair clauses (broad liability exclusions, unilateral
+    variation, automatic forfeiture). FAIL (indicator) where terms are unfair or
+    buried in dense, non-transparent language.
+  evidence: Terms & conditions; key clauses on liability, variation, cancellation.
+  statute: Consumer Rights Act 2015
+  citation: CRA 2015 Part 2 (ss.61-76, Sch 2)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Rewrite unfair/opaque terms; make key terms prominent and in plain language.
+  sources:
+    - https://www.legislation.gov.uk/ukpga/2015/15/part/2
+  verification: "verified 2026-12-01"
+
+- id: CP-05
+  domain: consumer
+  jurisdiction: UK
+  title: Pre-contract information given before a distance purchase
+  requirement: >
+    Before a distance/online contract is concluded, the trader must give the
+    consumer the required pre-contract information: main characteristics, total
+    price, delivery costs, trader identity and address, the cancellation right and
+    its conditions, and complaint handling.
+  test: >
+    Walk the checkout. FAIL if required pre-contract information (notably the
+    cancellation right, total price including delivery, and trader address) is not
+    provided before the order is placed.
+  evidence: Checkout flow screenshots; terms; delivery and cancellation information.
+  statute: Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013
+  citation: CCRs 2013 regs 9-13 + Sch 2
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Surface all Schedule 2 pre-contract information before the order step.
+  sources:
+    - https://www.legislation.gov.uk/uksi/2013/3134/contents
+  verification: "verified 2026-12-01"
+
+- id: CP-06
+  domain: consumer
+  jurisdiction: UK
+  title: 14-day cancellation (cooling-off) right for distance sales
+  requirement: >
+    For most distance contracts the consumer has a 14-day right to cancel without
+    reason, with the period extended to 12 months if the required cancellation
+    information was not provided; refunds (including standard delivery) are due
+    within 14 days.
+  test: >
+    Read the cancellation policy. FAIL if no 14-day cancellation right is offered
+    for eligible goods, or refunds are withheld/delayed beyond the rules.
+  evidence: Cancellation/returns policy; refund timing; list of exempt goods relied on.
+  statute: Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013
+  citation: CCRs 2013 regs 29-38
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Offer the 14-day cancellation right; refund within 14 days; apply exemptions only where they truly apply.
+  sources:
+    - https://www.legislation.gov.uk/uksi/2013/3134/part/3
+  verification: "verified 2026-12-01"
+
+- id: CP-07
+  domain: consumer
+  jurisdiction: UK
+  title: Clear cancellation instructions and a model cancellation form
+  requirement: >
+    The trader must tell the consumer how to cancel and provide the model
+    cancellation form (or equivalent clear means); failing to give cancellation
+    information extends the cancellation period and can be an offence.
+  test: >
+    Check for cancellation instructions and a model form / cancellation route.
+    FAIL (indicator) if neither is provided or the route is hard to find.
+  evidence: Cancellation instructions; model cancellation form or online route.
+  statute: Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013
+  citation: CCRs 2013 reg 10 + Sch 3
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Publish cancellation instructions and a model cancellation form or online cancellation route.
+  sources:
+    - https://www.legislation.gov.uk/uksi/2013/3134/schedule/3/made
+  verification: "verified 2026-12-01"
+
+- id: CP-08
+  domain: consumer
+  jurisdiction: UK
+  title: No pre-ticked boxes or default extra charges
+  requirement: >
+    Additional payments must result from the consumer's express consent; pre-ticked
+    boxes cannot be used to add charges, and consumers must not be made to pay for
+    optional extras they did not actively choose.
+  test: >
+    Walk the checkout for add-ons (insurance, donations, warranties). FAIL if any
+    extra is pre-selected / added by default rather than opted into.
+  evidence: Checkout add-on controls; default states of optional extras.
+  statute: Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013
+  citation: CCRs 2013 reg 40
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Make every optional extra opt-in (unticked by default); do not auto-add charges.
+  sources:
+    - https://www.legislation.gov.uk/uksi/2013/3134/regulation/40
+  verification: "verified 2026-12-01"
+
+- id: CP-09
+  domain: consumer
+  jurisdiction: UK
+  title: Total price shown up front — drip-pricing ban (DMCCA)
+  requirement: >
+    Mandatory charges that a consumer must pay must be included in the headline
+    price shown at the start; adding unavoidable fees later in the journey (drip
+    pricing) is a banned practice under the DMCCA consumer regime.
+  test: >
+    Compare the first displayed price with the amount at checkout. FAIL if
+    mandatory fees (booking/service/compulsory charges) are added only later,
+    making the headline price lower than the true unavoidable total.
+  evidence: Price at listing vs price at checkout; breakdown of added mandatory fees.
+  statute: Digital Markets, Competition and Consumers Act 2024
+  citation: DMCCA 2024 Part 4 (unfair commercial practices; drip pricing)
+  severity: high
+  enforceable_from: "2025-04-06"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Include all mandatory charges in the first displayed price; show only genuinely optional extras separately.
+  sources:
+    - https://www.gov.uk/government/publications/what-businesses-need-to-know-about-unfair-commercial-practices
+    - https://www.legislation.gov.uk/ukpga/2024/13/part/4
+  verification: "verified 2026-12-01 (DMCCA consumer provisions in force 6 Apr 2025, SI 2025/272; final CMA drip-pricing guidance Nov 2025)"
+
+- id: CP-10
+  domain: consumer
+  jurisdiction: UK
+  title: No fake or incentivised-but-undisclosed reviews (DMCCA)
+  requirement: >
+    It is a banned practice to post, commission or facilitate fake consumer reviews
+    or reviews that conceal that they were incentivised; businesses publishing
+    reviews must take reasonable and proportionate steps to prevent and remove fake
+    reviews.
+  test: >
+    Review on-site reviews and sourcing. FAIL if reviews are fabricated, bought,
+    or incentivised without clear disclosure, or there is no process to detect and
+    remove fake reviews.
+  evidence: Review sourcing/moderation policy; disclosure of incentivised reviews; sample reviews.
+  statute: Digital Markets, Competition and Consumers Act 2024
+  citation: DMCCA 2024 Part 4, Sch 20 (banned practices)
+  severity: high
+  enforceable_from: "2025-04-06"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Ban fake/undisclosed-incentivised reviews; disclose incentives; run review-integrity checks and takedowns.
+  sources:
+    - https://www.gov.uk/government/publications/fake-reviews
+    - https://www.legislation.gov.uk/ukpga/2024/13/part/4
+  verification: "verified 2026-12-01 (fake-reviews ban in force 6 Apr 2025; CMA 3-month enforcement grace to ~Jun 2025)"
+
+- id: CP-11
+  domain: consumer
+  jurisdiction: UK
+  title: No misleading actions or omissions / banned unfair practices (DMCCA)
+  requirement: >
+    The DMCCA prohibits unfair commercial practices — misleading actions,
+    misleading omissions, aggressive practices and the Schedule 20 list of always-
+    unfair practices — replacing the Consumer Protection from Unfair Trading
+    Regulations 2008 for these purposes.
+  test: >
+    Review marketing/claims across the site. FAIL if there are false or deceptive
+    statements, material omissions, false urgency/scarcity, or any Schedule 20
+    banned practice.
+  evidence: Product claims; urgency/scarcity messaging; promotional copy; countdowns.
+  statute: Digital Markets, Competition and Consumers Act 2024
+  citation: DMCCA 2024 Part 4, Chapter 1 + Sch 20
+  severity: high
+  enforceable_from: "2025-04-06"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove misleading claims, false urgency and other banned practices; substantiate claims.
+  sources:
+    - https://www.gov.uk/government/publications/what-businesses-need-to-know-about-unfair-commercial-practices
+    - https://www.legislation.gov.uk/ukpga/2024/13/part/4
+  verification: "verified 2026-12-01 (in force 6 Apr 2025; individual redress remains under CPRs 2008 pending further regs)"
+
+- id: CP-12
+  domain: consumer
+  jurisdiction: UK
+  title: Subscription contracts meet the DMCCA regime (from 1 Jan 2027)
+  requirement: >
+    For subscription contracts entered into on or after 1 January 2027, the trader
+    must give pre-contract information, send reminder notices (before a trial ends,
+    before long contracts auto-renew, and periodically for rolling contracts),
+    allow easy exit (online if signed up online), and honour new 14-day cooling-off
+    rights after free/discounted trials and certain renewals.
+  test: >
+    Review subscription sign-up, reminders and cancellation. FAIL (indicator), for
+    contracts from 1 Jan 2027, if reminder notices are missing, cancellation is not
+    straightforward, or the new cooling-off rights are not offered.
+  evidence: Subscription sign-up flow; reminder-notice schedule; cancellation route.
+  statute: Digital Markets, Competition and Consumers Act 2024 + Consumer Subscription Contracts (Cancellation and Information) Regulations 2026
+  citation: DMCCA 2024 Part 4, Chapter 2
+  severity: medium
+  enforceable_from: "2027-01-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Build reminder notices, easy online cancellation and trial/renewal cooling-off ahead of 1 Jan 2027.
+  sources:
+    - https://www.gov.uk/government/consultations/consultation-on-the-implementation-of-the-new-subscription-contracts-regime
+    - https://www.legislation.gov.uk/ukpga/2024/13/part/4/chapter/2
+  verification: "verified 2026-12-01 per multiple legal trackers (Govt confirmed 9 Aug 2026 the regime applies to contracts entered on/after 1 Jan 2027, brought forward from spring 2027); not confirmed against the final 2026 SI text in this session"
+
+- id: CP-13
+  domain: consumer
+  jurisdiction: UK
+  title: The order button is labelled to show a payment obligation
+  requirement: >
+    On a website where placing an order implies an obligation to pay, the order
+    button must be labelled unambiguously (e.g. "order with obligation to pay" or
+    "pay now"); otherwise the consumer is not bound.
+  test: >
+    Inspect the final order button. FAIL (indicator) if it is labelled vaguely
+    (e.g. "Submit", "Continue") rather than clearly indicating a payment obligation.
+  evidence: Final checkout button label; surrounding price confirmation.
+  statute: Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013
+  citation: CCRs 2013 reg 14
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Relabel the order button to show the payment obligation (e.g. "Pay now").
+  sources:
+    - https://www.legislation.gov.uk/uksi/2013/3134/regulation/14
+  verification: "verified 2026-12-01"

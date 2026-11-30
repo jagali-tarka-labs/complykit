@@ -1,12 +1,20 @@
 # Changelog
 
+## [0.2.0] — 2026-12-01
+- **Multi-jurisdiction.** Added a required `jurisdiction` field and namespaced
+  packs under `checks/<cc>/` + `docs/<cc>/`. Validator loads recursively and
+  enforces IDs unique *per jurisdiction*.
+- **16 deep jurisdiction packs, 835 checks total:** IN, UK, EU, US, AU, CN, MX,
+  ID, JP, ZA, BR, CA, CH, SG, KR, AE — each covering data protection, consumer/
+  e-commerce, advertising/dark patterns, marketing, accessibility, and platform/
+  sector/tax rules as relevant.
+- **Global privacy index** (`data/privacy-index.yaml`, 208 rows) — one honest row
+  per country: data-protection law, regulator, in-force date, GDPR-model. 143
+  operative laws; `none`/`draft` where no law exists (no invented statutes).
+- Framework verified 2026-12-01 against primary sources where reachable; each
+  check's `verification` field states what was confirmed. ~150 checks are stamped
+  `unverified` (recall / bot-blocked official sites) — flagged in the README.
+
 ## [0.1.0] — 2026-12-01
-- Initial release. Check catalogue across data protection, consumer /
-  e-commerce, IT & intermediary, advertising & dark patterns, tax / GST,
-  payments / RBI, accessibility, app-store, and sector packs
-  (jewellery/BIS, gold-schemes, food, health, edtech).
-- Machine-readable checks (`checks/*.yaml`) + schema + validator.
-- Portable `india-legal-review` skill and policy templates.
-- Framework verified 2026-12-01: DPDP Rules notified Nov 2025 (duties ~May 2027),
-  CP (E-Commerce) Amendment Rules 2026 effective 1 Jan 2027, CCPA drip-pricing
-  enforcement live.
+- Initial India-only release: 140 checks, schema + validator + CI, portable
+  Claude skill, policy templates, jeweller-storefront worked example.

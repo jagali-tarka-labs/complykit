@@ -1,0 +1,273 @@
+# E-commerce & Consumer domain (CN, mainland China) — checks obey tools/schema.json.
+# ID prefix: CP-. Jurisdiction: CN (mainland). HK/Macau/Taiwan separate, OUT OF SCOPE.
+# Statutes: E-Commerce Law (ECL, in force 1 Jan 2019); Consumer Rights Protection
+# Law (CRPL, 1994, amended 2013 in force 15 Mar 2014); Implementing Regulations for
+# the CRPL (State Council Decree 778, in force 1 Jul 2024 — auto-renewal notice,
+# differential pricing ban, no-reason-return scope, prepaid consumption).
+# ECL/CRPL article numbers are from recall and not re-checked against primary text.
+# The 2024 Implementing Regulations and their article numbers (Arts 9, 10, 19, 22)
+# were verified on 2026-12-01 against the official gov.cn gongbao text.
+# Not legal advice. See docs/cn/ecommerce-consumer.md.
+
+- id: CP-01
+  domain: ecommerce-consumer
+  jurisdiction: CN
+  title: "E-commerce operator registered and discloses business licence info"
+  requirement: >
+    An e-commerce operator must register as a market entity (narrow exemptions for
+    e.g. small-value incidental sales and personal farm produce) and must display,
+    conspicuously on its homepage, the business-licence information and any
+    administrative-licence information relevant to its business, or a link to it.
+  test: >
+    Check the storefront/app for the operator's registration and licence disclosure.
+    FAIL if a business operator shows no business-licence information or relevant
+    permits.
+  evidence: Footer/"about" licence disclosure; business registration; sector permits.
+  statute: E-Commerce Law (ECL)
+  citation: Arts 10-11 (registration); Art 15 (display of licence info)
+  severity: high
+  enforceable_from: "2019-01-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Register as a market entity; display business-licence and permit information (or a link) conspicuously.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - ECL in force 1 Jan 2019; Arts 10-11/15 from recall, not re-checked against primary this session"
+
+- id: CP-02
+  domain: ecommerce-consumer
+  jurisdiction: CN
+  title: "Platform verifies and records in-platform operators; publishes platform rules"
+  requirement: >
+    An e-commerce platform operator must verify and register the real identity,
+    address, contact and licence of operators on the platform, keep those records,
+    report to authorities, and publicly post its platform service agreement and
+    transaction rules. It must not use rules or technical means to impose
+    unreasonable restrictions or fees on platform operators.
+  test: >
+    On a marketplace, FAIL if seller-identity verification is absent, or if the
+    platform agreement and transaction rules are not published.
+  evidence: Seller onboarding/KYC; platform agreement and rules pages.
+  statute: E-Commerce Law (ECL)
+  citation: Arts 27-28 (verify/record/report sellers); Art 32-34 (rules, no abuse)
+  severity: high
+  enforceable_from: "2019-01-01"
+  type: hard
+  applies_to: [marketplace]
+  remediation: Verify and record seller identity/licence; publish the platform agreement and transaction rules; drop unreasonable restrictions.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - ECL Arts 27-34 from recall, not re-checked against primary this session"
+
+- id: CP-03
+  domain: ecommerce-consumer
+  jurisdiction: CN
+  title: "Clear order terms; no forced bundling of default options"
+  requirement: >
+    An e-commerce operator must fully, truthfully and clearly disclose goods/service
+    information and order terms, and must let the consumer read and confirm the
+    contract. Where goods/services are bundled with add-ons, the operator must draw
+    them to the consumer's attention and must NOT set the add-ons (e.g. paid extras,
+    insurance) as a pre-selected default.
+  test: >
+    Walk the checkout. FAIL if add-ons/extras are pre-ticked by default, or if order
+    terms are hidden or not confirmable before payment.
+  evidence: Checkout screenshots; default-option state; terms-confirmation step.
+  statute: E-Commerce Law (ECL)
+  citation: Art 17 (truthful disclosure); Art 19 (no default-set bundled add-ons)
+  severity: high
+  enforceable_from: "2019-01-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Un-default all bundled add-ons; disclose full order terms and require explicit confirmation before payment.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - ECL Arts 17/19 from recall, not re-checked against primary this session"
+
+- id: CP-04
+  domain: ecommerce-consumer
+  jurisdiction: CN
+  title: "Auto-renewal: prominent notice before purchase and before each renewal"
+  requirement: >
+    An operator providing a service on an automatic extension or automatic renewal
+    basis must prominently draw the arrangement to the consumer's attention both
+    before the consumer accepts the service AND before each automatic extension or
+    renewal date, so the consumer can decide and cancel in time.
+  test: >
+    Subscribe to any auto-renewing plan. FAIL if the auto-renewal is not prominently
+    disclosed at sign-up, or if no prominent reminder is sent before each renewal
+    charge, or if cancellation is obstructed.
+  evidence: Subscription sign-up screen; pre-renewal reminder; cancellation flow.
+  statute: Implementing Regulations for the Consumer Rights Protection Law (2024)
+  citation: Art 10 (automatic extension/renewal prominent reminder)
+  severity: high
+  enforceable_from: "2024-07-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Prominently disclose auto-renewal at sign-up and send a prominent reminder before each renewal; make cancellation easy.
+  sources:
+    - https://www.gov.cn/gongbao/2024/issue_11266/202404/content_6944108.html
+    - https://english.www.gov.cn/news/202404/09/content_WS66152385c6d0868f4e8e5e33.html
+  verification: "verified 2026-12-01 against official gov.cn text — Implementing Regs in force 1 Jul 2024, Art 10 requires prominent reminder before acceptance and before each renewal"
+
+- id: CP-05
+  domain: ecommerce-consumer
+  jurisdiction: CN
+  title: "7-day no-reason return for online goods; exclusion list not expanded"
+  requirement: >
+    For goods bought online (and by TV/phone/mail order), the consumer has a 7-day
+    no-reason return right (from receipt), except for a short statutory list
+    (custom-made goods; perishables; downloaded/unsealed digital content; delivered
+    newspapers/periodicals) plus goods the consumer confirms at purchase as
+    unsuitable for return. The 2024 Implementing Regulations bar operators from
+    arbitrarily EXPANDING that exclusion list and require any excluded item to be
+    prominently marked and expressly confirmed by the consumer; inspecting/testing a
+    good that keeps its original condition does not forfeit the right.
+  test: >
+    Review the returns policy. FAIL if no 7-day no-reason return is offered for
+    eligible online goods, if exclusions go beyond the statutory list without
+    per-item consumer confirmation, or if normal inspection voids the right.
+  evidence: Returns-policy page; excluded-item flags; return-request flow.
+  statute: Consumer Rights Protection Law + 2024 Implementing Regulations
+  citation: CRPL Art 25 (7-day no-reason return); Implementing Regs Art 19 (scope)
+  severity: high
+  enforceable_from: "2024-07-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Offer 7-day no-reason returns for eligible goods; limit exclusions to the statutory list with per-item confirmation; don't void the right for normal inspection.
+  sources:
+    - https://www.gov.cn/gongbao/2024/issue_11266/202404/content_6944108.html
+    - https://english.www.gov.cn/news/202404/09/content_WS66152385c6d0868f4e8e5e33.html
+  verification: "verified 2026-12-01 against official gov.cn text — Implementing Regs Art 19 bars expanding the exclusion list and requires consumer confirmation; the 7-day period sits in CRPL Art 25 (from recall)"
+
+- id: CP-06
+  domain: ecommerce-consumer
+  jurisdiction: CN
+  title: "No big-data differential pricing for the same goods on the same terms"
+  requirement: >
+    An operator must not, using consumers' data and without their knowledge, charge
+    different prices or fees to different consumers for the same goods or services
+    under the same trading conditions ("big-data killing of familiar customers").
+    Personalised search/recommendation results must also be offered alongside
+    non-targeted options (see also content-algorithm ALG-02/ALG-03).
+  test: >
+    Compare prices for the same SKU across accounts/devices under identical
+    conditions. FLAG if price varies by user profile with no disclosed, lawful basis.
+  evidence: Price comparison across accounts/devices; personalisation disclosures.
+  statute: E-Commerce Law + 2024 Implementing Regulations
+  citation: ECL Art 18 (personalisation + non-targeted option); Implementing Regs Art 9 (differential pricing)
+  severity: medium
+  enforceable_from: "2024-07-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Stop undisclosed profile-based price differences on identical terms; offer a non-personalised option.
+  sources:
+    - https://www.gov.cn/gongbao/2024/issue_11266/202404/content_6944108.html
+    - http://www.cac.gov.cn/
+  verification: "verified 2026-12-01 against official gov.cn text — Implementing Regs Art 9(2) bars differential pricing on the same terms without consumer knowledge; ECL Art 18 from recall"
+
+- id: CP-07
+  domain: ecommerce-consumer
+  jurisdiction: CN
+  title: "Prepaid consumption: written contract and refund of unused balance"
+  requirement: >
+    An operator taking payment in advance (prepaid cards/stored value) must sign a
+    written contract with the consumer covering the goods/service, price, refund
+    method and breach liability; it must not arbitrarily cut quality or raise
+    prices, must stop collecting prepayments when serious operating risk threatens
+    performance, and must on request perform or refund the unused balance.
+  test: >
+    If the operator sells prepaid/stored-value products, FAIL if there is no written
+    prepaid contract setting out refund terms, or if unused balances are not
+    refundable.
+  evidence: Prepaid-product terms; refund policy; written contract template.
+  statute: Implementing Regulations for the Consumer Rights Protection Law (2024)
+  citation: "Art 22 (prepaid consumption: contract, performance or refund)"
+  severity: medium
+  enforceable_from: "2024-07-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Put prepaid sales under a written contract with refund terms; refund unused balances on request; halt prepayments on serious operating risk.
+  sources:
+    - https://www.gov.cn/gongbao/2024/issue_11266/202404/content_6944108.html
+    - https://english.www.gov.cn/news/202404/09/content_WS66152385c6d0868f4e8e5e33.html
+  verification: "verified 2026-12-01 against official gov.cn text — Implementing Regs Art 22 requires a written prepaid contract and refund of the unused balance"
+
+- id: CP-08
+  domain: ecommerce-consumer
+  jurisdiction: CN
+  title: "No false transactions, fabricated reviews or deleted bad reviews"
+  requirement: >
+    An operator must not fabricate transactions, make up user reviews, or delete
+    unfavourable reviews to deceive or mislead consumers ("brushing"/review
+    manipulation), and must not conduct false or misleading commercial promotion.
+  test: >
+    Review ratings/reviews handling. FLAG if the operator brushes orders, plants
+    fake reviews, or scrubs negative-but-genuine reviews.
+  evidence: Review-moderation policy; evidence of order-brushing or review deletion.
+  statute: E-Commerce Law (ECL)
+  citation: Art 17 (truthful info); Art 39 (no deleting consumer reviews)
+  severity: medium
+  enforceable_from: "2019-01-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Stop fabricating transactions/reviews; retain genuine negative reviews; keep promotion truthful.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - ECL Arts 17/39 from recall, not re-checked against primary this session"
+
+- id: CP-09
+  domain: ecommerce-consumer
+  jurisdiction: CN
+  title: "Platform liability for failing to act on unsafe goods / unverified sellers"
+  requirement: >
+    A platform operator that knows or should know that a platform seller's goods or
+    services do not meet safety requirements, or otherwise infringe consumer rights,
+    and fails to take necessary measures bears joint and several liability; where it
+    fails to verify seller identity or to protect consumer life/health and causes
+    harm, it may bear corresponding or joint liability.
+  test: >
+    FLAG if a marketplace lacks a takedown/complaint-handling process for unsafe or
+    infringing listings, or does not act on notices.
+  evidence: Notice-and-takedown workflow; complaint logs; seller-verification records.
+  statute: E-Commerce Law (ECL)
+  citation: Art 38 (platform knowledge → joint liability; life/health duty)
+  severity: high
+  enforceable_from: "2019-01-01"
+  type: indicator
+  applies_to: [marketplace]
+  remediation: Operate notice-and-takedown and complaint handling; act on unsafe/infringing listings; verify sellers in life/health categories.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - ECL Art 38 from recall, not re-checked against primary this session"
+
+- id: CP-10
+  domain: ecommerce-consumer
+  jurisdiction: CN
+  title: "Deposit refund rules and clear separate pricing disclosed"
+  requirement: >
+    Each charge must be clearly and separately itemised, and pricing must be
+    authentic, complete and accurate; bundled/combined offers must be marked
+    separately. Where a deposit ("定金"/"订金") is taken, the operator must state the
+    rules and refund conditions clearly so the consumer is not misled.
+  test: >
+    Review pricing and any deposit scheme. FLAG if charges are not separately
+    itemised, if combined offers hide component prices, or if deposit/refund rules
+    are unclear.
+  evidence: Price-breakdown pages; deposit terms; combined-offer labelling.
+  statute: Implementing Regulations for the Consumer Rights Protection Law (2024)
+  citation: Implementing Regs (clear price labelling + accurate, non-discriminatory pricing; see Arts 9-10)
+  severity: low
+  enforceable_from: "2024-07-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Itemise each charge; mark combined offers separately; state deposit and refund rules clearly.
+  sources:
+    - https://www.gov.cn/gongbao/2024/issue_11266/202404/content_6944108.html
+    - http://www.cac.gov.cn/
+  verification: "verified 2026-12-01 against official gov.cn text that the 2024 Implementing Regs (in force 1 Jul 2024) require true/complete info and clear price labelling; the exact pricing-article number is NOT pinned (gov.cn read placed price labelling at Art 10 and info/anti-discrimination duties at Art 9) - confirm against the CAC/gov.cn text"

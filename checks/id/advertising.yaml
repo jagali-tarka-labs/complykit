@@ -1,0 +1,217 @@
+# Advertising domain (INDONESIA) — checks obey tools/schema.json.
+# ID prefix: AD-. jurisdiction: ID.
+# Governing law: Law No. 8 of 1999 on Consumer Protection ("UUPK") — misleading
+#   advertising prohibitions (arts. 9, 10, 12, 13, 17) and business-actor responsibility
+#   (arts. 17, 20; Civil Code art. 1365); + the Indonesian advertising ethics code
+#   "Etika Pariwara Indonesia" (EPI), the self-regulatory code administered by the
+#   Indonesian Advertising Council (Dewan Periklanan Indonesia / DPI); + Law No. 33 of
+#   2014 on Halal Product Assurance ("UU JPH") for halal claims/labelling (mandatory
+#   halal certification phased from 18 Oct 2024; some categories extended — verify).
+# Verified 2026-12-01. Not legal advice.
+
+- id: AD-01
+  domain: advertising
+  jurisdiction: ID
+  title: "No misleading or false advertising"
+  requirement: >
+    A business actor is prohibited from offering, promoting or advertising goods/services
+    falsely or misleadingly as to price, condition, quality, quantity, benefit, guarantee
+    or availability. Advertising must give correct and honest information.
+  test: >
+    Review ad creatives and promotional copy. FAIL if an ad makes a claim about price,
+    quality, benefit, guarantee or availability that is false or cannot be substantiated,
+    or that is likely to mislead a reasonable consumer.
+  evidence: Ad creatives; the underlying substantiation; the real product terms.
+  statute: Law No. 8 of 1999 (UUPK)
+  citation: UUPK art. 9 (false/misleading promotion), art. 10 (false price/benefit claims)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove or correct unsubstantiated/misleading claims; keep substantiation for every material claim.
+  sources:
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+    - https://faolex.fao.org/docs/pdf/ins19048.pdf
+  verification: "verified 2026-12-01 (UUPK arts. 9-10 misleading-advertising prohibitions confirmed against ASEAN Consumer / FAOLEX English text)"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: ID
+  title: "Discount / sale and 'free' claims are genuine"
+  requirement: >
+    An advertisement must not offer a discount, 'free' item, or special price in a
+    misleading way — e.g. a discount from an inflated or fictitious reference price, or a
+    'free gift' subject to undisclosed conditions. Price-reduction claims must reflect a
+    real prior price.
+  test: >
+    FLAG ads showing a struck-through 'original' price that was never genuinely charged,
+    'free' offers with hidden conditions/charges, or 'lowest price' claims that cannot be
+    shown. Compare the advertised reference price to the real selling history.
+  evidence: Sale/discount creatives; the real prior price; any 'free' conditions.
+  statute: Law No. 8 of 1999 (UUPK)
+  citation: UUPK art. 11 (deceptive sale/discount pricing), art. 13 (misleading gift/prize offers)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Use genuine reference prices; disclose every condition on 'free'/gift offers; substantiate 'lowest price' claims.
+  sources:
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+    - https://faolex.fao.org/docs/pdf/ins19048.pdf
+  verification: "verified 2026-12-01 (UUPK arts. 11, 13 deceptive-pricing / misleading-gift rules confirmed; verify exact subsection scope)"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: ID
+  title: "Advertiser answerable for its advertising content"
+  requirement: >
+    A business actor that produces advertising is responsible for, and bound by, the
+    advertisement it makes, and an advertising producer is liable for misleading
+    advertising it creates. Responsibility cannot be disclaimed onto the consumer or the
+    medium.
+  test: >
+    FLAG if ad terms attempt to disclaim all responsibility for the advertising's accuracy,
+    or push liability for a misleading ad entirely onto a third party (agency, affiliate,
+    platform) with no accountability retained by the advertiser.
+  evidence: Ad disclaimers; advertiser-agency/affiliate liability allocation.
+  statute: Law No. 8 of 1999 (UUPK) + Civil Code
+  citation: UUPK art. 17 (ad-producer prohibitions), art. 20 (advertiser responsibility); Civil Code art. 1365
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Retain and state accountability for ad accuracy; do not disclaim responsibility for misleading advertising.
+  sources:
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+    - https://faolex.fao.org/docs/pdf/ins19048.pdf
+  verification: "verified 2026-12-01 (UUPK arts. 17, 20 ad-producer/advertiser responsibility + Civil Code 1365 confirmed across sources)"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: ID
+  title: "Advertising follows the Etika Pariwara Indonesia (EPI) ethics code"
+  requirement: >
+    Advertising in Indonesia should comply with the self-regulatory advertising ethics
+    code, Etika Pariwara Indonesia (EPI), administered by the Indonesian Advertising
+    Council (Dewan Periklanan Indonesia). EPI requires ads to be honest, decent and
+    responsible, to substantiate claims (e.g. "No. 1", "best", testimonials), and to
+    avoid denigration and misleading superlatives.
+  test: >
+    FLAG ads using unsubstantiated superlatives ("No.1", "the best", "100%"), fabricated
+    or unrepresentative testimonials, or content that breaches EPI decency/honesty norms.
+    EPI is self-regulatory; treat breaches as indicators for counsel/DPI review.
+  evidence: Ad creatives; claim substantiation; testimonial basis.
+  statute: Etika Pariwara Indonesia (EPI) — self-regulatory advertising code (Dewan Periklanan Indonesia)
+  citation: EPI code (honesty, substantiation, superlatives, testimonials)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Align creatives to EPI; substantiate superlatives and testimonials; remove denigrating or indecent content.
+  sources:
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+    - https://www.komdigi.go.id
+  verification: "unverified 2026-12-01 — EPI code is well-established self-regulation (Dewan Periklanan Indonesia) but not confirmed via a primary EPI source in this pass; verify current EPI edition and DPI guidance"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: ID
+  title: "Paid / sponsored content and influencer ads are disclosed as advertising"
+  requirement: >
+    The commercial nature of advertising must be recognisable; paid endorsements,
+    sponsored posts and influencer promotions should be identifiable as advertising
+    (EPI principle of recognisability + UUPK honest-information duty), so consumers are
+    not misled into treating an ad as independent opinion.
+  test: >
+    FLAG paid/sponsored posts, influencer endorsements or native ads that are not labelled
+    as advertising / sponsored, or that present a paid promotion as a neutral review.
+  evidence: Sponsored/influencer posts; any #ad / "paid partnership" disclosure.
+  statute: Law No. 8 of 1999 (UUPK) + Etika Pariwara Indonesia (EPI)
+  citation: UUPK art. 9 (honesty) + EPI (recognisability of advertising)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Label paid/sponsored/influencer content clearly as advertising; do not disguise ads as independent reviews.
+  sources:
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+    - https://www.komdigi.go.id
+  verification: "unverified 2026-12-01 — ad-recognisability/influencer disclosure rests on EPI + general UUPK honesty; no primary EPI citation this pass — verify"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: ID
+  title: "Halal claim backed by valid BPJPH certification"
+  requirement: >
+    A product may be advertised/labelled as halal only if it holds valid halal
+    certification. Under Law No. 33 of 2014 (JPH) halal certification is mandatory for
+    products entering/traded in Indonesia on a phased basis (food & beverage from 18 Oct
+    2024; other categories phased, some extended to 2028 — verify), administered by BPJPH.
+    False or unsubstantiated halal claims are misleading advertising.
+  test: >
+    FLAG if a product is advertised/labelled "halal" (or carries a halal logo) without a
+    valid BPJPH certificate, or if a product in a mandatory category is marketed without
+    the required halal certification/label where it applies.
+  evidence: Halal claims/logos on listings; the BPJPH halal certificate; product category.
+  statute: Law No. 33 of 2014 on Halal Product Assurance (UU JPH)
+  citation: UU 33/2014 (mandatory halal certification; BPJPH) + UUPK arts. 9-10 (false claims)
+  severity: medium
+  enforceable_from: "2024-10-18"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Only claim halal with a valid BPJPH certificate; certify products in mandatory categories; remove unbacked halal logos.
+  sources:
+    - https://bpjph.halal.go.id/en/detail/phasing-period-ends-halal-certification-obligation-takes-effect-starting-october-18-2024/
+    - https://www.thejakartapost.com/business/2026/10/19/government-extends-some-halal-certification-deadlines-to-2028
+  verification: "verified 2026-12-01 (UU 33/2014 mandatory halal from 18 Oct 2024; BPJPH confirmed; some categories extended to Oct 2028 — verify current category-by-category deadlines)"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: ID
+  title: "Regulated-product and health/benefit claims are substantiated and lawful"
+  requirement: >
+    Advertising of regulated products (food, drugs, cosmetics, supplements, financial
+    services) and any health, therapeutic or efficacy claim must be truthful,
+    substantiated and comply with sector rules (e.g. BPOM for food/drug/cosmetics
+    advertising). Unapproved therapeutic or exaggerated benefit claims are prohibited.
+  test: >
+    FLAG ads making health/therapeutic/efficacy claims without substantiation or required
+    sector approval (e.g. BPOM), miracle-cure or guaranteed-result claims, or regulated-
+    product ads omitting mandatory warnings.
+  evidence: Ad claims for regulated products; substantiation / sector approvals; warnings.
+  statute: Law No. 8 of 1999 (UUPK) + sectoral advertising rules (e.g. BPOM)
+  citation: UUPK arts. 9-10, 17 + applicable BPOM/sector advertising regulations
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Substantiate health/efficacy claims; obtain BPOM/sector approval where required; include mandatory warnings.
+  sources:
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+    - https://www.komdigi.go.id
+  verification: "unverified-sectoral 2026-12-01 — UUPK base confirmed; specific BPOM advertising rules not cited this pass — verify applicable BPOM regulation per product class"
+
+- id: AD-08
+  domain: advertising
+  jurisdiction: ID
+  title: "Comparative and testimonial advertising is fair and evidenced"
+  requirement: >
+    Comparative advertising must not denigrate competitors or mislead; testimonials must
+    be genuine, representative and verifiable (EPI), and must not imply results a typical
+    consumer would not get. Claims comparing price/quality must be substantiable.
+  test: >
+    FLAG comparative ads that denigrate or make unverifiable "better than X" claims, and
+    testimonials that are fabricated, incentivised-undisclosed, or atypical presented as
+    typical.
+  evidence: Comparative/testimonial creatives; the supporting evidence; disclosure of incentives.
+  statute: Law No. 8 of 1999 (UUPK) + Etika Pariwara Indonesia (EPI)
+  citation: UUPK arts. 9-10 + EPI (comparison, denigration, testimonials)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Substantiate comparisons; avoid denigration; use genuine, representative, disclosed testimonials.
+  sources:
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+    - https://www.komdigi.go.id
+  verification: "unverified 2026-12-01 — comparative/testimonial rules rest on EPI + UUPK honesty; no primary EPI citation this pass — verify"

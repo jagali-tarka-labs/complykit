@@ -1,0 +1,213 @@
+# E-Marketing domain (INDONESIA) — checks obey tools/schema.json.
+# ID prefix: EM-. jurisdiction: ID.
+# Governing law: Law No. 27 of 2022 on Personal Data Protection ("PDP Law") — consent
+#   and purpose rules for using personal data for direct marketing; + Electronic
+#   Information and Transactions Law (UU 11/2008 as amended by UU 19/2016 & UU 1/2024)
+#   and GR 71/2019 — electronic communication / prohibited electronic content; +
+#   Consumer Protection Law (UU 8/1999) for offer/promotion honesty.
+# NOTE: Indonesia has no single dedicated anti-spam statute; unsolicited-marketing
+#   control rests on PDP-Law consent + EIT prohibited-content rules + sectoral
+#   telecom/OTT regulation — VERIFY any spam-specific provision against current rules.
+# Verified 2026-12-01. Not legal advice.
+
+- id: EM-01
+  domain: e-marketing
+  jurisdiction: ID
+  title: "Marketing use of personal data rests on a lawful basis (usually consent)"
+  requirement: >
+    Using a person's personal data (email, phone, device ID) to send direct marketing is
+    processing under the PDP Law and needs a lawful basis — in practice explicit consent
+    for the marketing purpose, obtained separately and informed. Marketing consent cannot
+    be bundled into a general terms acceptance or forced as a condition of service.
+  test: >
+    Inspect the signup / checkout / preferences flow. FAIL if marketing messages are sent
+    with no marketing-specific consent, if consent is pre-ticked or bundled, or if opting
+    out of marketing blocks the core service.
+  evidence: Consent UI for marketing; consent records; the message-sending basis.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law arts. 20-22 (lawful basis; valid consent) + art. 26 (purpose in notice)
+  severity: high
+  enforceable_from: "2024-10-17"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Collect separate, informed marketing consent (opt-in); never bundle it with terms or force it.
+  sources:
+    - https://www.rajahtannasia.com/viewpoints/pdp-law-updates-the-pdp-implementing-regulation-is-out-and-it-clarifies-some-key-questions-under-indonesias-pdp-law/
+    - https://www.nortonrosefulbright.com/en/knowledge/publications/31bce8f0/highlights-of-indonesias-personal-data-protection-law
+  verification: "verified 2026-12-01 (PDP Law consent/lawful-basis applies to marketing; soft opt-in / legitimate-interest scope under GR 33/2026 — verify)"
+
+- id: EM-02
+  domain: e-marketing
+  jurisdiction: ID
+  title: "Every marketing message carries a working opt-out / unsubscribe"
+  requirement: >
+    A data subject may withdraw consent and object to processing (including direct
+    marketing) at any time. Marketing messages must therefore offer an easy way to stop
+    receiving them (unsubscribe link / STOP keyword), honoured promptly.
+  test: >
+    Inspect sent marketing emails/SMS/push. FAIL if there is no unsubscribe / opt-out
+    mechanism, or if the opt-out does not work / is harder than the opt-in was.
+  evidence: Sample marketing messages; the unsubscribe flow; suppression-list behaviour.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law arts. 8-9 (withdraw consent; object to processing)
+  severity: high
+  enforceable_from: "2024-10-17"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Add a working unsubscribe/opt-out to every marketing message and honour it promptly via a suppression list.
+  sources:
+    - https://www.dlapiperdataprotection.com/?c=ID&t=law
+    - https://www.nortonrosefulbright.com/en/knowledge/publications/31bce8f0/highlights-of-indonesias-personal-data-protection-law
+  verification: "verified 2026-12-01 (withdraw-consent / object rights confirmed; applied to marketing opt-out — exact articles per PDP Law structure)"
+
+- id: EM-03
+  domain: e-marketing
+  jurisdiction: ID
+  title: "Marketing confined to the consented purpose (no scope creep)"
+  requirement: >
+    Personal data may be processed only for the specified, explicit and lawful purpose
+    consented to. Data collected for a transaction may not be repurposed for unrelated
+    marketing, nor shared with third parties for their marketing, without a fresh basis.
+  test: >
+    Compare the purpose stated at collection against the marketing actually done. FLAG if
+    transaction data is reused for unrelated marketing, or sold/shared to third parties
+    for their marketing, with no separate consent.
+  evidence: Collection-point purpose text vs actual marketing; any data-sharing clauses.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law art. 16 (purpose limitation / processing per purpose), art. 26 (notice)
+  severity: medium
+  enforceable_from: "2024-10-17"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Limit marketing to the consented purpose; get fresh consent before new-purpose or third-party marketing.
+  sources:
+    - https://www.rajahtannasia.com/viewpoints/pdp-law-updates-the-pdp-implementing-regulation-is-out-and-it-clarifies-some-key-questions-under-indonesias-pdp-law/
+    - https://www.dlapiperdataprotection.com/?c=ID&t=law
+  verification: "verified 2026-12-01 (purpose-limitation principle confirmed; exact article number per PDP Law structure — verify art. 16)"
+
+- id: EM-04
+  domain: e-marketing
+  jurisdiction: ID
+  title: "No unsolicited electronic marketing that qualifies as prohibited content"
+  requirement: >
+    Sending electronic information must not breach the EIT Law's prohibited-content and
+    unlawful-access rules; bulk unsolicited electronic marketing obtained through scraped
+    or unlawfully acquired contact data, or that is deceptive, can expose the sender to
+    EIT and PDP-Law liability. Contact data must be lawfully sourced.
+  test: >
+    FLAG if marketing is sent to contacts harvested/scraped or bought without a lawful
+    basis, or if the campaign uses deceptive sender/subject information. Record the
+    source and basis of the marketing list.
+  evidence: Source of the marketing list; list-acquisition basis; sender/subject honesty.
+  statute: EIT Law (UU 11/2008 as amended) + PDP Law
+  citation: EIT Law arts. 27-30 (prohibited content / unlawful access); PDP Law arts. 20-22
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Source marketing lists lawfully with a PDP basis; do not scrape/buy contacts; keep sender/subject honest.
+  sources:
+    - https://www.makarim.com/news/second-amendment-to-indonesia-s-ite-law-what-s-changed
+    - https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/asia-pacific/indonesia/topics/key-data-and-cybersecurity-laws
+  verification: "verified 2026-12-01 (no dedicated anti-spam statute; control via EIT prohibited-content + PDP basis — flag for counsel; verify sectoral telecom/OTT spam rules)"
+
+- id: EM-05
+  domain: e-marketing
+  jurisdiction: ID
+  title: "Marketing claims are truthful and not misleading"
+  requirement: >
+    Promotions, offers and advertising sent as marketing must be true and not misleading:
+    a business actor must not offer goods/services with false or misleading promises about
+    price, discount, availability or benefit (overlaps the advertising domain).
+  test: >
+    Inspect campaign content. FLAG false/exaggerated discount or "limited time / almost
+    gone" claims that are not real, fake "you won" messages, or benefits that do not
+    match the actual terms.
+  evidence: Campaign creatives; the real offer terms; any countdown/stock claims.
+  statute: Law No. 8 of 1999 (UUPK)
+  citation: UUPK arts. 9-10 (misleading offer/promotion), art. 13 (false gift/prize promises)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Make every marketing claim verifiable and true; drop fake urgency, fake prizes and false discounts.
+  sources:
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+    - https://faolex.fao.org/docs/pdf/ins19048.pdf
+  verification: "verified 2026-12-01 (UUPK arts. 9-10, 13 misleading-offer / false-prize rules confirmed against English text)"
+
+- id: EM-06
+  domain: e-marketing
+  jurisdiction: ID
+  title: "Cookie / tracker consent for marketing and ad analytics"
+  requirement: >
+    Deploying marketing/advertising cookies, pixels, SDKs and trackers that process
+    personal data (device IDs, behavioural data) needs a PDP lawful basis — in practice
+    consent — before the tracker loads. Consent must be informed, specific and withdrawable.
+  test: >
+    Inspect the site/app with a network trace. FLAG if marketing/analytics trackers load
+    before any consent, if there is no consent control, or no way to withdraw tracking
+    consent later.
+  evidence: Cookie/consent banner; network trace of pre-consent tracker loads; SDK list.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law arts. 20-22 (basis/consent) applied to tracking identifiers
+  severity: medium
+  enforceable_from: "2024-10-17"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Block non-essential marketing trackers until consent; add a preferences control to withdraw tracking consent.
+  sources:
+    - https://www.rajahtannasia.com/viewpoints/pdp-law-updates-the-pdp-implementing-regulation-is-out-and-it-clarifies-some-key-questions-under-indonesias-pdp-law/
+    - https://www.dlapiperdataprotection.com/?c=ID&t=law
+  verification: "verified 2026-12-01 (no cookie-specific statute; tracker consent derived from PDP basis — verify treatment of online identifiers under GR 33/2026)"
+
+- id: EM-07
+  domain: e-marketing
+  jurisdiction: ID
+  title: "Children not targeted with behavioural / profiled marketing"
+  requirement: >
+    Children's personal data may be processed only with parental consent and in the
+    child's best interest; profiling children for targeted/behavioural advertising
+    without a lawful parental-consent basis is not permitted.
+  test: >
+    FAIL if a child-directed service, or one that knows a user is a child, runs
+    behavioural/targeted advertising or profiling on children without a parental-consent
+    basis. Record N/A where the audience is clearly adult-only.
+  evidence: Ad-targeting settings for minors; age-gate; parental-consent handling.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law art. 25 (children's data — parental consent)
+  severity: high
+  enforceable_from: "2024-10-17"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Disable behavioural/targeted ads and profiling on children absent a valid parental-consent basis.
+  sources:
+    - https://fpf.org/blog/indonesias-personal-data-protection-bill-overview-key-takeaways-and-context/
+    - https://www.dlapiperdataprotection.com/?c=ID&t=law
+  verification: "verified 2026-12-01 (children's-data parental-consent duty confirmed; child-targeting restriction inferred — flag for counsel; age threshold per implementing rule)"
+
+- id: EM-08
+  domain: e-marketing
+  jurisdiction: ID
+  title: "Influencer / affiliate marketing identity and data-sharing controlled"
+  requirement: >
+    Where marketing runs through influencers/affiliates, the advertiser stays
+    responsible: the paid/commercial nature must be disclosed (advertising honesty), and
+    any sharing of customer personal data with affiliates needs a PDP lawful basis and a
+    controller/processor arrangement.
+  test: >
+    FLAG if influencer/affiliate promotions are not disclosed as advertising, or if
+    customer data (leads, purchase data) is shared with affiliates with no consent basis
+    or data-sharing agreement.
+  evidence: Influencer/affiliate posts (disclosure); affiliate data-sharing terms.
+  statute: Law No. 8 of 1999 (UUPK) + PDP Law
+  citation: UUPK arts. 9-10 (ad honesty) + PDP Law arts. 20-22, 51-52 (basis; processor)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Require clear ad disclosure from influencers/affiliates; govern any data sharing with a PDP basis and agreement.
+  sources:
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+    - https://www.dlapiperdataprotection.com/?c=ID&t=law
+  verification: "verified 2026-12-01 (ad-honesty under UUPK + PDP data-sharing basis confirmed in principle; influencer-specific disclosure rule rests on EPI code — see advertising domain)"

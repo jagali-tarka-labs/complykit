@@ -31,3 +31,14 @@ that add checks, correct a statute, or update an enforcement date are welcome.
 - **Flag, don't opine.** This repo points at risk; lawyers decide.
 - **No scare-mongering.** Severity must match the actual statute and enforcement
   reality, not the worst thing imaginable.
+
+## Multi-jurisdiction notes
+
+- Checks live under `checks/<cc>/<domain>.yaml` where `<cc>` is the jurisdiction
+  code (`in`, `eu`, `us`, `uk`, …). Every check needs a `jurisdiction` field.
+- IDs are unique **within a jurisdiction** — `DP-01` may exist in both IN and EU.
+- Adding a new country: create `checks/<cc>/` + `docs/<cc>/`, follow an existing
+  pack's shape, and add the country to `data/privacy-index.yaml` with
+  `deep_pack: true`.
+- The single most valuable PR: take a check stamped `unverified` and confirm it
+  against the primary Gazette/official text, updating `citation` + `verification`.

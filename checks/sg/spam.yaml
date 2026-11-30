@@ -1,0 +1,185 @@
+# Singapore spam / unsolicited commercial messages — Spam Control Act 2007 (SCA),
+# an opt-out regime for unsolicited commercial electronic messages sent in bulk
+# (email, SMS, MMS), together with the PDPA Do Not Call (DNC) provisions for
+# telemarketing to Singapore phone numbers. IDs SPAM-01..SPAM-07, jurisdiction SG.
+# Note: the SCA text on SSO (sso.agc.gov.sg/Act/SCA2007) blocked automated fetch and
+# the IMDA best-practices page returned only navigation. The "<ADV>" subject-marking
+# rule (SPAM-02) is from general knowledge of the Act, NOT read from a primary/PDPC
+# source; this pack states no numeric bulk-threshold figures. Confirm the marking and
+# the Second Schedule requirements on SSO before relying on SPAM-02. The opt-out /
+# unsubscribe duty and the opt-out, bulk, email/SMS/MMS scope are corroborated by
+# PDPC/academic sources surfaced in search.
+- id: SPAM-01
+  domain: spam
+  jurisdiction: SG
+  title: Unsolicited commercial messages carry a working unsubscribe facility
+  requirement: >
+    The Spam Control Act requires any unsolicited commercial electronic message
+    sent in bulk (email/SMS/MMS) to include a clear facility allowing the recipient
+    to unsubscribe, and the sender must stop sending to that recipient after an
+    opt-out is submitted (within the statutory period).
+  test: >
+    Inspect marketing emails/SMS. FAIL if a bulk commercial message has no
+    unsubscribe/opt-out facility, the facility does not work, or opt-outs are not
+    honoured.
+  evidence: Sample marketing messages; unsubscribe link/instructions; opt-out handling records.
+  statute: Spam Control Act 2007
+  citation: Spam Control Act 2007 & Second Schedule (requirements for sending; unsubscribe facility)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a working unsubscribe facility to every bulk commercial message; process opt-outs promptly.
+  sources:
+    - https://sso.agc.gov.sg/Act/SCA2007
+    - https://imda.gov.sg/infocomm-regulation-and-guides/unsolicited-communications/best-practices-for-organisations
+  verification: "verified 2026-12-01 that the SCA requires an unsubscribe facility for bulk commercial messages (PDPC consultation + academic sources in search). Exact section/Schedule NOT read from SSO (403) — confirm the precise provision"
+
+- id: SPAM-02
+  domain: spam
+  jurisdiction: SG
+  title: Bulk commercial messages are labelled and not misleadingly headed
+  requirement: >
+    Under the Spam Control Act, a bulk unsolicited commercial email must carry a
+    title/subject beginning with "<ADV>" (or equivalent prescribed marking), must
+    not use false or misleading subject/header information, and must accurately
+    identify that it is an advertisement.
+  test: >
+    Review bulk marketing emails. FAIL (indicator) if the "<ADV>" marking is absent
+    where required, or the subject/header is false or misleading as to the sender or
+    nature of the message.
+  evidence: Marketing email subject lines and headers.
+  statute: Spam Control Act 2007
+  citation: Second Schedule (title marking; no false/misleading header)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Prefix bulk commercial email subjects with the required "<ADV>" marking; keep headers accurate.
+  sources:
+    - https://sso.agc.gov.sg/Act/SCA2007
+    - https://imda.gov.sg/infocomm-regulation-and-guides/unsolicited-communications/best-practices-for-organisations
+  verification: "unverified - <ADV> subject-marking requirement is standard SCA Second-Schedule guidance; exact wording not read from SSO (403) — confirm before relying"
+
+- id: SPAM-03
+  domain: spam
+  jurisdiction: SG
+  title: Valid sender identity and contact in commercial messages
+  requirement: >
+    A bulk unsolicited commercial message must identify the sender and include
+    accurate sender contact information (e.g. a valid email/address or, for SMS, a
+    means to contact/opt out). Concealed or forged sender details are prohibited.
+  test: >
+    Inspect marketing messages. FAIL if the sender is not identifiable or the
+    contact/opt-out details are missing, false or non-functional.
+  evidence: Sender name and contact details in marketing messages.
+  statute: Spam Control Act 2007
+  citation: Second Schedule (accurate sender information)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Include a genuine sender identity and working contact/opt-out details in every commercial message.
+  sources:
+    - https://sso.agc.gov.sg/Act/SCA2007
+    - https://imda.gov.sg/infocomm-regulation-and-guides/unsolicited-communications/best-practices-for-organisations
+  verification: "unverified - the sender-identification duty is standard SCA Second-Schedule content but was not read from a primary/PDPC source in this pass; confirm on SSO"
+
+- id: SPAM-04
+  domain: spam
+  jurisdiction: SG
+  title: No automated harvesting or dictionary attacks to build send lists
+  requirement: >
+    The Spam Control Act prohibits using dictionary attacks or address-harvesting
+    software to generate the electronic address lists to which bulk commercial
+    messages are sent.
+  test: >
+    Review how the marketing list was built. FAIL (indicator) if addresses/numbers
+    were obtained by harvesting software or dictionary-attack generation rather than
+    from the individuals or legitimate sources.
+  evidence: List-sourcing records; evidence of consent or legitimate collection.
+  statute: Spam Control Act 2007
+  citation: SCA 2007 (prohibition on dictionary attacks / address harvesting)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Build lists only from legitimately collected addresses; stop using harvesting/generation tools.
+  sources:
+    - https://sso.agc.gov.sg/Act/SCA2007
+  verification: "partly verified 2026-12-01 - the dictionary-attack / address-harvesting prohibition is confirmed (PDPA s.48B carries a 5%-turnover penalty per Allen & Gledhill); its placement in the SCA was not read from a primary source — confirm whether to cite the SCA and/or PDPA s.48B"
+
+- id: SPAM-05
+  domain: spam
+  jurisdiction: SG
+  title: DNC register checked before telemarketing to Singapore numbers
+  requirement: >
+    Separate from the Spam Control Act, the PDPA Do Not Call provisions require an
+    organisation to check the DNC register before sending a telemarketing voice
+    call, text or fax to a Singapore telephone number, unless it holds clear and
+    unambiguous consent from that user/subscriber.
+  test: >
+    Review the telemarketing process. FAIL if Singapore numbers are messaged/called
+    without a DNC check or valid consent on record.
+  evidence: DNC-check logs; consent records; telemarketing message samples.
+  statute: Personal Data Protection Act 2012 (Do Not Call provisions)
+  citation: s. 43 (duty to check register); Part 9 (DNC)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Check the DNC register (or rely on valid consent) before every telemarketing message to a SG number.
+  sources:
+    - https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Advisory-Guidelines/Advisory-Guidelines-on-the-DNC-Provisions-1-Feb-2021.pdf
+    - https://pdpc.gov.sg/Overview-of-PDPA/Do-Not-Call-Registry/Business-Owner/Do-Not-Call-Registry-and-Your-Business
+  verification: "verified 2026-12-01 (PDPA DNC duty to check register live under s.43; cross-references DP-09)"
+
+- id: SPAM-06
+  domain: spam
+  jurisdiction: SG
+  title: Consent requests themselves comply (a consent SMS is a specified message)
+  requirement: >
+    Under the DNC provisions, a message sent to a Singapore number to obtain consent
+    to marketing is itself a "specified message" and must comply (sender
+    identification, no concealed CLI, and — absent consent — a prior DNC check).
+    Consent wording must be clear and specific, not vague ("for marketing purposes").
+  test: >
+    Review opt-in request messages. FAIL (indicator) if consent-seeking messages are
+    sent to DNC-listed numbers without a check, hide the sender, or rely on vague
+    blanket consent wording.
+  evidence: Opt-in request message content; consent wording; DNC-check records.
+  statute: Personal Data Protection Act 2012 (Do Not Call provisions)
+  citation: Part 9 (DNC) — specified message definition; PDPC DNC advisory guidelines
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Treat consent-seeking messages as specified messages; use clear, specific consent wording.
+  sources:
+    - https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Advisory-Guidelines/Advisory-Guidelines-on-the-DNC-Provisions-1-Feb-2021.pdf
+  verification: "verified 2026-12-01 (PDPC DNC guidelines: a consent-seeking message is itself a specified message; vague consent wording insufficient)"
+
+- id: SPAM-07
+  domain: spam
+  jurisdiction: SG
+  title: Opt-out suppression list maintained and respected across channels
+  requirement: >
+    An organisation must stop sending commercial/marketing messages to an individual
+    who has unsubscribed (Spam Control Act) or withdrawn DNC consent (PDPA), and
+    should maintain an internal suppression list so opt-outs are not overridden by a
+    later campaign.
+  test: >
+    Check suppression handling. FAIL (indicator) if unsubscribed/opted-out
+    individuals continue to receive marketing, or there is no suppression list.
+  evidence: Suppression/opt-out list; evidence opt-outs are applied before each send.
+  statute: Spam Control Act 2007 + Personal Data Protection Act 2012 (DNC)
+  citation: SCA 2007 (opt-out) + PDPA s. 16 / DNC (withdrawal of consent)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Maintain a suppression list; apply opt-outs and consent withdrawals before every campaign.
+  sources:
+    - https://imda.gov.sg/infocomm-regulation-and-guides/unsolicited-communications/best-practices-for-organisations
+    - https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Advisory-Guidelines/Advisory-Guidelines-on-the-DNC-Provisions-1-Feb-2021.pdf
+  verification: "verified 2026-12-01 (opt-out under SCA and consent withdrawal under PDPA both require ceasing messages; suppression list is good-practice)"

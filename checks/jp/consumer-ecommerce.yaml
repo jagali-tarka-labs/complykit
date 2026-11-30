@@ -1,0 +1,241 @@
+# Consumer / e-commerce domain (JP) — checks obey tools/schema.json.
+# ID prefix: CP-. Instruments:
+#   - Act on Specified Commercial Transactions (特定商取引法, SCTA), Act No. 57 of 1976.
+#     The amendment in force since 1 June 2022 added the "final confirmation screen"
+#     display rules for online mail-order (tsuhan) applications and a right to rescind
+#     where that screen is misleading. Article numbers read from the official English
+#     translation (japaneselawtranslation.go.jp view/4302).
+#   - Consumer Contract Act (消費者契約法), Act No. 61 of 2000 - rescission for
+#     misrepresentation/undue influence and voiding of unfair clauses.
+#   - Act against Unjustifiable Premiums and Misleading Representations (景品表示法,
+#     AUPMR), Act No. 134 of 1962 - here only the premium (prize) limits; the
+#     representation rules (yuryo/yuuri/stealth) live in checks/jp/advertising.yaml.
+# Dates verified 2026-12-01 (SCTA final-confirmation screen in force 1 Jun 2022, web
+# search + CAA). Consumer Contract Act / AUPMR article numbers from recall - confirm.
+# Not legal advice. See docs/jp/consumer-ecommerce.md. Regulator: caa.go.jp
+
+- id: CP-01
+  domain: consumer-ecommerce
+  jurisdiction: JP
+  title: "Mail-order advertisement discloses the required matters"
+  requirement: >
+    A mail-order (online) seller must display the statutory matters: price, payment
+    method and timing, delivery timing, the seller's name, address and phone number,
+    any return/withdrawal policy and its conditions (and that there is a special agreement
+    if returns are refused), and other prescribed items. This is the "tokusho-ho"
+    commerce-disclosure duty.
+  test: >
+    FAIL if the site lacks a Specified-Commercial-Transactions ("tokushoho") disclosure
+    giving seller identity, price, payment, delivery and return terms.
+  evidence: The commerce-disclosure / "tokushoho" page; product and checkout pages.
+  statute: Act on Specified Commercial Transactions (SCTA), Act No. 57 of 1976
+  citation: Art 11 (display in mail-order advertising)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish a complete Specified-Commercial-Transactions disclosure covering seller, price, payment, delivery and returns.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4302/en
+    - https://www.caa.go.jp/en/
+  verification: "verified 2026-12-01 (Art 11 read from SCTA official translation)"
+
+- id: CP-02
+  domain: consumer-ecommerce
+  jurisdiction: JP
+  title: "Final confirmation screen shows order terms (in force Jun 2022)"
+  requirement: >
+    Since 1 June 2022, the final confirmation screen of an online mail-order application
+    (the page where the consumer finalises the order by clicking the order button) must
+    clearly display: the quantity, the amount payable, payment timing and method, delivery
+    timing, and - for subscriptions/continuous contracts - the total and per-period charges
+    and the contract period, plus the application-withdrawal/cancellation terms.
+  test: >
+    FAIL if the last pre-order screen omits quantity, total price, payment/delivery timing,
+    (for subscriptions) recurring charges and period, or the cancellation terms.
+  evidence: Screenshot of the final confirmation screen before the order button.
+  statute: Act on Specified Commercial Transactions (SCTA)
+  citation: Art 12-6, para 1 (display on the final application screen for mail-order); 1 Jun 2022 amendment
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Surface quantity, total price, timing, recurring terms and cancellation on the final confirmation screen.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4302/en
+    - https://www.caa.go.jp/en/
+  verification: "verified 2026-12-01 (Art 12-6(1) read from SCTA official translation; 1 Jun 2022 in force from web search)"
+
+- id: CP-03
+  domain: consumer-ecommerce
+  jurisdiction: JP
+  title: "No misleading display on the application screen"
+  requirement: >
+    An online mail-order seller must not make a display on the application screen that is
+    misleading as to whether the click is a contract application, or false/misleading as
+    to the required order matters (e.g. hiding that an order is recurring, disguising the
+    order button). A consumer misled by such a screen may rescind the application.
+  test: >
+    FAIL if the checkout uses dark patterns: an order button that hides a subscription,
+    a "free" offer that is actually recurring, or terms obscured from the confirmation step.
+  evidence: The application/checkout flow; wording and prominence of recurring terms.
+  statute: Act on Specified Commercial Transactions (SCTA)
+  citation: Art 12-6, para 2 (prohibition of misleading display on the application screen); rescission right
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove misleading application-screen displays; make recurring terms and the order action unambiguous.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4302/en
+    - https://www.caa.go.jp/en/
+  verification: "verified 2026-12-01 (Art 12-6(2) read from SCTA official translation)"
+
+- id: CP-04
+  domain: consumer-ecommerce
+  jurisdiction: JP
+  title: "Subscription / continuous contract terms are clear and cancellable"
+  requirement: >
+    Continuous/subscription offers must disclose the full commitment (total price or
+    per-period price, number/period of deliveries, and how to cancel) and must not obstruct
+    cancellation. Mail order has no statutory cooling-off, so the seller's own return/
+    cancellation policy governs and must be disclosed and honoured.
+  test: >
+    FLAG if a subscription's total cost, duration or cancellation method is unclear, or
+    cancellation is materially harder than signing up.
+  evidence: Subscription sign-up and cancellation flows; the stated return/cancel policy.
+  statute: Act on Specified Commercial Transactions (SCTA)
+  citation: Art 11 / Art 12-6 (mail-order disclosures); Chapter IV (continuous service provision) where applicable
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Disclose total subscription cost, period and cancellation method; make cancelling no harder than subscribing.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4302/en
+    - https://www.caa.go.jp/en/
+  verification: "verified 2026-12-01 (mail-order has no cooling-off; Arts 11/12-6 from SCTA translation); continuous-service chapter scope depends on service type - confirm"
+
+- id: CP-05
+  domain: consumer-ecommerce
+  jurisdiction: JP
+  title: "No unsolicited email/fax advertising without consent (SCTA)"
+  requirement: >
+    Beyond the Specified Electronic Mail Act (see checks/jp/e-marketing.yaml), the SCTA
+    separately prohibits a mail-order seller from sending email or fax advertisements to
+    a consumer who has not requested or consented to them (opt-in), with limited exceptions.
+  test: >
+    FAIL if the seller sends promotional email/fax to consumers who did not opt in, or
+    cannot show the consent record.
+  evidence: Consent capture for marketing email/fax; suppression of non-consenting users.
+  statute: Act on Specified Commercial Transactions (SCTA)
+  citation: Arts 12-3 / 12-5 (prohibition of unsolicited email and fax advertisements in mail order)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Send marketing email/fax only to opted-in consumers; keep consent records. Cross-ref EM checks.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4302/en
+  verification: "unverified - SCTA email/fax opt-in Arts 12-3/12-5 from recall - confirm article numbers on the SCTA translation"
+
+- id: CP-06
+  domain: consumer-ecommerce
+  jurisdiction: JP
+  title: "Consumer can rescind for misrepresentation or undue influence"
+  requirement: >
+    Under the Consumer Contract Act a consumer may rescind a contract where the business
+    caused a mistaken belief by misrepresenting an important matter, by asserting a
+    conclusive opinion on an uncertain future, or by non-disclosure of a disadvantage, or
+    where the consumer was subjected to undue influence (e.g. refusing to leave). Terms
+    cannot waive these rights.
+  test: >
+    FLAG if marketing or terms rely on exaggerated/false claims about important matters,
+    or if the contract purports to exclude the consumer's statutory rescission rights.
+  evidence: Sales claims vs product reality; the terms' treatment of rescission.
+  statute: Consumer Contract Act, Act No. 61 of 2000
+  citation: Art 4 (rescission for misrepresentation / undue influence)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Keep material claims accurate; do not exclude the consumer's statutory rescission rights.
+  sources:
+    - https://www.caa.go.jp/en/
+    - https://elaws.e-gov.go.jp/
+  verification: "unverified - Consumer Contract Act Art 4 from recall - confirm on e-Gov/CAA"
+
+- id: CP-07
+  domain: consumer-ecommerce
+  jurisdiction: JP
+  title: "Unfair contract clauses are void"
+  requirement: >
+    Clauses that wholly exclude the business's liability for damages, that impose
+    excessive penalties/cancellation fees beyond average damages, or that unilaterally
+    harm the consumer against good faith are void under the Consumer Contract Act. Terms
+    of service must not rely on such clauses.
+  test: >
+    FLAG if the terms fully disclaim liability, set cancellation fees beyond likely average
+    damage, or contain one-sided clauses harming the consumer.
+  evidence: Terms of service / cancellation-fee clauses.
+  statute: Consumer Contract Act, Act No. 61 of 2000
+  citation: Arts 8-10 (void clauses - liability exclusion, excessive penalties, unilateral unfair terms)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Remove total liability waivers, excessive cancellation penalties and one-sided clauses from the terms.
+  sources:
+    - https://www.caa.go.jp/en/
+    - https://elaws.e-gov.go.jp/
+  verification: "unverified - Consumer Contract Act Arts 8-10 from recall - confirm on e-Gov/CAA"
+
+- id: CP-08
+  domain: consumer-ecommerce
+  jurisdiction: JP
+  title: "Premiums / prizes stay within the statutory limits"
+  requirement: >
+    The AUPMR limits the maximum value of "premiums" (gifts, prizes, points, giveaways)
+    offered to attract customers - both general premiums tied to a purchase and prize
+    competitions have value caps set by Cabinet/Fair Trade Commission designation. Promotions
+    offering gifts or prize draws must stay within those limits.
+  test: >
+    FLAG if a promotion offers a gift or prize whose value appears to exceed the AUPMR
+    premium limits for the transaction value.
+  evidence: Promotion terms; the premium value against the transaction price.
+  statute: Act against Unjustifiable Premiums and Misleading Representations (AUPMR), Act No. 134 of 1962
+  citation: Art 4 (limitation/prohibition of premiums - max value or total amount); definition Art 2(3); CAA designations
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Keep gift/prize values within the AUPMR premium limits for the transaction value.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4860/en
+    - https://www.caa.go.jp/en/
+  verification: "verified 2026-12-01 (Art 4 premium-limitation power 'may limit the maximum value of a Premium or the total amount' read from the AUPMR official translation); specific value caps are set by CAA designation - confirm thresholds on CAA"
+
+- id: CP-09
+  domain: consumer-ecommerce
+  jurisdiction: JP
+  title: "Return / refund policy is disclosed (no statutory cooling-off for mail order)"
+  requirement: >
+    Mail-order (online) sales have no statutory cooling-off period. If the seller does
+    not clearly state a return policy, the consumer may return goods within 8 days at their
+    own cost under the SCTA default. The return/withdrawal terms must therefore be displayed;
+    a "no returns" policy is only effective if specifically disclosed.
+  test: >
+    FAIL if the site states no return/withdrawal policy, or claims "no returns" without
+    the required specific disclosure.
+  evidence: The return/refund policy on the commerce-disclosure and checkout pages.
+  statute: Act on Specified Commercial Transactions (SCTA)
+  citation: Art 15-3 (return of mail-order goods where no special agreement is displayed)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Display the return/withdrawal policy clearly; state any no-returns agreement specifically.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4302/en
+    - https://www.caa.go.jp/en/
+  verification: "unverified - SCTA mail-order 8-day default return (Art 15-3) from recall; no statutory cooling-off for mail order confirmed by web search - confirm article number on SCTA translation"

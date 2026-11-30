@@ -1,0 +1,223 @@
+# ePrivacy & cookies domain (CH) — checks obey tools/schema.json.
+# ID prefix: EP-. Switzerland has NO EU-style prior-consent mandate for cookies.
+# Two instruments do the work:
+#   - revFADP (DSG, SR 235.1): tracking/profiling must be TRANSPARENT (information
+#     duty, Arts 19-21) and, for high-risk profiling, may need consent.
+#   - Telecommunications Act (FMG / LTC, SR 784.10) Art 45c: storing/reading data
+#     on a user's device is allowed if users are informed and told they can refuse
+#     (an OPT-OUT / transparency model, not EU Art 5(3) prior opt-in).
+# Electronic marketing is the exception: UWG (SR 241) Art 3(1)(o) requires EXPLICIT
+# PRIOR CONSENT (opt-in) for automated mass advertising. The contrast with the
+# GDPR/ePrivacy prior-consent regime is stated throughout — do not import an EU
+# cookie-wall / reject-all analysis wholesale.
+# Verified 2026-12-01 (UWG Art 3(1)(o) opt-in — bakom.admin.ch; revFADP transparency
+# — edoeb). FMG Art 45c article number from recall, confirm on fedlex.
+# Not legal advice. See docs/ch/eprivacy-cookies.md.
+
+- id: EP-01
+  domain: eprivacy-cookies
+  jurisdiction: CH
+  title: "Cookies/tracking are disclosed transparently (no EU-style prior consent mandate)"
+  requirement: >
+    Switzerland has no general statutory requirement to obtain prior opt-in consent
+    before setting non-essential cookies. The operative duties are TRANSPARENCY under
+    the revFADP information duty and, under the Telecommunications Act, informing
+    users that data is stored/read on their device and that they may refuse. So a
+    cookie/tracking notice must exist and be accurate, even though a blocking
+    consent wall is not legally mandated for ordinary analytics.
+  test: >
+    FAIL if the site uses cookies/trackers/pixels but has no cookie or privacy notice
+    describing them and the ability to refuse. Prior opt-in is not required by Swiss
+    law for ordinary analytics, so its mere absence is not itself a violation here.
+  evidence: Cookie/privacy notice; cookie inventory; whether a refusal/opt-out path exists.
+  statute: Telecommunications Act (FMG / LTC, SR 784.10) + revFADP (DSG, SR 235.1)
+  citation: FMG Art 45c (data on third-party equipment); revFADP Arts 19-21 (information)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish an accurate cookie/tracking notice and give users a way to refuse; you need not block analytics behind prior opt-in under Swiss law alone.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/2022/491/en
+    - https://www.bakom.admin.ch/en/legal-texts
+  verification: "verified 2026-12-01 (no EU-style prior-consent cookie mandate in CH; transparency + opt-out model via revFADP and the Telecommunications Act — edoeb/bakom and legal commentary, web search); FMG Art 45c number from recall, confirm on fedlex (SR 784.10)"
+
+- id: EP-02
+  domain: eprivacy-cookies
+  jurisdiction: CH
+  title: "If the site also targets the EU, the EU prior-consent regime applies in parallel"
+  requirement: >
+    A Swiss site that also offers goods/services to, or monitors, people in the EU
+    falls within the GDPR and the ePrivacy Directive for that activity, and must
+    then meet the EU prior-consent standard for non-essential cookies (active opt-in,
+    reject-as-easy-as-accept, no pre-ticked boxes). Swiss law alone does not require
+    this; the EU rules do, by territorial scope.
+  test: >
+    FLAG if the business plainly targets EU users (EU languages/currencies, EU
+    shipping/marketing) yet runs the Swiss transparency-only cookie model with no
+    EU-standard consent banner for those users.
+  evidence: Evidence of EU targeting (currencies, shipping, languages, ad targeting); the cookie-consent behaviour shown to EU users.
+  statute: EU GDPR + ePrivacy Directive 2002/58/EC (applied by territorial scope to EU-facing activity)
+  citation: GDPR Art 3(2) (extraterritorial scope); ePrivacy Art 5(3) (prior consent)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: For EU-facing traffic, deploy an EU-standard consent banner (prior opt-in, equal reject, no pre-ticked boxes) via a CMP; see the EU eprivacy-cookies pack.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    - https://eur-lex.europa.eu/eli/dir/2002/58/oj
+  verification: "unverified - GDPR Art 3(2) extraterritorial scope and ePrivacy Art 5(3) from recall (cross-reference to the EU pack), not re-read this session - confirm on eur-lex"
+
+- id: EP-03
+  domain: eprivacy-cookies
+  jurisdiction: CH
+  title: "High-risk profiling / tracking has a lawful basis under the revFADP"
+  requirement: >
+    Where cookies and trackers feed profiling that produces a high risk to the data
+    subject (e.g. extensive cross-site behavioural profiles, or linking to sensitive
+    data), the revFADP treats it as "high-risk profiling" needing a justification —
+    typically the data subject's express consent. Ordinary first-party analytics
+    usually does not reach this bar.
+  test: >
+    FLAG if extensive cross-site or sensitive-data profiling runs with no express
+    consent or other justification, relying only on a passive cookie notice.
+  evidence: The profiling/ad-tech stack; whether profiles are cross-site or sensitive; any consent captured.
+  statute: revised Federal Act on Data Protection (revFADP / DSG, SR 235.1)
+  citation: Art 5 (high-risk profiling, definition); Art 6 / Art 31 (principles & justification)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Identify high-risk profiling; obtain express consent or another justification for it; keep ordinary analytics proportionate.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/2022/491/en
+    - https://www.edoeb.admin.ch/en
+  verification: "unverified - 'high-risk profiling' concept and its consent implication from recall and commentary; Art 5/6/31 numbering not re-read this session - confirm on fedlex"
+
+- id: EP-04
+  domain: eprivacy-cookies
+  jurisdiction: CH
+  title: "Cookie notice lists purposes, third parties and how to refuse"
+  requirement: >
+    The transparency duty is only met if the notice is specific: it should describe
+    the categories of cookies/trackers used, their purposes, the third parties that
+    receive data, and how the user can refuse or disable them (including browser
+    controls). A generic one-line "we use cookies" is not adequate transparency.
+  test: >
+    FAIL if the cookie/privacy notice omits the purposes, the third parties, or any
+    means of refusal, or merely states "this site uses cookies" with nothing more.
+  evidence: The cookie policy / notice; per-cookie purpose and third-party list; the stated refusal method.
+  statute: revised Federal Act on Data Protection (revFADP / DSG, SR 235.1) + Telecommunications Act (FMG, SR 784.10)
+  citation: revFADP Arts 19-21 (information); FMG Art 45c (inform + right to refuse)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Expand the cookie notice to list purposes, third-party recipients and how to refuse/disable, including browser settings.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/2022/491/en
+    - https://www.bakom.admin.ch/en/legal-texts
+  verification: "unverified - specificity of the transparency/notice duty from recall and commentary; revFADP Arts 19-21 and FMG Art 45c numbering not re-read this session - confirm on fedlex"
+
+- id: EP-05
+  domain: eprivacy-cookies
+  jurisdiction: CH
+  title: "Email/SMS marketing uses explicit prior consent (opt-in) — UWG Art 3(1)(o)"
+  requirement: >
+    Automated mass advertising by email, SMS, fax or automated calls is lawful only
+    with the recipient's EXPLICIT PRIOR CONSENT (opt-in). This is the key contrast
+    with the transparency/opt-out cookie model: for electronic marketing Switzerland
+    does require prior consent. A narrow existing-customer exception applies (own
+    similar goods/services to a customer whose address was obtained in a sale, with
+    an easy refusal at collection and in every message).
+  test: >
+    FLAG if marketing email/SMS goes to recipients who did not opt in and do not fall
+    within the existing-customer exception, or if any message omits the sender's
+    identity or an easy, free opt-out.
+  evidence: Marketing-list opt-in records; existing-customer basis if relied on; a sample message's sender line and unsubscribe.
+  statute: Unfair Competition Act (UWG / LCD, SR 241)
+  citation: "Art 3(1)(o) (mass advertising: prior consent, sender identification, easy opt-out)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Collect explicit opt-in before marketing, or document the existing-customer exception; identify the sender and include a free, easy unsubscribe in every message.
+  sources:
+    - https://www.bakom.admin.ch/en/when-is-mass-sending-allowed
+    - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
+  verification: "verified 2026-12-01 (UWG Art 3(1)(o): automated mass advertising needs explicit prior consent, sender ID and easy opt-out; existing-customer exception; opt-in since 1 Apr 2007 — bakom.admin.ch)"
+
+- id: EP-06
+  domain: eprivacy-cookies
+  jurisdiction: CH
+  title: "Consent to marketing and high-risk profiling is withdrawable"
+  requirement: >
+    Where consent is relied on (electronic marketing, high-risk profiling), the data
+    subject must be able to withdraw it. For marketing this means an easy, free
+    unsubscribe in every message; for profiling, an accessible way to turn it off.
+  test: >
+    FAIL if marketing messages have no working unsubscribe, or FLAG if consent-based
+    profiling offers no way to withdraw after it was given.
+  evidence: Unsubscribe mechanism in marketing messages; withdrawal controls for profiling consent.
+  statute: Unfair Competition Act (UWG / LCD, SR 241) + revFADP (DSG, SR 235.1)
+  citation: UWG Art 3(1)(o) (opt-out in each message); revFADP consent withdrawability
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Put a working, free unsubscribe in every marketing message; give a withdrawal control for consent-based profiling.
+  sources:
+    - https://www.bakom.admin.ch/en/when-is-mass-sending-allowed
+    - https://www.fedlex.admin.ch/eli/cc/2022/491/en
+  verification: "verified 2026-12-01 (UWG Art 3(1)(o) requires an easy opt-out in each marketing message — bakom.admin.ch); revFADP consent-withdrawal detail from recall, confirm on fedlex"
+
+- id: EP-07
+  domain: eprivacy-cookies
+  jurisdiction: CH
+  title: "No disguised sender / misleading subject in electronic marketing"
+  requirement: >
+    It is unfair under the UWG to send mass advertising that conceals or falsifies
+    the sender's identity or that disguises the commercial nature of the message.
+    Recipients must be able to see who is advertising to them.
+  test: >
+    FLAG marketing messages with a hidden/forged sender, no reply path, or a subject
+    line engineered to disguise that the message is advertising.
+  evidence: Sender headers and reply-to of sample messages; subject-line practices.
+  statute: Unfair Competition Act (UWG / LCD, SR 241)
+  citation: Art 3(1)(o) (sender must be correctly identified)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Use a correct, reachable sender identity; do not disguise the advertising nature of a message.
+  sources:
+    - https://www.bakom.admin.ch/en/when-is-mass-sending-allowed
+    - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
+  verification: "verified 2026-12-01 (UWG Art 3(1)(o) requires correct sender identification in mass advertising — bakom.admin.ch)"
+
+- id: EP-08
+  domain: eprivacy-cookies
+  jurisdiction: CH
+  title: "Analytics/ad vendors covered by processor terms and disclosed transfers"
+  requirement: >
+    Third-party analytics and advertising vendors that receive personal data are
+    processors (or controllers): they must be bound by a revFADP-compliant processing
+    arrangement, and any resulting transfer abroad must meet the cross-border rules
+    (adequacy, SCCs, or an exception). The privacy notice must disclose these
+    recipients and transfers.
+  test: >
+    FLAG if tag/SDK vendors (analytics, ad networks) are deployed with no processor
+    terms, no transfer mechanism for exports abroad, or no disclosure in the notice.
+  evidence: Vendor/sub-processor list; processing agreements; transfer mechanisms; the notice's recipient/transfer disclosures.
+  statute: revised Federal Act on Data Protection (revFADP / DSG, SR 235.1)
+  citation: Art 9 (processors); Arts 16-17 (disclosure abroad); Arts 19-21 (information)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Put processor terms in place with analytics/ad vendors; apply a transfer mechanism to exports; disclose recipients and transfers in the notice.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/2022/491/en
+    - https://www.edoeb.admin.ch/en/cross-border-transfer-of-personal-data
+  verification: "unverified - processor duty and transfer/disclosure interplay from recall and commentary; Art 9/16-17/19-21 numbering not re-read this session - confirm on fedlex"

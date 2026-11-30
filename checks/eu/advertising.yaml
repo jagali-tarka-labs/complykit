@@ -1,0 +1,271 @@
+# Advertising & Marketing domain (EU) — checks obey tools/schema.json.
+# ID prefix: AD-. Instruments:
+#   - Unfair Commercial Practices Directive 2005/29/EC (UCPD) — DIRECTIVE, via
+#     national law; the per-se blacklist is Annex I. Live since 2007.
+#   - Directive (EU) 2024/825 ("Empowering consumers for the green transition")
+#     amends the UCPD/CRD — greenwashing rules; transposition 27 Mar 2026, national
+#     measures APPLY FROM 27 SEP 2026 (live now, subject to national transposition).
+#   - AI Act, Regulation (EU) 2024/1689 — REGULATION; Art 50 transparency duties
+#     (chatbots, synthetic-content marking, deepfakes) APPLY FROM 2 AUG 2026; a
+#     grace period to 2 Dec 2026 for Art 50(2) marking of systems already on the
+#     market before 2 Aug 2026.
+# Article numbers from standard structure; dates verified 2026-12-01 (EC AI Act
+# Art 50 FAQ). Not legal advice. See docs/eu/advertising.md.
+
+- id: AD-01
+  domain: advertising
+  jurisdiction: EU
+  title: "No misleading actions (false or deceptive information)"
+  requirement: >
+    A commercial practice is unfair if it contains false information, or in any way
+    deceives or is likely to deceive the average consumer (on existence, nature, main
+    characteristics, price or the manner of price calculation, the trader's identity,
+    etc.) and causes or is likely to cause them to take a transactional decision they
+    would not otherwise have taken.
+  test: >
+    Review product claims, pricing and comparisons. FAIL if a claim is false or
+    likely to mislead the average consumer on a material point (e.g. "lowest price",
+    unqualified "free", fabricated specs).
+  evidence: Advertising copy and claims; substantiation; pricing/comparison displays.
+  statute: Unfair Commercial Practices Directive 2005/29/EC
+  citation: Art 6 (misleading actions)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove or substantiate misleading claims; qualify "free"/"lowest"/comparative claims.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2005/29/oj
+  verification: "unverified - UCPD Dir 2005/29 Art 6 from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: EU
+  title: "No misleading omissions of material information"
+  requirement: >
+    A practice is misleading if it omits or hides material information the average
+    consumer needs to make an informed transactional decision. In an invitation to
+    purchase, material information includes main characteristics, trader identity,
+    total price inclusive of taxes, delivery/payment arrangements, and the withdrawal
+    right where applicable.
+  test: >
+    FAIL if an ad or product listing that invites purchase omits total price (incl.
+    taxes), trader identity, or other material information, or buries it.
+  evidence: The invitation to purchase / listing; what material info is present.
+  statute: Unfair Commercial Practices Directive 2005/29/EC
+  citation: Art 7 (misleading omissions; Art 7(4) invitation-to-purchase items)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Surface all Art 7(4) material information (tax-inclusive price, identity, delivery, withdrawal) in invitations to purchase.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2005/29/oj
+  verification: "unverified - UCPD Art 7 (incl. Art 7(4)) from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: EU
+  title: "No aggressive practices (harassment, coercion, undue influence)"
+  requirement: >
+    A commercial practice is aggressive if, by harassment, coercion (including
+    physical force) or undue influence, it significantly impairs the average
+    consumer's freedom of choice and thereby causes or is likely to cause them to take
+    a transactional decision they would not otherwise have taken — assessed on timing,
+    persistence, threats and exploitation of specific misfortune.
+  test: >
+    FLAG high-pressure tactics — persistent unsolicited approaches, exploiting a
+    vulnerable moment, threats, or obstacles to exercising contractual rights —
+    likely to impair free choice.
+  evidence: Sales-pressure flows; retention/cancellation obstruction; dunning tactics.
+  statute: Unfair Commercial Practices Directive 2005/29/EC
+  citation: Arts 8-9 (aggressive commercial practices)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Remove coercive/high-pressure tactics; make exercising rights (cancel, withdraw) free of obstruction.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2005/29/oj
+  verification: "unverified - UCPD Arts 8-9 from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: EU
+  title: "No Annex I blacklisted practice (banned in all circumstances)"
+  requirement: >
+    The UCPD Annex I lists commercial practices that are unfair in all circumstances
+    (no case-by-case test), including false "closing-down"/limited-time claims, bait
+    advertising, false free offers, fake trust/quality marks, false scarcity
+    countdowns, and (post-Omnibus) submitting/commissioning fake consumer reviews and
+    undisclosed paid search ranking.
+  test: >
+    FLAG any blacklisted practice: false urgency/scarcity counters, fake "only X
+    left", bogus endorsements/trustmarks, "free" that is not free, fake reviews,
+    undisclosed paid ranking.
+  evidence: Countdown/scarcity widgets; trust badges; "free" offers; review/ranking practices.
+  statute: Unfair Commercial Practices Directive 2005/29/EC
+  citation: Annex I (per-se prohibited practices), as amended by Directive (EU) 2019/2161
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove any Annex I practice; use only genuine stock/time data and verified endorsements.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2005/29/oj
+    - https://eur-lex.europa.eu/eli/dir/2019/2161/oj
+  verification: "verified 2026-12-01 vs eur-lex Dir (EU) 2019/2161: Omnibus added UCPD Annex I fake-review points 23b-23c and paid-ranking point 11a (live from 28 May 2022); the wider Annex I blacklist from recall"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: EU
+  title: "Advertising is identifiable; no hidden advertorial"
+  requirement: >
+    Using editorial content in the media to promote a product where the trader has
+    paid, without making that clear (advertorial), is a blacklisted practice, and
+    commercial communications must be clearly identifiable as such. Consumers must be
+    able to tell paid promotion from independent content.
+  test: >
+    FAIL if paid promotional content is presented as independent editorial/organic
+    content with no "ad / sponsored / paid partnership" disclosure.
+  evidence: Sponsored content and its labelling; native-ad placements.
+  statute: Unfair Commercial Practices Directive 2005/29/EC (+ e-Commerce Directive Art 6)
+  citation: UCPD Annex I No 11 (undisclosed advertorial); e-Commerce Directive 2000/31 Art 6
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Clearly label all paid promotion as advertising/sponsored; separate it from editorial content.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2005/29/oj
+    - https://eur-lex.europa.eu/eli/dir/2000/31/oj
+  verification: "unverified - advertorial UCPD Annex I point 11 and e-Commerce Art 6 from recall (adjacent point 11a=paid ranking confirmed vs eur-lex, but 11 not separately verified) - confirm on eur-lex"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: EU
+  title: "Influencer / affiliate marketing discloses the commercial relationship"
+  requirement: >
+    Where a trader pays, gifts or otherwise incentivises an influencer/affiliate to
+    promote products, the commercial intent must be disclosed; failing to identify
+    commercial intent is a misleading omission and can be a blacklisted advertorial.
+    The disclosure must be clear and up-front (not buried in hashtags at the end).
+  test: >
+    FLAG influencer/affiliate posts linked to the brand that carry no clear
+    "ad/paid partnership/gifted" disclosure, or where the commercial tie is hidden.
+  evidence: Influencer briefs/contracts; sample posts and their disclosures.
+  statute: Unfair Commercial Practices Directive 2005/29/EC
+  citation: Art 7(2) (failure to identify commercial intent); Annex I No 11
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Require clear up-front disclosure (ad/paid/gifted) in every incentivised influencer or affiliate post.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2005/29/oj
+  verification: "unverified - UCPD Art 7(2) commercial-intent and Annex I advertorial from recall; EC/CPC influencer guidance not re-read this session - confirm on eur-lex"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: EU
+  title: "Environmental claims substantiated; no greenwashing"
+  requirement: >
+    Under the "Empowering Consumers" Directive (amending the UCPD), generic
+    environmental claims ("eco-friendly", "green", "climate neutral") without
+    recognised excellent environmental performance are prohibited, as are
+    sustainability labels not based on a certification scheme or public authority,
+    and claims about future environmental performance without clear, objective,
+    verifiable commitments. National measures apply from 27 Sep 2026.
+  test: >
+    FLAG generic/unqualified green claims, self-made sustainability labels not backed
+    by certification, or unverifiable "carbon neutral by 20XX" pledges.
+  evidence: Product/brand environmental claims; any eco-labels; substantiation.
+  statute: Directive (EU) 2024/825 amending UCPD 2005/29/EC and CRD 2011/83/EU
+  citation: Amends UCPD Art 6 + Annex I (greenwashing, self-certified labels); applies from 27 Sep 2026
+  severity: medium
+  enforceable_from: "2026-09-27"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Drop generic green claims and unaccredited eco-labels; substantiate specific, verifiable environmental claims.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2024/825/oj
+    - https://commission.europa.eu/topics/consumers/consumer-rights-and-complaints/sustainable-consumption_en
+  verification: "verified 2026-12-01 (Dir (EU) 2024/825: transposition 27 Mar 2026, national measures apply 27 Sep 2026 with no transition - web search/EC); amended UCPD Art 6/Annex I detail from recall"
+
+- id: AD-08
+  domain: advertising
+  jurisdiction: EU
+  title: "AI chatbots disclose that the user is interacting with AI (AI Act Art 50(1))"
+  requirement: >
+    Providers must ensure that AI systems intended to interact directly with natural
+    persons (e.g. chatbots, voice assistants) are designed so the persons concerned
+    are informed they are interacting with an AI system, unless this is obvious to a
+    reasonably well-informed user from the circumstances and context.
+  test: >
+    From 2 Aug 2026, FLAG a customer-facing chatbot/voice agent that does not make
+    clear it is an AI system and could be mistaken for a human.
+  evidence: Chatbot opening/disclosure UI; any "you are chatting with an AI" notice.
+  statute: AI Act, Regulation (EU) 2024/1689
+  citation: Art 50(1) (disclosure of AI interaction); applies from 2 Aug 2026
+  severity: medium
+  enforceable_from: "2026-08-02"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a clear "you are interacting with an AI" disclosure at the start of any AI chat/voice interaction.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+    - https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act
+  verification: "verified 2026-12-01 (EC Art 50 FAQ fetched: Art 50(1) chatbot disclosure, applies 2 Aug 2026)"
+
+- id: AD-09
+  domain: advertising
+  jurisdiction: EU
+  title: "AI-generated / synthetic media is marked and deepfakes disclosed (AI Act Art 50)"
+  requirement: >
+    Providers of generative AI must mark synthetic audio/image/video/text outputs in
+    a machine-readable format detectable as artificially generated or manipulated
+    (Art 50(2)); and deployers of deepfakes must disclose that the content is
+    artificially generated or manipulated, and label AI-generated text published to
+    inform the public on matters of public interest (Art 50(4)). Phased: the duties
+    apply from 2 Aug 2026, but generative systems placed on the market before that
+    date have until 2 Dec 2026 to meet the Art 50(2) machine-readable marking duty.
+  test: >
+    From 2 Aug 2026, FLAG marketing/media using AI-generated images, video or voice
+    (deepfakes) with no disclosure, or generative outputs not machine-readably marked
+    (Art 50(2) marking of pre-2-Aug-2026 systems is due from 2 Dec 2026).
+  evidence: AI-generated creative assets; their markings/labels; deepfake disclosures.
+  statute: AI Act, Regulation (EU) 2024/1689
+  citation: Art 50(2) (machine-readable marking); Art 50(4) (deepfake/AI-text disclosure); applies from 2 Aug 2026
+  severity: medium
+  enforceable_from: "2026-08-02"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Machine-readably mark generative outputs; clearly label deepfakes and public-interest AI text as AI-generated.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+    - https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act
+  verification: "verified 2026-12-01 (EC Art 50 FAQ fetched: Art 50(2) marking + Art 50(4) deepfake disclosure apply 2 Aug 2026; systems on the market before then have until 2 Dec 2026 for 50(2) marking)"
+
+- id: AD-10
+  domain: advertising
+  jurisdiction: EU
+  title: "Comparative advertising meets the lawfulness conditions"
+  requirement: >
+    Comparative advertising is permitted only if it is not misleading, compares goods
+    meeting the same needs, objectively compares material/verifiable features,
+    does not discredit or take unfair advantage of a competitor's trademark, and does
+    not present goods as imitations of a protected-mark product.
+  test: >
+    FLAG comparisons that are subjective/unverifiable, denigrate a competitor, exploit
+    a competitor's mark/reputation, or compare non-equivalent products.
+  evidence: Comparative ads and the features compared; competitor references.
+  statute: Misleading and Comparative Advertising Directive 2006/114/EC
+  citation: Art 4 (conditions for permitted comparative advertising)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Keep comparisons objective, verifiable and on like-for-like products; do not denigrate or exploit competitor marks.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2006/114/oj
+  verification: "unverified - Comparative Advertising Dir 2006/114 Art 4 from recall, not re-checked this session - confirm on eur-lex"

@@ -1,0 +1,245 @@
+# Data Security domain (CN, mainland China) — checks obey tools/schema.json.
+# ID prefix: DS-. Jurisdiction: CN (mainland). HK/Macau/Taiwan are separate regimes,
+# OUT OF SCOPE.
+# Statutes: Data Security Law (DSL, in force 1 Sep 2021); Cybersecurity Law (CSL,
+# in force 1 Jun 2017, FIRST AMENDMENT in force 1 Jan 2026 — higher penalties,
+# broader extraterritorial reach, AI provisions); Multi-Level Protection Scheme
+# (MLPS 2.0, the graded cybersecurity protection regime, in force ~Dec 2019);
+# Network Data Security Management Regulations (State Council, in force 1 Jan 2025).
+# Statute article numbers are from recall and not re-checked against primary text.
+# The CSL 2026 amendment and the 2025 Network Data Regs were verified via secondary
+# (law-firm / Library of Congress) sources on 2026-12-01.
+# Not legal advice. See docs/cn/data-security.md.
+
+- id: DS-01
+  domain: data-security
+  jurisdiction: CN
+  title: "Data classified by importance; important data identified"
+  requirement: >
+    Data must be handled under a categorised and graded protection system based on
+    its importance to the economy, society and national/public interest. Processors
+    must identify any "important data" they hold against published national,
+    regional or sectoral catalogues and give it heightened protection.
+  test: >
+    Request the data classification/inventory. FLAG if there is no classification
+    scheme, or if the processor has not assessed whether it holds important data
+    against the applicable catalogue.
+  evidence: Data inventory; classification policy; important-data determination.
+  statute: Data Security Law (DSL)
+  citation: Arts 21 (categorised & graded protection; important data)
+  severity: medium
+  enforceable_from: "2021-09-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Build a data classification scheme; map holdings against the important-data catalogue; apply graded controls.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - DSL in force 1 Sep 2021 (well-established); Art 21 from recall, not re-checked against primary this session"
+
+- id: DS-02
+  domain: data-security
+  jurisdiction: CN
+  title: "Important-data processor: responsible person, management body, risk assessment"
+  requirement: >
+    A processor of important data must designate a person and a body responsible for
+    data security and periodically carry out a risk assessment of its data-handling,
+    reporting the results to the competent authority. The Network Data Security
+    Management Regulations (in force 1 Jan 2025) restate and detail these duties.
+  test: >
+    If the processor holds important data, FLAG if it has named no responsible
+    person / body or has not run and reported a periodic risk assessment.
+  evidence: Appointment records; risk-assessment report; regulator filing.
+  statute: Data Security Law + Network Data Security Management Regulations (2025)
+  citation: DSL Art 27 (duties), Art 30 (important-data risk assessment)
+  severity: medium
+  enforceable_from: "2025-01-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Appoint a data-security responsible person and body; run and report periodic risk assessments for important data.
+  sources:
+    - https://www.china-briefing.com/news/china-issues-new-regulations-on-network-data-security-management-effective-january-1-2025/
+    - http://www.cac.gov.cn/
+  verification: "verified 2026-12-01 via secondary sources — Network Data Security Management Regs in force 1 Jan 2025; DSL Arts 27/30 from recall"
+
+- id: DS-03
+  domain: data-security
+  jurisdiction: CN
+  title: "Network graded protection (MLPS 2.0) grading and filing"
+  requirement: >
+    Network operators must implement the Multi-Level Protection Scheme: grade each
+    network/system (levels 1-5), file level-2-and-above systems with the public
+    security authority, and meet the security requirements for the assigned grade
+    (e.g. testing/evaluation for higher grades).
+  test: >
+    Request the MLPS grading records. FLAG if systems are ungraded, unfiled where
+    level 2+, or not evaluated to their grade.
+  evidence: MLPS grading report; public-security filing; evaluation certificate.
+  statute: Cybersecurity Law (CSL) + MLPS 2.0 standards
+  citation: CSL Art 21 (graded protection obligation)
+  severity: medium
+  enforceable_from: "2017-06-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Grade each system under MLPS 2.0; file level-2+ systems with public security; evaluate to the assigned grade.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - CSL in force 1 Jun 2017; MLPS 2.0 ~Dec 2019; Art 21 and grading detail from recall, not re-checked against primary this session"
+
+- id: DS-04
+  domain: data-security
+  jurisdiction: CN
+  title: "Network operator baseline security duties"
+  requirement: >
+    A network operator must fulfil graded-protection duties: adopt internal security
+    management and operating rules, appoint a person responsible for security, take
+    technical measures against intrusion/malware, monitor and log network operation
+    (logs kept at least 6 months), and classify/back up/encrypt important data.
+  test: >
+    Review the security programme. FAIL if there is no named security owner, no
+    anti-intrusion/anti-malware measures, or no network logging retained ~6 months.
+  evidence: Security policy; log-retention config; backup/encryption records.
+  statute: Cybersecurity Law (CSL)
+  citation: Art 21 (security-protection obligations incl. 6-month logs)
+  severity: medium
+  enforceable_from: "2017-06-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Appoint a security owner; add anti-intrusion/anti-malware controls; retain network logs for at least 6 months; back up and encrypt important data.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - CSL Art 21 from recall, not re-checked against primary this session"
+
+- id: DS-05
+  domain: data-security
+  jurisdiction: CN
+  title: "Real-name verification before providing key network services"
+  requirement: >
+    When handling network access, domain or fixed/mobile phone registration, or
+    providing information publishing or instant-messaging services, a network
+    operator must require users to provide real identity information and must not
+    provide the service to users who refuse.
+  test: >
+    If the service lets users publish information or message others, FAIL if no
+    real-identity verification (e.g. verified phone/ID) is required at the
+    account/publishing layer.
+  evidence: Account-registration flow; real-name/phone verification; publishing gate.
+  statute: Cybersecurity Law (CSL)
+  citation: Art 24 (real-identity / real-name requirement)
+  severity: medium
+  enforceable_from: "2017-06-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Verify real identity (e.g. mobile + ID) before enabling publishing/messaging; withhold those functions from unverified users.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - CSL Art 24 from recall, not re-checked against primary this session"
+
+- id: DS-06
+  domain: data-security
+  jurisdiction: CN
+  title: "CIIO data localisation; outbound transfer only after security assessment"
+  requirement: >
+    An operator of Critical Information Infrastructure (CIIO) must store personal
+    information and important data collected/generated in mainland China within the
+    country; where a genuine business need requires an outbound transfer, it must
+    first pass a CAC security assessment.
+  test: >
+    Determine whether the operator is (or is likely designated) a CIIO. FLAG if a
+    CIIO stores regulated data offshore, or exports it with no completed security
+    assessment.
+  evidence: CIIO determination; data-residency map; CAC security-assessment record.
+  statute: Cybersecurity Law (CSL) + DSL
+  citation: CSL Art 37 (CIIO localisation + outbound assessment)
+  severity: high
+  enforceable_from: "2017-06-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: If CIIO, localise PI and important data; run a CAC security assessment before any outbound transfer.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - CSL Art 37 from recall, not re-checked against primary this session"
+
+- id: DS-07
+  domain: data-security
+  jurisdiction: CN
+  title: "Security-incident remediation, user notice and authority report"
+  requirement: >
+    On a security incident or a (risk of) leak, destruction or loss of data /
+    personal information, the processor must immediately take remedial measures,
+    notify affected individuals where required, and report to the competent
+    authority as prescribed. An incident-response plan must be in place in advance.
+  test: >
+    Request the incident-response plan and any past incident records. FAIL if there
+    is no plan, or if breaches are not notified/reported per the rules.
+  evidence: Incident-response plan; breach log; user-notification and authority-report templates.
+  statute: Cybersecurity Law + DSL + PIPL
+  citation: CSL Art 42 (remediation & notice); DSL Art 29; PIPL Art 57 (breach)
+  severity: high
+  enforceable_from: "2021-09-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Maintain an incident-response plan; on breach, remediate, notify affected users and report to the authority as required.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - CSL Art 42 / DSL Art 29 / PIPL Art 57 from recall, not re-checked against primary this session"
+
+- id: DS-08
+  domain: data-security
+  jurisdiction: CN
+  title: "Network products and services meet security standards; key equipment certified"
+  requirement: >
+    Network products and services must meet mandatory national/standards
+    requirements and must not contain malicious programs; providers must give
+    security maintenance and may not cut it off during the agreed term. Critical
+    network equipment and specialised cybersecurity products must be certified or
+    tested before sale/use.
+  test: >
+    Review procurement of network/security products. FLAG if critical equipment or
+    security products are used without the required certification/testing, or if a
+    provider fails to maintain security during the service term.
+  evidence: Product certifications; maintenance SLAs; vulnerability-handling policy.
+  statute: Cybersecurity Law (CSL)
+  citation: Arts 22-23 (product/service security; critical-equipment certification)
+  severity: low
+  enforceable_from: "2017-06-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Source certified critical equipment and security products; require ongoing security maintenance from providers.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - CSL Arts 22-23 from recall, not re-checked against primary this session"
+
+- id: DS-09
+  domain: data-security
+  jurisdiction: CN
+  title: "Updated cybersecurity duties under the 2026 CSL amendment"
+  requirement: >
+    The first amendment to the Cybersecurity Law (in force 1 Jan 2026) raises
+    penalties for breaching cybersecurity obligations, broadens the law's
+    extraterritorial reach to activities abroad that endanger China's cybersecurity
+    (not only those harming CII), and adds provisions aligning the CSL with the DSL
+    and PIPL and supporting AI development. Operators should re-check their
+    programme against the amended text.
+  test: >
+    FLAG for counsel: confirm the security programme, penalty exposure and any
+    cross-border/offshore activity have been reviewed against the amended CSL in
+    force 1 Jan 2026.
+  evidence: Gap analysis against the amended CSL; updated policies.
+  statute: Cybersecurity Law (CSL), as amended 2025 (in force 2026-01-01)
+  citation: 2025 Decision amending the Cybersecurity Law
+  severity: medium
+  enforceable_from: "2026-01-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Run a gap analysis against the amended CSL; update policies for the broader extraterritorial scope and higher penalties.
+  sources:
+    - https://www.loc.gov/item/global-legal-monitor/2026-01-08/china-amended-cybersecurity-law-takes-effect/
+    - http://www.cac.gov.cn/
+  verification: "verified 2026-12-01 via secondary sources (Library of Congress, DLA Piper) — CSL amendment passed 28 Oct 2025, in force 1 Jan 2026; article-level detail not re-checked against primary"

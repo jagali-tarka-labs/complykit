@@ -1,0 +1,274 @@
+# Data Protection & Privacy domain (BR) — checks obey tools/schema.json.
+# ID prefix: DP-. Statute: LGPD = Lei nº 13.709/2018 (Lei Geral de Proteção de
+# Dados Pessoais). Substantive duties have been in force since 2020-2021 and the
+# administrative sanctions (Arts 52-54) since 1 Aug 2021 (LGPD Art 65, I-A), so the
+# duties here are enforceable_from "live". Regulator: ANPD (Autoridade Nacional de
+# Proteção de Dados). Fines: simple fine up to 2% of the private entity's Brazilian
+# revenue, capped at R$ 50,000,000 per infraction (Art 52, II), with dosimetry set
+# by Resolução CD/ANPD nº 4/2023 (DOU 27 Feb 2023).
+# Key ANPD regulations encoded: Res 2/2022 (small-agent regime / encarregado),
+# Res 15/2024 (security-incident communication, 3 business days), Res 19/2024
+# (international transfers + standard contractual clauses, DOU 23 Aug 2024).
+# Primary text verified 2026-12-01 on planalto.gov.br; ANPD resolutions verified
+# against gov.br/anpd reporting. Not legal advice. See docs/br/data-protection.md.
+
+- id: DP-01
+  domain: data-protection
+  jurisdiction: BR
+  title: "Every processing activity rests on a valid legal basis (hipótese legal)"
+  requirement: >
+    Personal data may be processed only on one of the legal bases listed in Art 7
+    (consent, legal/regulatory obligation, contract performance, legitimate
+    interest, credit protection, etc.); sensitive data needs an Art 11 basis. The
+    basis must exist before processing and match the stated purpose.
+  test: >
+    Read the privacy notice and the data the site/app actually collects. FAIL if
+    processing proceeds with no identifiable legal basis, if "consent" is claimed
+    but bundled/forced (see DP-03), or if sensitive data (health, biometrics, racial
+    origin) is processed with no Art 11 condition.
+  evidence: Privacy notice; data-collection forms; cookie/consent banner; account signup flow.
+  statute: Lei nº 13.709/2018 (LGPD)
+  citation: Art 7 (legal bases); Art 11 (sensitive data)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Map each purpose to an Art 7/11 basis before collecting; stop processing with no basis.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+    - https://www.gov.br/anpd/pt-br
+  verification: "verified 2026-12-01 (primary: planalto; LGPD in force, sanctions since 2021-08-01 per Art 65)"
+
+- id: DP-02
+  domain: data-protection
+  jurisdiction: BR
+  title: "Privacy notice is transparent and carries the Art 9 content"
+  requirement: >
+    The data subject has a right to clear, adequate and conspicuous information
+    before consent, including the specific purpose, form and duration of processing,
+    the controller's identity and contact, with whom data is shared, and the data
+    subject's rights (Art 9). Changes to purpose require fresh notice.
+  test: >
+    Read the privacy policy. FAIL if it omits the purpose, the controller's
+    identity/contact, data-sharing recipients, retention, or the list of data-subject
+    rights; or if it is not readily findable in Portuguese.
+  evidence: Full privacy-policy text; any cookie/consent banner; footer links.
+  statute: Lei nº 13.709/2018 (LGPD)
+  citation: Art 9 (access to information); Art 6, VI (transparency)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish an LGPD notice with purpose, controller contact, sharing, retention and rights.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+  verification: "verified 2026-12-01 (primary: planalto)"
+
+- id: DP-03
+  domain: data-protection
+  jurisdiction: BR
+  title: "Consent, where relied on, is free, informed, unambiguous and withdrawable"
+  requirement: >
+    Consent must be a free, informed and unambiguous manifestation for a specific
+    purpose (Art 5, XII; Art 8); generic authorisations are void (Art 8 §4). The
+    data subject may withdraw consent at any time by an easy, free procedure (Art 8
+    §5; Art 18, IX).
+  test: >
+    Inspect the consent flow. FAIL if consent is pre-ticked/forced as a condition of
+    access where another basis is not used, if one blanket consent covers unrelated
+    purposes, or if there is no easy way to withdraw consent.
+  evidence: Consent banner/checkboxes; account settings; cookie manager; data-collection forms.
+  statute: Lei nº 13.709/2018 (LGPD)
+  citation: Art 8 (consent); Art 8 §4 (generic consent void); Art 18, IX (withdrawal)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Unbundle consents; remove pre-ticked boxes; add a one-click withdrawal path.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+  verification: "verified 2026-12-01 (primary: planalto)"
+
+- id: DP-04
+  domain: data-protection
+  jurisdiction: BR
+  title: "Data-subject rights (Art 18) are exercisable"
+  requirement: >
+    On request the controller must honour the Art 18 rights: confirmation of
+    processing, access, correction, anonymisation/blocking/deletion of unnecessary
+    or unlawfully processed data, portability, deletion of data processed on consent,
+    information on sharing, and withdrawal of consent — free of charge.
+  test: >
+    Attempt to find and use a rights channel. FAIL if there is no route to request
+    access/deletion/correction, if it is charged for, or if the policy ignores the
+    Art 18 rights entirely.
+  evidence: Privacy policy's "your rights" section; contact/DSAR channel; account deletion flow.
+  statute: Lei nº 13.709/2018 (LGPD)
+  citation: Art 18 (rights of the data subject)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a free rights channel covering access, correction, deletion and portability.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+  verification: "verified 2026-12-01 (primary: planalto)"
+
+- id: DP-05
+  domain: data-protection
+  jurisdiction: BR
+  title: "A data-protection officer (encarregado) is named and contactable"
+  requirement: >
+    The controller must appoint an encarregado (DPO) and publish their identity and
+    contact details, conspicuously and preferably on the website (Art 41 §1). The
+    encarregado receives complaints and liaises with the ANPD and data subjects
+    (Art 41 §2). Small-sized agents may be exempt from appointment but must still
+    offer a communication channel (Res CD/ANPD nº 2/2022, Art 11).
+  test: >
+    Search the privacy policy/footer for a named encarregado or DPO contact. FAIL if
+    no DPO contact is published and the operator is not a small agent relying on the
+    Res 2/2022 channel exemption; INDICATOR if only a generic email is given.
+  evidence: Privacy policy; "contato do encarregado"/DPO line; footer; contact page.
+  statute: Lei nº 13.709/2018 (LGPD)
+  citation: Art 41 (encarregado); Res CD/ANPD nº 2/2022, Art 11 (small-agent exemption)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Appoint and publicly name an encarregado with contact details, or publish the Res 2/2022 channel.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+    - https://www.gov.br/anpd/pt-br
+  verification: "verified 2026-12-01 (primary: planalto Art 41; Res 2/2022 small-agent exemption confirmed via ANPD/legal reporting)"
+
+- id: DP-06
+  domain: data-protection
+  jurisdiction: BR
+  title: "Children's and adolescents' data processed in their best interest"
+  requirement: >
+    Processing of children's and adolescents' data must be in their best interest
+    (Art 14); children's data requires specific and conspicuous consent by at least
+    one parent/guardian (Art 14 §1). Since 17 Mar 2026 the ECA Digital (Lei nº
+    15.211/2025, enforced by the ANPD) adds duty-of-care and age-appropriate
+    obligations for digital services likely to be accessed by minors.
+  test: >
+    If the service is directed at or likely used by minors, check for parental
+    consent for under-12s and for age-appropriate safeguards. FLAG for counsel if
+    children's data is collected with ordinary adult consent flows or no age gating.
+  evidence: Signup/age-gate flow; parental-consent mechanism; any kids' product; marketing to minors.
+  statute: Lei nº 13.709/2018 (LGPD); Lei nº 15.211/2025 (ECA Digital)
+  citation: LGPD Art 14 (children & adolescents); ECA Digital (in force 2026-03-17)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add parental consent for under-12s; run an ECA Digital duty-of-care review with counsel.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+    - https://www12.senado.leg.br/noticias/materias/2026/03/17/eca-digital-para-protecao-on-line-de-criancas-e-adolescentes-entra-em-vigor
+  verification: "verified 2026-12-01 (primary: planalto Art 14; ECA Digital in force 2026-03-17 per Senado)"
+
+- id: DP-07
+  domain: data-protection
+  jurisdiction: BR
+  title: "International transfers use an authorised safeguard (SCCs / adequacy / BCRs)"
+  requirement: >
+    International transfers of personal data are allowed only to countries with an
+    adequate level of protection or where the controller offers safeguards — among
+    them the ANPD standard contractual clauses (cláusulas-padrão contratuais),
+    specific clauses, global corporate rules, or seals (Art 33). Res CD/ANPD nº
+    19/2024 (DOU 23 Aug 2024) regulates these; agents had until Aug 2025 to adopt
+    the approved SCCs unchanged.
+  test: >
+    If the privacy notice discloses transfers abroad (cloud, parent company,
+    sub-processors), check which safeguard is relied on. FLAG for counsel if
+    transfers occur with no stated adequacy, SCCs or other Art 33 safeguard.
+  evidence: Privacy notice's transfer/sharing section; sub-processor list; DPA terms.
+  statute: Lei nº 13.709/2018 (LGPD)
+  citation: Art 33 (international transfer); Res CD/ANPD nº 19/2024 (SCCs)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Adopt the ANPD standard contractual clauses (unmodified) or another Art 33 safeguard.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+    - https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados/international-affairs
+  verification: "verified 2026-12-01 (Res 19/2024 published 2024-08-23; SCC adoption deadline Aug 2025, via ANPD/legal reporting)"
+
+- id: DP-08
+  domain: data-protection
+  jurisdiction: BR
+  title: "Security incidents are communicated to the ANPD and data subjects in time"
+  requirement: >
+    An incident that may cause relevant risk or harm must be communicated to the
+    ANPD and to affected data subjects (Art 48). Res CD/ANPD nº 15/2024 (in force
+    from 26 Apr 2024) sets a deadline of 3 business days from confirmation that the
+    incident affected personal data (doubled for small agents).
+  test: >
+    Review the incident-response/breach procedure. FLAG for counsel if there is no
+    process to notify the ANPD and affected subjects within the Res 15/2024 window,
+    or no incident log.
+  evidence: Incident-response plan; breach register; DPA/security addendum.
+  statute: Lei nº 13.709/2018 (LGPD)
+  citation: Art 48 (communication of incident); Res CD/ANPD nº 15/2024 (3 business days)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Adopt a breach-response SOP that notifies ANPD + subjects within 3 business days and logs incidents.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+    - https://www.gov.br/anpd/pt-br
+  verification: "verified 2026-12-01 (Res 15/2024 published 2024-04-26, 3-business-day deadline, via ANPD/legal reporting)"
+
+- id: DP-09
+  domain: data-protection
+  jurisdiction: BR
+  title: "Technical and administrative security measures protect the data"
+  requirement: >
+    Processing agents must adopt technical and administrative security measures able
+    to protect personal data from unauthorised access and accidental or unlawful
+    destruction, loss, alteration, communication or diffusion (Arts 46-47).
+  test: >
+    Check for baseline controls (HTTPS everywhere, no personal data in plaintext
+    URLs, access control, encryption at rest for sensitive data). FLAG for counsel
+    if obvious lapses exist (login over HTTP, exposed data endpoints).
+  evidence: TLS configuration; auth/session handling; any exposed API; security page.
+  statute: Lei nº 13.709/2018 (LGPD)
+  citation: Art 46 (security); Art 47 (continuity of protection)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Enforce TLS, encrypt sensitive data, apply least-privilege access, document the measures.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+  verification: "verified 2026-12-01 (primary: planalto)"
+
+- id: DP-10
+  domain: data-protection
+  jurisdiction: BR
+  title: "Accountability is demonstrable and sanction exposure is managed"
+  requirement: >
+    The controller must be able to demonstrate adoption of effective measures that
+    prove compliance (Art 50, accountability/governance). Non-compliance exposes the
+    agent to ANPD administrative sanctions under Art 52 — including a simple fine of
+    up to 2% of Brazilian revenue, capped at R$ 50 million per infraction — graded
+    by Res CD/ANPD nº 4/2023 (dosimetria).
+  test: >
+    Look for signs of a privacy programme (published policy, named encarregado,
+    records of processing, breach procedure). FLAG for counsel if the operator
+    processes significant personal data with no visible governance.
+  evidence: Privacy policy; encarregado contact; any RoPA/governance references; retention statements.
+  statute: Lei nº 13.709/2018 (LGPD)
+  citation: Art 50 (governance); Art 52 (sanctions); Res CD/ANPD nº 4/2023 (dosimetria)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Stand up a documented privacy programme (policy, RoPA, DPO, breach SOP) to evidence Art 50.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+    - https://www.gov.br/anpd/pt-br
+  verification: "verified 2026-12-01 (primary: planalto Arts 50/52; sanctions in force since 2021-08-01; Res 4/2023 dosimetria DOU 2023-02-27; later amendments CD/ANPD 23/2024 & 31/2025 reported but unverified)"

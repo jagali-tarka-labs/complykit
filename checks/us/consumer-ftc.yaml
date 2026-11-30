@@ -1,0 +1,236 @@
+# CONSUMER PROTECTION / FTC domain (United States). Checks obey tools/schema.json. ID prefix FTC-.
+# jurisdiction: US on every check.
+#
+# VOLATILE-RULE STATUS (verified 2026-12-01):
+#  * FTC "Click-to-Cancel" / amended Negative Option Rule (2024): VACATED by the U.S.
+#    Court of Appeals for the Eighth Circuit on 8 Jul 2025 (Custom Communications, Inc.
+#    v. FTC), days before its 14 Jul 2025 effective date, on procedural (rulemaking)
+#    grounds. It is NOT in force. The 1973 Negative Option Rule (16 CFR Part 425),
+#    ROSCA, FTC Act s.5, and state auto-renewal laws still govern. (FTC-03.)
+#  * FTC "Rule on Unfair or Deceptive Fees" (junk-fees rule, 16 CFR Part 464): IN FORCE
+#    since 12 May 2025, but LIMITED to live-event ticketing and short-term lodging only.
+#    It is a total-price-disclosure rule, not a general junk-fees ban. The FTC is
+#    actively enforcing it (e.g., FTC v. StubHub settlement). (FTC-05/FTC-06.)
+
+- id: FTC-01
+  domain: consumer-ftc
+  jurisdiction: US
+  title: "No unfair or deceptive acts or practices (FTC Act s.5)"
+  requirement: >
+    Section 5 of the FTC Act prohibits unfair or deceptive acts or practices in or
+    affecting commerce. A practice is deceptive if it is likely to mislead a reasonable
+    consumer about a material fact; it is unfair if it causes or is likely to cause
+    substantial consumer injury not reasonably avoidable and not outweighed by benefits.
+    This is the backstop behind most storefront-level claims, disclosures, and designs.
+  test: >
+    Review headline claims, pricing, disclosures, and flows for anything likely to
+    mislead a reasonable consumer or cause avoidable injury. Flag material omissions,
+    misleading net impressions, or coercive designs for counsel (open-textured standard).
+  evidence: Key marketing claims; pricing and fee presentation; checkout and cancel flows.
+  statute: "Federal Trade Commission Act"
+  citation: "15 U.S.C. 45(a)"
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Ensure the net impression is truthful and non-misleading; disclose material terms clearly and conspicuously.
+  sources:
+    - https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act
+  verification: "verified 2026-12-01 (FTC Act s.5 is the core federal consumer-protection standard)"
+
+- id: FTC-02
+  domain: consumer-ftc
+  jurisdiction: US
+  title: "ROSCA: clear terms, informed consent, and simple cancellation for online negative-option sales"
+  requirement: >
+    The Restore Online Shoppers' Confidence Act (ROSCA) bars charging consumers in an
+    online negative-option transaction unless the seller (1) clearly and conspicuously
+    discloses all material terms before obtaining billing information, (2) obtains the
+    consumer's express informed consent before charging, and (3) provides simple
+    mechanisms to stop recurring charges.
+  test: >
+    For any online subscription/auto-renew/free-trial-to-paid offer, FAIL if material
+    terms (price, renewal cadence, that it auto-renews) are not clearly disclosed before
+    payment, if there is no affirmative express-consent step, or if there is no simple
+    way to cancel recurring charges.
+  evidence: Pre-checkout disclosures; the consent step; the cancellation path.
+  statute: "Restore Online Shoppers' Confidence Act"
+  citation: "15 U.S.C. 8401-8405"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Disclose all material subscription terms pre-billing, capture express consent, and offer a simple online cancel.
+  sources:
+    - https://www.ftc.gov/legal-library/browse/statutes/restore-online-shoppers-confidence-act
+  verification: "verified 2026-12-01 (ROSCA in force; primary federal hook for online subscriptions after Click-to-Cancel vacatur)"
+
+- id: FTC-03
+  domain: consumer-ftc
+  jurisdiction: US
+  title: "Auto-renewal / negative option (Click-to-Cancel rule VACATED — rely on ROSCA + 1973 rule + state law)"
+  requirement: >
+    The FTC's 2024 amended Negative Option Rule ("Click-to-Cancel") was VACATED by the
+    Eighth Circuit on 8 Jul 2025 and never took effect. Negative-option and auto-renewal
+    offers are therefore governed by ROSCA (online), the 1973 Negative Option Rule
+    (16 CFR Part 425, for prenotification/continuity plans), FTC Act s.5, and state
+    auto-renewal laws (see PAY-05). In March 2026 the FTC issued an Advance Notice of
+    Proposed Rulemaking to restart a negative-option rulemaking, and it continues to bring
+    ROSCA and s.5 cases applying the same disclosure/consent/easy-cancel principles — but
+    there is currently NO final federal Click-to-Cancel rule in force. Best practice stays:
+    clear disclosure, affirmative consent, and easy cancellation.
+  test: >
+    For auto-renewal/negative-option offers, flag gaps against ROSCA (FTC-02) and the
+    applicable state auto-renewal law (PAY-05): missing auto-renewal disclosure, no
+    affirmative consent, no easy cancel. Treat "Click-to-Cancel"-specific obligations as
+    best practice, not as a current federal rule.
+  evidence: Offer disclosures; consent step; cancel flow; which state's residents are billed.
+  statute: "1973 Negative Option Rule; ROSCA; FTC Act s.5 (2024 Click-to-Cancel amendments vacated)"
+  citation: "16 CFR Part 425; 15 U.S.C. 8403; 15 U.S.C. 45; Custom Communications, Inc. v. FTC (8th Cir. 2025)"
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Comply with ROSCA and state auto-renewal laws; apply Click-to-Cancel practices as prudent best practice, not as a current federal mandate.
+  sources:
+    - https://www.ecfr.gov/current/title-16/part-425
+    - https://www.gtlaw.com/en/insights/2025/7/eighth-circuit-vacates-ftcs-click-to-cancel-rule
+    - https://www.gibsondunn.com/ftc-restarts-negative-option-rulemaking-after-eighth-circuit-vacatur-enforcement-under-rosca-continues/
+  verification: "verified 2026-12-01 (Click-to-Cancel VACATED 8th Cir. 2025-07-08, Custom Communications v. FTC; still not in force as of Dec 2026; FTC issued a negative-option ANPRM Mar 2026; ROSCA/s.5 enforcement continues)"
+
+- id: FTC-04
+  domain: consumer-ftc
+  jurisdiction: US
+  title: "Mail/Internet Order Rule: ship on time or give a delay/refund notice"
+  requirement: >
+    The Mail, Internet, or Telephone Order Merchandise Rule requires a seller to have a
+    reasonable basis to expect it can ship within the time stated (or within 30 days if
+    no time is stated). If it cannot ship on time, it must notify the buyer of the delay,
+    offer the option to cancel for a prompt refund, and honor that choice.
+  test: >
+    Check stated shipping/handling times and the delay process. FAIL if the site states
+    no shipping time and has no 30-day basis, or if there is no mechanism to notify of
+    delays and offer a cancel-for-refund option when shipment slips.
+  evidence: Shipping-time disclosures; order-confirmation terms; delay/cancellation policy.
+  statute: "Mail, Internet, or Telephone Order Merchandise Rule"
+  citation: "16 CFR Part 435"
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, marketplace]
+  remediation: State realistic shipping times; send delay notices with a cancel-for-prompt-refund option when you cannot ship on time.
+  sources:
+    - https://www.ecfr.gov/current/title-16/part-435
+    - https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule
+  verification: "verified 2026-12-01 (16 CFR Part 435; 30-day/Prompt-refund rule in force)"
+
+- id: FTC-05
+  domain: consumer-ftc
+  jurisdiction: US
+  title: "Junk-fees rule (16 CFR 464): total price for live-event tickets and short-term lodging"
+  requirement: >
+    The FTC's Rule on Unfair or Deceptive Fees requires businesses offering, displaying,
+    or advertising a price for LIVE-EVENT TICKETS or SHORT-TERM LODGING to disclose the
+    total price — inclusive of all mandatory fees and charges — clearly, conspicuously,
+    and prominently, and more prominently than other pricing information, before asking
+    for payment. The rule covers only these two industries; it does not ban fees, but
+    mandates up-front total-price display and bars misrepresenting fees.
+  test: >
+    If selling event tickets or short-term lodging, FAIL if the first displayed/
+    advertised price excludes mandatory fees, if the all-in total is not shown up front
+    and prominently, or if the nature/amount/purpose of any fee is misrepresented.
+  evidence: Listing/search price vs all-in total; fee breakdown and prominence; checkout sequence.
+  statute: "FTC Rule on Unfair or Deceptive Fees (junk-fees rule)"
+  citation: "16 CFR Part 464"
+  severity: high
+  enforceable_from: "2025-05-12"
+  type: hard
+  applies_to: [website, marketplace, app]
+  remediation: For tickets/lodging, show the all-in total price (mandatory fees included) up front and prominently; do not misrepresent fees.
+  sources:
+    - https://www.ecfr.gov/current/title-16/part-464
+    - https://www.govinfo.gov/content/pkg/FR-2025-01-10/html/2024-30293.htm
+  verification: "verified 2026-12-01 (16 CFR Part 464; effective 2025-05-12; live-event tickets + short-term lodging ONLY; FTC enforcing e.g. v. StubHub)"
+
+- id: FTC-06
+  domain: consumer-ftc
+  jurisdiction: US
+  title: "Price transparency / drip pricing outside tickets and lodging"
+  requirement: >
+    Outside the two industries covered by 16 CFR Part 464, there is no general federal
+    junk-fees rule. Hidden mandatory fees revealed only late in checkout can still be an
+    unfair or deceptive practice under FTC Act s.5, and several states (e.g., California
+    SB 478 price-transparency law) now require all-in pricing across sectors. Mandatory
+    fees should be disclosed up front.
+  test: >
+    Compare the first displayed price with the final payable total for ordinary goods/
+    services. Flag mandatory fees (service, processing, "convenience") that appear only
+    at checkout — a possible s.5 issue and a likely violation of state all-in-pricing
+    laws depending on the buyer's state.
+  evidence: Product-page price vs checkout total; fee itemisation and timing; states served.
+  statute: "FTC Act s.5; state price-transparency laws (e.g., California SB 478)"
+  citation: "15 U.S.C. 45(a); Cal. Civ. Code s. 1770(a)(29) (drip-pricing prohibition)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Show mandatory fees in the first displayed price; confirm state all-in-pricing obligations with counsel.
+  sources:
+    - https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act
+    - https://oag.ca.gov/consumers
+  verification: "verified 2026-12-01 (no general federal junk-fees rule; s.5 + state laws like CA SB 478 apply; status noted)"
+
+- id: FTC-07
+  domain: consumer-ftc
+  jurisdiction: US
+  title: "Made in USA labeling: all or virtually all"
+  requirement: >
+    An unqualified "Made in USA" (or "Made in America") claim requires that all or
+    virtually all of the product be made in the United States — final assembly or
+    processing in the U.S., with all significant parts and processing of U.S. origin and
+    negligible foreign content. The Made in USA Labeling Rule lets the FTC seek civil
+    penalties for violations. Qualified claims (e.g., "Assembled in USA from imported
+    parts") must be truthful and not overstate U.S. content.
+  test: >
+    Check any "Made in USA"/American-made claims. FAIL if an unqualified U.S.-origin
+    claim is made for a product with more than negligible foreign content or key foreign
+    parts/processing, or if a qualified claim overstates U.S. content.
+  evidence: Product-origin claims and labels; bill of materials / sourcing; qualifying language.
+  statute: "FTC Act s.5; Made in USA Labeling Rule"
+  citation: "15 U.S.C. 45a; 16 CFR Part 323"
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, marketplace, app]
+  remediation: Use unqualified "Made in USA" only when all-or-virtually-all is met; otherwise make a truthful qualified claim.
+  sources:
+    - https://www.ecfr.gov/current/title-16/part-323
+    - https://www.ftc.gov/business-guidance/resources/complying-made-usa-standard
+  verification: "verified 2026-12-01 (all-or-virtually-all standard; 16 CFR Part 323 Labeling Rule allows civil penalties)"
+
+- id: FTC-08
+  domain: consumer-ftc
+  jurisdiction: US
+  title: "Refund, cancellation, and return terms are disclosed and honored"
+  requirement: >
+    There is no general federal right to return online purchases, but any stated refund/
+    return/cancellation policy must be truthful and honored; failing to honor a posted
+    policy, or hiding material limits, can be deceptive under FTC Act s.5. Many states
+    require conspicuous posting of refund/return policies (and some imply a return right
+    if no policy is posted). Negative-option refunds also interact with ROSCA (FTC-02).
+  test: >
+    Locate the refund/return/cancellation policy. Flag if none is posted where state law
+    requires it, if terms are buried or contradictory, or if the posted policy is not
+    reflected in the actual checkout/cancel experience.
+  evidence: Posted refund/return policy; its prominence; consistency with checkout and cancel flows.
+  statute: "FTC Act s.5; state refund/return-policy disclosure laws"
+  citation: "15 U.S.C. 45(a); state refund-policy statutes (vary)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, marketplace, app]
+  remediation: Post a clear refund/return/cancellation policy, honor it, and align it with the live checkout and cancel flows.
+  sources:
+    - https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act
+    - https://oag.ca.gov/consumers
+  verification: "verified 2026-12-01 (no general federal return right; s.5 + state posting laws apply; state specifics vary)"

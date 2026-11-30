@@ -1,0 +1,202 @@
+# E-marketing domain (MEXICO) — checks obey tools/schema.json.
+# ID prefix: EM-. Jurisdiction: MX.
+#
+# Two sources combine:
+#  - LFPC arts. 18 and 18 Bis: PROFECO keeps a public opt-out registry (the REPEP,
+#    Registro Público para Evitar Publicidad) of consumers who do not want their
+#    data used for marketing; art. 18 Bis prohibits sending advertising to
+#    registered/opted-out consumers and makes advertised suppliers co-responsible
+#    when third parties send on their behalf. REPEP covers phone calls and SMS.
+#    Financial institutions use CONDUSEF's separate registry (REUS), not REPEP.
+#  - LFPDPPP 2025: marketing is a purpose that must be in the aviso de privacidad,
+#    with a mechanism to refuse secondary (marketing) use and ARCO opposition.
+# Verified 2026-12-01. Not legal advice.
+
+- id: EM-01
+  domain: e-marketing
+  jurisdiction: MX
+  title: "Honour the REPEP — no telemarketing calls/SMS to registered consumers"
+  requirement: >
+    Providers and firms using consumer data for marketing must not make marketing
+    phone calls or send marketing SMS to consumers listed in PROFECO's Registro
+    Público para Evitar Publicidad (REPEP) or who have opted out directly.
+  test: >
+    Check that the marketing call/SMS pipeline is scrubbed against REPEP before
+    each campaign. FAIL if there is no REPEP suppression step, or complaints show
+    contact to registered numbers.
+  evidence: Campaign suppression logs; REPEP-scrubbing procedure; complaint records.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 18 (REPEP registry); art. 18 Bis (prohibition on contacting the registered)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Scrub all call/SMS marketing lists against REPEP and honour direct opt-outs before sending."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+    - https://www.gob.mx/profeco
+  verification: "verified 2026-12-01 (arts. 18 and 18 Bis, LFPC; REPEP at repep.profeco.gob.mx)"
+
+- id: EM-02
+  domain: e-marketing
+  jurisdiction: MX
+  title: "Honour direct opt-outs; keep a working unsubscribe"
+  requirement: >
+    Beyond the REPEP, a consumer who has told the supplier they do not wish to
+    receive advertising must not be sent it. As good practice, marketing channels
+    should carry a functioning opt-out/unsubscribe.
+  test: >
+    Opt out of a marketing channel and confirm messages stop. FAIL if messaging
+    continues after a valid opt-out. FLAG (not fail) if no unsubscribe mechanism is
+    offered.
+  evidence: Unsubscribe mechanism; a test opt-out and follow-up.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 18 Bis (no advertising to those who declined)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Add a working unsubscribe to every marketing channel and suppress opt-outs promptly."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+  verification: "verified 2026-12-01 (art. 18 Bis, LFPC)"
+
+- id: EM-03
+  domain: e-marketing
+  jurisdiction: MX
+  title: "Marketing data used only for its purpose; co-responsibility for third parties"
+  requirement: >
+    Businesses that use consumer data for marketing may not use it for a different
+    purpose, and an advertised supplier is co-responsible for the handling of
+    consumer data when it sends advertising through third parties (agencies, lead
+    vendors, ad networks).
+  test: >
+    Review the data flow to marketing vendors. FLAG if consumer data is reused for
+    unrelated purposes, or third-party senders are not contractually bound to the
+    opt-out and purpose limits.
+  evidence: Vendor contracts; data-use descriptions; third-party send arrangements.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 18 Bis (purpose limitation; co-responsibility for third-party sends)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: "Bind marketing vendors to purpose limits and opt-out suppression; limit data to the marketing purpose."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+  verification: "verified 2026-12-01 (art. 18 Bis, LFPC)"
+
+- id: EM-04
+  domain: e-marketing
+  jurisdiction: MX
+  title: "Marketing is a disclosed purpose in the privacy notice"
+  requirement: >
+    Where personal data is processed for marketing, that purpose must appear in
+    the aviso de privacidad, with consent handled per the LFPDPPP 2025 (informed
+    tacit consent as the baseline; express where required).
+  test: >
+    Read the notice. FAIL if the business runs marketing to collected contacts but
+    the notice does not disclose a marketing purpose.
+  evidence: The aviso de privacidad; the marketing data source.
+  statute: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025)"
+  citation: "art. 15 (notice purposes); art. 7 (consent)"
+  severity: high
+  enforceable_from: "2025-03-21"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "List marketing as a purpose in the notice and align consent to the LFPDPPP."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+  verification: "verified 2026-12-01 (arts. 15 notice purposes and 7 consent confirmed via mley.mx compendium statute text)"
+
+- id: EM-05
+  domain: e-marketing
+  jurisdiction: MX
+  title: "Refusal of secondary (marketing) use offered in the simplified notice"
+  requirement: >
+    Where marketing is a secondary purpose, the simplified notice should give the
+    data subject a mechanism to refuse that secondary use at or near the point of
+    collection.
+  test: >
+    At the collection point, look for a way to decline marketing use. FLAG if
+    marketing is bundled into the primary transaction with no refusal option.
+  evidence: The simplified notice and any marketing opt-down at collection.
+  statute: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025)"
+  citation: "art. 16 (aviso simplificado; mechanism to limit use)"
+  severity: medium
+  enforceable_from: "2025-03-21"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: "Offer a clear decline-marketing option at collection, separate from the core transaction."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+  verification: "secondary-use refusal duty confirmed; art. 16 (aviso simplificado) from secondary source, not read in primary/compendium text"
+
+- id: EM-06
+  domain: e-marketing
+  jurisdiction: MX
+  title: "Honour data-subject opposition to processing for marketing"
+  requirement: >
+    A data subject may exercise the ARCO right of opposition, including opposing
+    the use of their personal data for marketing; the controller must stop that
+    use.
+  test: >
+    Submit an opposition request for marketing. FAIL if there is no route to
+    oppose, or marketing continues after a valid opposition.
+  evidence: The ARCO/opposition route; a test request and outcome.
+  statute: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025)"
+  citation: "ARCO right of opposition (LFPDPPP 2025); handling art. 29 (from secondary source)"
+  severity: high
+  enforceable_from: "2025-03-21"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Provide an opposition channel and suppress marketing on valid requests."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+  verification: "ARCO opposition right confirmed; article numbers (incl. art. 29 handling) from secondary source, not read in primary/compendium text. Note: art. 26 specifically concerns opposition to AUTOMATED processing, not general marketing opposition, so it is not cited here"
+
+- id: EM-07
+  domain: e-marketing
+  jurisdiction: MX
+  title: "Financial-sector marketing uses CONDUSEF REUS, not REPEP"
+  requirement: >
+    Marketing by banks, insurers, Afores and other financial entities is governed
+    by CONDUSEF's Registro Público de Usuarios (REUS), a separate opt-out registry
+    from PROFECO's REPEP.
+  test: >
+    If the business is a financial entity or markets financial products, confirm
+    REUS (not only REPEP) suppression. FLAG financial marketing scrubbed against
+    REPEP alone.
+  evidence: The regulated status; the registry used for suppression.
+  statute: "Financial consumer-protection framework (CONDUSEF REUS)"
+  citation: "CONDUSEF Registro Público de Usuarios (REUS)"
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: "If financial, scrub marketing against CONDUSEF's REUS in addition to any applicable rules."
+  sources:
+    - https://www.gob.mx/condusef
+  verification: "verified 2026-12-01 (REUS/CONDUSEF vs REPEP/PROFECO split per PROFECO guidance)"
+
+- id: EM-08
+  domain: e-marketing
+  jurisdiction: MX
+  title: "No marketing to contacts who revoked consent"
+  requirement: >
+    Where marketing relied on the data subject's consent, revocation of that
+    consent must stop the marketing without retroactive effect.
+  test: >
+    After a test revocation, confirm marketing stops. FAIL if revoked contacts
+    keep receiving marketing.
+  evidence: Revocation route; suppression after revocation.
+  statute: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025)"
+  citation: "art. 7 (consent revocable any time, without retroactive effect)"
+  severity: medium
+  enforceable_from: "2025-03-21"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Wire consent revocation into the marketing suppression list."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+  verification: "verified 2026-12-01 (art. 7 consent revocation confirmed via mley.mx compendium statute text)"

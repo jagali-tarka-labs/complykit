@@ -1,0 +1,218 @@
+# Advertising domain (JP) — checks obey tools/schema.json.
+# ID prefix: AD-. Instrument:
+#   - Act against Unjustifiable Premiums and Misleading Representations (景品表示法,
+#     AUPMR / Premiums and Representations Act), Act No. 134 of 1962. Two core
+#     misrepresentation prohibitions: "yuryo-gohninn" (優良誤認, misleading superior-
+#     quality representation) and "yuuri-gohninn" (有利誤認, misleading advantageous-
+#     terms representation). Since 1 October 2023 "stealth marketing" (undisclosed ads)
+#     is a designated unfair representation under the Act (Cabinet Office Notification
+#     No. 19 of 28 March 2023).
+#   - This file owns the representation rules and influencer disclosure. AUPMR premium
+#     (prize) value caps live in checks/jp/consumer-ecommerce.yaml (CP-08).
+#   - AUPMR article numbers were read from the official English translation
+#     (japaneselawtranslation.go.jp view/4860): Art 5 item (i) yuryo-gohninn, item (ii)
+#     yuuri-gohninn, item (iii) designated representations (the stealth-marketing basket);
+#     Art 7(1) order for measures; Art 7(2) substantiation power; Art 8(1) surcharge;
+#     Art 22(1) management-system duty. The stealth-marketing in-force date (1 Oct 2023,
+#     Cabinet Office Notification No. 19 of 28 Mar 2023) is verified by web search.
+# Dates verified 2026-12-01. Not legal advice. See docs/jp/advertising.md. Regulator: caa.go.jp
+
+- id: AD-01
+  domain: advertising
+  jurisdiction: JP
+  title: "No misleading superior-quality representation (yuryo-gohninn)"
+  requirement: >
+    A business must not make a representation that leads general consumers to believe the
+    quality, standard or other content of goods/services is significantly better than it
+    actually is, or than a competitor's, when there is no basis. This covers exaggerated
+    efficacy, "No.1" and quality claims without substantiation.
+  test: >
+    FAIL if product claims (efficacy, rankings, quality superlatives) overstate reality or
+    lack any reasonable basis.
+  evidence: Product/landing-page claims vs the supporting evidence.
+  statute: Act against Unjustifiable Premiums and Misleading Representations (AUPMR), Act No. 134 of 1962
+  citation: Art 5, item (i) (misleading representation as to superior quality - yuryo-gohninn)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove or substantiate superior-quality claims; hold evidence for efficacy and ranking claims.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4860/en
+    - https://www.caa.go.jp/en/
+  verification: "verified 2026-12-01 (Art 5 item (i) 'significantly superior to the actual goods/services' read from the AUPMR official translation)"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: JP
+  title: "No misleading advantageous-terms representation (yuuri-gohninn)"
+  requirement: >
+    A business must not make a representation that misleads general consumers into believing
+    the price or other trading terms are significantly more advantageous than they actually
+    are, or than competitors' - e.g. false "double pricing" (a struck-through reference price
+    that was never charged), fake discounts, or misleading "limited-time" framing.
+  test: >
+    FAIL if reference/"was" prices were not genuinely charged, discounts are fabricated, or
+    "lowest price"/"limited time" claims are untrue.
+  evidence: Price displays, reference prices and discount history; promotion timing claims.
+  statute: Act against Unjustifiable Premiums and Misleading Representations (AUPMR)
+  citation: Art 5, item (ii) (misleading representation as to advantageous terms - yuuri-gohninn)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Use only genuine reference prices and real discounts; make price/terms claims truthful.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4860/en
+    - https://www.caa.go.jp/en/
+  verification: "verified 2026-12-01 (Art 5 item (ii) advantageous-terms misrepresentation read from the AUPMR official translation)"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: JP
+  title: "Stealth marketing: ads are disclosed as ads (in force Oct 2023)"
+  requirement: >
+    Since 1 October 2023, a representation that is hard for general consumers to recognise
+    as the business operator's own advertisement is a designated unfair representation
+    under the AUPMR. Advertiser-controlled content - including paid influencer posts,
+    affiliate reviews and seeded "organic" posts - must be identifiable as advertising
+    (e.g. "PR"/"広告"/"Advertisement").
+  test: >
+    FAIL if advertiser-directed content (influencer/affiliate/paid posts, planted reviews)
+    is presented as a neutral consumer opinion with no ad disclosure.
+  evidence: Influencer/affiliate relationships; disclosure labels on sponsored content and reviews.
+  statute: Act against Unjustifiable Premiums and Misleading Representations (AUPMR)
+  citation: Art 5, item (iii) (designated representation - the basket clause, designation under Art 2(4)/Art 3); Cabinet Office Notification No. 19 of 28 Mar 2023, in force 1 Oct 2023
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Clearly label all advertiser-directed content as advertising ("PR"/"広告"); keep records of sponsored relationships.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4860/en
+    - https://www.caa.go.jp/en/
+  verification: "verified 2026-12-01 (Art 5 item (iii) designated-representation basket read from the AUPMR official translation; stealth-marketing designation in force 1 Oct 2023 via Cabinet Office Notification No. 19 of 28 Mar 2023 from web search, multiple legal sources)"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: JP
+  title: "Influencer / affiliate disclosure and advertiser responsibility"
+  requirement: >
+    Because the stealth-marketing rule targets the advertiser (not the influencer), a
+    business that uses influencers or affiliates is responsible for ensuring each paid or
+    incentivised post is disclosed as advertising and does not mislead. Blanket reliance on
+    the creator to self-disclose is insufficient without instruction and monitoring.
+  test: >
+    FLAG if influencer/affiliate programmes lack disclosure requirements, monitoring, or
+    allow incentivised posts to read as spontaneous.
+  evidence: Influencer briefs/contracts; disclosure rules given to creators; monitoring.
+  statute: Act against Unjustifiable Premiums and Misleading Representations (AUPMR)
+  citation: Art 5, item (iii) + stealth-marketing operational standards (CAA, 28 Mar 2023)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Instruct creators to disclose ads, require it in contracts, and monitor compliance.
+  sources:
+    - https://www.caa.go.jp/en/
+  verification: "verified 2026-12-01 (advertiser-responsibility design of the stealth rule confirmed by web search); CAA operational-standards detail - confirm on CAA"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: JP
+  title: "Efficacy claims can be substantiated on request"
+  requirement: >
+    The CAA may require a business to submit, within a set period, reasonable evidence
+    substantiating a quality/efficacy representation; if it cannot, the representation may
+    be deemed a misleading superior-quality representation. Businesses must hold
+    substantiation for efficacy and performance claims before publishing them.
+  test: >
+    FLAG if efficacy/performance claims are made with no substantiation that could be
+    produced to the CAA on request.
+  evidence: The evidence file backing each efficacy/performance claim.
+  statute: Act against Unjustifiable Premiums and Misleading Representations (AUPMR)
+  citation: Art 7, para 2 (power to require submission of data as reasonable grounds for a representation)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Hold reasonable substantiation for every efficacy/performance claim before publishing it.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4860/en
+    - https://www.caa.go.jp/en/
+  verification: "verified 2026-12-01 (Art 7(2) substantiation power - 'require the Entrepreneur to submit data as reasonable grounds' - read from the AUPMR official translation)"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: JP
+  title: "Internal system to prevent improper representations"
+  requirement: >
+    The AUPMR requires businesses to put in place the necessary measures to manage and
+    prevent unjustifiable premiums and misleading representations (e.g. a claims-review
+    process, staff awareness, record-keeping of evidence).
+  test: >
+    FLAG if there is no internal process to vet advertising claims and promotions against
+    the AUPMR before publication.
+  evidence: Any advertising/claims-review policy or approval workflow.
+  statute: Act against Unjustifiable Premiums and Misleading Representations (AUPMR)
+  citation: Art 22, para 1 (duty to establish systems and measures to properly manage premiums and representations)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Establish a claims-review process and evidence-retention practice for advertising and promotions.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4860/en
+    - https://www.caa.go.jp/en/
+  verification: "verified 2026-12-01 (Art 22(1) 'must establish necessary systems and take other necessary measures to properly manage' read from the AUPMR official translation; corrected from an earlier recall of Art 26)"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: JP
+  title: "Exposure to cease-and-desist orders and surcharges understood"
+  requirement: >
+    Breaches of the AUPMR can draw a CAA order for measures (cease-and-desist / corrective
+    action) and a surcharge (administrative monetary payment) calculated on sales of the
+    goods/services connected to the misleading representation. High-risk claims should be
+    assessed against this exposure.
+  test: >
+    FLAG if the business runs high-risk claims (efficacy, price, No.1) with no awareness of
+    the order/surcharge exposure and no corrective-action readiness.
+  evidence: Risk assessment of key claims; any prior CAA correspondence.
+  statute: Act against Unjustifiable Premiums and Misleading Representations (AUPMR)
+  citation: Art 7, para 1 (order for measures / cease-and-desist); Art 8, para 1 (payment order for surcharge, base 3% of relevant sales)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Assess high-risk claims against the order/surcharge exposure; keep a corrective-action plan.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4860/en
+    - https://www.caa.go.jp/en/
+  verification: "verified 2026-12-01 (Art 7(1) order for measures and Art 8(1) surcharge, read from the AUPMR official translation; 3% base rate and JPY 1.5m de minimis per the text)"
+
+- id: AD-08
+  domain: advertising
+  jurisdiction: JP
+  title: "Sector-specific advertising rules checked (health, food, finance)"
+  requirement: >
+    Beyond the AUPMR, sector rules restrict claims - e.g. the Health Promotion Act and the
+    Act on Securing Quality, Efficacy and Safety of Products including Pharmaceuticals and
+    Medical Devices (PMD Act / Yakki-ho) restrict health/medical efficacy claims for foods,
+    cosmetics and supplements, and financial-product promotion has its own rules. Claims in
+    regulated sectors need sector-specific review.
+  test: >
+    FLAG if the business advertises foods/supplements/cosmetics with disease or drug-like
+    efficacy claims, or financial products, without sector-specific legal review.
+  evidence: Product category and the nature of its claims; any sector-rule review.
+  statute: Health Promotion Act; PMD Act (Act on Pharmaceuticals and Medical Devices); sector rules
+  citation: Health Promotion Act (exaggerated health claims); PMD Act (prohibited drug-efficacy claims)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Run sector-specific review for health/food/cosmetic efficacy and financial-product claims.
+  sources:
+    - https://www.caa.go.jp/en/
+    - https://elaws.e-gov.go.jp/
+  verification: "unverified - sector advertising rules (Health Promotion Act, PMD Act) named from recall - confirm scope on e-Gov/CAA/PMDA"

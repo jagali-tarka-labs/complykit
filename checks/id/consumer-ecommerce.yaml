@@ -1,0 +1,240 @@
+# Consumer Protection & E-Commerce domain (INDONESIA) — checks obey tools/schema.json.
+# ID prefix: CP-. jurisdiction: ID.
+# Governing law: Law No. 8 of 1999 on Consumer Protection ("UUPK");
+#   + Government Regulation No. 80 of 2019 on Trading Through Electronic Systems (PMSE);
+#   + Minister of Trade Regulation No. 31 of 2023 on Business Licensing, Advertising,
+#   Guidance and Supervision of Business Actors in PMSE ("Permendag 31/2023", effective
+#   26 Sep 2023, replacing Permendag 50/2020) — tightens e-commerce/social-commerce rules.
+# A PMSE operator (PPMSE) must hold the e-commerce business licence; foreign PPMSE must
+#   appoint a local representative and obtain the SIUP3A via OSS. Verified 2026-12-01.
+# Not legal advice.
+
+- id: CP-01
+  domain: consumer-ecommerce
+  jurisdiction: ID
+  title: "Business actor identity and legal address disclosed"
+  requirement: >
+    A PMSE business actor must disclose complete and correct identity information: legal
+    name, legal status, business address, and contact details, so consumers know who they
+    are contracting with. Marketplaces must display each merchant's identity too.
+  test: >
+    Read the "about/contact/legal" pages and merchant pages. FAIL if there is only a
+    brand name and a chat widget — no legal entity name, no business address, no
+    reachable contact — or if third-party merchants are listed with no identity.
+  evidence: About/contact/legal pages; merchant identity blocks; footer details.
+  statute: Law No. 8 of 1999 (UUPK) + GR 80/2019 (PMSE) + Permendag 31/2023
+  citation: GR 80/2019 (identity disclosure); Permendag 31/2023 (PPMSE identity)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish legal name, status, address and contact; display each merchant's identity on a marketplace.
+  sources:
+    - https://www.hsfkramer.com/insights/2023-10/new-e-commerce-regulation-introduces-new-requirements-for-social-commerce-platforms
+    - https://insightplus.bakermckenzie.com/bm/consumer-goods-retail_1/indonesia-the-new-e-commerce-regulation-heightened-levels-of-responsibility-for-e-commerce-platforms-operators
+  verification: "verified 2026-12-01 (identity-disclosure duty under GR 80/2019 + Permendag 31/2023 confirmed; verify exact article numbers against gazette)"
+
+- id: CP-02
+  domain: consumer-ecommerce
+  jurisdiction: ID
+  title: "Correct, clear and honest product and price information"
+  requirement: >
+    A consumer has the right to correct, clear and honest information about the condition
+    and guarantee of goods/services. Business actors must provide true and non-misleading
+    information about the goods, their price, condition and terms before purchase.
+  test: >
+    Check product pages and listings. FAIL if product information is false or materially
+    incomplete (wrong specs, missing condition, no guarantee/warranty terms where they
+    apply) or prices are stated in a misleading way.
+  evidence: Product pages; price displays; guarantee/warranty statements.
+  statute: Law No. 8 of 1999 (UUPK)
+  citation: UUPK art. 4(c) (right to correct/clear/honest information); art. 7 (business-actor duty)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Provide accurate, complete product and price information; state condition and guarantee terms clearly.
+  sources:
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+    - https://faolex.fao.org/docs/pdf/ins19048.pdf
+  verification: "verified 2026-12-01 (UUPK art. 4 consumer rights and art. 7 duties confirmed against ASEAN Consumer / FAOLEX English text)"
+
+- id: CP-03
+  domain: consumer-ecommerce
+  jurisdiction: ID
+  title: "Total price with all charges shown before checkout"
+  requirement: >
+    The price shown to the consumer must reflect the goods/services and the applicable
+    charges; PMSE rules require clear pricing information. Adding undisclosed charges
+    (tax, service, delivery) only at the final step is an unfair/misleading practice.
+  test: >
+    Complete a test purchase to the payment step. FAIL if charges (tax, service fee,
+    delivery) appear only at the end with no earlier disclosure, so the advertised price
+    was not the real price.
+  evidence: Screenshots of the price at listing, cart and payment steps.
+  statute: Law No. 8 of 1999 (UUPK) + GR 80/2019 (PMSE)
+  citation: UUPK arts. 4, 8-10 (information/misleading); GR 80/2019 (price information)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Show an all-in price (or disclose every add-on charge up front) before the final payment step.
+  sources:
+    - https://www.hsfkramer.com/insights/2023-10/new-e-commerce-regulation-introduces-new-requirements-for-social-commerce-platforms
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+  verification: "verified 2026-12-01 (UUPK information duty + PMSE price-disclosure confirmed; drip-pricing as unfair practice is inferred — flag for counsel on severity)"
+
+- id: CP-04
+  domain: consumer-ecommerce
+  jurisdiction: ID
+  title: "Return, refund, exchange and cancellation terms published"
+  requirement: >
+    A PMSE operator must set and disclose clear terms for returns, exchanges, refunds and
+    order cancellation, and must honour the consumer's right to compensation for goods
+    that are not as described, defective or not received. Consumers have a period to
+    withdraw/return consistent with the PMSE rules.
+  test: >
+    FAIL if there is no published return/refund/exchange/cancellation policy, or if it is
+    a blanket "all sales final / no returns" that denies returns even for defective,
+    wrong or undelivered goods.
+  evidence: Return/refund/cancellation policy; the complaint/return flow.
+  statute: Law No. 8 of 1999 (UUPK) + GR 80/2019 (PMSE)
+  citation: GR 80/2019 (return/exchange period); UUPK arts. 4(h), 19 (compensation)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish return/refund/exchange/cancellation terms; never deny returns for defective/wrong/undelivered goods.
+  sources:
+    - https://www.hsfkramer.com/insights/2023-10/new-e-commerce-regulation-introduces-new-requirements-for-social-commerce-platforms
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+  verification: "verified 2026-12-01 (PMSE return/exchange duty and UUPK art. 19 compensation confirmed; verify GR 80/2019 return-window article)"
+
+- id: CP-05
+  domain: consumer-ecommerce
+  jurisdiction: ID
+  title: "PPMSE holds the e-commerce business licence (SIUP3A for foreign)"
+  requirement: >
+    An operator facilitating trade through electronic systems (PPMSE — marketplace,
+    retail online, classified ads, price comparison, daily deals, social commerce) must
+    hold the PMSE business licence obtained through OSS. A foreign PPMSE must appoint a
+    local representative and obtain the SIUP3A once it passes the notified
+    transaction/traffic thresholds.
+  test: >
+    FLAG if a PPMSE operates without the PMSE business licence, or if a foreign platform
+    over the thresholds has no local representative / SIUP3A. Record the licensing basis.
+  evidence: OSS NIB + PMSE licence; foreign-representative appointment / SIUP3A.
+  statute: GR 80/2019 (PMSE) + Permendag 31/2023
+  citation: Permendag 31/2023 (PPMSE licensing; foreign PPMSE SIUP3A & local representative)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, website, app]
+  remediation: Obtain the PMSE business licence via OSS; if foreign and over-threshold, appoint a local representative and get the SIUP3A.
+  sources:
+    - https://insightplus.bakermckenzie.com/bm/consumer-goods-retail_1/indonesia-the-new-e-commerce-regulation-heightened-levels-of-responsibility-for-e-commerce-platforms-operators
+    - https://www.mondaq.com/international-trade-investment/1430890/general-overview-of-new-e-commerce-regulation-in-indonesia
+  verification: "verified 2026-12-01 (PPMSE licensing + foreign SIUP3A/local-rep under Permendag 31/2023 confirmed; exact thresholds verify against gazette)"
+
+- id: CP-06
+  domain: consumer-ecommerce
+  jurisdiction: ID
+  title: "Social-commerce platform separated from transaction facilitation"
+  requirement: >
+    Under Permendag 31/2023 a social-media platform and a social-commerce/e-commerce
+    platform are distinct; the regulation restricts a pure social-media platform from
+    acting as a transacting e-commerce operator, and prohibits marketplace/social-commerce
+    operators from acting as producers of the goods they sell (Art. 21(2)).
+  test: >
+    FLAG if a social-media feature facilitates direct in-app checkout/payment without the
+    required PPMSE licence/structure, or if a marketplace/social-commerce operator also
+    acts as a producer of its listed goods, contrary to Art. 21(2).
+  evidence: Platform structure (social vs transactional); in-app checkout flow; producer links.
+  statute: Permendag 31/2023 (social commerce; producer prohibition)
+  citation: Permendag 31/2023 art. 21(2) (no acting as producer); social-commerce scope
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, app]
+  remediation: Keep social-media and transactional e-commerce roles properly licensed/separated; do not sell own-produced goods as a marketplace.
+  sources:
+    - https://www.allenandgledhill.com/sg/publication/articles/26694/bans-e-commerce-sales-on-social-media-platforms
+    - https://www.mondaq.com/international-trade-investment/1430890/general-overview-of-new-e-commerce-regulation-in-indonesia
+  verification: "verified 2026-12-01 (Permendag 31/2023 social-commerce separation + Art. 21(2) producer ban confirmed; sources conflict on in-app payment detail — verify text)"
+
+- id: CP-07
+  domain: consumer-ecommerce
+  jurisdiction: ID
+  title: "Complaint / dispute-handling mechanism provided"
+  requirement: >
+    A business actor must provide a complaint-handling mechanism and respond to consumer
+    complaints; consumers have the right to have their complaints heard and to dispute
+    resolution. PMSE operators must offer a channel to lodge and track complaints.
+  test: >
+    FAIL if there is no visible complaint/customer-service channel, or complaints have no
+    acknowledgement/response path. FLAG if dispute resolution is pushed entirely offshore
+    with no Indonesian consumer route.
+  evidence: Complaint/CS channel; response commitments; dispute-resolution clause.
+  statute: Law No. 8 of 1999 (UUPK) + GR 80/2019 (PMSE)
+  citation: UUPK arts. 4(d), 4(e) (right to be heard / dispute resolution); GR 80/2019 (complaints)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Add a complaint channel with acknowledgement and response; keep an Indonesian consumer dispute route.
+  sources:
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+    - https://www.hsfkramer.com/insights/2023-10/new-e-commerce-regulation-introduces-new-requirements-for-social-commerce-platforms
+  verification: "verified 2026-12-01 (UUPK art. 4 right-to-be-heard + PMSE complaint handling confirmed)"
+
+- id: CP-08
+  domain: consumer-ecommerce
+  jurisdiction: ID
+  title: "No prohibited standard (take-it-or-leave-it) clauses"
+  requirement: >
+    A business actor must not include prohibited standard clauses in a contract or
+    document, in particular clauses that disclaim the business actor's responsibility/
+    liability, allow the actor to refuse returned goods or refund money paid, or declare
+    the consumer bound to unilateral later changes. Such clauses are null and void.
+  test: >
+    Read the terms of service. FLAG (indicator) clauses that: disclaim all liability,
+    state no refund/return under any circumstance, authorise unilateral term changes
+    binding the consumer, or shift the burden of proof entirely to the consumer.
+  evidence: Terms of service / standard-form contract; disclaimer and no-refund clauses.
+  statute: Law No. 8 of 1999 (UUPK)
+  citation: UUPK art. 18 (prohibited standard clauses; void)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Remove Art. 18 prohibited standard clauses (liability disclaimers, blanket no-refund, unilateral-change bindings).
+  sources:
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+    - https://faolex.fao.org/docs/pdf/ins19048.pdf
+  verification: "verified 2026-12-01 (UUPK art. 18 prohibited standard clauses confirmed against ASEAN Consumer / FAOLEX text)"
+
+- id: CP-09
+  domain: consumer-ecommerce
+  jurisdiction: ID
+  title: "Goods meet labelling / Indonesian-language information rules"
+  requirement: >
+    Goods offered to Indonesian consumers must carry information in the Indonesian
+    language and the labelling required by law (including, where applicable, origin and
+    required product markings). A business actor must not trade goods that do not meet
+    the required standards or labelling.
+  test: >
+    FLAG if listings sell goods into Indonesia with no Indonesian-language information,
+    missing mandatory labelling (e.g. origin, required certifications), or goods that do
+    not meet applicable Indonesian standards.
+  evidence: Product listings/labels; language of product information; origin/certification marks.
+  statute: Law No. 8 of 1999 (UUPK)
+  citation: UUPK art. 8 (standards/labelling; Indonesian-language information)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Provide Indonesian-language product information and required labelling; stock only standards-compliant goods.
+  sources:
+    - https://aseanconsumer.org/file/pdf_file/04%20Law-No.-8-Concerning-Consumer-Protection.pdf
+    - https://faolex.fao.org/docs/pdf/ins19048.pdf
+  verification: "verified 2026-12-01 (UUPK art. 8 standards/labelling/Indonesian-language duty confirmed against English text)"

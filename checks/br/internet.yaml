@@ -1,0 +1,210 @@
+# Internet / platform domain (BR) — checks obey tools/schema.json.
+# ID prefix: MCI-. Statute: Marco Civil da Internet = Lei nº 12.965/2014, in force
+# since 2014, so duties here are enforceable_from "live". It sets internet user
+# rights, data/log-retention rules, and the baseline civil-liability regime for
+# application providers. Arts 7, 13, 15, 16 and 19 verified against primary text on
+# planalto.gov.br on 2026-12-01.
+# NOTE on intermediary liability: in June 2025 the STF (Tema 987/533) held Art 19
+# partially unconstitutional, broadening platform liability beyond the prior
+# court-order-only rule; that reading applies until Congress legislates. The MCI-07
+# check is therefore an indicator. Not legal advice. See docs/br/internet.md.
+
+- id: MCI-01
+  domain: internet
+  jurisdiction: BR
+  title: "Terms of service and privacy information are clear and complete"
+  requirement: >
+    Internet users are guaranteed clear and complete information in service
+    contracts, with detail on the protection regime for connection and application
+    access records, and clear information on the collection, use, storage, treatment
+    and protection of their personal data (Art 7, VI and VIII).
+  test: >
+    Read the terms of use and privacy policy. FAIL if there are no accessible terms,
+    if they do not describe how personal data and access records are handled, or if
+    the terms are not in plain Portuguese.
+  evidence: Terms of use; privacy policy; footer links; signup agreement.
+  statute: Lei nº 12.965/2014 (Marco Civil da Internet)
+  citation: Art 7, VI (clear contract information); Art 7, VIII (data-handling information)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish clear, complete terms and a privacy policy describing data and log handling.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm
+  verification: "verified 2026-12-01 (primary: planalto, MCI Art 7)"
+
+- id: MCI-02
+  domain: internet
+  jurisdiction: BR
+  title: "Express consent is obtained for collection, use and storage of personal data"
+  requirement: >
+    Users are entitled to express consent for the collection, use, storage and
+    treatment of personal data, which must be highlighted from the other contract
+    clauses (Art 7, IX). This operates alongside the LGPD consent rules (see DP-03).
+  test: >
+    Inspect the signup/consent flow. FAIL if data-collection consent is buried
+    inside general terms with no distinct, highlighted consent, where consent is the
+    basis relied on.
+  evidence: Signup consent UI; terms acceptance; cookie/consent banner.
+  statute: Lei nº 12.965/2014 (Marco Civil da Internet)
+  citation: Art 7, IX (express, highlighted consent for data)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Present data-collection consent distinctly and prominently, separate from general terms.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm
+  verification: "verified 2026-12-01 (primary: planalto, MCI Art 7, IX)"
+
+- id: MCI-03
+  domain: internet
+  jurisdiction: BR
+  title: "Connection logs are retained for the statutory one year, under confidentiality"
+  requirement: >
+    Autonomous-system administrators must keep connection records (registros de
+    conexão) confidential, in a controlled and secure environment, for one year
+    (Art 13). This duty falls on connectivity/ISP-type operators, not ordinary
+    content sites.
+  test: >
+    If the operator provides internet connection (autonomous system), confirm a
+    1-year confidential retention of connection logs. FLAG for counsel where this
+    duty is unmet; mark N/A for pure application providers.
+  evidence: Logging/retention policy; infrastructure description; any AS registration.
+  statute: Lei nº 12.965/2014 (Marco Civil da Internet)
+  citation: Art 13 (registros de conexão — prazo de 1 ano)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: For connection providers, retain connection logs securely for one year.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm
+  verification: "verified 2026-12-01 (primary: planalto, MCI Art 13 = 1 year)"
+
+- id: MCI-04
+  domain: internet
+  jurisdiction: BR
+  title: "Application access logs are retained for six months, under confidentiality"
+  requirement: >
+    Application providers organised as legal entities, carrying on business in an
+    organised and professional way, must keep application access records (registros
+    de acesso a aplicações) confidential, in a controlled and secure environment, for
+    six months (Art 15).
+  test: >
+    For an application provider (website/app), confirm that access logs are retained
+    confidentially for six months. FLAG if retention is undefined or logs are kept
+    far beyond purpose without a basis (see MCI-05).
+  evidence: Log-retention policy; security documentation; privacy policy retention section.
+  statute: Lei nº 12.965/2014 (Marco Civil da Internet)
+  citation: Art 15 (registros de acesso a aplicações — prazo de 6 meses)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Retain application access logs securely for six months; document the policy.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm
+  verification: "verified 2026-12-01 (primary: planalto, MCI Art 15 = 6 months)"
+
+- id: MCI-05
+  domain: internet
+  jurisdiction: BR
+  title: "No excessive data retention and no logging of other applications without consent"
+  requirement: >
+    Providers may not retain records of access to other internet applications
+    without the data subject's prior consent, nor personal data that is excessive in
+    relation to the purpose for which consent was given (Art 16), read together with
+    the LGPD.
+  test: >
+    Review trackers and data collected. FLAG if the site logs users' activity on
+    third-party applications without consent, or stores clearly excessive personal
+    data relative to its stated purpose.
+  evidence: Tracker/cookie inventory; data-collection forms; retention statements.
+  statute: Lei nº 12.965/2014 (Marco Civil da Internet)
+  citation: Art 16 (vedação de guarda excessiva)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Minimise retained data to the stated purpose; gate cross-application tracking behind consent.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm
+  verification: "verified 2026-12-01 (primary: planalto, MCI Art 16)"
+
+- id: MCI-06
+  domain: internet
+  jurisdiction: BR
+  title: "Stored logs are kept confidential and secured"
+  requirement: >
+    Both connection and application access records must be kept under confidentiality
+    in a controlled and secure environment (Arts 13 and 15), and may be disclosed to
+    third parties only with the user's free and express consent or by legal/judicial
+    requirement (Art 10 §1).
+  test: >
+    Check that retained logs are access-controlled and not disclosed to third parties
+    without consent or court order. FLAG sharing of access records with advertisers/
+    data brokers absent consent.
+  evidence: Security policy; data-sharing disclosures; sub-processor/ad-partner list.
+  statute: Lei nº 12.965/2014 (Marco Civil da Internet)
+  citation: Art 10 (confidentiality of records); Arts 13/15 (secure retention)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Access-control stored logs; disclose records only on consent or court order.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm
+  verification: "verified 2026-12-01 (primary: planalto, MCI Arts 10/13/15)"
+
+- id: MCI-07
+  domain: internet
+  jurisdiction: BR
+  title: "Third-party-content takedown process reflects the current liability regime"
+  requirement: >
+    Under Art 19 an application provider is civilly liable for third-party content
+    only if, after a specific court order, it fails to remove the identified content.
+    In June 2025 the STF (Tema 987/533) held Art 19 partially unconstitutional,
+    broadening liability — including removal on extrajudicial notice for certain
+    unlawful content — until Congress legislates.
+  test: >
+    If the platform hosts user-generated content, check for a notice-and-takedown
+    procedure and a complaints channel. FLAG for counsel where there is no mechanism
+    to act on reports of unlawful content, given the post-2025 STF reading.
+  evidence: Community/UGC policy; reporting/flagging tools; content-moderation terms.
+  statute: Lei nº 12.965/2014 (Marco Civil da Internet)
+  citation: Art 19 (civil liability for third-party content); STF Tema 987/533 (2025)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Add a reporting channel and documented takedown workflow; review scope with counsel post-STF.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm
+    - https://noticias.stf.jus.br/postsnoticias/stf-define-parametros-para-responsabilizacao-de-plataformas-por-conteudos-de-terceiros
+  verification: "verified 2026-12-01 (primary: planalto Art 19; STF Tema 987/533 ruling June 2025 per STF/legal reporting)"
+
+- id: MCI-08
+  domain: internet
+  jurisdiction: BR
+  title: "Brazilian law applies to data collected in Brazil"
+  requirement: >
+    Collection, storage and treatment of records and personal data by a provider
+    with at least one member of the economic group in Brazil must respect Brazilian
+    law and the rights to privacy, data protection and confidentiality, even where
+    activities are carried on abroad (Art 11).
+  test: >
+    Review the terms' governing-law and data clauses. FLAG if the terms purport to
+    exclude Brazilian consumer/data-protection law for users and data in Brazil.
+  evidence: Terms of use governing-law clause; privacy policy; forum-selection clause.
+  statute: Lei nº 12.965/2014 (Marco Civil da Internet)
+  citation: Art 11 (application of Brazilian law to data collected in Brazil)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Ensure terms do not waive Brazilian law for Brazilian users; align governing-law clauses.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm
+  verification: "verified 2026-12-01 (primary: planalto, MCI Art 11 — Brazilian law applies where an act or a terminal is in Brazil)"

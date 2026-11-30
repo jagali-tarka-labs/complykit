@@ -1,0 +1,201 @@
+# E-marketing domain (JP) — checks obey tools/schema.json.
+# ID prefix: EM-. Instrument:
+#   - Act on Regulation of Transmission of Specified Electronic Mail (特定電子メール法),
+#     Act No. 26 of 2002. Japan uses an OPT-IN model for advertising email: a sender
+#     may not send "specified electronic mail" (email sent to advertise/promote) except
+#     to a person who requested it or consented in advance, with limited exceptions.
+#     Article numbers read from the official English translation (japaneselawtranslation.go.jp
+#     view/3767): the opt-in works through the consent/request carve-out in Art 2(ii)(a)
+#     (there is no standalone opt-in clause); Art 3 "Obligation of Labeling" carries the
+#     display duties (name/address item (ii), opt-out address item (iii)); Art 4 bars
+#     sending to those who refuse; Art 5 bars fictitious addresses; Art 6 bars false sender
+#     information. The Act has NO consent-record article (EM-02 is MIC guidance/good practice).
+#   - The SCTA separately imposes an email/fax-advertising opt-in on mail-order sellers
+#     (see checks/jp/consumer-ecommerce.yaml CP-05) - a second, overlapping layer.
+# Dates verified 2026-12-01. Not legal advice. See docs/jp/e-marketing.md.
+# Regulators: soumu.go.jp (MIC) and the Japan Data Communications Association (JADAC).
+
+- id: EM-01
+  domain: e-marketing
+  jurisdiction: JP
+  title: "Marketing email sent only with prior consent / request (opt-in)"
+  requirement: >
+    A sender must not transmit specified (advertising/promotional) electronic mail except
+    to a recipient who has notified the sender of a request for, or consent to, such email
+    in advance. Pre-ticked or bundled consent that the user cannot foresee does not meet
+    the opt-in standard.
+  test: >
+    FAIL if the service sends marketing email to users who did not clearly opt in (e.g.
+    added to a list by default, or consent bundled into unrelated terms).
+  evidence: The email-consent capture (checkbox/flow); how the marketing list is built.
+  statute: Act on Regulation of Transmission of Specified Electronic Mail, Act No. 26 of 2002
+  citation: Art 2, item (ii)(a) (consent/request carve-out - the opt-in basis); labeling scheme under Art 3
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Collect clear, specific opt-in consent before sending any marketing email.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/3767/en
+    - https://www.soumu.go.jp/
+  verification: "verified 2026-12-01 (opt-in model read from the Act's official translation - the consent/request carve-out is Art 2(ii)(a); the Act has no standalone opt-in clause, the opt-in works through that definition plus the Art 3 labeling scheme and MIC Order)"
+
+- id: EM-02
+  domain: e-marketing
+  jurisdiction: JP
+  title: "Records of consent are kept (evidence of the opt-in basis)"
+  requirement: >
+    Because the opt-in basis is the recipient's prior consent/request (EM-01), a sender
+    must in practice be able to evidence it - how and when each recipient consented.
+    MIC guidance expects senders to retain consent records so the opt-in can be demonstrated.
+  test: >
+    FLAG if the sender cannot produce, per recipient, a record of when and how marketing
+    consent was obtained.
+  evidence: The consent-log / audit record for the marketing list.
+  statute: Act on Regulation of Transmission of Specified Electronic Mail
+  citation: Art 2, item (ii)(a) (consent basis); MIC guidance (retain consent records)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Log the time, method and scope of each recipient's marketing consent and retain it.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/3767/en
+  verification: "unverified - the Act itself has no consent-record article (confirmed by reading the official translation); record-keeping is MIC guidance / good practice to evidence the Art 2(ii)(a) consent - confirm the MIC guideline"
+
+- id: EM-03
+  domain: e-marketing
+  jurisdiction: JP
+  title: "Sender identification displayed in the message"
+  requirement: >
+    Specified electronic mail must display, on the recipient's screen, the sender's name
+    and address and (where required) a link/contact for the sender, so the recipient can
+    identify who sent it.
+  test: >
+    FAIL if marketing emails do not identify the sender's name and a real postal/contact
+    address.
+  evidence: A sample marketing email's header/footer identification.
+  statute: Act on Regulation of Transmission of Specified Electronic Mail
+  citation: Art 3 (Obligation of Labeling), item (ii) (sender's name and address)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Show the sender's name and address in every marketing email.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/3767/en
+  verification: "verified 2026-12-01 (Art 3 'Obligation of Labeling' item (ii) sender name/address read from the Act's official translation)"
+
+- id: EM-04
+  domain: e-marketing
+  jurisdiction: JP
+  title: "Opt-out address and method displayed"
+  requirement: >
+    Each specified electronic mail must display an email address or URL at which the
+    recipient can notify the sender that they refuse further specified mail (the opt-out
+    route), presented so the recipient can readily use it.
+  test: >
+    FAIL if marketing emails contain no working unsubscribe/opt-out address or link.
+  evidence: The unsubscribe link/address in a sample marketing email and that it works.
+  statute: Act on Regulation of Transmission of Specified Electronic Mail
+  citation: Art 3 (Obligation of Labeling), item (iii) (address for receiving the opt-out notification under Art 4)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Include a clear, working opt-out address/link in every marketing email.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/3767/en
+  verification: "verified 2026-12-01 (Art 3 item (iii) opt-out-address display read from the Act's official translation)"
+
+- id: EM-05
+  domain: e-marketing
+  jurisdiction: JP
+  title: "No further email after an opt-out"
+  requirement: >
+    Once a recipient has notified the sender that they refuse to receive specified
+    electronic mail, the sender must not send such mail to that recipient. Opt-outs must
+    be honoured and suppressed across campaigns.
+  test: >
+    FAIL if users continue to receive marketing email after unsubscribing, or opt-outs are
+    not suppressed across lists.
+  evidence: Opt-out handling / suppression list; a test unsubscribe if feasible.
+  statute: Act on Regulation of Transmission of Specified Electronic Mail
+  citation: Art 4 (Prohibition of Transmission to Persons Who Refuse to Receive Specified Electronic Mail)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Suppress opted-out recipients across all marketing sends.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/3767/en
+  verification: "verified 2026-12-01 (Art 4 'Prohibition of Transmission to Persons Who Refuse' read from the Act's official translation)"
+
+- id: EM-06
+  domain: e-marketing
+  jurisdiction: JP
+  title: "No false or disguised sender information"
+  requirement: >
+    Sending specified electronic mail using false sender information (e.g. a fictitious or
+    spoofed sender/header) or transmitting large volumes using fictitious electronic mail
+    addresses is prohibited.
+  test: >
+    FAIL if marketing mail uses falsified sender/header information or disguised addresses.
+  evidence: Sender/header authenticity of marketing mail (e.g. SPF/DKIM alignment).
+  statute: Act on Regulation of Transmission of Specified Electronic Mail
+  citation: Art 6 (Prohibition of Transmission under False Sender Information); Art 5 (Prohibition of Transmission Using Fictitious Electronic Mail Address)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Send only from truthful, authenticated sender addresses and headers.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/3767/en
+  verification: "verified 2026-12-01 (Art 6 false-sender-information and Art 5 fictitious-address prohibitions read from the Act's official translation)"
+
+- id: EM-07
+  domain: e-marketing
+  jurisdiction: JP
+  title: "Opt-in exceptions relied on only within their limits"
+  requirement: >
+    The opt-in rule has limited exceptions - e.g. where the recipient gave the sender their
+    email address in the course of a transaction, or where the address was published for
+    business. Reliance on an exception must fit its conditions; a published personal address
+    with a no-ads notice is not available.
+  test: >
+    FLAG if the sender emails non-opted-in recipients under a transaction/published-address
+    exception that does not actually apply (e.g. the recipient signalled refusal).
+  evidence: Which exception is relied on and whether its conditions are met.
+  statute: Act on Regulation of Transmission of Specified Electronic Mail
+  citation: Art 2, item (ii) (consent/request carve-out); MIC Order exceptions (e.g. address given in a transaction)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Confirm an opt-in exception's conditions before relying on it; respect any stated refusal.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/3767/en
+  verification: "unverified - the consent/request carve-out is Art 2(ii)(a) (read from the official translation); the transaction/published-address exceptions sit in the MIC Order, not the Act body - confirm the MIC Order"
+
+- id: EM-08
+  domain: e-marketing
+  jurisdiction: JP
+  title: "SCTA mail-order email/fax opt-in also satisfied"
+  requirement: >
+    For mail-order (online) sellers, the SCTA imposes a separate opt-in for email and fax
+    advertisements on top of the Specified Electronic Mail Act. Marketing to consumers must
+    satisfy both regimes, not just one.
+  test: >
+    FLAG if the sender meets the Specified Electronic Mail Act but is a mail-order seller
+    that has not also met the SCTA email/fax opt-in (see CP-05).
+  evidence: Whether the sender is a mail-order seller; consent basis under both Acts.
+  statute: Act on Specified Commercial Transactions (SCTA), Act No. 57 of 1976
+  citation: Arts 12-3 / 12-5 (SCTA email/fax advertising opt-in) - cross-ref CP-05
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Where a mail-order seller, satisfy both the Specified Electronic Mail Act and the SCTA email/fax opt-in.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4302/en
+  verification: "unverified - SCTA email/fax opt-in Arts 12-3/12-5 from recall - confirm on SCTA translation"

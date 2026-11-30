@@ -1,0 +1,286 @@
+# Data Protection & Privacy domain (KR) — checks obey tools/schema.json.
+# ID prefix: DP-. Statute: Personal Information Protection Act (PIPA).
+# The major amendment took effect 15 Sep 2023 (most provisions); it merged the
+# online-service special provisions formerly in the Network Act into PIPA, tied
+# administrative fines to a share of TOTAL revenue (up to 3%), and added new
+# data-subject rights (automated-decision objection, data portability) phased in
+# by Enforcement Decree. A later amendment (promulgated Mar 2026, most provisions
+# in force ~11 Sep 2026) raised the top fine to up to 10% of total revenue for
+# the most serious breaches — see docs/kr/data-protection.md "Watch item".
+# Regulator: Personal Information Protection Commission (PIPC), pipc.go.kr.
+# The DUTIES here (breach 72h + thresholds, cross-border grounds, RRN ban, fine caps)
+# were verified 2026-12-01 against the PIPC/DLA Piper summaries read this session. The
+# PIPA English primary text was NOT fetched, so every PIPA ARTICLE NUMBER below is from
+# recall — confirm each on law.go.kr. Per-check verification fields mark this.
+# Not legal advice. See docs/kr/data-protection.md.
+
+- id: DP-01
+  domain: data-protection
+  jurisdiction: KR
+  title: "Personal data is collected on a valid legal basis, usually prior consent"
+  requirement: >
+    A personal information controller may collect and use personal data only on a
+    basis in PIPA Art 15(1): the data subject's consent, performance of a contract,
+    a legal obligation, the controller's legitimate interests that clearly override
+    the subject's, and similar. Where consent is relied on, the subject must first
+    be informed of the purpose, the items collected, the retention/use period, and
+    the right to refuse and the resulting disadvantage (Art 15(2)).
+  test: >
+    Read the privacy policy and walk the sign-up / data-collection flow. FAIL if
+    personal data is collected with no identified Art 15(1) basis, or if consent is
+    claimed but the four Art 15(2) disclosures (purpose, items, period, right to
+    refuse) are not given before collection.
+  evidence: Privacy policy; sign-up and consent screens; the consent text shown at collection.
+  statute: Personal Information Protection Act (PIPA)
+  citation: Art 15 (collection/use & notice at collection)
+  severity: high
+  enforceable_from: "2023-09-15"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Map each collection purpose to an Art 15(1) basis; show the Art 15(2) notice before collecting; log consent.
+  sources:
+    - https://www.pipc.go.kr/eng/
+    - https://www.law.go.kr/
+  verification: "verified substance 2026-12-01 (consent + notice-at-collection duty, PIPC/practitioner summaries); Art 15 number from recall - confirm on law.go.kr"
+
+- id: DP-02
+  domain: data-protection
+  jurisdiction: KR
+  title: "Separate, unbundled consent for sensitive data, unique identifiers and marketing"
+  requirement: >
+    Consent for processing sensitive data (Art 23) and for optional purposes such as
+    marketing must be obtained SEPARATELY from consent to the core service, so that a
+    subject can refuse the optional purpose without losing the service. Consent must
+    not be bundled, and the controller may not refuse the service for declining
+    consent that is not necessary to it (Art 16(3), Art 22).
+  test: >
+    Walk the consent flow. FAIL if consent to marketing, sensitive data, or
+    third-party provision is bundled into a single "I agree" with the mandatory
+    service consent, or if the service is withheld for declining an optional consent.
+  evidence: Screenshots of consent UI showing (or lacking) separate checkboxes per purpose.
+  statute: Personal Information Protection Act (PIPA)
+  citation: Art 16(3), Art 22 (separate consent), Art 23 (sensitive data)
+  severity: high
+  enforceable_from: "2023-09-15"
+  type: hard
+  applies_to: [website, app]
+  remediation: Split consent into mandatory vs optional, one checkbox per optional purpose; never gate the service on optional consent.
+  sources:
+    - https://www.pipc.go.kr/eng/
+    - https://www.law.go.kr/
+  verification: "verified substance 2026-12-01 (separate/unbundled consent + no service-gating, PIPC/practitioner summaries); Arts 16(3)/22/23 numbers from recall - confirm on law.go.kr"
+
+- id: DP-03
+  domain: data-protection
+  jurisdiction: KR
+  title: "A privacy policy is published with all Art 30 mandatory contents"
+  requirement: >
+    A controller must establish and publicly disclose a privacy policy ("personal
+    information processing policy") stating the purposes of processing, the retention
+    and use period, any provision to third parties, any outsourcing of processing,
+    the data-subject rights and how to exercise them, the privacy officer's contact,
+    and the items processed (Art 30). It must be easy for subjects to find.
+  test: >
+    Locate the privacy policy. FAIL if it is absent, not linked from the site/app, or
+    omits any Art 30 item — notably retention period, third-party provision/overseas
+    transfer, outsourcing, rights-exercise route, or the privacy officer's contact.
+  evidence: Full privacy-policy text; its link location in footer / app settings.
+  statute: Personal Information Protection Act (PIPA)
+  citation: Art 30 (privacy policy / processing policy)
+  severity: high
+  enforceable_from: "2023-09-15"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish an Art 30-complete policy; add retention, third-party/overseas transfer, outsourcing, rights route, and CPO contact.
+  sources:
+    - https://www.pipc.go.kr/eng/
+    - https://www.law.go.kr/
+  verification: "verified substance 2026-12-01 (duty to publish a privacy/processing policy, PIPC/practitioner summaries); Art 30 number + full mandatory list from recall - confirm on law.go.kr"
+
+- id: DP-04
+  domain: data-protection
+  jurisdiction: KR
+  title: "Data-subject rights (access, correction, deletion, suspension) are exercisable"
+  requirement: >
+    A data subject may request access to their personal data (Art 35), correction or
+    deletion (Art 36), and suspension of processing / withdrawal of consent (Art 37),
+    and the controller must act without delay within the statutory period and provide
+    an easy method to make the request.
+  test: >
+    Check for a documented route (form, email, in-app control) to exercise access,
+    correction, deletion and suspension. FAIL if no route is offered, or withdrawal
+    of consent is materially harder than giving it.
+  evidence: Rights-request mechanism; stated response time; withdrawal/opt-out controls.
+  statute: Personal Information Protection Act (PIPA)
+  citation: Art 35 (access), Art 36 (correction/deletion), Art 37 (suspension/withdrawal)
+  severity: high
+  enforceable_from: "2023-09-15"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a rights-request route; respond within the statutory period; make consent withdrawal one step.
+  sources:
+    - https://www.pipc.go.kr/eng/
+    - https://www.law.go.kr/
+  verification: "verified substance 2026-12-01 (access/correction/deletion/suspension rights, PIPC/practitioner summaries); Arts 35-37 numbers + response-time rule from recall - confirm on law.go.kr"
+
+- id: DP-05
+  domain: data-protection
+  jurisdiction: KR
+  title: "Right to explanation of, and objection to, fully automated decisions is honoured"
+  requirement: >
+    Where a decision that significantly affects a data subject's rights is made by a
+    fully automated system (including profiling), the subject may refuse/object to the
+    decision and request an explanation, unless the decision is based on their consent
+    or is necessary to conclude or perform a contract (Art 37-2). The controller must
+    disclose the general criteria and procedure of such processing.
+  test: >
+    If the service makes consequential fully-automated decisions, check for a published
+    explanation of the logic and a route to object / request human review. FAIL if
+    automated decisions are made with no disclosure and no objection route.
+  evidence: Any automated-decision / profiling disclosure; objection or human-review route.
+  statute: Personal Information Protection Act (PIPA)
+  citation: Art 37-2 (rights re automated decision-making)
+  severity: medium
+  enforceable_from: "2024-03-15"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Publish the automated-decision criteria; offer an objection / human-review channel; honour it.
+  sources:
+    - https://www.pipc.go.kr/eng/
+    - https://www.law.go.kr/
+  verification: "verified 2026-12-01 (Art 37-2 commonly cited effective 15 Mar 2024; sources differ on the statutory trigger) - confirm on law.go.kr"
+
+- id: DP-06
+  domain: data-protection
+  jurisdiction: KR
+  title: "Data portability ('MyData' transmission) requests are supported where in force"
+  requirement: >
+    PIPA Art 35-2 gives a data subject the right to have their personal data
+    transmitted to themselves or to another controller/designated institution. The
+    right is being phased in by Enforcement Decree, sector by sector, so its scope and
+    effective date depend on the field and should be confirmed before relying on it.
+  test: >
+    Where the controller's sector is within the phased MyData scope, check for a
+    machine-readable transmission mechanism. FLAG for counsel if the service handles
+    large-scale personal data in a covered sector with no portability route.
+  evidence: Any data-export / transmission feature; the sector and its MyData roll-out status.
+  statute: Personal Information Protection Act (PIPA)
+  citation: Art 35-2 (right to transmission of personal information)
+  severity: low
+  enforceable_from: "2026-08-20"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Track the sector's MyData roll-out; build a standards-based data-transmission route before it applies.
+  sources:
+    - https://www.pipc.go.kr/eng/
+    - https://www.law.go.kr/
+  verification: "unverified-ish date - cross-sector MyData framework amendment adopted 19 Feb 2026, enforcement decree entering force ~20 Aug 2026 (date used here) per Digital Policy Alert; per-sector roll-out still ongoing - confirm current scope with PIPC"
+
+- id: DP-07
+  domain: data-protection
+  jurisdiction: KR
+  title: "Personal-data breach is notified to individuals and PIPC within 72 hours"
+  requirement: >
+    On becoming aware of a leakage/loss/theft of personal data, the controller must
+    notify affected data subjects without delay and, in principle, within 72 hours,
+    and must also report to the PIPC (or KISA) within 72 hours where 1,000 or more
+    subjects are affected, where sensitive or unique-identifying data is involved, or
+    where the leak resulted from external unauthorised access (Art 34). The notice
+    must state the items, time, cause, response measures and the subject's remedies.
+    Under the amendment in force ~11 Sep 2026 the trigger extends to a reasonable
+    "possibility" of a breach and to forgery/alteration/damage of personal data.
+  test: >
+    Review the breach/incident plan. FAIL if there is no process to notify affected
+    individuals and report to the PIPC within 72 hours, or the notice omits the
+    required contents (items, cause, response, remedy route).
+  evidence: Incident-response plan/runbook; breach-notice template; reporting thresholds used.
+  statute: Personal Information Protection Act (PIPA)
+  citation: Art 34 (notification of leakage) + Enforcement Decree thresholds
+  severity: critical
+  enforceable_from: "2023-09-15"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Adopt a 72-hour breach runbook; template the Art 34 notice; wire PIPC/KISA reporting at the decree thresholds.
+  sources:
+    - https://www.pipc.go.kr/eng/
+    - https://www.law.go.kr/
+  verification: "verified substance 2026-12-01 (DLA Piper: notify subjects within 72h; report PIPC within 72h if >=1,000 subjects, sensitive/unique ID, or external intrusion; 2026 'possibility of breach' trigger in force ~11 Sep 2026); Art 34 number from recall"
+
+- id: DP-08
+  domain: data-protection
+  jurisdiction: KR
+  title: "Cross-border transfers rest on a valid PIPA Art 28-8 ground"
+  requirement: >
+    Overseas transfer of personal data requires a ground in Art 28-8: the subject's
+    separate consent; a law/treaty basis; disclosure in the privacy policy (or notice)
+    of a transfer necessary to perform a contract; the recipient's certification of
+    adequate safeguards (e.g. a PIPC-recognised certification); or transfer to a
+    country/recipient the PIPC has recognised as providing adequate protection.
+  test: >
+    Identify overseas recipients (cloud, analytics, parent company). FAIL if personal
+    data leaves Korea with no Art 28-8 ground — e.g. no separate transfer consent and
+    no policy disclosure of the transfer and recipient.
+  evidence: List of overseas processors/recipients; transfer consent or policy disclosure; any certification.
+  statute: Personal Information Protection Act (PIPA)
+  citation: Art 28-8 (cross-border transfer grounds)
+  severity: high
+  enforceable_from: "2023-09-15"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Establish an Art 28-8 ground per overseas recipient; disclose transfers in the privacy policy; use recognised safeguards.
+  sources:
+    - https://www.pipc.go.kr/eng/
+    - https://www.law.go.kr/
+  verification: "verified substance 2026-12-01 (DLA Piper: 2023 PIPA added cross-border grounds beyond consent - policy disclosure, certification, PIPC adequacy); Art 28-8 number from recall"
+
+- id: DP-09
+  domain: data-protection
+  jurisdiction: KR
+  title: "Resident registration numbers are not processed without explicit statutory authority"
+  requirement: >
+    Processing a resident registration number (RRN) is prohibited even with the data
+    subject's consent, unless a statute or subordinate regulation specifically
+    requires or permits it, or it is urgently necessary for life/safety (Art 24-2).
+    Other unique identifiers (passport, driver's licence, foreigner-registration
+    numbers) may be processed only on a statutory basis or separate consent (Art 24).
+  test: >
+    Check whether an RRN is collected at sign-up, checkout or KYC. FAIL if an RRN is
+    collected on consent alone with no cited statutory basis, or is stored unencrypted.
+  evidence: Fields collected at registration/verification; any cited legal basis for RRN; encryption of stored IDs.
+  statute: Personal Information Protection Act (PIPA)
+  citation: Art 24 (unique identifiers), Art 24-2 (RRN near-total ban)
+  severity: high
+  enforceable_from: "2023-09-15"
+  type: hard
+  applies_to: [website, app]
+  remediation: Remove RRN collection unless a statute mandates it; use alternative verification (i-PIN/CI); encrypt any stored IDs.
+  sources:
+    - https://www.pipc.go.kr/eng/
+    - https://www.law.go.kr/
+  verification: "verified substance 2026-12-01 (DLA Piper: RRN processing prohibited even with consent unless a statute requires/permits); Arts 24/24-2 numbers from recall"
+
+- id: DP-10
+  domain: data-protection
+  jurisdiction: KR
+  title: "A privacy officer (CPO) is designated and security safeguards are in place"
+  requirement: >
+    A controller must designate a privacy officer / Chief Privacy Officer responsible
+    for personal-data protection (Art 31) and must take the technical, managerial and
+    physical safeguards required to secure personal data against loss/theft/leak
+    (Art 29). The CPO's identity/contact must be published in the privacy policy.
+  test: >
+    Check the privacy policy for a named/contactable privacy officer and evidence of
+    safety measures (access control, encryption of IDs/passwords, access logging).
+    FLAG for counsel if no CPO is named or basic safeguards appear absent.
+  evidence: CPO designation in the policy; security-measure documentation; encryption of credentials.
+  statute: Personal Information Protection Act (PIPA)
+  citation: Art 29 (safety measures), Art 31 (privacy officer / CPO)
+  severity: medium
+  enforceable_from: "2023-09-15"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Designate and publish a CPO; implement Art 29 safeguards; document access control and encryption.
+  sources:
+    - https://www.pipc.go.kr/eng/
+    - https://www.law.go.kr/
+  verification: "verified substance 2026-12-01 (CPO designation + safety-measure duty; CPO non-designation fine up to KRW 10m, DLA Piper); Arts 29/31 numbers from recall - confirm on law.go.kr"

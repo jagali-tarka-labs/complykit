@@ -1,0 +1,249 @@
+# Electronic Systems domain (INDONESIA) — checks obey tools/schema.json.
+# ID prefix: ESO-. jurisdiction: ID.
+# Governing law: Electronic Information and Transactions Law ("EIT Law" / "UU ITE"),
+#   Law No. 11 of 2008, as amended by Law No. 19 of 2016 (first amendment) and
+#   Law No. 1 of 2024 (second amendment); + Government Regulation No. 71 of 2019 on
+#   the Organization of Electronic Systems and Transactions (replacing GR 82/2012);
+#   + Minister of Communication & Informatics Regulation No. 5 of 2020 (as amended by
+#   Reg. No. 10 of 2021) on Private-Scope Electronic System Operators ("PSE Lingkup
+#   Privat"). Regulator: Ministry of Communication and Digital Affairs (Komdigi,
+#   formerly Kominfo).
+# PSE registration is MANDATORY for every private-scope operator serving Indonesia,
+#   domestic and foreign. Enforcement is active: in Sept 2026 Komdigi notified 25
+#   private-scope PSEs (incl. global platforms) over non-registration and threatened
+#   access blocking. Verified 2026-12-01. Not legal advice.
+
+- id: ESO-01
+  domain: electronic-systems
+  jurisdiction: ID
+  title: "Private-scope PSE registered with Komdigi before operating"
+  requirement: >
+    Every private-scope Electronic System Operator (PSE) that operates an electronic
+    system used in Indonesia — whether established in Indonesia or a foreign entity
+    serving Indonesian users — must register with the Ministry (Komdigi) and obtain a
+    PSE registration certificate (TDPSE) before its system is used/operated. Registration
+    is done via the OSS and the Komdigi PSE portal.
+  test: >
+    Confirm the operator holds a Komdigi PSE registration (listed on the public PSE
+    register). FAIL if the service is accessible in Indonesia / targets Indonesian users
+    (Indonesian language, IDR pricing, .id presence, local users) but is unregistered.
+  evidence: PSE registration certificate / public-register entry; OSS NIB; portal account.
+  statute: EIT Law (UU 11/2008 as amended) + GR 71/2019; MOCI Reg. 5/2020 (as amended by 10/2021)
+  citation: GR 71/2019 arts. 2, 6 (registration duty); MOCI Reg. 5/2020 (private-scope PSE)
+  severity: critical
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Register as a private-scope PSE with Komdigi (OSS + PSE portal) before operating; keep the registration current.
+  sources:
+    - https://voi.id/en/amp/534594
+    - https://rri.co.id/en/national/2737064/ministry-calls-25-private-pses-to-complete-registration
+    - https://www.komdigi.go.id
+  verification: "verified 2026-12-01 (mandatory private-scope PSE registration confirmed; active Komdigi enforcement Sep 2026 against 25 PSEs incl. foreign)"
+
+- id: ESO-02
+  domain: electronic-systems
+  jurisdiction: ID
+  title: "Foreign PSE appoints an Indonesian contact person"
+  requirement: >
+    A foreign private-scope PSE serving Indonesian users must, as part of registration,
+    appoint and keep a contact person (and, in practice, a local point of contact) so
+    the regulator and law enforcement can reach it for takedown, data-access and
+    compliance requests.
+  test: >
+    For a foreign-operated service used in Indonesia, FLAG if there is no registered
+    contact person / local representative reachable by Komdigi, or if registration was
+    completed without one.
+  evidence: PSE registration details naming the contact person; any local-representative appointment.
+  statute: GR 71/2019 + MOCI Reg. 5/2020 (as amended by 10/2021)
+  citation: MOCI Reg. 5/2020 (private-scope PSE registration; contact person)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Appoint and register an Indonesian contact person / local PoC reachable by Komdigi.
+  sources:
+    - https://xpnd.co.id/guides/pse-registration-foreign-digital-companies-2026/
+    - https://www.komdigi.go.id
+  verification: "verified 2026-12-01 (contact-person requirement for foreign PSE per practitioner guides; verify exact clause in MOCI Reg. 5/2020)"
+
+- id: ESO-03
+  domain: electronic-systems
+  jurisdiction: ID
+  title: "Takedown / removal of prohibited electronic content on notice"
+  requirement: >
+    A PSE must ensure its electronic system does not contain or facilitate the
+    distribution of prohibited information/documents, and must take down such content
+    when it becomes aware or is ordered to by the Ministry. The second EIT amendment
+    (UU 1/2024) reinforces the PSE's content-governance and takedown obligations.
+  test: >
+    FLAG if the service has no notice-and-takedown mechanism, no way for users/authorities
+    to report prohibited content, or no terms reserving the right/duty to remove unlawful
+    content. A platform ignoring valid Ministry takedown orders is a fail.
+  evidence: Content-reporting tool; takedown policy/SOP; terms on prohibited content.
+  statute: EIT Law (UU 11/2008 as amended by UU 19/2016 & UU 1/2024) + GR 71/2019
+  citation: EIT Law arts. 27-28 (prohibited content); GR 71/2019 arts. 95-97 (takedown)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Implement notice-and-takedown; provide a content-report channel; honour lawful Ministry removal orders.
+  sources:
+    - https://www.makarim.com/news/second-amendment-to-indonesia-s-ite-law-what-s-changed
+    - https://www.globalcompliancenews.com/2019/11/07/indonesia-new-regulation-electronic-systems-transactions-20191028/
+  verification: "verified 2026-12-01 (PSE content/takedown duties confirmed; exact GR 71/2019 article numbers for takedown — verify against text)"
+
+- id: ESO-04
+  domain: electronic-systems
+  jurisdiction: ID
+  title: "Public-scope PSE data localisation (systems and data in Indonesia)"
+  requirement: >
+    A PUBLIC-scope PSE (state institutions and bodies they appoint) must place its
+    electronic system and data within Indonesian territory. A private-scope PSE may
+    place its systems/data inside or outside Indonesia, unless a sectoral law requires
+    onshore processing (e.g. financial-services data).
+  test: >
+    Determine the PSE scope. For a public-scope PSE (or a private PSE in a sector with an
+    onshore rule), FLAG if electronic systems/data are hosted abroad. For an ordinary
+    private PSE, offshore hosting is permitted — record N/A unless a sector rule applies.
+  evidence: PSE scope classification; hosting/data-residency locations; any sectoral rule.
+  statute: GR 71/2019 (public vs private PSE; localisation)
+  citation: GR 71/2019 arts. 20-21 (placement of electronic systems and data)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: If public-scope (or sector-bound), host systems and data in Indonesia; otherwise document the private-scope basis for offshore hosting.
+  sources:
+    - https://resourcehub.bakermckenzie.com/en/resources/global-data-privacy-and-cybersecurity-handbook/asia-pacific/indonesia/topics/data-localizationresidency
+    - https://www.globalcompliancenews.com/2019/11/07/indonesia-new-regulation-electronic-systems-transactions-20191028/
+  verification: "verified 2026-12-01 (only public-scope PSE must onshore under GR 71/2019; private may host abroad unless sectoral — confirmed Baker McKenzie; exact arts. 20-21 numbers verify against text)"
+
+- id: ESO-05
+  domain: electronic-systems
+  jurisdiction: ID
+  title: "Electronic certification / signatures by a recognised provider"
+  requirement: >
+    Electronic certification service providers used to issue certified electronic
+    signatures/seals must be Indonesian legal entities domiciled in Indonesia and
+    recognised by the Ministry; certified electronic signatures carry stronger legal
+    force than uncertified ones. The second EIT amendment tightened the domicile rule.
+  test: >
+    Where the service relies on certified electronic signatures (contracts, KYC), FLAG
+    if the certification provider is not an Indonesia-domiciled, Ministry-recognised PSrE.
+    Uncertified e-signatures are valid but weaker — note the distinction.
+  evidence: Identity of the electronic-certification provider (PSrE); its recognition status.
+  statute: EIT Law (UU 11/2008 as amended by UU 1/2024) + GR 71/2019
+  citation: EIT Law art. 13 (electronic certification); UU 1/2024 (PSrE domicile)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Use an Indonesia-domiciled, Ministry-recognised certification provider for certified e-signatures.
+  sources:
+    - https://www.makarim.com/news/second-amendment-to-indonesia-s-ite-law-what-s-changed
+    - https://conventuslaw.com/report/indonesia-the-revamped-electronic-information-and-transaction-law
+  verification: "verified 2026-12-01 (UU 1/2024 requires Indonesian-domiciled electronic-certification providers — confirmed Makarim, Conventus; verify art. 13 subsection)"
+
+- id: ESO-06
+  domain: electronic-systems
+  jurisdiction: ID
+  title: "Electronic terms govern the transaction and bind under Indonesian law"
+  requirement: >
+    An electronic transaction may be governed by an electronic contract and terms; for
+    transactions directed at Indonesian consumers the EIT framework and GR 71/2019
+    expect the operator to make the terms available, and international electronic
+    contracts are subject to Indonesian law where the transaction has effect in Indonesia.
+  test: >
+    FAIL if the service takes transactions from Indonesian users with no accessible terms
+    of service / electronic contract. FLAG a choice-of-law/forum clause that purports to
+    exclude Indonesian law for an Indonesia-facing consumer transaction.
+  evidence: Terms of service / electronic contract; the governing-law and forum clauses.
+  statute: EIT Law (UU 11/2008 as amended) + GR 71/2019
+  citation: EIT Law arts. 18-20 (electronic contracts; choice of law for Indonesia-facing deals)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Publish accessible electronic terms; do not purport to oust Indonesian law for Indonesia-facing consumer transactions.
+  sources:
+    - https://www.makarim.com/news/second-amendment-to-indonesia-s-ite-law-what-s-changed
+    - https://conventuslaw.com/report/indonesia-the-revamped-electronic-information-and-transaction-law
+  verification: "verified 2026-12-01 (UU 1/2024 addresses international electronic contracts / Indonesian law — confirmed; verify arts. 18-20)"
+
+- id: ESO-07
+  domain: electronic-systems
+  jurisdiction: ID
+  title: "Electronic system reliability, security and user protection"
+  requirement: >
+    A PSE must operate its electronic system reliably and securely, protect the system
+    and the data in it, keep it auditable, and be accountable for its operation. GR
+    71/2019 sets baseline reliability, security and personal-data-protection obligations
+    for operators.
+  test: >
+    FLAG if there is no evidence of security controls (TLS, access control), no stated
+    system-reliability/availability commitment, or no accountability for the system's
+    operation (e.g. no operator identified).
+  evidence: Security measures (TLS, encryption); uptime/reliability statements; operator identity.
+  statute: GR 71/2019 (electronic-system reliability & security)
+  citation: GR 71/2019 arts. 3-4 (reliable, secure, accountable operation)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Implement baseline security and reliability controls; identify the accountable operator; keep the system auditable.
+  sources:
+    - https://www.globalcompliancenews.com/2019/11/07/indonesia-new-regulation-electronic-systems-transactions-20191028/
+    - https://www.abnrlaw.com/en/news/indonesia-issues-important-new-regulation-on-electronic-network-and-information-systems
+  verification: "verified 2026-12-01 (GR 71/2019 reliability/security duties confirmed; exact article numbers verify against text)"
+
+- id: ESO-08
+  domain: electronic-systems
+  jurisdiction: ID
+  title: "Lawful-access / information-disclosure requests can be met"
+  requirement: >
+    A PSE must be able to provide access to its electronic system or specified
+    electronic information/documents for law-enforcement and supervisory purposes in
+    accordance with the law. Foreign PSEs that register accept this cooperation duty.
+  test: >
+    FLAG if a registered PSE has no process to respond to lawful Indonesian
+    law-enforcement / regulator requests, or if its design makes any lawful compliance
+    impossible with no documented position.
+  evidence: Law-enforcement-request handling SOP; registration undertakings; contact routing.
+  statute: EIT Law (UU 11/2008 as amended) + GR 71/2019
+  citation: GR 71/2019 (access for law enforcement / supervision)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Maintain an SOP to triage and respond to lawful Indonesian access requests via the registered contact.
+  sources:
+    - https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/asia-pacific/indonesia/topics/key-data-and-cybersecurity-laws
+    - https://www.komdigi.go.id
+  verification: "verified 2026-12-01 (PSE lawful-access cooperation duty confirmed in principle; exact GR 71/2019 article verify against text)"
+
+- id: ESO-09
+  domain: electronic-systems
+  jurisdiction: ID
+  title: "No unregistered operation after Ministry warning (blocking risk)"
+  requirement: >
+    A private-scope PSE that fails to register after notice faces administrative
+    sanctions up to temporary access blocking (internet access termination) of the
+    service in Indonesia. Continuing to serve Indonesian users after a registration
+    warning is non-compliant.
+  test: >
+    FLAG if the operator has received a Komdigi registration warning and remains
+    unregistered, or if it continues operating in Indonesia under threat of blocking.
+    This escalates ESO-01 where enforcement has already begun.
+  evidence: Any Komdigi warning letter / public notice; current registration status.
+  statute: GR 71/2019 + MOCI Reg. 5/2020 (as amended by 10/2021) — administrative sanctions
+  citation: MOCI Reg. 5/2020 (sanctions ladder — warning then access blocking)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Register immediately on receiving any warning; do not rely on continued access while unregistered.
+  sources:
+    - https://voi.id/en/amp/489699
+    - https://rri.co.id/en/national/2737064/ministry-calls-25-private-pses-to-complete-registration
+  verification: "verified 2026-12-01 (warning→blocking sanction ladder confirmed; Komdigi warnings + blocking threats Sep 2026)"

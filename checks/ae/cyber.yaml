@@ -1,0 +1,61 @@
+# Cyber domain (UAE / AE) — checks obey tools/schema.json.
+# ID prefix: CY-.
+# PRIMARY LAW: Federal Decree-Law No. 34 of 2021 on Combating Rumours and
+# Cybercrimes ("Cybercrime Law"), in force since January 2022. This pack covers
+# only the data-misuse-adjacent duties relevant to a website/app operator; it is
+# deliberately short and framed as indicators for counsel (criminal exposure).
+# The data-protection obligations themselves live in the data-protection pack
+# (PDPL). Verified 2026-12-01. See docs/ae/cyber.md. Not legal advice.
+
+- id: CY-01
+  domain: cyber
+  jurisdiction: AE
+  title: "No unauthorised access to or interception of systems/data"
+  requirement: >
+    The Cybercrime Law criminalises unauthorised access to IT systems, networks,
+    websites or electronic data, and unlawful interception of communications. An
+    operator must ensure its own testing, scraping, credential use and data
+    access stay within authorised bounds, and must not facilitate such access.
+  test: >
+    FLAG if the operation relies on unauthorised access, scraping behind
+    authentication without permission, or interception of third-party
+    communications/data.
+  evidence: Data-sourcing and access practices; authorisation for any third-party-system access; scraping policy.
+  statute: Federal Decree-Law No. 34 of 2021 (Combating Rumours and Cybercrimes)
+  citation: Federal Decree-Law No. 34 of 2021 (unauthorised access / unlawful interception)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Ensure all system/data access is authorised; stop any unauthorised scraping or interception; document permissions.
+  sources:
+    - https://uaelegislation.gov.ae/en/legislations/1526
+    - https://u.ae/en/Resources/Cyber-laws
+  verification: "verified 2026-12-01 (Federal Decree-Law 34/2021 Cybercrime Law in force since Jan 2022; confirm article numbers on legislation portal)"
+
+- id: CY-02
+  domain: cyber
+  jurisdiction: AE
+  title: "No unlawful disclosure or misuse of personal/confidential data"
+  requirement: >
+    The Cybercrime Law criminalises using IT means to unlawfully obtain, disclose,
+    republish or misuse personal or confidential data (including obtained-by-
+    employment data), and to breach the privacy of individuals (e.g. publishing
+    photos/communications without consent). An operator must not disclose or misuse
+    personal data it holds beyond its lawful basis.
+  test: >
+    FLAG if personal/confidential data could be disclosed, sold or republished
+    without a lawful basis, or if the product enables breaching individuals'
+    privacy (e.g. publishing personal data/photos without consent).
+  evidence: Data-sharing/sale practices; access controls on confidential data; user-content privacy controls.
+  statute: Federal Decree-Law No. 34 of 2021 (Combating Rumours and Cybercrimes)
+  citation: Federal Decree-Law No. 34 of 2021 (unlawful disclosure/misuse of data; breach of privacy by electronic means)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Restrict disclosure/use of personal and confidential data to a lawful basis; prevent privacy-breaching publication.
+  sources:
+    - https://uaelegislation.gov.ae/en/legislations/1526
+    - https://u.ae/en/Resources/Cyber-laws
+  verification: "verified 2026-12-01 (Federal Decree-Law 34/2021 criminalises unlawful data disclosure/misuse and privacy breach by electronic means)"

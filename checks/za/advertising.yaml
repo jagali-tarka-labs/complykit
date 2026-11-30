@@ -1,0 +1,204 @@
+# South Africa advertising — the Advertising Regulatory Board (ARB) Code of
+# Advertising Practice (self-regulatory; replaced the ASA from 2018) plus the
+# statutory Consumer Protection Act 68 of 2008 (CPA) baseline on honest marketing.
+# NOTE ON STATUS: the ARB Code binds ARB members; following Bliss Brands v ARB
+# litigation (SCA 2022 / ConCourt 2023), the ARB may rule on non-members'
+# advertising for its members' benefit but cannot legally bind non-members — so
+# ARB-only duties are marked `indicator`, while CPA-backed duties are `hard`.
+# IDs AD-01..AD-08, jurisdiction ZA.
+- id: AD-01
+  domain: advertising
+  jurisdiction: ZA
+  title: Advertising is identifiable as advertising and not disguised
+  requirement: >
+    Advertising must be clearly recognisable as such. Advertorials, native content
+    and paid placements must not be presented so as to mislead consumers into
+    thinking they are independent editorial or organic content.
+  test: >
+    Review ads, advertorials and sponsored content. FAIL (indicator) if paid or
+    promotional content is presented as independent editorial without a clear
+    "advertisement"/"sponsored" label.
+  evidence: Ad units; advertorials; sponsored posts; labelling.
+  statute: ARB Code of Advertising Practice
+  citation: ARB Code, Section II (identifiability of advertising)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Label advertising, advertorials and sponsored content clearly as such.
+  sources:
+    - https://arb.org.za/advertising-code/
+  verification: "verified 2026-12-01 (ARB Code; self-regulatory, binding on members)"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: ZA
+  title: Advertising claims are truthful and not misleading (CPA s.29 + ARB Code)
+  requirement: >
+    A supplier must not, in marketing, make a false, misleading or deceptive
+    representation about goods or services, their price, benefits, or sponsorship.
+    This is both a statutory CPA duty and an ARB Code requirement that advertising
+    be honest and truthful.
+  test: >
+    Review advertised claims against the actual product/price. FAIL if any claim is
+    false, misleading, or creates a deceptive overall impression.
+  evidence: Ad copy; product reality; price/benefit claims.
+  statute: Consumer Protection Act 68 of 2008 (CPA) + ARB Code
+  citation: CPA s.29 (general standards for marketing); ARB Code, Section II
+  severity: high
+  enforceable_from: "2011-04-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove or correct misleading claims; ensure the overall impression is accurate.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a68-08.pdf
+    - https://arb.org.za/advertising-code/
+  verification: "verified 2026-12-01"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: ZA
+  title: Claims are substantiated with evidence held before publication (ARB Code)
+  requirement: >
+    An advertiser must hold documentary evidence to support all claims, whether
+    direct or implied, that are capable of objective substantiation, and produce it
+    on request. Unsubstantiated performance, health, efficacy or "best"/"No.1"
+    claims are not permitted.
+  test: >
+    Pick objective claims (efficacy, superiority, statistics). FAIL (indicator) if
+    the advertiser cannot produce substantiation held at the time of publication.
+  evidence: Claim list; substantiation documents; test/survey data.
+  statute: ARB Code of Advertising Practice
+  citation: ARB Code, Section II, Clause 4.1 (substantiation)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Hold documentary substantiation for every objective claim before publishing it.
+  sources:
+    - https://arb.org.za/advertising-code/
+  verification: "verified 2026-12-01"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: ZA
+  title: Influencer and endorsement posts disclose the commercial relationship
+  requirement: >
+    Where an influencer or endorser is compensated (payment, free product, or other
+    benefit) to promote a brand, the commercial relationship must be clearly
+    disclosed (e.g. #Ad / #Sponsored) so the audience recognises it as advertising.
+    Endorsements must reflect genuine, current opinion.
+  test: >
+    Review influencer/endorsement content. FAIL (indicator) if paid or incentivised
+    posts lack a clear, upfront advertising disclosure, or endorsements are not
+    genuine.
+  evidence: Influencer posts; brand agreements; disclosure tags.
+  statute: ARB Code of Advertising Practice
+  citation: ARB Code, Section II (identifiability; testimonials/endorsements)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Require clear #Ad/#Sponsored disclosure upfront on all paid influencer content; use genuine endorsements.
+  sources:
+    - https://arb.org.za/advertising-code/
+  verification: "verified 2026-12-01 (ARB Code; disclosure of material connection; not a statutory rule)"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: ZA
+  title: Comparative advertising is fair and not misleading (ARB Code)
+  requirement: >
+    Comparative advertising must compare like with like, be factually accurate and
+    substantiated, not take unfair advantage of or disparage a competitor's brand,
+    and not mislead as to the comparison.
+  test: >
+    Review any comparative claims. FAIL (indicator) if comparisons are unsupported,
+    compare unlike things, or unfairly disparage a competitor.
+  evidence: Comparative ad copy; substantiation; competitor references.
+  statute: ARB Code of Advertising Practice
+  citation: ARB Code, Section II (comparative advertising)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Compare like with like; substantiate comparisons; avoid disparagement.
+  sources:
+    - https://arb.org.za/advertising-code/
+  verification: "verified 2026-12-01"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: ZA
+  title: Price, discount and "free" claims are accurate (CPA s.30 + ARB Code)
+  requirement: >
+    "Sale", "discount", "was/now" and "free" claims must be genuine. Bait marketing
+    (advertising at a price the supplier does not intend or is unable to supply) is
+    prohibited, and reference ("was") prices must be real former prices actually
+    charged.
+  test: >
+    Review discount and free-offer claims. FAIL if "was" prices were not genuinely
+    charged, "free" items carry hidden cost, or advertised sale stock is not
+    reasonably available (bait).
+  evidence: Price-history; discount claims; stock availability; "free" offer terms.
+  statute: Consumer Protection Act 68 of 2008 (CPA) + ARB Code
+  citation: CPA s.30 (bait marketing); s.29 (misleading price claims)
+  severity: high
+  enforceable_from: "2011-04-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Use genuine reference prices and honest "free"/discount claims; hold adequate sale stock.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a68-08.pdf
+    - https://arb.org.za/advertising-code/
+  verification: "verified 2026-12-01"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: ZA
+  title: Testimonials and reviews are genuine and not fabricated (ARB Code + CPA)
+  requirement: >
+    Testimonials, reviews and user ratings used in advertising must be genuine,
+    current and verifiable, reflect the honest opinion of a real customer, and not
+    be fabricated or materially edited to mislead.
+  test: >
+    Review displayed testimonials/reviews. FAIL (indicator) if reviews are
+    fabricated, incentivised without disclosure, or cherry-picked in a way that
+    misleads.
+  evidence: Testimonials/reviews; proof of genuineness; moderation policy.
+  statute: ARB Code of Advertising Practice + CPA s.41
+  citation: ARB Code, Section II (testimonials); CPA s.41 (false representations)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Use only genuine, verifiable testimonials/reviews; disclose any incentive.
+  sources:
+    - https://arb.org.za/advertising-code/
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a68-08.pdf
+  verification: "verified 2026-12-01"
+
+- id: AD-08
+  domain: advertising
+  jurisdiction: ZA
+  title: Advertising to children is responsible and not exploitative (ARB Code)
+  requirement: >
+    Advertising must not exploit the credulity, inexperience or trust of children,
+    create unrealistic expectations, pressure children to urge others to buy, or
+    be unsuitable for them. Sector appendices (e.g. food/HFSS) impose further
+    limits.
+  test: >
+    Where content targets or is likely to reach children, review it. FAIL
+    (indicator) if it exploits children's credulity, pressures pestering, or is
+    otherwise unsuitable. SKIP if not child-directed.
+  evidence: Child-directed creative; audience targeting; sector-specific rules.
+  statute: ARB Code of Advertising Practice
+  citation: ARB Code, Section III/Appendices (advertising addressed to children)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Apply the ARB children's-advertising standards; remove exploitative or pestering appeals.
+  sources:
+    - https://arb.org.za/advertising-code/
+  verification: "verified 2026-12-01"

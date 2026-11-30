@@ -1,0 +1,291 @@
+# Data Protection & Privacy domain (UAE / AE) — checks obey tools/schema.json.
+# ID prefix: DP-.
+# PRIMARY FEDERAL LAW: Federal Decree-Law No. 45 of 2021 on the Protection of
+# Personal Data ("PDPL"), in force since 2 January 2022. Supervisory authority:
+# the UAE Data Office (a new Federal Authority for Artificial Intelligence and
+# Data was created mid-2026; whether it absorbs PDPL enforcement is still open).
+# CRITICAL CAVEAT: there is no evidence that the PDPL's EXECUTIVE REGULATIONS have
+# been issued. The latest sources checked — DLA Piper's UAE chapter (updated
+# 27 Jan 2025, stating the regs were not published as of 6 Jan 2025) and the
+# Chambers Data Protection & Privacy 2026 guide — report them still outstanding;
+# no official portal confirms the position either way. Several PDPL duties —
+# breach-notification timing, impact-assessment detail, DPO thresholds,
+# cross-border mechanics — depend on those regulations and are not yet operational
+# /enforceable in detail. Checks tied to the regs are type "indicator" and say so.
+# Re-verify the regulation status before relying on this.
+# FREE ZONES have their OWN regimes that DISPLACE the federal PDPL: DIFC Data
+# Protection Law No. 5 of 2020 (Commissioner of Data Protection) and ADGM Data
+# Protection Regulations 2021 (Office of Data Protection) — both GDPR-aligned and
+# fully in force. Entities established in those free zones follow those instead.
+# Article numbers follow the published PDPL text; confirm numbering against the
+# official UAE Legislation portal. Verified 2026-12-01. See docs/ae/data-protection.md.
+# Not legal advice.
+
+- id: DP-01
+  domain: data-protection
+  jurisdiction: AE
+  title: "Processing rests on consent or a PDPL legal basis"
+  requirement: >
+    Under the PDPL personal data may be processed only with the data subject's
+    consent, unless one of the specific cases in Art 4 applies (e.g. performance
+    of a contract to which the data subject is a party, protection of the data
+    subject's interests, public interest, establishing or defending legal claims,
+    or compliance with another applicable law). The PDPL has NO general "legitimate
+    interests of the controller" basis in the GDPR sense. Consent must be clear,
+    specific and informed and can be withdrawn.
+  test: >
+    Read the privacy notice and signup flow. FAIL if personal data of UAE data
+    subjects is processed with neither valid consent nor an identified Art 4
+    basis, or if consent is bundled, pre-ticked, or cannot be withdrawn.
+  evidence: Privacy notice; consent UI; records of the basis relied on per purpose.
+  statute: Federal Decree-Law No. 45 of 2021 (PDPL)
+  citation: Art 4 (cases allowing processing without consent); Art 6 (controls of consent)
+  severity: high
+  enforceable_from: "2022-01-02"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Map each purpose to consent or an Art 4 case; un-bundle consent; add a withdrawal control.
+  sources:
+    - https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+    - https://ai.gov.ae/personal-data-protection-law/
+  verification: "verified 2026-12-01 (PDPL in force 2022-01-02; Art 4 cases — incl. the absence of a GDPR-style legitimate-interests basis — confirmed via DLA Piper UAE chapter; consent-article number per published text)"
+
+- id: DP-02
+  domain: data-protection
+  jurisdiction: AE
+  title: "Transparent privacy notice informs the data subject"
+  requirement: >
+    The controller must give the data subject the information needed for fair and
+    transparent processing — the purposes, the categories of data, the recipients,
+    whether data is transferred abroad, the data subject's rights, and how to
+    exercise them and complain. The PDPL gives the data subject a standing right to
+    be informed about processing of their personal data.
+  test: >
+    Read the privacy policy. FAIL if it omits purposes, recipients, cross-border
+    transfer, the PDPL rights list, or a route to exercise rights / complain.
+  evidence: Full privacy-policy text; collection-point notices.
+  statute: Federal Decree-Law No. 45 of 2021 (PDPL)
+  citation: Art 13 (right to obtain information); Art 7 (controller obligations)
+  severity: high
+  enforceable_from: "2022-01-02"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish a PDPL notice covering purposes, recipients, transfers, rights and the complaint route.
+  sources:
+    - https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+    - https://ai.gov.ae/personal-data-protection-law/
+  verification: "verified 2026-12-01 (PDPL transparency/controller duties; Art numbering per published text)"
+
+- id: DP-03
+  domain: data-protection
+  jurisdiction: AE
+  title: "Data-subject rights are published and exercisable"
+  requirement: >
+    The PDPL grants the data subject rights to: receive information and access
+    their data, request correction or erasure, restrict or stop processing, object
+    to automated decisions, and request data portability. The controller must
+    provide a means to exercise these rights.
+  test: >
+    Read the policy / help centre. FAIL if there is no route (form, email, in-app)
+    to access, correct, erase, restrict, object to automated processing, or port
+    data.
+  evidence: Rights section of the policy; any data-request form.
+  statute: Federal Decree-Law No. 45 of 2021 (PDPL)
+  citation: Arts 13-18 (13 information/access, 14 portability, 15 correction/erasure, 16 restriction, 17 objection/stop processing, 18 automated processing)
+  severity: high
+  enforceable_from: "2022-01-02"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a rights section with request routes for access, correction, erasure, restriction, objection and portability.
+  sources:
+    - https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+    - https://ai.gov.ae/personal-data-protection-law/
+  verification: "verified 2026-12-01 (PDPL rights Arts 13-18 confirmed via DLA Piper UAE chapter: 13 access/info, 14 portability, 15 correction/erasure, 16 restriction, 17 objection/stop, 18 automated)"
+
+- id: DP-04
+  domain: data-protection
+  jurisdiction: AE
+  title: "Cross-border transfers use a PDPL transfer basis"
+  requirement: >
+    Personal data may be transferred outside the UAE only to a country/territory
+    with an adequate level of protection, or — absent adequacy — where an exception
+    or appropriate safeguard applies (contractual clauses, consent, contract
+    necessity, public-interest grounds). The detailed mechanics (e.g. an adequacy
+    list, approved clauses) depend on the pending Executive Regulations.
+  test: >
+    Identify hosting / sub-processors outside the UAE. FLAG if data is exported with
+    no adequacy basis, no appropriate safeguard, and no applicable exception.
+  evidence: Sub-processor list and locations; transfer clauses; consent for transfer.
+  statute: Federal Decree-Law No. 45 of 2021 (PDPL)
+  citation: Art 22 (transfer to countries with adequate protection); Art 23 (transfer absent adequacy)
+  severity: high
+  enforceable_from: "2022-01-02"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Map overseas transfers; rely on adequacy, a safeguard or an Art 23 exception; re-check once Executive Regulations issue.
+  sources:
+    - https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+    - https://ai.gov.ae/personal-data-protection-law/
+  verification: "verified 2026-12-01 (PDPL cross-border regime — adequacy + exceptions — confirmed via DLA Piper; article numbers (Arts 22-23) per published text; adequacy list/approved clauses await the Executive Regulations, unissued as of the latest sources checked)"
+
+- id: DP-05
+  domain: data-protection
+  jurisdiction: AE
+  title: "Personal-data breach reported to the UAE Data Office"
+  requirement: >
+    On a breach that would prejudice the privacy, confidentiality or security of a
+    data subject's data, the controller must notify the UAE Data Office immediately
+    upon becoming aware of it (and, where the breach poses a serious risk, the
+    affected data subjects) and keep a record. The PDPL sets the duty; the exact
+    notification period and procedure are left to the Executive Regulations, which
+    remain unissued as of the latest sources checked (see DP-08).
+  test: >
+    FLAG if there is no breach-response plan naming the UAE Data Office as
+    notification recipient, no step to inform seriously-affected individuals, and
+    no internal breach log.
+  evidence: Breach-response plan; internal breach register; notification templates.
+  statute: Federal Decree-Law No. 45 of 2021 (PDPL)
+  citation: Art 9 (personal-data breach notification)
+  severity: high
+  enforceable_from: "2022-01-02"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Adopt a breach runbook naming the UAE Data Office; add high-risk data-subject notification and a breach log; set timing once Regulations fix it.
+  sources:
+    - https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+    - https://ai.gov.ae/personal-data-protection-law/
+  verification: "verified 2026-12-01 (PDPL Art 9 breach duty — notify 'immediately upon becoming aware' — confirmed via DLA Piper; the notification period/procedure await the Executive Regulations, unissued as of the latest sources checked)"
+
+- id: DP-06
+  domain: data-protection
+  jurisdiction: AE
+  title: "Data Protection Officer appointed where the PDPL requires"
+  requirement: >
+    The PDPL requires appointment of a Data Protection Officer where processing
+    would create a high risk to the confidentiality and privacy of data subjects
+    as a result of adopting new technologies, involves large-scale processing of
+    sensitive personal data, or involves systematic/large-scale evaluation of
+    data subjects. The DPO's details must be recorded and made available. The
+    detailed thresholds are to be set by the Executive Regulations.
+  test: >
+    N/A if none of the Art 10 triggers apply. Otherwise FLAG if no DPO is
+    appointed or no DPO contact is available.
+  evidence: DPO appointment; nature/scale of processing; sensitive-data categories.
+  statute: Federal Decree-Law No. 45 of 2021 (PDPL)
+  citation: Art 10 (appointment of a Data Protection Officer)
+  severity: medium
+  enforceable_from: "2022-01-02"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Assess the Art 10 triggers; if met, appoint and publish a DPO; confirm thresholds once Regulations issue.
+  sources:
+    - https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+    - https://ai.gov.ae/personal-data-protection-law/
+  verification: "verified 2026-12-01 (PDPL Art 10 DPO triggers — large-scale/systematic sensitive-data processing or new-technology high risk — confirmed via DLA Piper; precise thresholds await the Executive Regulations, unissued as of the latest sources checked)"
+
+- id: DP-07
+  domain: data-protection
+  jurisdiction: AE
+  title: "Controller security, accuracy and record-keeping obligations"
+  requirement: >
+    The controller must apply appropriate technical and organisational measures to
+    protect personal data, ensure data accuracy and integrity, process only for the
+    stated purpose, limit retention, and keep records of its processing. Processors
+    must process only on the controller's instructions under appropriate safeguards.
+  test: >
+    FLAG if there is no documented security measure (TLS in transit, access
+    control, encryption of sensitive data at rest), no retention limit, or no
+    processing record / processor safeguards.
+  evidence: Security policy; TLS/at-rest encryption; retention schedule; processing records; processor contracts.
+  statute: Federal Decree-Law No. 45 of 2021 (PDPL)
+  citation: Art 5 (processing controls incl. security); Art 7 (controller obligations); Art 8 (processor obligations)
+  severity: high
+  enforceable_from: "2022-01-02"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Document security and retention; keep processing records; bind processors to PDPL-aligned terms.
+  sources:
+    - https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+    - https://ai.gov.ae/personal-data-protection-law/
+  verification: "verified 2026-12-01 (PDPL security sits in the Art 5 processing controls, with Arts 7-8 controller/processor duties — per DLA Piper UAE chapter; article numbering per published text)"
+
+- id: DP-08
+  domain: data-protection
+  jurisdiction: AE
+  title: "Account for PDPL duties that await the Executive Regulations"
+  requirement: >
+    The PDPL expressly leaves core operational detail to Executive Regulations —
+    including breach-notification timing, cross-border transfer mechanics, DPO
+    thresholds, and impact-assessment requirements. There is no evidence those
+    regulations have been issued: the latest sources checked report them still
+    outstanding, with no official confirmation either way. Several duties are thus
+    stated in the law but not yet fully operational or enforceable in detail.
+  test: >
+    FLAG for counsel review: confirm whether the PDPL Executive Regulations have
+    been issued before certifying full PDPL compliance; do not treat regulation-
+    dependent duties as settled while they remain pending.
+  evidence: Current status of the PDPL Executive Regulations; counsel confirmation.
+  statute: Federal Decree-Law No. 45 of 2021 (PDPL)
+  citation: Art 1 / general — "as specified by the Executive Regulations" clauses throughout
+  severity: medium
+  enforceable_from: "2022-01-02"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Track the UAE Data Office / Federal Authority for AI and Data for issuance of the Executive Regulations; re-run PDPL checks on publication.
+  sources:
+    - https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/uae
+    - https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+  verification: "verified 2026-12-01 (no evidence of issuance — DLA Piper UAE chapter, updated 27 Jan 2025, states the regs were not published as of 6 Jan 2025; Chambers Data Protection & Privacy 2026 also reports them outstanding; no official portal confirmation either way)"
+
+- id: DP-09
+  domain: data-protection
+  jurisdiction: AE
+  title: "DIFC-established entities follow the DIFC Data Protection Law, not the federal PDPL"
+  requirement: >
+    An entity established in the Dubai International Financial Centre is governed by
+    the DIFC Data Protection Law No. 5 of 2020 (enforced by the DIFC Commissioner
+    of Data Protection), a GDPR-aligned regime that is fully in force — not the
+    federal PDPL. It carries its own lawful-basis, rights, DPO, cross-border,
+    breach-notification and accountability duties.
+  test: >
+    FLAG if a DIFC-registered entity applies only the federal PDPL (or a generic
+    policy) and does not meet the DIFC DP Law No. 5 of 2020 (registration with the
+    Commissioner, a DPO where required, breach notification to the Commissioner,
+    transfer rules).
+  evidence: Entity's place of establishment (DIFC); DIFC Commissioner registration; DIFC-specific policy.
+  statute: DIFC Data Protection Law No. 5 of 2020
+  citation: DIFC DP Law No. 5 of 2020 (GDPR-aligned; enforced by the Commissioner of Data Protection)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: For DIFC entities, comply with DIFC DP Law No. 5 of 2020 and register with the DIFC Commissioner of Data Protection.
+  sources:
+    - https://www.difc.com/business/operating/data-protection
+  verification: "verified 2026-12-01 (DIFC DP Law No. 5 of 2020 in force since 2020; GDPR-aligned; Commissioner of Data Protection)"
+
+- id: DP-10
+  domain: data-protection
+  jurisdiction: AE
+  title: "ADGM-established entities follow the ADGM Data Protection Regulations 2021"
+  requirement: >
+    An entity established in Abu Dhabi Global Market is governed by the ADGM Data
+    Protection Regulations 2021 (enforced by the ADGM Office of Data Protection), a
+    GDPR-aligned regime fully in force — not the federal PDPL. It carries its own
+    lawful-basis, rights, DPO, cross-border, breach-notification and annual-
+    renewal/registration duties.
+  test: >
+    FLAG if an ADGM-registered entity applies only the federal PDPL and does not
+    meet the ADGM DP Regulations 2021 (registration with the Office of Data
+    Protection, appropriate safeguards for transfers, breach notification).
+  evidence: Entity's place of establishment (ADGM); ADGM registration; ADGM-specific policy.
+  statute: ADGM Data Protection Regulations 2021
+  citation: ADGM Data Protection Regulations 2021 (GDPR-aligned; enforced by the Office of Data Protection)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: For ADGM entities, comply with the ADGM DP Regulations 2021 and register with the ADGM Office of Data Protection.
+  sources:
+    - https://www.adgm.com/operating-in-adgm/office-of-data-protection
+  verification: "verified 2026-12-01 (ADGM DP Regulations 2021 in force since 2021; GDPR-aligned; Office of Data Protection)"

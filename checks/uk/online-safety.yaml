@@ -1,0 +1,249 @@
+# UK Online Safety Act 2023 (OSA) — regulated by Ofcom. IDs OSA-01..OSA-10.
+# APPLICABILITY: the OSA applies ONLY to regulated user-to-user services and search
+# services with links to the UK. OSA-01 is the scoping gate; every later check is
+# N/A (skip) unless OSA-01 is in scope. Ofcom duties are phased through 2025-2026.
+- id: OSA-01
+  domain: online-safety
+  jurisdiction: UK
+  title: Applicability gate — is this a regulated user-to-user or search service?
+  requirement: >
+    The OSA regulates user-to-user services (which allow users to encounter
+    content generated/uploaded/shared by other users) and search services, where
+    they have links with the UK. Services that only publish their own content, or
+    that fall within listed exemptions (e.g. one-to-one email/SMS, limited
+    functionality, internal business tools), are out of scope.
+  test: >
+    Determine whether the service hosts user-generated content or is a search
+    service with UK links. PASS/N-A if it only publishes first-party content or is
+    exempt. If in scope, this gate is met and OSA-02..OSA-10 apply.
+  evidence: Product description; presence of user posting/sharing/comment features; user base links to the UK.
+  statute: Online Safety Act 2023
+  citation: OSA 2023 ss.2-4 (regulated services; UK links)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Confirm scope; if in scope, work through OSA-02..OSA-10; if out of scope, record why.
+  sources:
+    - https://www.legislation.gov.uk/ukpga/2023/50/contents
+    - https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/roadmap-to-regulation
+  verification: "verified 2026-12-01 (scope is black-letter OSA; applicability is service-specific)"
+
+- id: OSA-02
+  domain: online-safety
+  jurisdiction: UK
+  title: Illegal-content risk assessment completed and kept current
+  requirement: >
+    An in-scope user-to-user service must carry out (and keep up to date) a
+    suitable and sufficient illegal-content risk assessment covering the risk of
+    users encountering priority illegal content and the service being used for
+    offences.
+  test: >
+    Skip if OSA-01 is N/A. FAIL if no documented illegal-content risk assessment
+    exists, or it is stale / does not cover the Ofcom-listed priority offences.
+  evidence: The illegal-content risk assessment; its date and review cycle.
+  statute: Online Safety Act 2023 (Ofcom illegal-harms regime)
+  citation: OSA 2023 s.9 (illegal content risk assessment duties)
+  severity: high
+  enforceable_from: "2025-03-16"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Complete the illegal-content risk assessment using Ofcom's guidance; review and update it.
+  sources:
+    - https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/important-dates-for-online-safety-compliance
+  verification: "verified 2026-12-01 (risk-assessment deadline 16 Mar 2025 per Ofcom)"
+
+- id: OSA-03
+  domain: online-safety
+  jurisdiction: UK
+  title: Illegal-content safety duties met (Ofcom codes in force)
+  requirement: >
+    An in-scope service must take proportionate measures to prevent users
+    encountering priority illegal content and to swiftly take it down; Ofcom's
+    Illegal Content Codes of Practice (in force 17 March 2025) set the measures
+    that are treated as compliant.
+  test: >
+    Skip if OSA-01 is N/A. FAIL if there are no systems/processes to detect and
+    remove priority illegal content, or the service does not follow (or evidence an
+    alternative to) the Ofcom illegal-content codes.
+  evidence: Content-moderation systems; takedown workflow; mapping to Ofcom codes.
+  statute: Online Safety Act 2023
+  citation: OSA 2023 s.10 (illegal content safety duties) + Ofcom Illegal Content Codes
+  severity: high
+  enforceable_from: "2025-03-17"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Implement the Ofcom illegal-content code measures; build detection and swift-takedown workflows.
+  sources:
+    - https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/important-dates-for-online-safety-compliance
+  verification: "verified 2026-12-01 (illegal-content codes in force 17 Mar 2025 per Ofcom)"
+
+- id: OSA-04
+  domain: online-safety
+  jurisdiction: UK
+  title: Children's access assessment completed
+  requirement: >
+    Every in-scope user-to-user and search service must carry out a children's
+    access assessment to determine whether the service (or part of it) is likely to
+    be accessed by children.
+  test: >
+    Skip if OSA-01 is N/A. FAIL if no children's access assessment has been
+    completed and recorded, or it was not kept up to date.
+  evidence: The children's access assessment; its date; conclusion on child access.
+  statute: Online Safety Act 2023
+  citation: OSA 2023 s.36 (children's access assessments)
+  severity: high
+  enforceable_from: "2025-04-16"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Complete and document the children's access assessment per Ofcom guidance.
+  sources:
+    - https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/important-dates-for-online-safety-compliance
+  verification: "verified 2026-12-01 (children's access assessment deadline 16 Apr 2025 per Ofcom)"
+
+- id: OSA-05
+  domain: online-safety
+  jurisdiction: UK
+  title: Children's risk assessment where the service is likely accessed by children
+  requirement: >
+    A service likely to be accessed by children must carry out a children's risk
+    assessment covering the risk of harm from priority content harmful to children
+    (e.g. pornography, self-harm, eating-disorder content) and non-designated
+    content harmful to children.
+  test: >
+    Skip if OSA-01 is N/A or the access assessment found children are not likely to
+    access the service. FAIL if the service is child-accessible but has no
+    children's risk assessment.
+  evidence: The children's risk assessment; harm categories assessed; date/review.
+  statute: Online Safety Act 2023
+  citation: OSA 2023 s.11 (children's risk assessment duties)
+  severity: high
+  enforceable_from: "2025-07-24"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Complete the children's risk assessment using Ofcom's children's-harms guidance.
+  sources:
+    - https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/important-dates-for-online-safety-compliance
+  verification: "verified 2026-12-01 (children's risk-assessment deadline 24 Jul 2025 per Ofcom)"
+
+- id: OSA-06
+  domain: online-safety
+  jurisdiction: UK
+  title: Child-safety duties met (Protection of Children Codes in force)
+  requirement: >
+    A service likely to be accessed by children must protect them from content that
+    is harmful to children, using proportionate measures; Ofcom's Protection of
+    Children Codes (in force 25 July 2025) set the compliant measures, which may
+    include highly effective age assurance for the riskiest content.
+  test: >
+    Skip if OSA-01 is N/A or children are not likely to access the service. FAIL if
+    there are no child-safety measures, or the service does not follow (or evidence
+    an alternative to) the Ofcom protection-of-children codes.
+  evidence: Child-safety measures; age-assurance approach; mapping to Ofcom codes.
+  statute: Online Safety Act 2023
+  citation: OSA 2023 s.12 (children's safety duties) + Ofcom Protection of Children Codes
+  severity: high
+  enforceable_from: "2025-07-25"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Implement the Ofcom protection-of-children code measures, including age assurance where required.
+  sources:
+    - https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/important-dates-for-online-safety-compliance
+  verification: "verified 2026-12-01 (Protection of Children Codes in force 25 Jul 2025 per Ofcom)"
+
+- id: OSA-07
+  domain: online-safety
+  jurisdiction: UK
+  title: Highly effective age assurance where pornographic/primary-priority content is present
+  requirement: >
+    Services that display or publish pornographic content (including Part 5
+    provider-content services) must use highly effective age assurance to prevent
+    children from accessing it; the same applies to primary priority content
+    harmful to children on user-to-user services.
+  test: >
+    Skip if OSA-01 is N/A and no Part 5 pornographic content is present. FAIL if
+    such content is accessible without highly effective age assurance (a simple
+    self-declared "I am 18" tick is not sufficient).
+  evidence: Age-assurance method and its effectiveness; gating of adult content.
+  statute: Online Safety Act 2023
+  citation: OSA 2023 Part 3 (primary priority content) + Part 5 (regulated provider pornographic content)
+  severity: critical
+  enforceable_from: "2025-01-17"
+  type: hard
+  applies_to: [website, app]
+  remediation: Deploy highly effective age assurance (per Ofcom guidance) before adult/primary-priority content.
+  sources:
+    - https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/important-dates-for-online-safety-compliance
+  verification: "verified 2026-12-01 (Ofcom: Part 5 provider-pornography age-assurance duties in force 17 Jan 2025; the primary-priority-content age-assurance limb on user-to-user services bites with the Protection of Children Codes from 25 Jul 2025 — see OSA-06)"
+
+- id: OSA-08
+  domain: online-safety
+  jurisdiction: UK
+  title: Terms of service, reporting and complaints mechanisms provided
+  requirement: >
+    In-scope services must have clear and accessible terms of service explaining
+    how users are protected from illegal (and, where relevant, harmful) content,
+    and must provide easy-to-use content-reporting and complaints mechanisms.
+  test: >
+    Skip if OSA-01 is N/A. FAIL if there is no content-reporting route, no
+    complaints mechanism, or terms do not explain the safety measures and
+    enforcement.
+  evidence: Terms of service; report-content function; complaints route.
+  statute: Online Safety Act 2023
+  citation: OSA 2023 ss.20-21, 71-72 (reporting, complaints, terms)
+  severity: high
+  enforceable_from: "2025-03-17"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish safety-focused terms; add in-product reporting and a complaints mechanism.
+  sources:
+    - https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/important-dates-for-online-safety-compliance
+  verification: "verified 2026-12-01 (duties tied to illegal-harms regime from 17 Mar 2025)"
+
+- id: OSA-09
+  domain: online-safety
+  jurisdiction: UK
+  title: Record-keeping and categorised-service duties addressed
+  requirement: >
+    In-scope services must keep records of their risk assessments and safety
+    measures; services that meet the Categorised (Category 1/2A/2B) thresholds take
+    on additional transparency, user-empowerment and fraudulent-advertising duties
+    as Ofcom phases them in (register and reporting through 2026).
+  test: >
+    Skip if OSA-01 is N/A. FAIL (indicator) if risk-assessment records are not
+    retained, or a categorised service has not prepared for its additional duties.
+  evidence: Risk-assessment records; categorisation analysis; transparency-reporting readiness.
+  statute: Online Safety Act 2023
+  citation: OSA 2023 ss.23, 34, 95 (records; categorised-service duties)
+  severity: medium
+  enforceable_from: "2025-03-17"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Retain risk-assessment records; assess categorisation; prepare categorised-service duties ahead of Ofcom phases.
+  sources:
+    - https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/important-dates-for-online-safety-compliance
+    - https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/roadmap-to-regulation
+  verification: "verified 2026-12-01 (categorised-service register/reporting phased through 2026 per Ofcom; some dates TBC)"
+
+- id: OSA-10
+  domain: online-safety
+  jurisdiction: UK
+  title: Governance accountability for online-safety duties
+  requirement: >
+    Ofcom's codes expect in-scope services to name accountable individuals for
+    online-safety compliance and to track and manage online-safety risk through
+    their governance, proportionate to the service's size and risk.
+  test: >
+    Skip if OSA-01 is N/A. FAIL (indicator) if no individual is accountable for
+    online-safety compliance and risk is not tracked at a governance level.
+  evidence: Named accountable person/role; governance/risk-tracking of online safety.
+  statute: Online Safety Act 2023 (Ofcom codes — governance measures)
+  citation: OSA 2023 (duties of care) + Ofcom Codes of Practice (governance/accountability)
+  severity: low
+  enforceable_from: "2025-03-17"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Name an accountable owner for online safety; put risk tracking into governance.
+  sources:
+    - https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/roadmap-to-regulation
+  verification: "verified 2026-12-01 (governance measures sit in Ofcom codes; proportionate to service)"

@@ -1,0 +1,193 @@
+# Advertising domain (KR) — checks obey tools/schema.json.
+# ID prefix: AD-. Primary statute: Act on Fair Labeling and Advertising ("FLAA"),
+# which bans false, exaggerated, deceptive and unfair labelling/advertising and lets
+# the KFTC order corrective ads and impose surcharges. Influencer/endorsement
+# disclosure rests on the KFTC "Guidelines on Review of Labeling and Advertising re
+# Recommendations and Endorsements" (amended to cover influencers, in force 1 Sep
+# 2020, with a companion Handbook on Disclosure of Economic Interests) — a guideline
+# that interprets the FLAA, not a standalone statute. Regulator: Korea Fair Trade
+# Commission (KFTC / FTC), ftc.go.kr.
+# FLAA article numbers are from recall and practitioner summaries - confirm on
+# law.go.kr. The influencer-guideline effective date (1 Sep 2020) is verified.
+# Not legal advice. See docs/kr/advertising.md.
+
+- id: AD-01
+  domain: advertising
+  jurisdiction: KR
+  title: "No false, exaggerated, deceptive or unfair advertising"
+  requirement: >
+    An advertiser must not use labelling or advertising that is false/exaggerated,
+    deceptive, unfairly comparative, or slanderous, where it may deceive or mislead
+    consumers and undermine fair trade (FLAA Art 3). This covers claims on the site,
+    product pages, ads and packaging.
+  test: >
+    Review headline claims (efficacy, "best/No.1", discounts, free, limited-time). FAIL
+    if a claim is untrue, materially overstated, or likely to mislead a typical consumer.
+  evidence: Advertising copy and product claims; any basis/qualifiers; before/after or superlative claims.
+  statute: Act on Fair Labeling and Advertising (FLAA)
+  citation: Art 3 (prohibited unfair labelling/advertising)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove or qualify unsubstantiated/misleading claims; keep comparisons fair and evidenced.
+  sources:
+    - https://www.ftc.go.kr/
+    - https://www.law.go.kr/
+  verification: "verified substance 2026-12-01 (FLAA bans false/exaggerated/deceptive/unfair ads, KFTC/practitioner summaries); Art 3 number from recall - confirm on law.go.kr"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: KR
+  title: "Advertising claims can be substantiated on request"
+  requirement: >
+    An advertiser must be able to substantiate the facts asserted in its advertising,
+    and the KFTC may require submission of the supporting materials (FLAA Art 5).
+    Claims made without a reasonable factual/empirical basis are treated as unfair.
+  test: >
+    Pick factual claims (performance figures, rankings, certifications, "clinically
+    proven"). FLAG if the advertiser cannot produce evidence substantiating them.
+  evidence: Substantiation files for key claims; test reports, certifications, data sources.
+  statute: Act on Fair Labeling and Advertising (FLAA)
+  citation: Art 5 (substantiation of advertising)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Keep evidence on file for every factual claim; drop claims you cannot substantiate.
+  sources:
+    - https://www.ftc.go.kr/
+    - https://www.law.go.kr/
+  verification: "verified substance 2026-12-01 (FLAA substantiation duty, KFTC summaries); Art 5 number from recall - confirm on law.go.kr"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: KR
+  title: "Important consumer information is disclosed (mandatory labelling items)"
+  requirement: >
+    For designated goods/services the KFTC can require disclosure of "important
+    information" consumers need (e.g. material terms, conditions, limitations), and
+    omitting such information can itself be deceptive (FLAA Art 4 and the Important
+    Information Disclosure Standards).
+  test: >
+    Check that material conditions, limits and fees are disclosed, not buried. FLAG if
+    key terms are hidden in fine print or omitted for a product in a designated category.
+  evidence: Product pages; disclosure of material terms/limits; fine-print placement.
+  statute: Act on Fair Labeling and Advertising (FLAA)
+  citation: Art 4 (standards for important information disclosure)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Disclose material terms and limitations clearly and conspicuously per the KFTC standards.
+  sources:
+    - https://www.ftc.go.kr/
+    - https://www.law.go.kr/
+  verification: "verified substance 2026-12-01 (FLAA important-information disclosure regime, KFTC summaries); Art 4 number from recall - confirm on law.go.kr"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: KR
+  title: "Influencer / endorsement posts disclose the economic relationship"
+  requirement: >
+    Where an advertiser provides an influencer or endorser economic benefit (payment,
+    free product, commission, affiliate links), the post must clearly disclose that
+    economic relationship. The KFTC endorsement-review guideline (in force 1 Sep 2020,
+    with a Handbook of examples) treats undisclosed "backdoor advertising" (뒷광고) as
+    deceptive advertising under FLAA Art 3.
+  test: >
+    Review sponsored social/blog content, affiliate posts and brand collaborations.
+    FAIL if a paid or incentivised post does not clearly disclose the economic tie
+    (e.g. "광고"/"협찬"/"유료광고").
+  evidence: Sponsored posts, affiliate pages and reels; the disclosure wording; the brand relationship.
+  statute: Act on Fair Labeling and Advertising (FLAA)
+  citation: Art 3 + KFTC Guidelines on Review of Endorsements/Recommendations (eff. 1 Sep 2020)
+  severity: high
+  enforceable_from: "2020-09-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Require clear economic-relationship disclosure on every paid/incentivised endorsement; audit affiliates.
+  sources:
+    - https://www.ftc.go.kr/
+    - https://www.law.go.kr/
+  verification: "verified 2026-12-01 (KFTC endorsement guideline amended for influencers, in force 1 Sep 2020, per Kim & Chang / press)"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: KR
+  title: "Disclosure of the economic relationship is placed and worded adequately"
+  requirement: >
+    Per the KFTC Handbook, the disclosure must be easy to notice — placed close to the
+    endorsement content, in the same language, legible and not hidden among hashtags or
+    behind "more" — and must be unambiguous. Vague/conditional wording (e.g. "may
+    receive a commission") has been found inadequate.
+  test: >
+    Inspect where and how the disclosure appears. FLAG if it is buried in a hashtag
+    block, hidden behind a "more" cut, in a different language, or conditionally worded.
+  evidence: Screenshots showing disclosure position, size and wording in each sponsored post.
+  statute: Act on Fair Labeling and Advertising (FLAA)
+  citation: KFTC Handbook on Disclosure of Economic Interests (2020, updated 2024)
+  severity: medium
+  enforceable_from: "2020-09-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Place a clear, unconditional disclosure next to the endorsement, legible without expanding or scrolling.
+  sources:
+    - https://www.ftc.go.kr/
+    - https://www.law.go.kr/
+  verification: "verified 2026-12-01 (KFTC Handbook placement rules; 2024 update rejects conditional phrasing, per press summaries)"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: KR
+  title: "Reviews and testimonials are genuine and sponsorship is disclosed"
+  requirement: >
+    Reviews, testimonials and ratings must not be fabricated, incentivised without
+    disclosure, or selectively manipulated to mislead. Paid or incentivised reviews are
+    endorsements subject to the economic-relationship disclosure rules and FLAA Art 3.
+  test: >
+    Examine on-site reviews and user-generated endorsements. FLAG if reviews are
+    fabricated, if incentivised reviews are not marked, or negative reviews are
+    suppressed to create a misleading impression.
+  evidence: Review sourcing/incentive practices; disclosure on incentivised reviews; moderation policy.
+  statute: Act on Fair Labeling and Advertising (FLAA)
+  citation: Art 3 + KFTC endorsement guideline (reviews/testimonials)
+  severity: medium
+  enforceable_from: "2020-09-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Label incentivised reviews; do not fabricate or selectively suppress reviews.
+  sources:
+    - https://www.ftc.go.kr/
+    - https://www.law.go.kr/
+  verification: "verified 2026-12-01 (incentivised reviews are disclosable endorsements under the KFTC guideline)"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: KR
+  title: "Advertiser is prepared for KFTC corrective measures and surcharges"
+  requirement: >
+    On a FLAA violation the KFTC may order the advertiser to stop the act, publish a
+    corrective notice, and pay a surcharge, and may refer serious cases for criminal
+    penalty (FLAA Arts 7/9 range). An advertiser should know its exposure and be able
+    to correct quickly.
+  test: >
+    FLAG for counsel if the advertiser runs high-risk claim types (health/efficacy,
+    pricing, superlatives, influencer campaigns) with no review/approval process for
+    advertising copy.
+  evidence: Ad-approval workflow; claim-review sign-off; corrective-action readiness.
+  statute: Act on Fair Labeling and Advertising (FLAA)
+  citation: Arts 7, 9 (corrective orders, surcharge, penalties)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Put advertising copy through a compliance review; keep a fast corrective-ad process ready.
+  sources:
+    - https://www.ftc.go.kr/
+    - https://www.law.go.kr/
+  verification: "unverified exact articles - FLAA corrective-order/surcharge powers per KFTC summaries - confirm Arts 7/9 on law.go.kr"
+
+# NOTE: the 2026 KFTC amendment requiring disclosure of AI-generated "virtual person"
+# endorsers is a WATCH ITEM only (consultation closed ~Apr 2026, final in-force status
+# unconfirmed) and is documented in docs/kr/advertising.md, not encoded as a check.

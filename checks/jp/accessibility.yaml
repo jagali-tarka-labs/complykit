@@ -1,0 +1,232 @@
+# Accessibility domain (JP) — checks obey tools/schema.json.
+# ID prefix: AX-. Instruments:
+#   - Act for Eliminating Discrimination against Persons with Disabilities (障害者差別
+#     解消法), Act No. 65 of 2013, as amended by the 2021 Act. Since 1 April 2024 the
+#     provision of "reasonable accommodation" by PRIVATE business operators changed from
+#     a best-efforts obligation to a LEGAL DUTY; unjust discriminatory treatment was
+#     already prohibited. "Environmental improvement" (which covers making websites/apps
+#     usable in advance) remains an effort (best-efforts) duty. The Act sets no direct
+#     fine for failing to accommodate; enforcement is via guidance, reporting and dialogue.
+#   - JIS X 8341-3:2016 - the Japanese Industrial Standard for web content accessibility,
+#     identical to ISO/IEC 40500:2012, i.e. aligned with WCAG 2.0 (level AA is the usual
+#     public-sector conformance target). It is a STANDARD, not itself a private-sector
+#     legal mandate - the accessibility checks below are therefore indicators.
+# Dates verified 2026-12-01 (disability-act private-sector duty in force 1 Apr 2024, and
+# JIS X 8341-3:2016 = WCAG 2.0, both by web search). Not legal advice.
+# See docs/jp/accessibility.md. Reference: soumu.go.jp, cao.go.jp.
+
+- id: AX-01
+  domain: accessibility
+  jurisdiction: JP
+  title: "Reasonable accommodation provided (legal duty since 1 Apr 2024)"
+  requirement: >
+    Since 1 April 2024 private business operators have a legal duty to provide "reasonable
+    accommodation" when a person with a disability requests the removal of a social barrier
+    and it is not a disproportionate burden - e.g. offering an alternative way to complete
+    a task a disabled user cannot do on the website/app. The duty is request-driven.
+  test: >
+    FAIL if the business has no capacity to provide an alternative/assisted route when a
+    disabled user cannot use the standard online flow (treating accommodation as optional).
+  evidence: How the business responds to an accommodation request on a digital service.
+  statute: Act for Eliminating Discrimination against Persons with Disabilities, Act No. 65 of 2013 (as amended 2021)
+  citation: Reasonable-accommodation duty for private operators, in force 1 Apr 2024
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Be able to provide a reasonable alternative/assisted route on request, short of disproportionate burden.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/3052/en
+    - https://www.caa.go.jp/en/
+  verification: "verified 2026-12-01 (private-sector reasonable-accommodation duty in force 1 Apr 2024 - web search, multiple sources incl. Cabinet Office); exact article from recall - confirm on JLT/cao.go.jp"
+
+- id: AX-02
+  domain: accessibility
+  jurisdiction: JP
+  title: "No unjust discriminatory treatment of people with disabilities"
+  requirement: >
+    Business operators must not treat a person unfavourably on the basis of disability
+    without a legitimate reason (unjust discriminatory treatment) - e.g. refusing service,
+    imposing conditions, or excluding disabled users from a digital service without a
+    justified basis. This was already a legal duty before the 2024 change.
+  test: >
+    FLAG if the service refuses or conditions access for disabled users without a legitimate,
+    proportionate reason.
+  evidence: Any access conditions/exclusions that bear on disability.
+  statute: Act for Eliminating Discrimination against Persons with Disabilities, Act No. 65 of 2013
+  citation: Prohibition of unjust discriminatory treatment by business operators (Art 8, para 1)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Remove disability-based access refusals/conditions that lack a legitimate, proportionate reason.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/3052/en
+  verification: "verified 2026-12-01 (unjust-discriminatory-treatment prohibition is a pre-existing legal duty - web search); Art 8(1) number from recall - confirm on JLT"
+
+- id: AX-03
+  domain: accessibility
+  jurisdiction: JP
+  title: "A channel exists to request accommodation / report barriers"
+  requirement: >
+    To make the reasonable-accommodation duty usable, a disabled user needs a way to ask
+    for help or report a barrier. A reachable contact route (and staff able to act on a
+    request) is in practice necessary to meet the duty when the online flow is unusable.
+  test: >
+    FAIL if there is no contact route (help, phone, email, form) a disabled user can use to
+    request accommodation when the standard flow fails.
+  evidence: Contact/help routes; whether they are reachable without completing the blocked flow.
+  statute: Act for Eliminating Discrimination against Persons with Disabilities, Act No. 65 of 2013 (as amended 2021)
+  citation: Practical corollary of the reasonable-accommodation duty in force 1 Apr 2024 (no separately numbered provision)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Provide a reachable accommodation/help contact that does not depend on the blocked online flow.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/3052/en
+    - https://www.cao.go.jp/
+  verification: "unverified - practical corollary of the 1 Apr 2024 accommodation duty, not a separately numbered provision"
+
+- id: AX-04
+  domain: accessibility
+  jurisdiction: JP
+  title: "Environmental improvement: proactive accessibility pursued (effort duty)"
+  requirement: >
+    "Environmental improvement" - advance steps that reduce the need for case-by-case
+    accommodation, including making websites and apps usable by disabled people - remains a
+    best-efforts duty for business operators. The business should be working toward
+    accessible digital services, not only reacting to individual requests.
+  test: >
+    FLAG if the business has done no proactive accessibility work (no standard, no audit,
+    no roadmap) on its website/app.
+  evidence: Any accessibility policy, audit, or improvement roadmap.
+  statute: Act for Eliminating Discrimination against Persons with Disabilities, Act No. 65 of 2013
+  citation: Environmental-improvement effort duty (Art 5)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Adopt an accessibility standard and improvement plan for the website/app as environmental improvement.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/3052/en
+    - https://www.cao.go.jp/
+  verification: "verified 2026-12-01 (environmental improvement remains a best-efforts duty - web search); Art 5 number from recall - confirm on JLT"
+
+- id: AX-05
+  domain: accessibility
+  jurisdiction: JP
+  title: "JIS X 8341-3:2016 (WCAG 2.0) level AA conformance targeted"
+  requirement: >
+    The recognised technical benchmark for web accessibility in Japan is JIS X 8341-3:2016,
+    which is identical to ISO/IEC 40500:2012 and corresponds to WCAG 2.0. Level AA is the
+    conformance target used for public bodies and expected of accessible services. The
+    website/app should be built and tested against JIS X 8341-3:2016 level AA.
+  test: >
+    FLAG if there is no conformance target or testing against JIS X 8341-3:2016 (WCAG 2.0)
+    level AA on core journeys.
+  evidence: Accessibility test results referencing JIS X 8341-3:2016 / WCAG 2.0 AA.
+  statute: JIS X 8341-3:2016 (= ISO/IEC 40500:2012, WCAG 2.0)
+  citation: JIS X 8341-3:2016, conformance level AA
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Adopt JIS X 8341-3:2016 (WCAG 2.0) level AA as the conformance target and test against it.
+  sources:
+    - https://www.soumu.go.jp/
+    - https://www.w3.org/TR/WCAG20/
+  verification: "verified 2026-12-01 (JIS X 8341-3:2016 = ISO/IEC 40500:2012 = WCAG 2.0, current edition, level AA - web search incl. JSA/soumu; NOT WCAG 2.1/2.2)"
+
+- id: AX-06
+  domain: accessibility
+  jurisdiction: JP
+  title: "Perceivable: text alternatives, captions and contrast"
+  requirement: >
+    Per JIS X 8341-3:2016 (WCAG 2.0): non-text content has text alternatives, pre-recorded
+    media has captions, information is not conveyed by colour alone, and text/background
+    contrast meets the AA ratios (4.5:1 normal text, 3:1 large text).
+  test: >
+    FAIL if informative images lack alt text, videos lack captions, meaning relies on colour
+    alone, or contrast falls below AA ratios on key content.
+  evidence: Alt-text coverage; caption presence; a contrast audit of key screens.
+  statute: JIS X 8341-3:2016 (WCAG 2.0)
+  citation: JIS X 8341-3:2016 / WCAG 2.0 guidelines 1.1, 1.2, 1.4 (level AA)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add alt text and captions; stop colour-only cues; fix contrast to the AA ratios.
+  sources:
+    - https://www.w3.org/TR/WCAG20/
+  verification: "verified 2026-12-01 (WCAG 2.0 AA perceivability per W3C; JIS X 8341-3:2016 tracks WCAG 2.0)"
+
+- id: AX-07
+  domain: accessibility
+  jurisdiction: JP
+  title: "Operable: keyboard access and visible focus"
+  requirement: >
+    Per JIS X 8341-3:2016 (WCAG 2.0): all functionality is operable by keyboard without a
+    trap, interactive elements show a visible focus, time limits are adjustable, and content
+    does not flash in a way that risks seizures.
+  test: >
+    FAIL if a core journey (search, add-to-cart, checkout) cannot be completed by keyboard
+    alone, focus is invisible, or a time-out cannot be extended.
+  evidence: Keyboard-only walkthrough of key journeys; focus-indicator check.
+  statute: JIS X 8341-3:2016 (WCAG 2.0)
+  citation: JIS X 8341-3:2016 / WCAG 2.0 guidelines 2.1, 2.2, 2.4 (level AA)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Ensure keyboard operability without traps, visible focus, and adjustable time limits across core flows.
+  sources:
+    - https://www.w3.org/TR/WCAG20/
+  verification: "verified 2026-12-01 (WCAG 2.0 AA operability per W3C; JIS X 8341-3:2016 tracks WCAG 2.0)"
+
+- id: AX-08
+  domain: accessibility
+  jurisdiction: JP
+  title: "Understandable & robust: labelled forms, errors, assistive-tech support"
+  requirement: >
+    Per JIS X 8341-3:2016 (WCAG 2.0): form inputs have programmatic labels and instructions,
+    errors are identified in text, navigation and naming are consistent, and markup is robust
+    with correct name/role/value so screen readers can interpret custom controls.
+  test: >
+    FAIL if checkout/account forms have unlabelled fields, colour-only error signalling,
+    inconsistent navigation, or custom controls with no accessible name/role.
+  evidence: Screen-reader pass of forms; error handling; ARIA/name-role check.
+  statute: JIS X 8341-3:2016 (WCAG 2.0)
+  citation: JIS X 8341-3:2016 / WCAG 2.0 guidelines 3.3, 4.1 (level AA)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add programmatic labels, text error messages, consistent navigation, and correct name/role/value on custom controls.
+  sources:
+    - https://www.w3.org/TR/WCAG20/
+  verification: "verified 2026-12-01 (WCAG 2.0 AA understandable/robust per W3C; JIS X 8341-3:2016 tracks WCAG 2.0)"
+
+- id: AX-09
+  domain: accessibility
+  jurisdiction: JP
+  title: "Accessibility conformance information published"
+  requirement: >
+    Common Japanese practice (and the expectation for public-sector bodies under MIC
+    guidance) is to publish a JIS X 8341-3:2016 conformance statement describing the target
+    level, scope, test method and results. An accessible service should make its conformance
+    status and a feedback/contact route available.
+  test: >
+    FLAG if an accessibility-committed service publishes no conformance statement or feedback
+    route (expected for public-sector sites; good practice for others).
+  evidence: Any published accessibility statement; its conformance level and feedback route.
+  statute: JIS X 8341-3:2016; MIC public-sector accessibility guidance
+  citation: JIS X 8341-3:2016 conformance statement practice (MIC guidance for public bodies)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Publish a JIS X 8341-3:2016 conformance statement with scope, level, method and a feedback route.
+  sources:
+    - https://www.soumu.go.jp/
+  verification: "unverified - JIS conformance-statement practice and MIC public-sector guidance from recall/web search - confirm on soumu.go.jp"

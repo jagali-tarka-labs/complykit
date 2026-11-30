@@ -1,0 +1,295 @@
+# E-COMMERCE / PAYMENTS domain (United States). Checks obey tools/schema.json. ID prefix PAY-.
+# jurisdiction: US on every check.
+#
+# VOLATILE-RULE STATUS (verified 2026-12-01):
+#  * TCPA FCC "one-to-one consent" rule: VACATED by the Eleventh Circuit on 24 Jan 2025
+#    (Insurance Marketing Coalition v. FCC). The TCPA baseline — prior express written
+#    consent for autodialed/prerecorded MARKETING calls and texts — still applies. The FCC
+#    consent-REVOCATION rules took effect 11 Apr 2025, EXCEPT the "revoke-all" provision
+#    (47 CFR 64.1200(a)(10)), whose effective date the FCC delayed to 11 Apr 2026 and then
+#    again (order of 6 Jan 2026) to 31 Jan 2027. (PAY-04.)
+#  * PCI DSS v4.0.1 is the active version; its future-dated requirements became mandatory
+#    on 31 Mar 2025. PCI DSS is a CONTRACTUAL card-brand standard, not a statute. (PAY-01.)
+
+- id: PAY-01
+  domain: ecommerce-payments
+  jurisdiction: US
+  title: "PCI DSS: protect cardholder data (contractual card-brand standard)"
+  requirement: >
+    Any business that stores, processes, or transmits payment-card data must comply with
+    the Payment Card Industry Data Security Standard (PCI DSS), imposed contractually by
+    the card brands/acquirers. The active version is PCI DSS v4.0.1; all future-dated
+    requirements became mandatory on 31 Mar 2025. Using a compliant hosted
+    processor/tokenization (e.g., Stripe/Braintree-style iframes) reduces scope but does
+    not eliminate PCI obligations.
+  test: >
+    Determine how card data is handled. Flag if the site collects raw PAN into its own
+    environment without PCI controls, uses an outdated/non-compliant integration, or
+    cannot evidence a current SAQ/AoC at the appropriate level. Scope/level is a
+    QSA/acquirer question.
+  evidence: Payment integration method; SAQ type/level; AoC; tokenization/iframe use; TLS.
+  statute: "PCI DSS (card-brand contractual standard; not a government statute)"
+  citation: "PCI DSS v4.0.1 (future-dated requirements mandatory 2025-03-31)"
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Minimize card-data scope (hosted fields/tokenization), meet PCI DSS v4.0.1, and keep a current SAQ/AoC.
+  sources:
+    - https://www.pcisecuritystandards.org/
+    - https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1
+  verification: "verified 2026-12-01 (PCI DSS v4.0.1 active; future-dated reqs mandatory 2025-03-31; contractual, hence indicator)"
+
+- id: PAY-02
+  domain: ecommerce-payments
+  jurisdiction: US
+  title: "State data-breach notification: notify affected individuals (all 50 states)"
+  requirement: >
+    All 50 states (plus D.C. and territories) have data-breach notification laws
+    requiring businesses to notify affected residents — and often the state AG and/or
+    consumer-reporting agencies — after a breach of personal information, generally
+    without unreasonable delay and within a state-specified window. Definitions of
+    "personal information," triggers, timelines, and AG-notice thresholds vary by state,
+    so a multi-state breach triggers multiple overlapping laws.
+  test: >
+    Confirm an incident-response/breach-notification process keyed to the states of
+    affected residents. Flag the absence of a breach-notification plan, or an assumption
+    that one state's rule/timeline covers all residents. Post-incident, flag missed
+    notification deadlines.
+  evidence: Incident-response plan; data map of residents by state; notification templates/timelines.
+  statute: "State data-breach notification statutes (all 50 states + D.C.)"
+  citation: "e.g., Cal. Civ. Code s. 1798.82; N.Y. Gen. Bus. Law s. 899-aa; and 48 other state analogs"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Maintain a multi-state breach-notification plan mapped to each state's trigger, timeline, and AG-notice rules.
+  sources:
+    - https://www.ncsl.org/technology-and-communication/security-breach-notification-laws
+    - https://oag.ca.gov/privacy/databreach/reporting
+  verification: "verified 2026-12-01 (all 50 states have breach-notification laws; triggers/timelines vary by state)"
+
+- id: PAY-03
+  domain: ecommerce-payments
+  jurisdiction: US
+  title: "CAN-SPAM: lawful commercial email (opt-out, identification, physical address)"
+  requirement: >
+    The CAN-SPAM Act governs commercial email: no false or misleading header information,
+    no deceptive subject lines, identification of the message as an ad (where applicable),
+    a valid physical postal address, and a clear, working opt-out mechanism honored within
+    10 business days. It applies to all commercial email senders (no prior consent is
+    required, but opt-outs must be honored).
+  test: >
+    Inspect marketing emails. FAIL if headers/subject lines are misleading, there is no
+    physical postal address, there is no functioning unsubscribe link, or opt-outs are
+    not processed promptly (within 10 business days).
+  evidence: Sample marketing emails; headers; unsubscribe flow; postal address; opt-out processing time.
+  statute: "Controlling the Assault of Non-Solicited Pornography And Marketing Act (CAN-SPAM)"
+  citation: "15 U.S.C. 7701-7713; 16 CFR Part 316"
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Use truthful headers, include a valid postal address and a working unsubscribe, and honor opt-outs within 10 business days.
+  sources:
+    - https://www.ecfr.gov/current/title-16/part-316
+    - https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business
+  verification: "verified 2026-12-01 (CAN-SPAM 15 U.S.C. 7701 et seq.; 16 CFR Part 316; opt-out within 10 business days)"
+
+- id: PAY-04
+  domain: ecommerce-payments
+  jurisdiction: US
+  title: "TCPA: consent for marketing calls/texts and honor revocation"
+  requirement: >
+    The Telephone Consumer Protection Act requires prior express written consent for
+    autodialed or prerecorded/AI-voice MARKETING calls and texts to mobile numbers (prior
+    express consent for non-marketing/informational messages). Senders must honor opt-out/
+    revocation requests through any reasonable means; the FCC revocation rules took effect
+    11 Apr 2025, EXCEPT the "revoke-all" provision (a revocation on one channel must also
+    stop unrelated robocalls/robotexts), whose effective date the FCC delayed to 31 Jan
+    2027. NOTE: the FCC's stricter "one-to-one consent" rule was VACATED by the Eleventh
+    Circuit on 24 Jan 2025, so a single clear consent can cover multiple sellers — but the
+    underlying written-consent and core revocation duties remain.
+  test: >
+    Inspect SMS/call marketing sign-up and opt-out. FAIL if autodialed/prerecorded
+    marketing texts/calls go out without prior express written consent, if consent is
+    bundled unlawfully, or if STOP/revocation requests are not honored promptly across
+    channels.
+  evidence: SMS/call consent capture (checkbox wording, disclosures); opt-out (STOP) handling; revocation process.
+  statute: "Telephone Consumer Protection Act; FCC implementing rules"
+  citation: "47 U.S.C. 227; 47 CFR 64.1200 (one-to-one consent rule vacated, Insurance Marketing Coalition v. FCC, 11th Cir. 2025)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Capture prior express written consent for marketing texts/calls and honor STOP/revocation promptly across channels.
+  sources:
+    - https://www.fcc.gov/general/telemarketing-and-robocalls
+    - https://www.ecfr.gov/current/title-47/part-64/section-64.1200
+  verification: "verified 2026-12-01 (TCPA written-consent + core revocation rules eff. 2025-04-11; 'revoke-all' provision 47 CFR 64.1200(a)(10) delayed to 2027-01-31 per FCC order 6 Jan 2026; one-to-one rule VACATED 11th Cir. 2025-01-24)"
+
+- id: PAY-05
+  domain: ecommerce-payments
+  jurisdiction: US
+  title: "State automatic-renewal laws (California ARL, New York, and others)"
+  requirement: >
+    Numerous states regulate automatic renewals/continuous-service offers. California's
+    Automatic Renewal Law — strengthened by AB 2863 (signed 2024, applying to contracts
+    entered/amended/extended on or after 1 Jul 2025) — requires clear and conspicuous
+    disclosure of auto-renewal terms before purchase, express affirmative consent to those
+    terms, an acknowledgment with cancellation information, cancellation by the same medium
+    used to enroll (online enrollment must allow online cancel), coverage of free-to-pay
+    conversions, and annual renewal/cancel notices. New York (GBL 527-a) and other states
+    impose similar disclosure and easy-cancel duties. These state laws now carry the
+    auto-renewal load the vacated federal Click-to-Cancel rule would have (see FTC-03).
+  test: >
+    For any subscription/auto-renew offer, FAIL if auto-renewal terms are not clearly and
+    conspicuously disclosed before purchase, if there is no separate affirmative consent to
+    the auto-renewal, if no post-purchase acknowledgment with cancel info is sent, or if
+    cancellation is not easy/online where required.
+  evidence: Pre-purchase auto-renewal disclosure; consent step; acknowledgment email; cancel flow; states served.
+  statute: "California Automatic Renewal Law (as amended by AB 2863); New York and other state auto-renewal statutes"
+  citation: "Cal. Bus. & Prof. Code s. 17600-17606; AB 2863 (2024, eff. 2025-07-01); N.Y. Gen. Bus. Law s. 527-a; state analogs"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Disclose auto-renewal terms pre-purchase, capture express consent, send an acknowledgment, and allow cancel by the enrollment medium (online enroll = online cancel).
+  sources:
+    - https://oag.ca.gov/consumers
+    - https://www.dwt.com/insights/2024/10/ab-2863-updates-california-automatic-renewal-law
+  verification: "verified 2026-12-01 (CA ARL s.17600 et seq. as amended by AB 2863 eff. 2025-07-01; NY GBL 527-a; state laws carry post-Click-to-Cancel load)"
+
+- id: PAY-06
+  domain: ecommerce-payments
+  jurisdiction: US
+  title: "Reasonable security safeguards for personal and payment data"
+  requirement: >
+    Beyond PCI DSS, the FTC treats failure to maintain reasonable data security as an
+    unfair practice under FTC Act s.5, and many states (e.g., California, Massachusetts,
+    New York SHIELD Act) require businesses to implement reasonable administrative,
+    technical, and physical safeguards for personal information. GLBA's Safeguards Rule
+    adds a specific program for financial institutions (see DP-12).
+  test: >
+    Review the security posture: encryption in transit (TLS) and at rest, access
+    controls, patching, vendor management, and an information-security program. Flag the
+    absence of reasonable safeguards or a written security program where state law
+    (e.g., NY SHIELD, MA 201 CMR 17) requires one.
+  evidence: TLS/encryption config; access controls; written info-security program; vendor-risk management.
+  statute: "FTC Act s.5; state data-security laws (NY SHIELD Act; Massachusetts 201 CMR 17; California)"
+  citation: "15 U.S.C. 45(a); N.Y. Gen. Bus. Law s. 899-bb; 201 CMR 17.00; Cal. Civ. Code s. 1798.81.5"
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Implement reasonable safeguards (TLS, encryption, access control, patching) and a written info-security program where required.
+  sources:
+    - https://www.ftc.gov/business-guidance/privacy-security/data-security
+    - https://ag.ny.gov/publications/protecting-consumers-personal-information
+  verification: "verified 2026-12-01 (s.5 reasonable-security doctrine; NY SHIELD/MA 201 CMR 17/CA reasonable-security duties; standard is contextual, hence indicator)"
+
+- id: PAY-07
+  domain: ecommerce-payments
+  jurisdiction: US
+  title: "Gift cards and stored value: no unlawful expiration or fees"
+  requirement: >
+    Under the federal CARD Act and Regulation E, store gift cards/gift certificates
+    generally may not expire sooner than 5 years from issuance (or last load), and
+    dormancy/service fees are restricted (no fee before 12 months of inactivity, with
+    disclosure). Many states add stronger protections (e.g., cash-back for small balances,
+    longer/no expiration). Terms must be clearly disclosed.
+  test: >
+    If the business sells gift cards/stored value, check expiration and fee terms. FAIL if
+    funds expire sooner than 5 years, if dormancy/service fees violate the 12-month/
+    disclosure limits, or if terms are not clearly disclosed. Flag stronger state rules
+    for counsel.
+  evidence: Gift-card terms; expiration dates; fee schedule; disclosures at purchase; states served.
+  statute: "Credit CARD Act of 2009 (gift-card provisions); Regulation E; state gift-card laws"
+  citation: "15 U.S.C. 1693l-1; 12 CFR 1005.20; state gift-card statutes"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Set gift-card expiration to >=5 years, limit dormancy fees per Reg E, disclose terms, and apply stronger state rules.
+  sources:
+    - https://www.consumerfinance.gov/rules-policy/regulations/1005/20/
+    - https://www.ftc.gov/business-guidance/resources/selling-gift-cards-what-businesses-need-know
+  verification: "verified 2026-12-01 (CARD Act gift-card rules via Reg E 12 CFR 1005.20; state rules stronger, hence indicator for state layer)"
+
+- id: PAY-08
+  domain: ecommerce-payments
+  jurisdiction: US
+  title: "Sales-tax economic nexus (post-Wayfair) collection and display"
+  requirement: >
+    After South Dakota v. Wayfair (2018), states may require remote/online sellers to
+    collect and remit sales tax once they exceed a state's economic-nexus threshold
+    (commonly $100,000 in sales or 200 transactions, but thresholds and rules vary by
+    state). Where tax is due, it should be correctly calculated, collected, and displayed.
+  test: >
+    Estimate sales/transactions by state against each state's economic-nexus threshold.
+    Flag for counsel/tax advisor whether registration and collection are required in any
+    state where the business is over threshold but not collecting. Not a UI pass/fail.
+  evidence: Sales/transaction volumes by state; nexus analysis; tax registration status; checkout tax display.
+  statute: "State sales/use-tax economic-nexus laws (post South Dakota v. Wayfair, Inc.)"
+  citation: "South Dakota v. Wayfair, Inc., 138 S. Ct. 2080 (2018); state nexus thresholds vary"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, marketplace, app]
+  remediation: Run a multi-state economic-nexus analysis; register, collect, and display sales tax where thresholds are met.
+  sources:
+    - https://www.supremecourt.gov/opinions/17pdf/17-494_j4el.pdf
+  verification: "verified 2026-12-01 (Wayfair (2018) permits economic-nexus collection; thresholds state-specific, hence indicator)"
+
+- id: PAY-09
+  domain: ecommerce-payments
+  jurisdiction: US
+  title: "Secure transport (HTTPS/TLS) for checkout and credential pages"
+  requirement: >
+    Collecting payment card data, passwords, or other sensitive personal information must
+    occur over encrypted transport (HTTPS/TLS). This is required by PCI DSS for cardholder
+    data, is part of "reasonable security" under FTC Act s.5 and state law, and plaintext
+    transmission of sensitive data is a recognized security failure.
+  test: >
+    Inspect checkout, login, and account pages. FAIL if sensitive data (card, password,
+    personal info) is submitted over plain HTTP or mixed content, if TLS is misconfigured/
+    expired, or if forms post credentials to an insecure endpoint.
+  evidence: URL scheme on sensitive pages; TLS certificate/config; form action endpoints; mixed-content warnings.
+  statute: "PCI DSS; FTC Act s.5 (reasonable security); state data-security laws"
+  citation: "PCI DSS v4.0.1 Req. 4 (encrypt transmission); 15 U.S.C. 45(a)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Serve all sensitive pages over valid TLS; eliminate mixed content and insecure form endpoints.
+  sources:
+    - https://www.pcisecuritystandards.org/
+    - https://www.ftc.gov/business-guidance/privacy-security/data-security
+  verification: "verified 2026-12-01 (TLS for cardholder data required by PCI DSS Req. 4; reinforced by s.5/state security duties)"
+
+- id: PAY-10
+  domain: ecommerce-payments
+  jurisdiction: US
+  title: "Accurate total price, taxes, and shipping shown before payment"
+  requirement: >
+    Consumers must be able to see the full cost — item price, shipping/handling, taxes,
+    and any mandatory fees — before completing payment. Undisclosed charges revealed only
+    after purchase can be deceptive under FTC Act s.5 and violate state price-transparency
+    laws (and, for tickets/lodging, the junk-fees rule at FTC-05). Order confirmations
+    should itemise the amounts charged.
+  test: >
+    Walk through checkout. FAIL if the final payable total (including mandatory fees and,
+    where applicable, taxes/shipping) is not shown before the pay/submit step, or if
+    charges appear only after the order is placed.
+  evidence: Checkout sequence screenshots; order-review total vs amount charged; itemised confirmation.
+  statute: "FTC Act s.5; state price-transparency laws; junk-fees rule (tickets/lodging)"
+  citation: "15 U.S.C. 45(a); 16 CFR Part 464 (tickets/lodging); state all-in-pricing laws"
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, marketplace, app]
+  remediation: Display the all-in total (fees, taxes, shipping) before payment and itemise it on the order confirmation.
+  sources:
+    - https://www.ftc.gov/business-guidance/advertising-marketing
+    - https://www.ftc.gov/legal-library/browse/rules/rule-unfair-or-deceptive-fees
+  verification: "verified 2026-12-01 (pre-payment total-cost disclosure under s.5 + state laws; junk-fees rule for tickets/lodging)"

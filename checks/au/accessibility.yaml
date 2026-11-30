@@ -1,0 +1,206 @@
+# Australia web accessibility — Disability Discrimination Act 1992 (Cth) duty not to
+# discriminate in the provision of goods, services and facilities, read with the
+# Australian Human Rights Commission's World Wide Web Access: Disability
+# Discrimination Act Advisory Notes (WCAG 2.x as the practical benchmark).
+# IDs AX-01..AX-08, jurisdiction AU. Regulator/guidance: AHRC (humanrights.gov.au).
+# There is NO statute that mandates WCAG for private websites, so private-sector web
+# accessibility is framed as a reasonable-adjustment / non-discrimination duty and
+# every check is an INDICATOR; WCAG 2.x AA is the de-facto benchmark (government
+# digital-accessibility policy separately sets a WCAG target for public-sector
+# services — confirm the current version/scope before relying on it).
+- id: AX-01
+  domain: accessibility
+  jurisdiction: AU
+  title: "Service is accessible to people with disability (DDA non-discrimination duty)"
+  requirement: >
+    It is unlawful to discriminate against a person on the ground of disability in
+    the provision of goods, services and facilities. A website or app is a service;
+    an inaccessible digital service can amount to unlawful discrimination unless
+    making it accessible would impose unjustifiable hardship. The AHRC Advisory
+    Notes point to WCAG as the means of meeting this duty.
+  test: >
+    Assess whether people with disability can use core journeys (browse, buy,
+    account, support). FLAG (indicator) significant barriers that exclude disabled
+    users as a possible DDA contravention, absent unjustifiable hardship.
+  evidence: Accessibility statement; results of assistive-technology testing on core journeys.
+  statute: Disability Discrimination Act 1992 (Cth)
+  citation: DDA s. 24 (goods, services and facilities); s. 11 (unjustifiable hardship)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Test core journeys with assistive technology; remediate barriers toward WCAG 2.1 AA.
+  sources:
+    - https://humanrights.gov.au/our-work/disability-rights/world-wide-web-access-disability-discrimination-act-advisory-notes
+    - https://www.legislation.gov.au/C2004A04426/latest/text
+  verification: "verified 2026-12-01 (DDA s.24 services duty; AHRC Advisory Notes reference WCAG; s.11 unjustifiable-hardship number from recall)"
+
+- id: AX-02
+  domain: accessibility
+  jurisdiction: AU
+  title: "Non-text content has text alternatives (WCAG 2.1 SC 1.1.1)"
+  requirement: >
+    All meaningful non-text content (images, icons, buttons, charts) must have a
+    text alternative that serves the equivalent purpose; decorative images should
+    be hidden from assistive technology.
+  test: >
+    Inspect key images/controls. FAIL (indicator) if informative images lack alt
+    text, if icon-only buttons have no accessible name, or if alt text is missing/
+    unhelpful on product images and CTAs.
+  evidence: alt attributes on key images; accessible names on icon buttons; decorative handling.
+  statute: Disability Discrimination Act 1992 (Cth) — benchmarked to WCAG 2.1 AA
+  citation: WCAG 2.1 Success Criterion 1.1.1 (Non-text Content), Level A
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add equivalent alt text to informative images; give icon controls accessible names.
+  sources:
+    - https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html
+    - https://humanrights.gov.au/our-work/disability-rights/world-wide-web-access-disability-discrimination-act-advisory-notes
+  verification: "verified 2026-12-01 (WCAG 2.1 SC 1.1.1 Level A)"
+
+- id: AX-03
+  domain: accessibility
+  jurisdiction: AU
+  title: "Text and UI colour contrast meets minimums (WCAG 2.1 SC 1.4.3 / 1.4.11)"
+  requirement: >
+    Normal-size text must have a contrast ratio of at least 4.5:1 against its
+    background (3:1 for large text), and user-interface components and meaningful
+    graphics must have at least 3:1 contrast against adjacent colours.
+  test: >
+    Measure contrast on body text, links, buttons and form borders. FAIL (indicator)
+    if body text is below 4.5:1, large text below 3:1, or interactive-element
+    boundaries below 3:1.
+  evidence: Contrast-ratio measurements for text, links, buttons and input borders.
+  statute: Disability Discrimination Act 1992 (Cth) — benchmarked to WCAG 2.1 AA
+  citation: WCAG 2.1 SC 1.4.3 (Contrast Minimum, AA); SC 1.4.11 (Non-text Contrast, AA)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Adjust palette so text meets 4.5:1 (large 3:1) and UI components meet 3:1.
+  sources:
+    - https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html
+  verification: "verified 2026-12-01 (WCAG 2.1 SC 1.4.3 / 1.4.11 Level AA)"
+
+- id: AX-04
+  domain: accessibility
+  jurisdiction: AU
+  title: "Full functionality available from the keyboard (WCAG 2.1 SC 2.1.1 / 2.4.7)"
+  requirement: >
+    All functionality must be operable through a keyboard interface without
+    requiring specific timings, with no keyboard traps, and the keyboard focus
+    indicator must be visible.
+  test: >
+    Tab through core journeys. FAIL (indicator) if menus, carousels, modals or
+    checkout cannot be operated by keyboard, if focus gets trapped, or if the focus
+    indicator is not visible.
+  evidence: Keyboard-only walkthrough of navigation, forms, modals and checkout.
+  statute: Disability Discrimination Act 1992 (Cth) — benchmarked to WCAG 2.1 AA
+  citation: WCAG 2.1 SC 2.1.1 (Keyboard, A); SC 2.1.2 (No Keyboard Trap, A); SC 2.4.7 (Focus Visible, AA)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Make all controls keyboard-operable; remove focus traps; show a visible focus indicator.
+  sources:
+    - https://www.w3.org/WAI/WCAG21/Understanding/keyboard.html
+  verification: "verified 2026-12-01 (WCAG 2.1 SC 2.1.1/2.1.2/2.4.7)"
+
+- id: AX-05
+  domain: accessibility
+  jurisdiction: AU
+  title: "Form fields have labels, instructions and error identification (WCAG 2.1 SC 3.3.1 / 3.3.2 / 1.3.1)"
+  requirement: >
+    Form inputs must have programmatically associated labels and instructions, and
+    input errors must be identified in text and described to the user so they can be
+    corrected.
+  test: >
+    Inspect sign-up, checkout and contact forms. FAIL (indicator) if fields rely on
+    placeholder-only labels, lack associated <label>/aria-label, or if validation
+    errors are shown only by colour with no text.
+  evidence: Form markup (labels, aria), error-message presentation on key forms.
+  statute: Disability Discrimination Act 1992 (Cth) — benchmarked to WCAG 2.1 AA
+  citation: WCAG 2.1 SC 1.3.1 (Info and Relationships, A); SC 3.3.1 (Error Identification, A); SC 3.3.2 (Labels or Instructions, A)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Associate visible labels with inputs; add text error messages and instructions.
+  sources:
+    - https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html
+  verification: "verified 2026-12-01 (WCAG 2.1 SC 1.3.1/3.3.1/3.3.2 Level A)"
+
+- id: AX-06
+  domain: accessibility
+  jurisdiction: AU
+  title: "Interactive components expose correct name, role and value (WCAG 2.1 SC 4.1.2)"
+  requirement: >
+    For all user-interface components, the name and role must be programmatically
+    determinable, states/properties/values must be set and kept current, and custom
+    widgets (menus, tabs, accordions, custom selects) must work with assistive
+    technology.
+  test: >
+    Test custom widgets with a screen reader. FAIL (indicator) if custom controls
+    announce no role/name, or if state changes (expanded/selected/checked) are not
+    conveyed.
+  evidence: Screen-reader output on custom widgets; ARIA roles/states in markup.
+  statute: Disability Discrimination Act 1992 (Cth) — benchmarked to WCAG 2.1 AA
+  citation: WCAG 2.1 SC 4.1.2 (Name, Role, Value), Level A
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Use native elements or correct ARIA roles/states so widgets work with assistive technology.
+  sources:
+    - https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html
+  verification: "verified 2026-12-01 (WCAG 2.1 SC 4.1.2 Level A)"
+
+- id: AX-07
+  domain: accessibility
+  jurisdiction: AU
+  title: "Captions and alternatives for time-based media (WCAG 2.1 SC 1.2.2 / 1.2.5)"
+  requirement: >
+    Pre-recorded video with audio must have synchronised captions, and pre-recorded
+    audio-only/video content must have a text or audio-description alternative so
+    the information is available to people who cannot hear or see it.
+  test: >
+    Review marketing/product videos. FAIL (indicator) if videos with speech lack
+    captions, or if essential visual information has no audio description or text
+    alternative.
+  evidence: Videos on the site/app; caption tracks; transcripts or audio descriptions.
+  statute: Disability Discrimination Act 1992 (Cth) — benchmarked to WCAG 2.1 AA
+  citation: WCAG 2.1 SC 1.2.2 (Captions, A); SC 1.2.5 (Audio Description, AA)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add captions to speech videos; provide transcripts or audio description where needed.
+  sources:
+    - https://www.w3.org/WAI/WCAG21/Understanding/captions-prerecorded.html
+  verification: "verified 2026-12-01 (WCAG 2.1 SC 1.2.2 / 1.2.5)"
+
+- id: AX-08
+  domain: accessibility
+  jurisdiction: AU
+  title: "Accessibility statement and feedback channel published"
+  requirement: >
+    As a reasonable step toward the DDA duty, a business should publish an
+    accessibility statement describing its conformance target (typically WCAG 2.1
+    AA) and provide an accessible channel for users to report barriers and request
+    adjustments.
+  test: >
+    Look for an accessibility statement and contact route. FLAG (indicator) the
+    absence of any statement, conformance target, or barrier-reporting channel.
+  evidence: Accessibility statement; stated conformance level; feedback/contact mechanism.
+  statute: Disability Discrimination Act 1992 (Cth) — AHRC Advisory Notes (good practice)
+  citation: AHRC World Wide Web Access Advisory Notes (good-practice guidance)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Publish an accessibility statement with a conformance target and a barrier-reporting channel.
+  sources:
+    - https://humanrights.gov.au/our-work/disability-rights/world-wide-web-access-disability-discrimination-act-advisory-notes
+  verification: "verified 2026-12-01 (good-practice per AHRC Advisory Notes; not a statutory mandate)"

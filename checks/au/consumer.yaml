@@ -1,0 +1,268 @@
+# Australia consumer law — Australian Consumer Law (ACL), Schedule 2 to the
+# Competition and Consumer Act 2010 (Cth). IDs CP-01..CP-10, jurisdiction AU.
+# Regulators: ACCC (accc.gov.au) + state/territory fair-trading offices; ASIC for
+# financial products/services (ASIC Act mirror provisions).
+# Core ACL duties are LIVE. Two dated items:
+#   - unfair contract terms civil penalties: 2023-11-09
+#   - Unfair Trading Practices Act 2026 (drip pricing, dark patterns, subscription
+#     traps): enacted 2026, commences 2027-07-01.
+- id: CP-01
+  domain: consumer
+  jurisdiction: AU
+  title: "No misleading or deceptive conduct (ACL s.18)"
+  requirement: >
+    A person must not, in trade or commerce, engage in conduct that is misleading
+    or deceptive or likely to mislead or deceive. This is a strict-liability norm
+    judged by the overall impression on the target audience, covering claims,
+    omissions, images, and the overall presentation of a site or app.
+  test: >
+    Review headline claims, comparisons, "free" offers, scarcity/urgency, and fine
+    print. FAIL if the overall impression is likely to mislead a reasonable
+    consumer, or if a material qualification is buried away from the claim.
+  evidence: Landing pages, product pages, ads, checkout flow; any claims and disclaimers.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL s. 18
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Correct or substantiate claims; place qualifications with the claim, not in buried fine print.
+  sources:
+    - https://www.accc.gov.au/business/advertising-and-promotions/false-or-misleading-claims
+    - https://www.legislation.gov.au/C2004A00109/latest/text
+  verification: "verified 2026-12-01 (ACL s.18 — foundational misleading-conduct prohibition)"
+
+- id: CP-02
+  domain: consumer
+  jurisdiction: AU
+  title: "No false or misleading representations about goods or services (ACL s.29)"
+  requirement: >
+    A person must not make false or misleading representations about goods or
+    services, including as to standard/quality/grade, that goods are new, approval
+    or sponsorship, price, testimonials, or the existence/effect of a condition,
+    warranty, guarantee or right (including consumer guarantees).
+  test: >
+    Check specific claims (quality, "genuine"/"new", endorsements, price, warranty
+    scope). FAIL if any specific representation is false or misleading, e.g.
+    stating goods carry no warranty when consumer guarantees apply.
+  evidence: Product descriptions, warranty/returns pages, testimonials, price claims.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL s. 29
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Verify every specific representation; do not deny or limit consumer-guarantee rights.
+  sources:
+    - https://www.accc.gov.au/business/advertising-and-promotions/false-or-misleading-claims
+  verification: "verified 2026-12-01 (ACL s.29 false/misleading representations)"
+
+- id: CP-03
+  domain: consumer
+  jurisdiction: AU
+  title: "Consumer guarantees are not denied or misrepresented (ACL ss.51-59)"
+  requirement: >
+    Goods and services supplied to consumers carry automatic, non-excludable
+    consumer guarantees — including acceptable quality, fitness for purpose,
+    matching description, and services with due care and skill — that cannot be
+    contracted out of. Remedies for a major failure include refund or replacement
+    at the consumer's choice.
+  test: >
+    Read returns/warranty/T&C pages. FAIL if the site states "no refunds",
+    "exchange/credit only", "sale items cannot be returned", or otherwise purports
+    to exclude or limit consumer guarantees for faulty goods.
+  evidence: Returns policy, warranty terms, T&C, any "no refund" signage/text.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL ss. 51-59 (guarantees); s. 64 (anti-exclusion); ss. 259-263 (remedies)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove "no refund" / guarantee-excluding terms; state consumer-guarantee rights accurately.
+  sources:
+    - https://www.accc.gov.au/consumers/buying-products-and-services/consumer-rights-and-guarantees
+  verification: "verified 2026-12-01 (consumer guarantees non-excludable; s.64 anti-exclusion; section ranges from recall)"
+
+- id: CP-04
+  domain: consumer
+  jurisdiction: AU
+  title: "Single-price (all-inclusive) display for consumers (ACL s.48 component pricing)"
+  requirement: >
+    When a price is represented to consumers, the business must prominently
+    specify a single total price that includes all quantifiable components —
+    taxes (incl. GST), duties and unavoidable fees. A partial price must not be
+    more prominent than the single total price.
+  test: >
+    Check product and checkout pricing. FAIL if an unavoidable fee/charge is added
+    only late in checkout (drip pricing) or if a component price is shown more
+    prominently than the all-inclusive total.
+  evidence: Product price display, cart, and checkout screens; any late-added fees.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL s. 48 (single price to be specified)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Show a prominent single all-inclusive price; fold unavoidable fees into it.
+  sources:
+    - https://www.accc.gov.au/business/pricing/displaying-prices
+  verification: "verified 2026-12-01 (ACL s.48 single-price rule per ACCC pricing guidance)"
+
+- id: CP-05
+  domain: consumer
+  jurisdiction: AU
+  title: "No unconscionable conduct toward consumers or small business (ACL ss.20-22)"
+  requirement: >
+    A person must not, in trade or commerce, engage in conduct that is
+    unconscionable within the meaning of the unwritten law (s.20) or in connection
+    with the supply of goods/services (s.21), having regard to factors in s.22 such
+    as bargaining strength, use of undue influence/pressure, and transparency of
+    terms.
+  test: >
+    Review pressure tactics, exploitation of vulnerability, and opaque terms. FLAG
+    aggressive upselling, exploitation of language/disability barriers, or hidden
+    onerous terms as possible unconscionable conduct for review.
+  evidence: Sales flow, high-pressure tactics, terms imposed on vulnerable consumers.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL ss. 20-22
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Remove high-pressure/exploitative tactics; make onerous terms transparent.
+  sources:
+    - https://www.accc.gov.au/business/business-rights-and-protections/unconscionable-conduct
+  verification: "verified 2026-12-01 (ACL ss.20-22 unconscionable conduct)"
+
+- id: CP-06
+  domain: consumer
+  jurisdiction: AU
+  title: "No unfair contract terms in standard-form consumer/small-business contracts (ACL ss.23-28)"
+  requirement: >
+    A term of a standard-form consumer or small-business contract is void if it is
+    unfair (causes a significant imbalance, is not reasonably necessary to protect
+    legitimate interests, and would cause detriment if relied on). Since 9 Nov 2023,
+    proposing, applying or relying on an unfair term also attracts civil penalties.
+  test: >
+    Review T&C/EULA for one-sided terms (unilateral variation/cancellation,
+    automatic renewals, broad liability exclusions, excessive termination fees).
+    FLAG likely-unfair terms for counsel; penalties apply to standard-form terms
+    entered/renewed/varied since 9 Nov 2023.
+  evidence: Standard-form T&C, subscription/EULA terms; dates of entry/renewal.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL ss. 23-28 (unfair contract terms; civil penalties added by Treasury Laws Amendment (More Competition, Better Prices) Act 2022)
+  severity: high
+  enforceable_from: "2023-11-09"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Remove or rebalance unfair terms in standard-form contracts before re-use or renewal.
+  sources:
+    - https://www.accc.gov.au/business/business-rights-and-protections/unfair-contract-terms
+    - https://www.accc.gov.au/media-release/businesses-urged-to-remove-unfair-contract-terms-ahead-of-law-changes
+  verification: "verified 2026-12-01 (UCT civil penalties commenced 9 Nov 2023 per ACCC; fairness is a court judgement, hence indicator)"
+
+- id: CP-07
+  domain: consumer
+  jurisdiction: AU
+  title: "No bait advertising or wrongly accepting payment (ACL ss.35-36)"
+  requirement: >
+    A business must not advertise goods/services at a specified price with no
+    reasonable grounds to supply reasonable quantities for a reasonable period
+    (bait advertising), and must not accept payment while intending not to supply,
+    or intending to supply materially different goods, or without reasonable
+    grounds to expect to supply within the stated/reasonable time.
+  test: >
+    Check advertised stock/price vs availability and fulfilment practice. FAIL if
+    heavily promoted items are routinely unavailable (bait) or payment is taken for
+    goods there is no reasonable basis to supply in time.
+  evidence: Promotional offers vs stock levels; fulfilment/delivery-time records; backorder handling.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL ss. 35-36
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Advertise only reasonably available stock; take payment only with reasonable grounds to supply.
+  sources:
+    - https://www.accc.gov.au/business/advertising-and-promotions/bait-advertising
+  verification: "verified 2026-12-01 (ACL ss.35-36 bait advertising / accepting payment; section numbers from recall)"
+
+- id: CP-08
+  domain: consumer
+  jurisdiction: AU
+  title: "Repair, refund and warranty signage is not misleading (ACL consumer-guarantee remedies)"
+  requirement: >
+    Where a business offers repairs, it must comply with repair-notice and
+    extended-warranty rules, and must not represent that a consumer's only remedy
+    for faulty goods is repair, or that remedies are at the business's discretion,
+    when the consumer guarantees give the consumer a choice of remedy for a major
+    failure.
+  test: >
+    Read warranty/repair text. FAIL if it says faults are "repaired at our
+    discretion only", limits remedies below the consumer guarantees, or presents a
+    paid "extended warranty" as adding rights the consumer guarantees already give.
+  evidence: Warranty/repair policy; extended-warranty offers; remedy wording.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL s. 259 (remedies for goods); Part 3-2 Div 1 (guarantees)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: State the consumer's choice of remedy for major failures; do not undersell statutory rights.
+  sources:
+    - https://www.accc.gov.au/consumers/repair-replace-refund-cancel
+  verification: "verified 2026-12-01 (consumer-guarantee remedies; s.259/Part 3-2 numbering from recall)"
+
+- id: CP-09
+  domain: consumer
+  jurisdiction: AU
+  title: "Country-of-origin and 'genuine'/product-safety representations are accurate"
+  requirement: >
+    Representations about country of origin ("Made in Australia", "Australian
+    Made"), authenticity, and compliance with mandatory product safety/information
+    standards must be accurate. Supplying consumer goods that do not meet a
+    mandatory safety or information standard, or that are banned, is prohibited.
+  test: >
+    Check origin/authenticity claims and any regulated product categories. FAIL if
+    origin claims are unsubstantiated, or if goods subject to a mandatory safety/
+    information standard are sold without the required compliance/labelling.
+  evidence: Origin/authenticity claims; product categories vs mandatory standards; labelling.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL — country-of-origin representations + mandatory safety/information standards (Part number cited at Act level; exact Part/section from recall)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Substantiate origin claims; ensure regulated goods meet mandatory safety/information standards.
+  sources:
+    - https://www.accc.gov.au/business/selling-products-and-services/country-of-origin-claims
+    - https://www.productsafety.gov.au/
+  verification: "verified 2026-12-01 (ACL country-of-origin and mandatory-standards regime; exact section numbers from recall)"
+
+- id: CP-10
+  domain: consumer
+  jurisdiction: AU
+  title: "Unfair Trading Practices Act 2026 readiness (dark patterns, drip pricing, subscriptions)"
+  requirement: >
+    The Competition and Consumer Amendment (Unfair Trading Practices) reform
+    introduces a general prohibition on unfair trading practices plus specific rules
+    targeting dark patterns, drip pricing, "confirm-shaming" and subscription
+    traps (easy cancellation, renewal notices). It is enacted and commences
+    1 July 2027.
+  test: >
+    From commencement, FAIL if checkout uses manipulative/dark-pattern design,
+    hides unavoidable charges until late, pre-ticks consent, or makes subscription
+    cancellation materially harder than sign-up. Until then, treat as a readiness
+    indicator.
+  evidence: Checkout and subscription UX; consent defaults; cancellation flow; fee disclosure.
+  statute: Competition and Consumer Amendment (Unfair Trading Practices) Act 2026 (Cth), No. 64, 2026 — amending the ACL
+  citation: new ACL unfair-trading-practices provisions (Act C2026A00064; commence 1 Jul 2027); specific section numbers not yet confirmed
+  severity: medium
+  enforceable_from: "2027-07-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Remove dark patterns and drip pricing; make cancellation as easy as sign-up before 1 Jul 2027.
+  sources:
+    - https://www.legislation.gov.au/C2026A00064/asmade
+    - https://ministers.treasury.gov.au/ministers/andrew-leigh-2025/media-releases/banning-unfair-trading-tricks-and-traps
+  verification: "verified 2026-12-01 (Competition and Consumer Amendment (Unfair Trading Practices) Act 2026 No.64, C2026A00064, passed Parliament 2 Jul 2026, commences 1 Jul 2027 — per legislation.gov.au register entry + Treasury; new ACL section numbers not yet confirmed against final text)"

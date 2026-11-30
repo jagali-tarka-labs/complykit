@@ -1,0 +1,243 @@
+# UK advertising — the UK Code of Non-broadcast Advertising and Direct & Promotional
+# Marketing (CAP Code), enforced by the ASA, plus the statutory overlap with the
+# DMCCA 2024 / CMA on misleading practices. IDs AD-01..AD-10, jurisdiction UK.
+# CAP Code compliance is self-regulatory (indicator); DMCCA breaches are statutory.
+- id: AD-01
+  domain: advertising
+  jurisdiction: UK
+  title: Marketing communications are not misleading
+  requirement: >
+    Marketing communications must not materially mislead or be likely to mislead
+    the consumer, whether by statement, omission, ambiguity or exaggeration.
+  test: >
+    Review on-site and campaign claims. FAIL (indicator) if claims are false,
+    exaggerated or create a misleading overall impression.
+  evidence: Advertising claims across pages, banners and campaigns.
+  statute: UK Code of Non-broadcast Advertising (CAP Code), enforced by the ASA
+  citation: CAP Code s.3 (misleading advertising)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Correct or remove misleading claims; ensure the overall impression is accurate.
+  sources:
+    - https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html
+  verification: "verified 2026-12-01 (CAP Code is self-regulatory; ASA-enforced)"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: UK
+  title: Objective claims are held with documentary substantiation
+  requirement: >
+    Before making an objective claim, marketers must hold documentary evidence to
+    prove claims that consumers are likely to regard as objective and that are
+    capable of objective substantiation.
+  test: >
+    Pick objective claims ("No.1", "clinically proven", "99% effective"). FAIL
+    (indicator) if no evidence is held or the evidence does not support the claim as
+    worded.
+  evidence: Substantiation files for objective claims; studies, data, test reports.
+  statute: CAP Code (ASA)
+  citation: CAP Code rule 3.7 (substantiation)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Hold evidence for every objective claim before publishing; soften or drop unsupported claims.
+  sources:
+    - https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html
+  verification: "verified 2026-12-01"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: UK
+  title: Ads are clearly identifiable; influencer/affiliate content is labelled
+  requirement: >
+    Marketing communications must be obviously identifiable as such. Paid or
+    incentivised influencer and affiliate content must be clearly labelled (e.g.
+    "#ad") so consumers recognise it as advertising; concealing commercial intent
+    also breaches the DMCCA.
+  test: >
+    Review influencer/affiliate posts and on-site editorial. FAIL if paid/
+    incentivised content is not clearly labelled as advertising, or affiliate links
+    are undisclosed.
+  evidence: Influencer briefs/contracts; affiliate disclosures; sample posts.
+  statute: CAP Code (ASA), with DMCCA 2024 overlap on hidden commercial intent
+  citation: CAP Code rules 2.1, 2.3-2.4; DMCCA 2024 Part 4 (misleading practices)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Require clear "#ad"/"advertisement" labels on all paid/incentivised content and affiliate links.
+  sources:
+    - https://www.asa.org.uk/resource/influencers-guide.html
+    - https://www.gov.uk/government/publications/what-businesses-need-to-know-about-unfair-commercial-practices
+  verification: "verified 2026-12-01 (CAP labelling self-regulatory; non-disclosure also a DMCCA/unfair-practice risk from 6 Apr 2025)"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: UK
+  title: Quoted prices are accurate and include non-optional charges
+  requirement: >
+    Quoted prices must include non-optional taxes, duties and fees that apply to
+    all/most buyers; where a charge cannot be calculated in advance, its existence
+    and how it is calculated must be made clear.
+  test: >
+    Check advertised prices. FAIL (indicator) if headline prices exclude VAT (for
+    consumer prices) or compulsory fees, or omit that further mandatory charges
+    apply. (See also CP-09 drip pricing.)
+  evidence: Advertised prices vs final payable prices; fee disclosures.
+  statute: CAP Code (ASA)
+  citation: CAP Code rules 3.18-3.22 (prices)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Show VAT-inclusive consumer prices with all compulsory charges; flag any unavoidable extras clearly.
+  sources:
+    - https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html
+  verification: "verified 2026-12-01"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: UK
+  title: Testimonials and reviews are genuine and verifiable
+  requirement: >
+    Marketers must hold signed and dated proof for testimonials, use them only with
+    permission, and not present non-genuine endorsements; this aligns with the
+    DMCCA ban on fake reviews.
+  test: >
+    Review testimonials/endorsements. FAIL (indicator) if testimonials cannot be
+    evidenced, are fabricated, or incentivised endorsements are not disclosed.
+  evidence: Signed/dated testimonial proofs; permission records; endorsement terms.
+  statute: CAP Code (ASA), with DMCCA 2024 fake-reviews overlap
+  citation: CAP Code rules 3.45-3.52 (testimonials and endorsements)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Keep signed/dated testimonial evidence and permissions; disclose incentivised endorsements.
+  sources:
+    - https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html
+  verification: "verified 2026-12-01"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: UK
+  title: Comparative advertising is fair and not denigratory
+  requirement: >
+    Comparisons with identifiable competitors must compare like with like, be
+    verifiable, not mislead, and not discredit or denigrate the competitor or its
+    trade marks.
+  test: >
+    Review any competitor comparisons. FAIL (indicator) if comparisons are not
+    like-for-like, are unverifiable, or denigrate a competitor.
+  evidence: Comparative claims; underlying data; competitor references.
+  statute: CAP Code (ASA)
+  citation: CAP Code rules 3.33-3.37 (comparisons)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Make comparisons like-for-like and verifiable; remove denigratory content.
+  sources:
+    - https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html
+  verification: "verified 2026-12-01"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: UK
+  title: Free-of-charge and trial claims are accurate
+  requirement: >
+    "Free" claims must not be used where the consumer has to pay anything other
+    than unavoidable response costs or genuine delivery; trial-to-paid conversions
+    must be made clear up front.
+  test: >
+    Review "free"/trial offers. FAIL (indicator) if "free" is used when a cost
+    applies, or an auto-renewing paid subscription after a free trial is not clearly
+    disclosed before sign-up.
+  evidence: Free/trial offer copy; terms; auto-renewal disclosure.
+  statute: CAP Code (ASA)
+  citation: CAP Code rules 3.23-3.26 (free)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Reserve "free" for genuinely free offers; disclose trial-to-paid terms before sign-up.
+  sources:
+    - https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html
+  verification: "verified 2026-12-01"
+
+- id: AD-08
+  domain: advertising
+  jurisdiction: UK
+  title: Prize promotions and sales promotions are run fairly
+  requirement: >
+    Promotions (prize draws, competitions, discount offers) must publish the
+    significant conditions — eligibility, closing date, availability, how to
+    participate and any restrictions — and be administered fairly.
+  test: >
+    Review any promotion. FAIL (indicator) if significant terms (closing date,
+    eligibility, availability, number of prizes) are missing or the promotion is
+    unfairly administered.
+  evidence: Promotion terms; closing dates; prize details; availability caveats.
+  statute: CAP Code (ASA)
+  citation: CAP Code s.8 (sales promotions)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Publish all significant promotion conditions; administer promotions fairly.
+  sources:
+    - https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html
+  verification: "verified 2026-12-01"
+
+- id: AD-09
+  domain: advertising
+  jurisdiction: UK
+  title: Advertising to or featuring children is handled responsibly
+  requirement: >
+    Marketing must not exploit children's inexperience or credulity, must avoid
+    direct exhortations to children to buy or to pester parents, and must apply
+    age-restriction rules for regulated products (e.g. alcohol, HFSS where
+    applicable).
+  test: >
+    Review any child-directed or child-appealing advertising. FAIL (indicator) if
+    it exploits credulity, directly urges children to buy/pester, or ignores
+    age-restriction scheduling/targeting rules.
+  evidence: Child-directed ads; targeting settings; age-restricted product ads.
+  statute: CAP Code (ASA)
+  citation: CAP Code s.5 (children) and product-specific sections
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Apply the children's advertising rules; avoid exploitative or direct-exhortation content.
+  sources:
+    - https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html
+  verification: "verified 2026-12-01"
+
+- id: AD-10
+  domain: advertising
+  jurisdiction: UK
+  title: Misleading advertising also engages the statutory DMCCA/CMA regime
+  requirement: >
+    Beyond the self-regulatory CAP Code, misleading advertising can be a misleading
+    action or omission under the DMCCA, directly enforceable by the CMA with fines
+    of up to 10% of global turnover.
+  test: >
+    For advertising that could materially deceive the average consumer (false
+    scarcity, bait pricing, fake endorsements), FAIL if it amounts to a misleading
+    action/omission under the DMCCA, not merely a CAP Code matter.
+  evidence: High-impact advertising claims; urgency/scarcity tactics; endorsement authenticity.
+  statute: Digital Markets, Competition and Consumers Act 2024
+  citation: DMCCA 2024 Part 4, Chapter 1 (misleading actions and omissions)
+  severity: high
+  enforceable_from: "2025-04-06"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Treat material advertising claims as statutory (not just CAP) and remove misleading actions/omissions.
+  sources:
+    - https://www.gov.uk/government/publications/what-businesses-need-to-know-about-unfair-commercial-practices
+    - https://www.legislation.gov.uk/ukpga/2024/13/part/4
+  verification: "verified 2026-12-01 (DMCCA misleading-practices provisions in force 6 Apr 2025)"

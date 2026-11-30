@@ -1,101 +1,119 @@
-# india-compliance-kit
+# compliance-kit
 
-**A machine-readable compliance checklist for Indian digital businesses — websites, apps, and the SaaS platforms that host them.**
+**A machine-readable digital-business compliance checklist for 16 jurisdictions — plus a 208-country privacy-law index.**
 
-Every law an Indian online business touches, turned into 140 stable-ID checks you can run against a real site or app: each check names the statute, the exact test that trips it, the severity, the enforcement date, and a source. Built from a real white-label jeweller audit, generalized so it runs on any storefront.
+Every law a website, app, or SaaS platform touches in a market, turned into a stable-ID check that names the statute, the exact test that trips it, the severity, the enforcement date, and a source. **835 checks across 16 deep jurisdictions**, and a **208-row index** of data-protection law for essentially every country on earth. Built from a real reverse-engineering audit, generalized so it runs on any storefront, anywhere.
 
-> ⚖️ **Not legal advice.** This is general compliance information — a way to find gaps faster and brief counsel better, not a substitute for a lawyer. Every check is a flag to verify against the current Gazette and your facts. See [`DISCLAIMER.md`](DISCLAIMER.md).
+> ⚖️ **Not legal advice.** This is general compliance information — a way to find gaps faster and brief counsel better, not a substitute for a lawyer. Every check is a flag to verify against the current law and your facts. See [`DISCLAIMER.md`](DISCLAIMER.md).
 
-[![validate-checks](https://github.com/OWNER/india-compliance-kit/actions/workflows/validate.yml/badge.svg)](.github/workflows/validate.yml)
+[![validate-checks](https://github.com/OWNER/compliance-kit/actions/workflows/validate.yml/badge.svg)](.github/workflows/validate.yml)
 
 ---
 
-## What's inside
+## Coverage
 
-140 checks across 11 domains, each a YAML record obeying [`tools/schema.json`](tools/schema.json):
+### Deep packs — 835 checks, 16 jurisdictions
 
-| Domain | Checks | Key law |
-|---|---|---|
-| Data protection & privacy | 18 (`DP-`) | DPDP Act 2023 + Rules 2025 · IT Act s.43A/SPDI · Aadhaar |
-| Consumer & e-commerce | 19 (`MD-`,`CP-`) | CPA 2019 · E-Commerce Rules 2020 + 2026 Amendment |
-| Advertising & dark patterns | 16 (`AD-`) | CCPA Dark Patterns Guidelines 2023 · Misleading Ads 2022 |
-| IT & intermediary | 12 (`IT-`) | IT Act 2000 · IT Rules 2021 + 2026 Amendment |
-| Tax & GST | 12 (`TX-`) | GST Act · invoice/price display · TCS/TDS |
-| Payments & RBI | 12 (`PAY-`) | RBI PA Master Direction 2025 · tokenisation · Digital Lending 2025 |
-| App-store & platform | 12 (`PL-`) | Google Play / Apple account-deletion, Data safety |
-| Jewellery / BIS | 12 (`JW-`) | BIS Act 2016 · HUID hallmarking · Legal Metrology |
-| Accessibility | 8 (`AX-`) | RPwD Act 2016 · IS 17802 · WCAG 2.1 AA |
-| Sector: food / health / edtech / deposits | 15 (`FD-`,`HL-`,`ED-`,`DEP-`) | FSSAI · Telemedicine 2020 · BUDS 2019 |
-| White-label / template residue | 4 (`TM-`) | CPA 2019 quality of disclosure |
+Each is a full set of checks across that market's core digital-business law (data protection, consumer/e-commerce, advertising/dark patterns, marketing, accessibility, platform policy, and sector/tax where relevant).
 
-Severity spread: **8 critical · 61 high · 59 medium · 12 low.** Checks are typed `hard` (a clear, testable violation) or `indicator` (a judgement call to escalate to counsel).
+| Jurisdiction | Checks | Anchor laws |
+|---|---:|---|
+| 🇮🇳 India `IN` | 140 | DPDP Act 2023 + Rules 2025 · CPA + E-Commerce Rules · BIS/HUID · GST · RBI |
+| 🇬🇧 United Kingdom `UK` | 68 | UK GDPR/DPA 2018 · PECR · CRA + DMCCA 2024 · Online Safety Act · CAP |
+| 🇪🇺 European Union `EU` | 65 | GDPR · ePrivacy · Consumer Rights + Omnibus · DSA · UCPD · EAA |
+| 🇺🇸 United States `US` | 47 | CCPA/CPRA + state laws · FTC/ROSCA · Endorsement Guides · ADA · PCI/TCPA |
+| 🇦🇺 Australia `AU` | 45 | Privacy Act + APPs · ACL · Spam Act · AANA · DDA |
+| 🇨🇳 China `CN` | 45 | PIPL · DSL/CSL · E-Commerce Law · Advertising Law · algorithm rules |
+| 🇲🇽 Mexico `MX` | 45 | new LFPDPPP 2025 (SABG) · LFPC + art.76 Bis · LIVA digital tax |
+| 🇮🇩 Indonesia `ID` | 44 | PDP Law (UU 27/2022) · EIT/PSE registration · e-commerce |
+| 🇯🇵 Japan `JP` | 44 | APPI · SCTA · stealth-marketing ban · disability-accommodation duty |
+| 🇿🇦 South Africa `ZA` | 44 | POPIA · ECTA/CPA · ARB · PEPUDA |
+| 🇧🇷 Brazil `BR` | 43 | LGPD · CDC + e-commerce decree · Marco Civil · LBI |
+| 🇨🇦 Canada `CA` | 43 | PIPEDA + Quebec Law 25 · CASL · Competition Act · AODA |
+| 🇨🇭 Switzerland `CH` | 43 | revFADP · UWG · price-indication ordinance |
+| 🇸🇬 Singapore `SG` | 42 | PDPA · CPFTA · Spam Control · OSA/OCHA · ASAS |
+| 🇰🇷 South Korea `KR` | 40 | PIPA · E-Commerce Act · Network Act · FLAA · KWCAG |
+| 🇦🇪 UAE `AE` | 37 | federal PDPL + DIFC/ADGM · CPL · TDRA · Cybercrime Law |
+
+Severity across all deep checks: **20 critical · 345 high · 372 medium · 98 low.** Each check is typed `hard` (a clear, testable violation) or `indicator` (a judgement call to escalate to counsel).
+
+### Global privacy index — 208 jurisdictions
+
+[`data/privacy-index.yaml`](data/privacy-index.yaml) (rendered in [`docs/privacy-index.md`](docs/privacy-index.md)) is one honest row per country/territory: its data-protection law, regulator, in-force date, and GDPR-model relationship. **143 have an operative comprehensive law; 59 have none/draft/sectoral** — and where a country has no law, the row says so (`status: none`) rather than inventing one. This is your near-global coverage on the privacy axis without fabricating 165 fake deep packs.
 
 ## Why it exists
 
-A reverse-engineering audit of one jeweller's storefront (running on a white-label SaaS called SaaSGold) found ~15 compliance defects — a blank GSTIN while charging GST, no grievance officer, a privacy policy that never heard of the DPDP Act, shipping badges that contradicted the shipping policy, "92.5% hallmarked" on 22K gold. Those weren't one shop's mistakes; they were the *template's* mistakes, shipped to every tenant. This kit turns that one audit into a reusable, sourced, dated checklist. The full worked example is in [`examples/jeweller-storefront.md`](examples/jeweller-storefront.md).
+A reverse-engineering audit of one Indian jeweller's storefront (running on a white-label SaaS) found ~15 compliance defects — a blank GSTIN while charging GST, no grievance officer, a privacy policy that never heard of the DPDP Act, shipping badges contradicting the shipping policy. Those were the *template's* defects, shipped to every tenant. This kit generalizes that one audit into a sourced, dated, multi-jurisdiction checklist. Worked example: [`examples/jeweller-storefront.md`](examples/jeweller-storefront.md).
 
 ## Quickstart
 
 ```bash
 pip install -r tools/requirements.txt
 
-python3 tools/validate.py validate              # schema + unique-ID check (CI runs this)
-python3 tools/validate.py stats                 # counts by domain & severity
-python3 tools/validate.py checklist --format md > CHECKLIST.md   # runnable checklist
+python3 tools/validate.py validate              # schema + per-jurisdiction unique-ID check (CI runs this)
+python3 tools/validate.py stats                 # counts by jurisdiction, domain, severity
+python3 tools/validate.py checklist --format md > CHECKLIST.md   # runnable checklist, grouped by jurisdiction
 python3 tools/validate.py checklist --format json               # machine-readable
 ```
 
-Each check looks like:
+A check:
 
 ```yaml
-- id: TX-02
-  title: GSTIN displayed when GST is charged
-  requirement: A seller charging GST must display its GSTIN and issue tax invoices showing it.
-  test: FAIL if products add GST at checkout but no GSTIN is shown on site or invoice.
-  statute: CGST Act 2017 + CP (E-Commerce) Amendment Rules 2026 r.6(5)(j)
+- id: DP-01
+  domain: data-protection
+  jurisdiction: IN
+  title: Privacy policy reflects the DPDP Act 2023, not only the IT Act
+  requirement: A data fiduciary must give a DPDP notice (purpose, rights, withdrawal, grievance).
+  test: FAIL if the policy cites only the IT Act / SPDI and omits DPDP consent basis and a data-protection contact.
+  statute: Digital Personal Data Protection Act, 2023
   severity: high
-  enforceable_from: "live"
+  enforceable_from: "2027-05-13"
   type: hard
   sources: [ ... ]
-  verification: "verified 2026-12-01"
+  verification: "verified 2026-12-01 (Rules notified Nov 2025, duties phased to ~May 2027)"
 ```
+
+## Verification status — read this
+
+These checks were built and cross-checked against primary sources where reachable, but **coverage of primary-source verification is uneven**. Each check carries a `verification` field stating what was actually confirmed; **~150 of 835 are stamped `unverified`** (article numbers from recall, or official sites that blocked automated access). The EU pack in particular is largely citation-from-structure pending an eur-lex pass. **Treat `unverified` checks as leads to confirm, and verify every `enforceable_from` date against the current Gazette/official text before relying on it.** Dates move fast — the repo is a starting map, not a compliance certificate.
 
 ## Run it as a Claude skill
 
-[`skill/`](skill/) is a portable [Claude Code](https://claude.com/claude-code) skill (`india-legal-review`) that drives this checklist against a live site or app — collect inputs → mandatory-disclosures pass → per-statute pass → severity → report. Point Claude at a storefront and ask for an India compliance review. Copy `skill/` into `~/.claude/skills/india-legal-review/` to install it.
+[`skill/`](skill/) is a portable [Claude Code](https://claude.com/claude-code) skill (`india-legal-review`) that drives the India checklist against a live site or app. The same pattern extends to other jurisdictions. Copy `skill/` into `~/.claude/skills/`.
 
 ## Policy templates
 
-[`templates/`](templates/) has fill-in skeletons (privacy, terms, refund/cancellation, shipping, grievance officer) written to satisfy the checks — placeholders in `[BRACKETS]`, each section tagged with the statute it meets. Starting structures, not finished documents.
+[`templates/`](templates/) has India-focused fill-in policy skeletons (privacy, terms, refund, shipping, grievance officer) tied to the statutes they satisfy. Other jurisdictions' templates are a good first contribution.
 
-## What changed in 2025–26 (verified against primary sources, 2026-12-01)
+## What changed in 2024–26 (highlights the build verified)
 
-The agents that built this read the gazette where they could. The moving pieces:
+- **India** — DPDP Rules notified Nov 2025 (duties ~May 2027); CP E-Commerce Amendment 2026 (dark-pattern self-audit, GSTIN duty, eff. Jan 2027); IT Rules takedown cut 36h→3h.
+- **UK** — DMCCA 2024 consumer regime + fake-review/drip-pricing ban live 6 Apr 2025; DUAA 2025 staged.
+- **EU** — EAA accessibility in force 28 Jun 2025; AI Act Art 50 transparency from Aug 2026; Omnibus/greenwashing directives.
+- **US** — FTC Click-to-Cancel rule **vacated** Jul 2025; junk-fees rule live but narrow; ADA Title II web deadlines 2027–28.
+- **Mexico** — INAI abolished (Dec 2024); brand-new LFPDPPP in force 21 Mar 2025 under the SABG.
+- **China** — cross-border data relaxation (Mar 2024); AI content-labelling from Sep 2025.
+- **Australia** — statutory privacy tort live Jun 2025; automated-decision transparency Dec 2026; Unfair Trading Practices Act from Jul 2027.
 
-- **DPDP Rules 2025** notified as **G.S.R. 846(E), 13 Nov 2025**. Consent-Manager rule already in force (Nov 2026); substantive data-fiduciary duties enforceable **~13 May 2027**. Until then the live privacy baseline is IT Act s.43A + SPDI Rules 2011.
-- **CP (E-Commerce) Amendment Rules 2026** — effective **1 Jan 2027**: binding dark-pattern self-audit + displayed certificate, GSTIN/MSME display duty, 30-day lowest-price rule. (Rule numbers from law-firm analysis — marked "verify against Gazette".)
-- **IT Rules Amendment 2026** (eff. 20 Feb 2026) cut lawful-takedown **36h → 3h**, grievance disposal **15d → 7d**, and added synthetic-content / deepfake duties.
-- **Dark patterns are enforced now** — CCPA fined FirstCry ₹2 lakh (Sept 2025) for drip pricing; disclaimers didn't cure it.
-- **Tax rates moved** — GST TCS now **0.5%** (Jul 2024), TDS s.194-O **0.1%** (Oct 2024, renumbered s.393 under the Income-tax Act 2025); equalisation levy abolished.
-- **RBI PA Master Direction 2025** supersedes the 2020 PA/PG guidelines; Digital Lending consolidated into the **RBI (Digital Lending) Directions 2025**.
-- **Draft RPwD (Amendment) Rules 2026** would make IS 17802 accessibility standards mandatory for private business on a turnover timeline — still draft.
+(See each `docs/<cc>/` guide for the full, sourced detail.)
 
 ## Repo layout
 
 ```
-checks/        140 checks, one YAML file per domain  (the source of truth)
-docs/          human-readable guide per domain
-templates/     fill-in policy skeletons
-skill/         portable Claude "india-legal-review" skill
-examples/      worked example (the jeweller-storefront audit)
-tools/         schema.json + validate.py
-.github/       CI that validates every push
+checks/<cc>/     835 checks, one YAML per domain per jurisdiction  (source of truth)
+docs/<cc>/       human-readable guide per domain
+data/            privacy-index.yaml — 208-country data-protection index
+templates/       fill-in policy skeletons (India)
+skill/           portable Claude "india-legal-review" skill
+examples/        worked example (the jeweller-storefront audit)
+tools/           schema.json + validate.py
+.github/         CI that validates every push
 ```
 
 ## Contributing
 
-PRs that add a check, fix a statute, or update an enforcement date are welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md). The rule is **cite or cut, and date everything**. CI blocks a PR whose checks don't validate.
+PRs that add a jurisdiction, add a check, **verify an `unverified` check against primary text**, or update an enforcement date are the most valuable thing you can send — see [`CONTRIBUTING.md`](CONTRIBUTING.md). The rule is **cite or cut, and date everything.** CI blocks a PR whose checks don't validate.
 
 ## License
 
-[MIT](LICENSE). Use it, fork it, build a product on it. The compliance content is provided as information, not advice.
+[MIT](LICENSE). Use it, fork it, build a product on it. The compliance content is information, not advice.

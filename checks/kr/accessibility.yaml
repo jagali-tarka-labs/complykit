@@ -1,0 +1,191 @@
+# Accessibility domain (KR) — checks obey tools/schema.json.
+# ID prefix: AX-. Primary statute: Act on the Prohibition of Discrimination against
+# Persons with Disabilities and Remedy against Infringement of their Rights
+# ("Anti-Discrimination Act", enacted 2007, in force 2008), which bans disability
+# discrimination and requires that electronic information and services be provided
+# accessibly (Art 20/21). The technical standard is the Korean Web Content
+# Accessibility Guidelines (KWCAG 2.1, national standard KS X OT 0003), maintained by
+# the National Information Society Agency (NIA) under MSIT; it is WCAG-aligned. Mobile
+# apps follow the Korea Mobile Application Accessibility Guidelines.
+# Mandatory for public institutions and phased-in for private sectors; private-site
+# scope is contested across sources, so sector-specific items are indicator-typed.
+# Article numbering and the KWCAG version (2.1 vs 2.2) were NOT re-read from primary
+# text this session - confirm with NIA / law.go.kr.
+# Not legal advice. See docs/kr/accessibility.md.
+
+- id: AX-01
+  domain: accessibility
+  jurisdiction: KR
+  title: "Electronic information and services are provided without disability discrimination"
+  requirement: >
+    A provider of goods/services, including electronic information and online services,
+    must not discriminate against persons with disabilities and must provide necessary
+    means so they can access the information/service on an equal basis
+    (Anti-Discrimination Act, Art 20/21). Refusing or failing to provide accessible
+    access can be unlawful discrimination.
+  test: >
+    Assess whether disabled users can actually use core journeys (browse, register,
+    buy, get support). FLAG if key content/functions are inaccessible with assistive
+    technology and no alternative is offered.
+  evidence: Assistive-tech walkthrough of core journeys; any accessible alternatives offered.
+  statute: Act on the Prohibition of Discrimination against Persons with Disabilities
+  citation: Art 20/21 (access to information; prohibition of discrimination)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Make core journeys usable with assistive technology; provide an accessible alternative where needed.
+  sources:
+    - https://www.law.go.kr/
+    - https://www.w3.org/WAI/policies/republic-of-korea
+  verification: "verified substance 2026-12-01 (Anti-Discrimination Act bans disability discrimination in electronic info/services, per W3C WAI & vendor/advocacy summaries, not re-read from primary this session); confirm Art 20/21 on law.go.kr"
+
+- id: AX-02
+  domain: accessibility
+  jurisdiction: KR
+  title: "The site conforms to the Korean Web Content Accessibility Guidelines (KWCAG)"
+  requirement: >
+    Web content should conform to the Korean Web Content Accessibility Guidelines
+    (KWCAG 2.1, national standard KS X OT 0003), the WCAG-aligned technical standard
+    that operationalises the Anti-Discrimination Act's accessibility duty for websites.
+  test: >
+    Audit the site against the current KWCAG edition (2.1, or 2.2 per some sources —
+    confirm with NIA) and its four principles. FLAG if there are systematic conformance
+    failures (e.g. no text alternatives, keyboard traps, insufficient contrast) across
+    key pages; treat as a hard FAIL only where the site is within the mandated scope.
+  evidence: A KWCAG audit report; automated + manual conformance results on key templates.
+  statute: Act on the Prohibition of Discrimination against Persons with Disabilities
+  citation: Art 21 + KWCAG 2.1 (KS X OT 0003)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website]
+  remediation: Run a KWCAG 2.1 audit; remediate failures to conformance on all key templates.
+  sources:
+    - https://www.law.go.kr/
+    - https://www.w3.org/WAI/policies/republic-of-korea
+  verification: "verified substance 2026-12-01 (KWCAG / KS X OT 0003 is the national standard per vendor/advocacy & W3C WAI summaries, not re-read from primary this session); version 2.1 vs 2.2 contested - confirm current edition with NIA"
+
+- id: AX-03
+  domain: accessibility
+  jurisdiction: KR
+  title: "Content is perceivable: text alternatives and media captions"
+  requirement: >
+    Following KWCAG's "perceivable" principle, non-text content (images, icons,
+    controls) must have text alternatives, and audio/video must have captions or
+    equivalent alternatives, so screen-reader and hearing-impaired users can perceive it.
+  test: >
+    Check images for alt text, controls for accessible names, and media for captions.
+    FAIL if meaningful images lack alternatives or videos have no captions.
+  evidence: Alt-text coverage on meaningful images; accessible names on controls; captions on media.
+  statute: Act on the Prohibition of Discrimination against Persons with Disabilities
+  citation: KWCAG 2.1 — Principle 1 (perceivable)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add alt text to meaningful images and accessible names to controls; caption audio/video.
+  sources:
+    - https://www.law.go.kr/
+    - https://www.w3.org/WAI/policies/republic-of-korea
+  verification: "substance 2026-12-01 (KWCAG perceivable principle mirrors WCAG); confirm criteria with NIA KWCAG 2.1"
+
+- id: AX-04
+  domain: accessibility
+  jurisdiction: KR
+  title: "Content is operable by keyboard with no traps or time pressure"
+  requirement: >
+    Following KWCAG's "operable" principle, all functionality must be usable from a
+    keyboard, with no keyboard traps, a visible focus order, skip-navigation, and no
+    unavoidable time limits or content that could trigger seizures.
+  test: >
+    Navigate the site/app using only a keyboard. FAIL if any core function cannot be
+    reached/operated by keyboard, focus is lost/trapped, or essential actions time out.
+  evidence: Keyboard-only walkthrough; focus-order and skip-link check; time-limit handling.
+  statute: Act on the Prohibition of Discrimination against Persons with Disabilities
+  citation: KWCAG 2.1 — Principle 2 (operable)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Ensure full keyboard operability, visible focus, skip links, and adjustable/avoidable time limits.
+  sources:
+    - https://www.law.go.kr/
+    - https://www.w3.org/WAI/policies/republic-of-korea
+  verification: "substance 2026-12-01 (KWCAG operable principle mirrors WCAG); confirm criteria with NIA KWCAG 2.1"
+
+- id: AX-05
+  domain: accessibility
+  jurisdiction: KR
+  title: "Content is understandable and robust for assistive technology"
+  requirement: >
+    Following KWCAG's "understandable" and "robust" principles, content should be
+    readable and predictable (labels, error identification, consistent navigation) and
+    built with valid, name/role/value-exposing markup so it works with current and
+    future assistive technologies.
+  test: >
+    Check form labels/error messages, consistent navigation, and that components expose
+    name/role/value. FLAG systematic failures (unlabelled inputs, invalid ARIA/markup).
+  evidence: Form-label and error-handling review; markup/ARIA validity on components.
+  statute: Act on the Prohibition of Discrimination against Persons with Disabilities
+  citation: KWCAG 2.1 — Principles 3 & 4 (understandable, robust)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Label inputs, identify errors, keep navigation consistent, and expose name/role/value in markup.
+  sources:
+    - https://www.law.go.kr/
+    - https://www.w3.org/WAI/policies/republic-of-korea
+  verification: "substance 2026-12-01 (KWCAG understandable/robust principles mirror WCAG); confirm criteria with NIA KWCAG 2.1"
+
+- id: AX-06
+  domain: accessibility
+  jurisdiction: KR
+  title: "Mobile apps follow the Korea Mobile Application Accessibility Guidelines"
+  requirement: >
+    Native mobile apps should follow the Korea Mobile Application Accessibility
+    Guidelines (the mobile counterpart to KWCAG), covering screen-reader support
+    (TalkBack/VoiceOver), touch-target size, focus order and alternative text in-app.
+  test: >
+    Test the app with the platform screen reader. FLAG if controls are unlabelled,
+    focus order is broken, or key functions cannot be operated with the screen reader.
+  evidence: Screen-reader walkthrough of the app; control labelling and focus-order review.
+  statute: Act on the Prohibition of Discrimination against Persons with Disabilities
+  citation: Korea Mobile Application Accessibility Guidelines (NIA)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [app]
+  remediation: Label all controls, fix focus order, and verify the app with TalkBack/VoiceOver.
+  sources:
+    - https://www.law.go.kr/
+    - https://www.w3.org/WAI/policies/republic-of-korea
+  verification: "substance 2026-12-01 (Korea Mobile Application Accessibility Guidelines exist as the app-side standard); confirm current version with NIA"
+
+- id: AX-07
+  domain: accessibility
+  jurisdiction: KR
+  title: "Mandatory scope by sector and enforcement exposure are understood"
+  requirement: >
+    Web accessibility duties under the Anti-Discrimination Act have been phased in by
+    sector/size via the Enforcement Decree, with public institutions covered first and
+    private sectors added over time. On a complaint the National Human Rights Commission
+    may issue recommendations and the Minister of Justice a corrective order; failure to
+    comply with a corrective order can carry a fine (reported up to KRW 30 million).
+  test: >
+    Determine whether the organisation's sector/size is within the mandatory phased
+    scope. FLAG for counsel if it is covered but has no accessibility programme, given
+    the corrective-order and fine exposure.
+  evidence: The organisation's sector/size vs the Decree's phased application; any accessibility programme.
+  statute: Act on the Prohibition of Discrimination against Persons with Disabilities
+  citation: Art 21 + Enforcement Decree (phased scope); corrective order & penalty provisions
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Confirm the sector's mandatory date; stand up an accessibility programme to avoid corrective orders/fines.
+  sources:
+    - https://www.law.go.kr/
+    - https://www.w3.org/WAI/policies/republic-of-korea
+  verification: "unverified exact phasing/fine - mandatory-by-sector scope and ~KRW 30m corrective-order fine per vendor/advocacy summaries, not primary - confirm on law.go.kr"

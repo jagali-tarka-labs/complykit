@@ -1,0 +1,205 @@
+# South Africa accessibility — the Promotion of Equality and Prevention of Unfair
+# Discrimination Act 4 of 2000 (PEPUDA / the Equality Act) prohibits unfair
+# discrimination on the ground of disability and requires reasonable accommodation;
+# South Africa has also ratified the UN Convention on the Rights of Persons with
+# Disabilities (CRPD, Art 9 accessibility). There is no statute mandating WCAG for
+# private websites, so WCAG 2.1/2.2 AA is used as the practical standard and these
+# private-web checks are marked `indicator` (flags for counsel/UX), except the
+# underlying non-discrimination duty. IDs AX-01..AX-08, jurisdiction ZA.
+- id: AX-01
+  domain: accessibility
+  jurisdiction: ZA
+  title: No unfair discrimination against people with disabilities; reasonable accommodation
+  requirement: >
+    No person may unfairly discriminate against anyone on the ground of disability,
+    including by failing to take steps to reasonably accommodate their needs. A
+    digital service that is effectively unusable by people with disabilities, with
+    no accessible alternative, risks being unfair discrimination under PEPUDA.
+  test: >
+    Assess whether disabled users can access core journeys (browse, buy, contact).
+    FAIL (indicator) if the service is substantially unusable with assistive tech
+    and no reasonable accommodation/alternative is offered.
+  evidence: Assistive-tech walkthrough of key journeys; any accessible alternative channel.
+  statute: Promotion of Equality and Prevention of Unfair Discrimination Act 4 of 2000 (PEPUDA)
+  citation: s.9 (prohibition of unfair discrimination on ground of disability); s.1 (reasonable accommodation)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Make core journeys usable with assistive tech or provide a genuine accessible alternative.
+  sources:
+    - https://www.justice.gov.za/legislation/acts/2000-004.pdf
+  verification: "verified 2026-12-01 (PEPUDA Equality Act; disability a listed ground; no private-web WCAG mandate — WCAG used as practical benchmark)"
+
+- id: AX-02
+  domain: accessibility
+  jurisdiction: ZA
+  title: Content is perceivable — text alternatives, captions, contrast (WCAG A/AA)
+  requirement: >
+    As the practical accessibility benchmark, content should meet WCAG 2.1/2.2
+    Level AA for perceivability: text alternatives for non-text content, captions/
+    transcripts for media, sufficient colour contrast, and text that resizes
+    without loss of content or function.
+  test: >
+    Audit key pages against WCAG perceivable criteria. FAIL (indicator) if images
+    lack alt text, media lacks captions/transcripts, contrast is below AA, or text
+    cannot resize.
+  evidence: Automated + manual WCAG audit; alt-text coverage; contrast report.
+  statute: WCAG 2.1/2.2 AA (practical standard under the PEPUDA duty)
+  citation: WCAG 2.2 Principle 1 (Perceivable)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add alt text and captions/transcripts; meet AA contrast; allow text resize.
+  sources:
+    - https://www.w3.org/TR/WCAG22/
+    - https://www.justice.gov.za/legislation/acts/2000-004.pdf
+  verification: "verified 2026-12-01"
+
+- id: AX-03
+  domain: accessibility
+  jurisdiction: ZA
+  title: Interface is operable — keyboard access, focus, navigation (WCAG A/AA)
+  requirement: >
+    All functionality should be operable through a keyboard, with visible focus, no
+    keyboard traps, skip/navigation aids, and enough time to complete tasks, per
+    WCAG Level AA.
+  test: >
+    Navigate the site with keyboard only. FAIL (indicator) if interactive elements
+    are not keyboard-reachable, focus is invisible, there are keyboard traps, or
+    timeouts cannot be extended.
+  evidence: Keyboard-only walkthrough; focus-order review; timeout handling.
+  statute: WCAG 2.1/2.2 AA (practical standard under the PEPUDA duty)
+  citation: WCAG 2.2 Principle 2 (Operable)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Ensure full keyboard operability, visible focus, skip links and adjustable timeouts.
+  sources:
+    - https://www.w3.org/TR/WCAG22/
+  verification: "verified 2026-12-01"
+
+- id: AX-04
+  domain: accessibility
+  jurisdiction: ZA
+  title: Content is understandable — readable, predictable, input help (WCAG A/AA)
+  requirement: >
+    Content and operation should be understandable: readable language, predictable
+    navigation and components, clear labels and instructions, and input assistance
+    that identifies and helps correct errors, per WCAG Level AA.
+  test: >
+    Review labels, navigation consistency and error handling. FAIL (indicator) if
+    form fields lack labels, navigation is inconsistent, or errors are not clearly
+    identified and explained.
+  evidence: Form-label audit; navigation consistency; error-message review.
+  statute: WCAG 2.1/2.2 AA (practical standard under the PEPUDA duty)
+  citation: WCAG 2.2 Principle 3 (Understandable)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add clear labels/instructions, consistent navigation, and helpful error identification.
+  sources:
+    - https://www.w3.org/TR/WCAG22/
+  verification: "verified 2026-12-01"
+
+- id: AX-05
+  domain: accessibility
+  jurisdiction: ZA
+  title: Markup is robust — valid, named/roled, assistive-tech compatible (WCAG A/AA)
+  requirement: >
+    Content should be robust enough to be interpreted reliably by assistive
+    technologies: valid markup, correct name/role/value for UI components, and
+    appropriate ARIA, with status messages exposed to assistive tech, per WCAG AA.
+  test: >
+    Test with a screen reader and markup validator. FAIL (indicator) if custom
+    controls lack name/role/value, ARIA is misused, or dynamic status messages are
+    not announced.
+  evidence: Screen-reader test; markup validation; ARIA/name-role-value review.
+  statute: WCAG 2.1/2.2 AA (practical standard under the PEPUDA duty)
+  citation: WCAG 2.2 Principle 4 (Robust)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Use valid markup and correct name/role/value; apply ARIA correctly; expose status messages.
+  sources:
+    - https://www.w3.org/TR/WCAG22/
+  verification: "verified 2026-12-01"
+
+- id: AX-06
+  domain: accessibility
+  jurisdiction: ZA
+  title: An accessibility statement and feedback/contact route are provided
+  requirement: >
+    As good practice supporting the non-discrimination duty, the service should
+    publish an accessibility statement describing its conformance target and
+    provide an accessible channel through which users can report access barriers
+    and request accommodation.
+  test: >
+    Look for an accessibility statement and a contact/feedback route. FAIL
+    (indicator) if neither exists.
+  evidence: Accessibility statement; feedback/contact channel for access issues.
+  statute: PEPUDA duty (good-practice implementation)
+  citation: PEPUDA s.9 (supported by accessibility statement practice)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Publish an accessibility statement and an accessible way to report barriers and request accommodation.
+  sources:
+    - https://www.justice.gov.za/legislation/acts/2000-004.pdf
+    - https://www.w3.org/WAI/planning/statements/
+  verification: "verified 2026-12-01"
+
+- id: AX-07
+  domain: accessibility
+  jurisdiction: ZA
+  title: Checkout and critical forms are accessible end to end
+  requirement: >
+    Purchase, sign-up and support forms — the journeys that most affect whether a
+    disabled consumer can transact — should be fully accessible: labelled fields,
+    keyboard operability, accessible error recovery, and no reliance on colour or
+    CAPTCHA that excludes assistive-tech users.
+  test: >
+    Complete checkout/sign-up with assistive tech. FAIL (indicator) if the journey
+    cannot be completed with a screen reader/keyboard, or CAPTCHA has no accessible
+    alternative.
+  evidence: Assistive-tech checkout walkthrough; CAPTCHA alternative; error recovery.
+  statute: WCAG 2.1/2.2 AA + PEPUDA duty
+  citation: WCAG 2.2 (forms); PEPUDA s.9
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Make checkout/sign-up fully operable with assistive tech; provide an accessible CAPTCHA alternative.
+  sources:
+    - https://www.w3.org/TR/WCAG22/
+    - https://www.justice.gov.za/legislation/acts/2000-004.pdf
+  verification: "verified 2026-12-01"
+
+- id: AX-08
+  domain: accessibility
+  jurisdiction: ZA
+  title: Mobile apps support platform accessibility services
+  requirement: >
+    Mobile apps should work with built-in platform accessibility services
+    (TalkBack on Android, VoiceOver on iOS): labelled controls, correct focus
+    order, dynamic-type/large-text support, and sufficient touch-target size.
+  test: >
+    Test the app with TalkBack/VoiceOver. FAIL (indicator) if controls are
+    unlabelled, focus order is broken, large-text breaks layout, or touch targets
+    are too small. SKIP if there is no app.
+  evidence: TalkBack/VoiceOver walkthrough; control labels; dynamic-type test.
+  statute: WCAG 2.1/2.2 AA (mobile) + PEPUDA duty
+  citation: WCAG 2.2 (applied to mobile); PEPUDA s.9
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [app]
+  remediation: Label controls, fix focus order, support dynamic type, and size touch targets for accessibility services.
+  sources:
+    - https://www.w3.org/TR/WCAG22/
+  verification: "verified 2026-12-01 (app-only; SKIP for web-only products)"

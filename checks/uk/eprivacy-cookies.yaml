@@ -1,0 +1,244 @@
+# UK ePrivacy & cookies — Privacy and Electronic Communications (EC Directive)
+# Regulations 2003 (PECR), as amended by the Data (Use and Access) Act 2025.
+# IDs EP-01..EP-10, jurisdiction UK. Consent standard borrows from UK GDPR.
+- id: EP-01
+  domain: eprivacy-cookies
+  jurisdiction: UK
+  title: Non-essential cookies set only after informed consent
+  requirement: >
+    Storing or accessing information on a user's device (cookies, pixels, local
+    storage, device fingerprinting) requires clear information and the user's
+    consent, except where strictly necessary to provide the service the user
+    requested.
+  test: >
+    Load the site with a fresh browser and inspect storage/network before any
+    interaction. FAIL if non-essential cookies/trackers (analytics, advertising)
+    are set before consent is given.
+  evidence: Pre-consent cookie/network inventory; consent banner behaviour; cookie policy.
+  statute: Privacy and Electronic Communications (EC Directive) Regulations 2003 (PECR)
+  citation: PECR reg 6
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Block non-essential tags until consent; classify cookies as strictly-necessary vs not.
+  sources:
+    - https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-cookies-and-similar-technologies/
+    - https://www.legislation.gov.uk/uksi/2003/2426/regulation/6
+  verification: "verified 2026-12-01 (PECR live; ICO cookies guidance current)"
+
+- id: EP-02
+  domain: eprivacy-cookies
+  jurisdiction: UK
+  title: Reject-all is as easy as accept-all (consent parity)
+  requirement: >
+    Per ICO guidance, a consent mechanism must let users refuse non-essential
+    cookies as easily as they accept them; there should be a "reject all" control
+    with equal prominence to "accept all" at the same layer.
+  test: >
+    Inspect the consent banner. FAIL (indicator) if "accept all" is one click but
+    rejecting requires extra steps/menus, or if there is no reject-all option at
+    the first layer.
+  evidence: Banner screenshots (first and deeper layers); the controls offered.
+  statute: PECR 2003 + UK GDPR consent standard (ICO guidance)
+  citation: PECR reg 6; UK GDPR Art 7
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add a first-layer "reject all" button with equal prominence to "accept all".
+  sources:
+    - https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-cookies-and-similar-technologies/
+  verification: "verified 2026-12-01 (ICO reject-all parity is guidance, not black-letter PECR)"
+
+- id: EP-03
+  domain: eprivacy-cookies
+  jurisdiction: UK
+  title: Consent is freely given, specific, and withdrawable
+  requirement: >
+    Cookie consent must meet the UK GDPR standard: unbundled, by clear affirmative
+    action, with no pre-ticked boxes, and as easy to withdraw as to give.
+  test: >
+    Inspect the banner and settings. FAIL if consent is pre-ticked/assumed from
+    continued browsing, is bundled into terms, or offers no way to change the
+    choice later.
+  evidence: Banner default states; cookie-settings control; withdrawal route.
+  statute: PECR 2003 + UK GDPR
+  citation: PECR reg 6; UK GDPR Arts 4(11), 7
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Default all non-essential categories off; add a persistent "cookie settings" control.
+  sources:
+    - https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-cookies-and-similar-technologies/
+  verification: "verified 2026-12-01"
+
+- id: EP-04
+  domain: eprivacy-cookies
+  jurisdiction: UK
+  title: A cookie policy lists purposes, duration and third parties
+  requirement: >
+    Users must be given clear and comprehensive information about the cookies/
+    trackers used: purpose, duration, and who sets them (including third parties),
+    before consent.
+  test: >
+    Read the cookie policy. FAIL if it is missing, generic, omits third-party
+    cookies/durations, or does not match the cookies actually set.
+  evidence: Cookie policy; actual cookie inventory for comparison.
+  statute: PECR 2003
+  citation: PECR reg 6(2)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish an accurate cookie table (name, provider, purpose, duration) and keep it current.
+  sources:
+    - https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-cookies-and-similar-technologies/
+  verification: "verified 2026-12-01"
+
+- id: EP-05
+  domain: eprivacy-cookies
+  jurisdiction: UK
+  title: Electronic marketing to individuals has prior consent
+  requirement: >
+    Unsolicited marketing by electronic mail (email/SMS) to individual
+    subscribers requires their prior consent, unless the soft opt-in applies.
+  test: >
+    Review how the marketing list is built. FAIL if individuals are emailed/texted
+    for marketing without consent and the soft opt-in conditions are not met.
+  evidence: Consent capture at sign-up; list-building process; marketing samples.
+  statute: PECR 2003
+  citation: PECR reg 22
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Capture specific marketing consent at sign-up; segment consented contacts only.
+  sources:
+    - https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/
+    - https://www.legislation.gov.uk/uksi/2003/2426/regulation/22
+  verification: "verified 2026-12-01"
+
+- id: EP-06
+  domain: eprivacy-cookies
+  jurisdiction: UK
+  title: Soft opt-in relied on only within its strict conditions
+  requirement: >
+    The soft opt-in permits marketing to existing customers about similar products
+    only where contact details were obtained during a sale/negotiation, an opt-out
+    was offered at collection, and an opt-out is offered in every message. DUAA
+    2025 extends an equivalent soft opt-in to non-commercial charity communications.
+  test: >
+    Check the soft opt-in basis. FAIL (indicator) if used for prospects (not
+    existing customers), for unrelated products, or without an opt-out at every
+    message.
+  evidence: Point-of-collection opt-out; product similarity; message opt-out links.
+  statute: PECR 2003, as amended by Data (Use and Access) Act 2025
+  citation: PECR reg 22(3); DUAA 2025 (charity soft opt-in)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Limit soft opt-in to existing customers and similar products; offer opt-out at collection and in every message.
+  sources:
+    - https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/
+    - https://www.gov.uk/guidance/data-use-and-access-act-2025-data-protection-and-privacy-changes
+  verification: "verified 2026-12-01 for the core reg 22(3) soft opt-in (live); the DUAA charity-soft-opt-in extension is from recall and was not confirmed on the fetched pages — confirm with ICO"
+
+- id: EP-07
+  domain: eprivacy-cookies
+  jurisdiction: UK
+  title: Marketing messages identify the sender and offer opt-out
+  requirement: >
+    Marketing by electronic mail must not disguise/conceal the sender's identity
+    and must provide a valid address for opt-out requests in every message.
+  test: >
+    Inspect a marketing email/SMS. FAIL if the sender is concealed, there is no
+    working unsubscribe, or opt-out requests are not actioned.
+  evidence: Marketing message headers/footers; unsubscribe mechanism.
+  statute: PECR 2003
+  citation: PECR reg 23
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a clear sender identity and a working one-click unsubscribe to every message.
+  sources:
+    - https://www.legislation.gov.uk/uksi/2003/2426/regulation/23
+  verification: "verified 2026-12-01"
+
+- id: EP-08
+  domain: eprivacy-cookies
+  jurisdiction: UK
+  title: Low-risk cookie exemptions applied only within DUAA scope
+  requirement: >
+    DUAA 2025 allows certain low-risk storage/access without consent (e.g.
+    statistical/audience-measurement analytics and adjustments to appearance or
+    functionality the user requested), still subject to clear information and an
+    opt-out. It does not exempt advertising/tracking cookies.
+  test: >
+    Review which cookies are treated as consent-exempt. FAIL (indicator) if
+    advertising or cross-site tracking cookies are set without consent on the basis
+    of the DUAA low-risk exemption, or if no information/opt-out is offered for the
+    exempt analytics.
+  evidence: Cookie classification; information provided for exempt analytics; opt-out route.
+  statute: PECR 2003, as amended by Data (Use and Access) Act 2025
+  citation: PECR reg 6 (as amended by DUAA 2025)
+  severity: medium
+  enforceable_from: "2026-02-05"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Limit consent-exempt cookies to the DUAA low-risk list; keep advertising cookies consent-gated; give notice and opt-out.
+  sources:
+    - https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-cookies-and-similar-technologies/
+    - https://www.gov.uk/guidance/data-use-and-access-act-2025-data-protection-and-privacy-changes
+  verification: "verified 2026-12-01 (ICO cookies guidance, updated 7 Jul 2025 for DUAA, lists six PECR consent exceptions incl. statistical/analytics and appearance; advertising/tracking not exempt)"
+
+- id: EP-09
+  domain: eprivacy-cookies
+  jurisdiction: UK
+  title: PECR non-compliance now carries UK GDPR-level fines (DUAA)
+  requirement: >
+    DUAA 2025 raises the maximum PECR penalties to UK GDPR levels (up to £17.5m or
+    4% of global annual turnover), replacing the former £500,000 PECR cap. This
+    materially increases the exposure for cookie and marketing breaches.
+  test: >
+    Governance indicator. FAIL (indicator) if the organisation's risk assessment
+    still treats PECR exposure as capped at £500,000 and under-resources cookie/
+    marketing compliance accordingly.
+  evidence: Compliance risk register; cookie/marketing governance.
+  statute: PECR 2003, as amended by Data (Use and Access) Act 2025
+  citation: DUAA 2025 (PECR enforcement alignment)
+  severity: low
+  enforceable_from: "2026-02-05"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Re-rate PECR exposure at UK GDPR fine levels; prioritise cookie/marketing remediation accordingly.
+  sources:
+    - https://ico.org.uk/about-the-ico/what-we-do/legislation-we-cover/data-use-and-access-act-2025/
+  verification: "unverified - DUAA reportedly raises the PECR fine ceiling to UK GDPR levels (£17.5m/4%); not confirmed on fetched ICO/GOV.UK pages — confirm against the Act/ICO before relying"
+
+- id: EP-10
+  domain: eprivacy-cookies
+  jurisdiction: UK
+  title: Live marketing calls screen against the TPS/CTPS
+  requirement: >
+    Unsolicited live marketing calls must not be made to a number registered with
+    the Telephone Preference Service (TPS) or Corporate TPS (CTPS), or to anyone who
+    has told the caller they object.
+  test: >
+    If the business makes marketing calls, check TPS/CTPS screening. FAIL
+    (indicator) if calls are placed without screening against the TPS/CTPS or
+    against the firm's own do-not-call list. SKIP if no telephone marketing.
+  evidence: Call-list screening process; TPS/CTPS subscription; suppression list.
+  statute: PECR 2003
+  citation: PECR regs 21, 21A
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Screen call lists against TPS/CTPS before each campaign; maintain a suppression list.
+  sources:
+    - https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/
+  verification: "verified 2026-12-01"

@@ -1,0 +1,257 @@
+# ADVERTISING domain (United States). Checks obey tools/schema.json. ID prefix AD-.
+# jurisdiction: US on every check.
+#
+# Two layers:
+#  * FTC Endorsement Guides (16 CFR Part 255, revised June 2023): INTERPRETIVE GUIDES, not
+#    a standalone rule. They are enforced through FTC Act s.5, so endorsement/influencer
+#    items are typed `indicator`.
+#  * Trade Regulation Rule on the Use of Consumer Reviews and Testimonials (16 CFR Part 465):
+#    a binding RULE effective 21 Oct 2024, carrying civil penalties. Its objective
+#    prohibitions (fake reviews, review suppression, insider reviews, bought indicators)
+#    are typed `hard`.
+#  * FTC staff report "Bringing Dark Patterns to Light" (Sept 2022) is a STAFF REPORT, not
+#    a rule; dark-pattern items are `indicator` (enforced via s.5).
+
+- id: AD-01
+  domain: advertising
+  jurisdiction: US
+  title: "Influencer / endorsement material-connection disclosure (#ad)"
+  requirement: >
+    Under the FTC Endorsement Guides, any material connection between an advertiser and
+    an endorser (payment, free/discounted product, commission/affiliate, employment,
+    family or other relationship) that consumers would not expect must be disclosed
+    clearly and conspicuously, close to the endorsement, in the endorser's own post. A
+    disclosure buried in a bio, hidden behind "more", lumped into a block of hashtags,
+    or relying only on a platform's built-in "paid partnership" tag may be insufficient.
+  test: >
+    Inspect influencer/affiliate/endorsement content. Flag paid or incentivised posts
+    with no clear upfront disclosure (e.g., "#ad", "#sponsored", "paid partnership"),
+    disclosures hidden in bios or hashtag clutter, or endorsements implying untruthful
+    experience.
+  evidence: Endorsement posts/reviews; placement and prominence of disclosure; the material connection.
+  statute: "FTC Act s.5; FTC Endorsement Guides (revised 2023)"
+  citation: "15 U.S.C. 45; 16 CFR Part 255"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Require clear, upfront, in-post disclosure of every material connection; do not rely solely on a platform tag.
+  sources:
+    - https://www.ecfr.gov/current/title-16/part-255
+    - https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking
+  verification: "verified 2026-12-01 (Endorsement Guides 16 CFR Part 255 revised June 2023; enforced via s.5, hence indicator)"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: US
+  title: "No fake, AI-generated, or misattributed reviews or testimonials"
+  requirement: >
+    The Consumer Reviews and Testimonials Rule prohibits creating, buying, selling, or
+    disseminating fake or false consumer reviews or testimonials — including reviews by
+    people who do not exist, who had no actual experience with the product, or that
+    materially misrepresent their experience — and this includes AI-generated fake
+    reviews. Buying positive or negative reviews is prohibited.
+  test: >
+    Inspect on-site reviews/testimonials and review-sourcing practices. FAIL if reviews
+    are fabricated, AI-generated as if from real customers, purchased, or from people
+    with no genuine experience, or if testimonials misrepresent the endorser's experience.
+  evidence: Review provenance; any paid-review programs; AI-generation; incentive terms.
+  statute: "Trade Regulation Rule on the Use of Consumer Reviews and Testimonials; FTC Act s.5"
+  citation: "16 CFR 465.2, 465.4; 15 U.S.C. 45"
+  severity: high
+  enforceable_from: "2024-10-21"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove and stop sourcing fake/AI/purchased reviews; show only genuine reviews from real purchasers.
+  sources:
+    - https://www.ecfr.gov/current/title-16/part-465
+    - https://www.govinfo.gov/content/pkg/FR-2024-08-22/html/2024-18519.htm
+    - https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers
+  verification: "verified 2026-12-01 (16 CFR Part 465 eff. 2024-10-21; section cites 465.2/.4/.5/.6/.7/.8 confirmed against FR 2024-18519; civil penalties available)"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: US
+  title: "No review suppression or unlawful non-disparagement (gag) clauses"
+  requirement: >
+    The Reviews Rule bars using unfounded or groundless legal threats, physical threats,
+    intimidation, or false claims to suppress or remove honest negative consumer reviews,
+    and bars misrepresenting that a review portal contains all/most reviews when negative
+    ones are suppressed. Separately, the Consumer Review Fairness Act voids contract
+    terms that bar or penalise honest consumer reviews.
+  test: >
+    Check terms of service, review-moderation practices, and review displays. FAIL if
+    terms penalise or prohibit honest reviews (CRFA), if negative reviews are suppressed
+    by threats/intimidation, or if the displayed set misleadingly omits negative reviews.
+  evidence: ToS review/non-disparagement clauses; moderation/takedown practices; review-set completeness.
+  statute: "Consumer Reviews and Testimonials Rule; Consumer Review Fairness Act"
+  citation: "16 CFR 465.7; 15 U.S.C. 45b"
+  severity: high
+  enforceable_from: "2024-10-21"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove gag/non-disparagement clauses; stop suppressing honest negative reviews; display reviews completely.
+  sources:
+    - https://www.ftc.gov/legal-library/browse/rules/consumer-reviews-testimonials-rule
+    - https://www.ftc.gov/business-guidance/resources/consumer-review-fairness-act-what-businesses-need-know
+  verification: "verified 2026-12-01 (16 CFR 465.7 suppression ban eff. 2024-10-21; CRFA 15 U.S.C. 45b in force)"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: US
+  title: "Disclose insider reviews and don't run deceptive company-controlled review sites"
+  requirement: >
+    The Reviews Rule requires clear disclosure of material connections for insider
+    reviews (by officers, employees, or their relatives/agents), restricts soliciting
+    such reviews, and prohibits operating a website that purports to provide independent
+    reviews but is in fact controlled by the company whose products are reviewed.
+  test: >
+    Check whether reviews/testimonials from employees, owners, or their relatives are
+    disclosed as such, and whether any "independent" review site is actually company-run.
+    FAIL on undisclosed insider reviews or a disguised company-controlled review site.
+  evidence: Reviewer relationships; disclosure of insider status; ownership of any "independent" review property.
+  statute: "Consumer Reviews and Testimonials Rule"
+  citation: "16 CFR 465.5, 465.6"
+  severity: high
+  enforceable_from: "2024-10-21"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Disclose insider reviews clearly; do not present a company-controlled site as independent.
+  sources:
+    - https://www.ftc.gov/legal-library/browse/rules/consumer-reviews-testimonials-rule
+    - https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers
+  verification: "verified 2026-12-01 (16 CFR 465.5-465.6 effective 2024-10-21)"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: US
+  title: "No fake or bought social-media indicators (followers, likes, views)"
+  requirement: >
+    The Reviews Rule prohibits selling or buying fake indicators of social-media
+    influence (followers, likes, views, etc.) where the buyer knew or should have known
+    they were fake and the indicators misrepresent influence for a commercial purpose.
+    Misrepresenting follower/engagement counts to consumers or advertisers is deceptive.
+  test: >
+    Check whether the business buys or sells fake followers/likes/views or materially
+    misrepresents its social influence/engagement metrics. Flag any use of purchased
+    fake engagement in marketing.
+  evidence: Engagement-sourcing practices; third-party follower/like purchases; claimed vs real metrics.
+  statute: "Consumer Reviews and Testimonials Rule"
+  citation: "16 CFR 465.8"
+  severity: medium
+  enforceable_from: "2024-10-21"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Do not buy or sell fake social-media indicators; base influence claims on genuine metrics.
+  sources:
+    - https://www.ftc.gov/legal-library/browse/rules/consumer-reviews-testimonials-rule
+    - https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers
+  verification: "verified 2026-12-01 (16 CFR 465.8 effective 2024-10-21)"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: US
+  title: "Objective advertising claims are substantiated before dissemination"
+  requirement: >
+    Under FTC Act s.5 and FTC policy, advertisers must have a reasonable basis to
+    support objective/express claims BEFORE they are made. Health, safety, efficacy, and
+    establishment claims typically require competent and reliable scientific evidence.
+    "Up to", comparative, "#1", and savings claims must be substantiated and not convey
+    a misleading net impression.
+  test: >
+    Inspect objective claims (performance, health, savings, comparatives, superlatives).
+    Flag any that lack apparent substantiation or that overstate typical results; route
+    to counsel for the substantiation standard applicable to the claim.
+  evidence: Ad creatives and landing copy; substantiation files; basis for comparatives/superlatives.
+  statute: "FTC Act s.5; FTC Policy Statement Regarding Advertising Substantiation"
+  citation: "15 U.S.C. 45(a)"
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Hold adequate substantiation for every objective claim before publishing; match the evidence to the claim type.
+  sources:
+    - https://www.ftc.gov/business-guidance/advertising-marketing
+    - https://www.ftc.gov/legal-library/browse/federal-register-notices/ftc-policy-statement-regarding-advertising-substantiation
+  verification: "verified 2026-12-01 (prior-substantiation doctrine under s.5; standard is claim-specific, hence indicator)"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: US
+  title: "Testimonials and 'results' claims reflect typical experience or disclose otherwise"
+  requirement: >
+    Under the Endorsement Guides, a testimonial that conveys a typical result must
+    reflect what consumers will generally achieve; if the depicted result is atypical,
+    the advertiser must have substantiation for a generally-expected-results claim or
+    clearly disclose the generally expected performance. "Results not typical" disclaimers
+    do not cure a misleading net impression on their own.
+  test: >
+    Inspect results-based testimonials ("I lost 30 lbs", "I made $10k"). Flag atypical
+    results presented as typical, or reliance on a bare "results may vary" disclaimer
+    without substantiation of generally expected results.
+  evidence: Testimonial content; substantiation of typical results; disclaimer wording and prominence.
+  statute: "FTC Act s.5; FTC Endorsement Guides"
+  citation: "15 U.S.C. 45; 16 CFR Part 255 (s. 255.2 consumer endorsements)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Use testimonials that reflect typical results, or substantiate and clearly state generally expected performance.
+  sources:
+    - https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking
+    - https://www.ftc.gov/legal-library/browse/federal-register-notices/guides-concerning-use-endorsements-testimonials-advertising
+  verification: "verified 2026-12-01 (Endorsement Guides 16 CFR Part 255; typical-results principle; enforced via s.5)"
+
+- id: AD-08
+  domain: advertising
+  jurisdiction: US
+  title: "No deceptive or manipulative dark patterns in advertising and choice flows"
+  requirement: >
+    The FTC's September 2022 staff report "Bringing Dark Patterns to Light" and
+    subsequent enforcement treat manipulative interface designs as potential FTC Act s.5
+    violations: disguised ads, induced-to-overspend defaults, false urgency/scarcity,
+    hidden material terms, obstruction of cancellation, and tricking consumers into
+    sharing data or consenting. These are enforced case-by-case under s.5 (and overlap
+    with ROSCA, the Reviews Rule, and CPRA's dark-pattern provisions).
+  test: >
+    Inspect ad labeling, defaults, consent dialogs, pricing/urgency cues, and
+    cancellation paths. Flag disguised ads, prechecked costly add-ons, fabricated
+    urgency/scarcity, hidden fees/terms, or obstructed cancel/decline options for counsel.
+  evidence: Screenshots of ad labels, consent UIs, defaults, urgency cues, and cancel/decline flows.
+  statute: "FTC Act s.5 (FTC staff report, Bringing Dark Patterns to Light, 2022)"
+  citation: "15 U.S.C. 45(a)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Label ads, use neutral defaults and symmetric choices, disclose material terms, and make declining/cancelling easy.
+  sources:
+    - https://www.ftc.gov/reports/bringing-dark-patterns-light
+    - https://www.ftc.gov/news-events/news/press-releases/2022/09/ftc-report-shows-rise-sophisticated-dark-patterns-designed-trick-trap-consumers
+  verification: "verified 2026-12-01 (2022 staff report, not a rule; enforced via s.5, hence indicator)"
+
+- id: AD-09
+  domain: advertising
+  jurisdiction: US
+  title: "Native ads and sponsored content are clearly identifiable as advertising"
+  requirement: >
+    Under the FTC's Native Advertising guidance and s.5, advertising that is formatted to
+    look like independent editorial, news, or user content must be clearly and
+    prominently identified as an ad (e.g., "Ad", "Sponsored", "Paid Advertisement") so a
+    reasonable consumer is not deceived about its commercial nature or source.
+  test: >
+    Inspect content that resembles articles, listicles, or organic posts. FAIL if
+    sponsored/paid-placement content carries no clear, prominent ad label, or the label
+    is ambiguous ("Presented by", "Promoted") in a way that does not convey it is an ad.
+  evidence: Native/sponsored content; label presence, wording, and prominence; link destinations.
+  statute: "FTC Act s.5; FTC Enforcement Policy Statement on Deceptively Formatted Advertisements"
+  citation: "15 U.S.C. 45(a)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Label native/sponsored content clearly and prominently as advertising, near the content itself.
+  sources:
+    - https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses
+    - https://www.ftc.gov/legal-library/browse/federal-register-notices/enforcement-policy-statement-deceptively-formatted-advertisements
+  verification: "verified 2026-12-01 (FTC Native Advertising guidance under s.5; enforced case-by-case, hence indicator)"

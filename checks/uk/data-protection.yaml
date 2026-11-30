@@ -1,0 +1,378 @@
+# UK data protection — UK GDPR + Data Protection Act 2018, as amended by the
+# Data (Use and Access) Act 2025 (DUAA). IDs DP-01..DP-15, jurisdiction UK.
+# Core UK GDPR / DPA 2018 duties are LIVE (retained from 2018/2021). DUAA-specific
+# new items carry the 2026-02-05 commencement (Part 5, Commencement No. 3 Regs).
+- id: DP-01
+  domain: data-protection
+  jurisdiction: UK
+  title: A lawful basis is identified and documented for each processing purpose
+  requirement: >
+    A controller must have a valid Article 6 lawful basis (consent, contract,
+    legal obligation, vital interests, public task, or legitimate interests) for
+    every processing purpose, decided before processing begins and recorded.
+  test: >
+    Read the privacy notice and any ROPA. FAIL if no lawful basis is stated, if
+    "consent" is claimed but not freely given/specific (e.g. bundled into T&Cs),
+    or if legitimate interests is asserted with no balancing test on record.
+  evidence: Privacy notice; record of processing activities; legitimate-interests assessment.
+  statute: UK GDPR (retained Regulation (EU) 2016/679) + Data Protection Act 2018
+  citation: UK GDPR Art 6; DPA 2018 Part 2
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Map each purpose to a lawful basis; document a legitimate-interests assessment where relied on.
+  sources:
+    - https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/
+    - https://www.legislation.gov.uk/eur/2016/679/contents
+  verification: "verified 2026-12-01 (UK GDPR/DPA 2018 live; ICO guidance current)"
+
+- id: DP-02
+  domain: data-protection
+  jurisdiction: UK
+  title: Transparent privacy notice with all Article 13/14 information
+  requirement: >
+    At collection, the controller must give the data subject the identity and
+    contact details of the controller (and DPO/representative where applicable),
+    purposes and lawful basis, recipients, retention periods, data-subject
+    rights, the right to complain to the ICO, and any international transfers.
+  test: >
+    Read the privacy notice. FAIL if it omits lawful basis, retention, the list
+    of data-subject rights, the ICO complaint route, or transfer information, or
+    if it is not reasonably accessible from where data is collected.
+  evidence: Full privacy/cookie notice text; collection points (forms, sign-up, checkout).
+  statute: UK GDPR + Data Protection Act 2018
+  citation: UK GDPR Arts 12-14
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish an Art 13/14-complete notice; link it from every collection point.
+  sources:
+    - https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/
+    - https://www.legislation.gov.uk/eur/2016/679/contents
+  verification: "verified 2026-12-01"
+
+- id: DP-03
+  domain: data-protection
+  jurisdiction: UK
+  title: Subject access requests answered within one month (DUAA clock rules)
+  requirement: >
+    A controller must respond to a data-subject access request without undue
+    delay and within one month (extendable by two months for complex requests).
+    DUAA 2025 confirms a "stop the clock" where the controller reasonably needs
+    information to locate the data, and that only reasonable and proportionate
+    searches are required.
+  test: >
+    Review the DSAR procedure and a sample response. FAIL if there is no DSAR
+    route, if the one-month clock is ignored, or if a fee is charged for a first,
+    non-excessive request.
+  evidence: DSAR policy; a worked example; the contact channel for rights requests.
+  statute: UK GDPR + Data Protection Act 2018, as amended by Data (Use and Access) Act 2025
+  citation: UK GDPR Art 15; DUAA 2025 Part 5
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a DSAR route; log receipt; respond within one month or notify an extension.
+  sources:
+    - https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/right-of-access/
+    - https://www.gov.uk/guidance/data-use-and-access-act-2025-data-protection-and-privacy-changes
+  verification: "verified 2026-12-01 (DUAA DSAR clarifications in force from 5 Feb 2026, Part 5)"
+
+- id: DP-04
+  domain: data-protection
+  jurisdiction: UK
+  title: Special-category and criminal-offence data has an Article 9/10 condition
+  requirement: >
+    Processing of special-category data (health, biometric, race, sexual
+    orientation, etc.) needs both an Art 6 basis and an Art 9 condition; criminal
+    offence data needs an Art 10 basis, usually with a DPA 2018 Schedule 1
+    condition and an appropriate policy document.
+  test: >
+    Identify any special-category or offence data collected (health claims,
+    biometric login, etc.). FAIL if collected with no Art 9/10 condition or, where
+    required, no appropriate policy document.
+  evidence: Data inventory; forms capturing health/biometric data; appropriate policy document.
+  statute: UK GDPR + Data Protection Act 2018
+  citation: UK GDPR Arts 9-10; DPA 2018 Sch 1
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Map an Art 9/10 condition; draft the appropriate policy document where Sch 1 requires it.
+  sources:
+    - https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/
+  verification: "verified 2026-12-01"
+
+- id: DP-05
+  domain: data-protection
+  jurisdiction: UK
+  title: A DPO is appointed where Article 37 requires one
+  requirement: >
+    A controller must appoint a Data Protection Officer where its core activities
+    involve large-scale regular and systematic monitoring, or large-scale
+    processing of special-category/offence data, or where it is a public authority.
+  test: >
+    Assess the processing profile. FAIL (indicator) if the Art 37 triggers are met
+    but no DPO is designated or published, or no documented reason records why one
+    is not required.
+  evidence: DPO contact details in the privacy notice; a documented DPO assessment.
+  statute: UK GDPR
+  citation: UK GDPR Arts 37-39
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Run and record a DPO-necessity assessment; appoint and publish a DPO if triggered.
+  sources:
+    - https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/data-protection-officers
+  verification: "verified 2026-12-01"
+
+- id: DP-06
+  domain: data-protection
+  jurisdiction: UK
+  title: Non-UK controllers appoint a UK representative (Article 27)
+  requirement: >
+    A controller established outside the UK that offers goods or services to, or
+    monitors the behaviour of, people in the UK must designate a UK representative
+    and name them in the privacy notice (subject to the Art 27(2) exemptions).
+  test: >
+    Determine where the controller is established. If outside the UK and targeting
+    UK users, FAIL (indicator) if no UK representative is named. SKIP if the
+    controller is UK-established.
+  evidence: Controller's place of establishment; privacy notice; representative details.
+  statute: UK GDPR + Data Protection Act 2018
+  citation: UK GDPR Art 27
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Appoint a UK-based representative; publish their name and contact details.
+  sources:
+    - https://www.legislation.gov.uk/eur/2016/679/article/27
+  verification: "verified 2026-12-01 (applies only to non-UK controllers)"
+
+- id: DP-07
+  domain: data-protection
+  jurisdiction: UK
+  title: A DPIA is carried out for high-risk processing
+  requirement: >
+    Where processing is likely to result in a high risk to individuals
+    (large-scale special-category data, systematic profiling, large-scale
+    monitoring of public areas, etc.), the controller must complete a Data
+    Protection Impact Assessment before processing.
+  test: >
+    Identify high-risk processing (behavioural tracking, profiling, biometrics).
+    FAIL (indicator) if the ICO high-risk triggers are met but no DPIA exists.
+  evidence: DPIA register; completed DPIA(s); processing descriptions.
+  statute: UK GDPR
+  citation: UK GDPR Art 35
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Screen processing against the ICO DPIA list; complete DPIAs for high-risk activities.
+  sources:
+    - https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/
+  verification: "verified 2026-12-01"
+
+- id: DP-08
+  domain: data-protection
+  jurisdiction: UK
+  title: Personal data breaches reported to the ICO within 72 hours
+  requirement: >
+    A controller must report a notifiable personal data breach to the ICO without
+    undue delay and, where feasible, within 72 hours of becoming aware, and must
+    inform affected individuals where the breach is likely to result in a high
+    risk to their rights and freedoms.
+  test: >
+    Review the incident-response plan. FAIL if there is no breach procedure naming
+    the ICO and the 72-hour window, no breach log, or no criteria for informing
+    affected individuals.
+  evidence: Incident-response/breach plan; breach log; notification templates.
+  statute: UK GDPR + Data Protection Act 2018
+  citation: UK GDPR Arts 33-34
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Adopt a breach runbook with the 72-hour ICO deadline and a high-risk notification test; keep a breach log.
+  sources:
+    - https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/
+    - https://www.legislation.gov.uk/eur/2016/679/contents
+  verification: "verified 2026-12-01"
+
+- id: DP-09
+  domain: data-protection
+  jurisdiction: UK
+  title: International transfers use a valid mechanism (adequacy / IDTA / Addendum)
+  requirement: >
+    Personal data transferred outside the UK needs a transfer mechanism: a UK
+    adequacy regulation, the UK International Data Transfer Agreement (IDTA) or the
+    UK Addendum to the EU SCCs, plus a transfer risk assessment, or an Art 49
+    derogation.
+  test: >
+    List processors/recipients outside the UK (hosting, analytics, support). FAIL
+    if transfers occur to non-adequate countries with no IDTA/Addendum or recorded
+    derogation and no transfer risk assessment.
+  evidence: Sub-processor list and locations; transfer agreements; transfer risk assessments.
+  statute: UK GDPR + Data Protection Act 2018
+  citation: UK GDPR Arts 44-49
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Put an IDTA or UK Addendum in place for non-adequate transfers; document the transfer risk assessment.
+  sources:
+    - https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/
+  verification: "verified 2026-12-01"
+
+- id: DP-10
+  domain: data-protection
+  jurisdiction: UK
+  title: Services likely accessed by children follow the Age Appropriate Design Code
+  requirement: >
+    An information society service likely to be accessed by children must conform
+    to the ICO Age Appropriate Design Code (Children's Code): high-privacy
+    defaults, data minimisation, no detrimental use, age-appropriate transparency,
+    and nudge techniques that do not undermine privacy. DUAA 2025 adds a statutory
+    duty to consider how such services protect and support children.
+  test: >
+    Assess whether children are likely to access the service. If so, FAIL
+    (indicator) if default settings are not high-privacy, geolocation is on by
+    default, or profiling/behavioural advertising targets children. SKIP if not
+    child-accessible.
+  evidence: Default privacy settings; age-assurance approach; children's transparency materials.
+  statute: Data Protection Act 2018 (ICO Children's Code) + Data (Use and Access) Act 2025
+  citation: DPA 2018 s.123 (code); UK GDPR Art 8; DUAA 2025 Part 5
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Apply the Children's Code standards; set high-privacy defaults; turn off child-directed profiling.
+  sources:
+    - https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/
+  verification: "verified 2026-12-01 (Children's Code live since 2 Sept 2021; DUAA children duty in force 5 Feb 2026)"
+
+- id: DP-11
+  domain: data-protection
+  jurisdiction: UK
+  title: Data minimisation and a defined retention/erasure schedule
+  requirement: >
+    Personal data must be adequate, relevant and limited to what is necessary, and
+    kept no longer than needed. Controllers should operate a retention schedule and
+    honour erasure where there is no lawful reason to keep data.
+  test: >
+    Check forms and the retention schedule. FAIL (indicator) if data is collected
+    beyond the stated purpose, if there is no retention schedule, or if "indefinite"
+    retention is the default.
+  evidence: Collection forms; retention/erasure schedule; deletion routines.
+  statute: UK GDPR
+  citation: UK GDPR Art 5(1)(c),(e); Art 17
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Trim collected fields to purpose; publish and enforce a retention schedule; wire an erasure route.
+  sources:
+    - https://www.legislation.gov.uk/eur/2016/679/article/5
+  verification: "verified 2026-12-01"
+
+- id: DP-12
+  domain: data-protection
+  jurisdiction: UK
+  title: Recognised-legitimate-interests basis used only within DUAA scope
+  requirement: >
+    DUAA 2025 adds a new lawful basis of "recognised legitimate interests" (e.g.
+    crime prevention, safeguarding, emergencies, national security) that needs no
+    balancing test. It is limited to the purposes listed in the new Annex and must
+    not be stretched to ordinary marketing or commercial processing.
+  test: >
+    Review any reliance on recognised legitimate interests. FAIL (indicator) if it
+    is claimed for a purpose outside the DUAA list (e.g. behavioural advertising)
+    instead of ordinary legitimate interests with a balancing test.
+  evidence: Lawful-basis mapping; privacy notice wording.
+  statute: UK GDPR, as amended by Data (Use and Access) Act 2025
+  citation: UK GDPR Art 6(1)(ea) + new Annex 1 (inserted by DUAA 2025)
+  severity: medium
+  enforceable_from: "2026-02-05"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Confine the recognised-legitimate-interests basis to listed purposes; use ordinary LI (with a test) otherwise.
+  sources:
+    - https://www.gov.uk/guidance/data-use-and-access-act-2025-data-protection-and-privacy-changes
+    - https://ico.org.uk/about-the-ico/what-we-do/legislation-we-cover/data-use-and-access-act-2025/
+  verification: "verified 2026-12-01 (DUAA Part 5 in force 5 Feb 2026)"
+
+- id: DP-13
+  domain: data-protection
+  jurisdiction: UK
+  title: A complaints route to the controller is provided (DUAA complaints duty)
+  requirement: >
+    DUAA 2025 introduces a duty for controllers to facilitate and respond to
+    data-protection complaints from individuals (including a means such as an
+    electronic complaint form) before those individuals escalate to the ICO.
+  test: >
+    Check for a data-protection complaints channel. FAIL (indicator) if the only
+    route offered is "complain to the ICO" with no direct controller complaint
+    mechanism or acknowledgement/outcome process.
+  evidence: Complaints form or contact; complaints-handling procedure; privacy notice wording.
+  statute: UK GDPR + Data Protection Act 2018, as amended by Data (Use and Access) Act 2025
+  citation: DUAA 2025 Part 5 (data-subject complaints)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add a complaints form/route; acknowledge receipt; tell the complainant the outcome.
+  sources:
+    - https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement
+  verification: "verified 2026-12-01 (GOV.UK: complaints-handling duty expected ~12 months after Royal Assent; ICO states all DP provisions now in force; exact commencement day unconfirmed — treat as live, confirm SI)"
+
+- id: DP-14
+  domain: data-protection
+  jurisdiction: UK
+  title: Solely-automated decisions with significant effect carry safeguards
+  requirement: >
+    DUAA 2025 makes solely-automated decision-making more permissive but requires
+    safeguards: inform individuals of significant automated decisions, let them
+    make representations, obtain human intervention and contest the decision.
+  test: >
+    Identify any solely-automated decision with legal or similarly significant
+    effect (automated credit, eligibility, pricing). FAIL (indicator) if made
+    without the required notice, human-review route and contest mechanism.
+  evidence: Description of automated decisioning; notice given; human-review workflow.
+  statute: UK GDPR, as amended by Data (Use and Access) Act 2025
+  citation: UK GDPR Art 22 (as amended by DUAA 2025)
+  severity: medium
+  enforceable_from: "2026-02-05"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add notice, a human-intervention route and a contest mechanism to significant automated decisions.
+  sources:
+    - https://www.gov.uk/guidance/data-use-and-access-act-2025-data-protection-and-privacy-changes
+  verification: "verified 2026-12-01 (DUAA Part 5 in force 5 Feb 2026)"
+
+- id: DP-15
+  domain: data-protection
+  jurisdiction: UK
+  title: Controller is registered with the ICO and pays the data protection fee
+  requirement: >
+    Unless exempt, every controller must register with the ICO and pay the annual
+    data protection fee under the Data Protection (Charges and Information)
+    Regulations 2018.
+  test: >
+    Check the ICO register for the organisation. FAIL if the controller processes
+    personal data, is not exempt, and is not on the ICO register / has not paid the
+    fee.
+  evidence: ICO registration entry; fee payment confirmation.
+  statute: Data Protection Act 2018 + Data Protection (Charges and Information) Regulations 2018
+  citation: DPA 2018 s.137; SI 2018/480
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Register with the ICO and pay the correct tier of the data protection fee.
+  sources:
+    - https://ico.org.uk/for-organisations/data-protection-fee/
+  verification: "verified 2026-12-01"

@@ -1,0 +1,221 @@
+# Advertising domain (CH) — checks obey tools/schema.json.
+# ID prefix: AD-. Instruments:
+#   - Unfair Competition Act (UWG / LCD, SR 241): misleading advertising (Art 3(1)(b)),
+#     aggressive/deceptive methods, and comparative advertising (Art 3(1)(e) —
+#     unlawful if inaccurate, misleading, needlessly disparaging or imitating).
+#   - Price Indication Ordinance (PBV / OIP, SR 942.211): rules on price comparisons,
+#     "was/now" and self-comparison discounts; SECO issued revised guidance that
+#     entered into force 1 January 2025.
+#   - Swiss Commission for Fairness (SFCC / Lauterkeitskommission): a SELF-REGULATORY
+#     body — it issues recommendations/reprimands but CANNOT impose fines. Its
+#     principles require commercial communication (incl. influencer posts) to be
+#     identifiable as advertising. Influencer-disclosure checks are indicators.
+# Verified 2026-12-01 (UWG comparative-advertising rule and the SFCC's self-regulatory,
+# no-sanction nature — Chambers / legal commentary, web search; PBV discount revision
+# 1 Jan 2025 — SECO/CMS). Exact UWG letter numbering from recall, confirm on fedlex.
+# Not legal advice. See docs/ch/advertising.md.
+
+- id: AD-01
+  domain: advertising
+  jurisdiction: CH
+  title: "No misleading advertising about goods, prices or the business (UWG Art 3(1)(b))"
+  requirement: >
+    It is unfair to make incorrect or misleading statements about oneself, one's
+    goods, works, services, prices, stock, or business circumstances, or to favour
+    oneself by such statements. Advertising claims must be accurate and not create a
+    misleading overall impression.
+  test: >
+    FAIL if advertising makes inaccurate or misleading claims about the product, its
+    origin/quality, stock/availability, or price, or creates a misleading overall
+    impression.
+  evidence: The advertising copy and claims; substantiation; the overall impression on a typical consumer.
+  statute: Unfair Competition Act (UWG / LCD, SR 241)
+  citation: Art 3(1)(b) (incorrect or misleading statements)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Ensure every advertising claim is accurate and substantiated; fix misleading overall impressions.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
+    - https://www.seco.admin.ch/seco/en/home/Werbe_Geschaeftsmethoden.html
+  verification: "verified 2026-12-01 (UWG prohibits incorrect/misleading advertising statements — SECO / legal commentary, web search); Art 3(1)(b) letter from recall, confirm on fedlex"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: CH
+  title: "Comparative advertising is accurate and not disparaging (UWG Art 3(1)(e))"
+  requirement: >
+    Comparative advertising is permitted but unlawful where it is inaccurate,
+    misleading, needlessly disparaging of a competitor, or needlessly imitative, or
+    where it unfairly exploits a competitor's reputation. Comparisons must be true and
+    fair.
+  test: >
+    FLAG comparisons that are inaccurate, cherry-picked to mislead, needlessly
+    disparaging of a named/identifiable competitor, or that trade on a competitor's
+    reputation.
+  evidence: The comparative claim; the data behind it; how competitors are depicted.
+  statute: Unfair Competition Act (UWG / LCD, SR 241)
+  citation: Art 3(1)(e) (comparative advertising)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Make comparisons accurate, fair and substantiated; avoid needless disparagement or reputation-trading.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
+    - https://www.seco.admin.ch/seco/en/home/Werbe_Geschaeftsmethoden.html
+  verification: "verified 2026-12-01 (UWG Art 3(1)(e): comparative advertising unlawful if inaccurate, misleading, needlessly disparaging or imitating — Chambers Advertising & Marketing / legal commentary, web search); letter numbering from recall"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: CH
+  title: "Price comparisons and 'was/now' discounts comply with the PBV"
+  requirement: >
+    Price comparisons — reference prices, "was/now", recommended-retail comparisons,
+    and self-comparison discounts — are regulated by the Price Indication Ordinance.
+    A reference/strike-through price must be real and recent (e.g. a price actually
+    charged in the recent past), not invented to inflate the discount. SECO issued
+    revised guidance on self-comparison discount pricing that entered into force on
+    1 January 2025.
+  test: >
+    FLAG strike-through / "was X now Y" or "% off" claims where the reference price was
+    not genuinely charged in the recent period, or where the comparison basis is not
+    disclosed.
+  evidence: The reference/strike-through price; the period it was actually charged; the stated comparison basis.
+  statute: Price Indication Ordinance (PBV / OIP, SR 942.211)
+  citation: Arts 16-17 (comparative price indications); SECO discount-pricing guidance (in force 1 Jan 2025)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Use only genuine, recent reference prices for discounts; disclose the comparison basis; follow SECO's self-comparison guidance.
+  sources:
+    - https://www.kmu.admin.ch/en/price-labeling
+    - https://cms.law/en/che/legal-updates/advertising-discount-pricing-in-swiss-retail-seco-provides-guidance-on-the-revised-price-indication-ordinance
+  verification: "verified 2026-12-01 (PBV regulates comparative/discount price indications; SECO self-comparison discount guidance in force 1 Jan 2025 — SECO / CMS, web search); Arts 16-17 OIP numbering from recall, confirm on fedlex"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: CH
+  title: "Advertising is identifiable as advertising; no surreptitious/native deception"
+  requirement: >
+    Commercial communication must be recognisable as advertising. Native ads,
+    advertorials and sponsored placements that are disguised as independent editorial
+    content are unfair/deceptive. The SFCC's principles require clear identifiability
+    of the commercial nature of a message.
+  test: >
+    FLAG paid/sponsored content presented as neutral editorial, reviews or user
+    content without a clear advertising/sponsorship label.
+  evidence: Sponsored/native placements and their labelling; any paid reviews or placements.
+  statute: Unfair Competition Act (UWG / LCD, SR 241) + SFCC principles
+  citation: UWG Art 3 (deceptive methods); SFCC principle on identifiability of advertising
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Label sponsored/native content clearly as advertising; separate paid placements from editorial.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
+    - https://www.faire-werbung.ch/en/
+  verification: "unverified - advertising-identifiability principle (UWG + SFCC) from recall and commentary; exact basis not re-read this session - confirm with SFCC principles / fedlex"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: CH
+  title: "Influencer / sponsored posts disclose the commercial relationship"
+  requirement: >
+    Where a creator is paid or incentivised to promote a product, the post should be
+    identifiable as advertising (e.g. a clear "advertising / paid partnership" label).
+    This flows from the identifiability principle; the SFCC has held it applies to
+    social-media posts. The SFCC is self-regulatory and cannot fine, but undisclosed
+    paid promotion can also be unfair under the UWG.
+  test: >
+    FLAG paid influencer/affiliate posts promoting the brand with no disclosure of the
+    commercial relationship (no "ad/sponsored/paid partnership" marking).
+  evidence: Influencer/affiliate agreements; sample posts and their disclosure labels.
+  statute: Unfair Competition Act (UWG / LCD, SR 241) + SFCC principles
+  citation: SFCC principle on identifiability (applied to social media); UWG Art 3 (deceptive methods)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Require influencers/affiliates to label paid posts clearly as advertising; put the obligation in the contract.
+  sources:
+    - https://www.faire-werbung.ch/en/
+    - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
+  verification: "verified 2026-12-01 (SFCC is self-regulatory with no sanctioning power and treats identifiability as applying to social-media/influencer posts — Chambers / swissinfo, web search); exact principle wording from recall"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: CH
+  title: "No aggressive or unfair sales methods (fake scarcity, pressure)"
+  requirement: >
+    Aggressive and deceptive sales methods are unfair under the UWG — for example
+    fabricated countdown timers, false "only 2 left" scarcity, or fake "others are
+    buying now" pressure that is not genuine. Urgency cues must be truthful.
+  test: >
+    FLAG countdown timers that reset, "low stock"/"X people viewing" claims not tied
+    to real data, or other manufactured-urgency dark patterns.
+  evidence: Scarcity/urgency widgets and whether they reflect real stock/activity; timer behaviour on reload.
+  statute: Unfair Competition Act (UWG / LCD, SR 241)
+  citation: Art 3 (deceptive / aggressive methods); Art 2 (general unfairness clause)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Remove fake urgency/scarcity; show countdowns and stock counts only where they are genuine.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
+    - https://www.seco.admin.ch/seco/en/home/Werbe_Geschaeftsmethoden.html
+  verification: "unverified - treatment of fake scarcity/urgency under UWG Art 2/3 from recall and general principle; not re-read against a specific decision this session - confirm on fedlex / SFCC"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: CH
+  title: "Testimonials, reviews and endorsements are genuine"
+  requirement: >
+    Customer reviews, ratings and testimonials used in advertising must be genuine.
+    Fake, bought or materially filtered reviews presented as authentic consumer
+    feedback are misleading and unfair under the UWG.
+  test: >
+    FLAG displayed reviews/testimonials that are fabricated, incentivised without
+    disclosure, or selectively filtered to hide negatives while implying they are the
+    full picture.
+  evidence: Source and verification of displayed reviews; any incentives; moderation/filtering practices.
+  statute: Unfair Competition Act (UWG / LCD, SR 241)
+  citation: Art 3(1)(b) (misleading statements) / Art 2 (general clause)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Display only genuine reviews; disclose incentivised reviews; do not present filtered ratings as the full picture.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
+    - https://www.seco.admin.ch/seco/en/home/Werbe_Geschaeftsmethoden.html
+  verification: "unverified - fake-review treatment under UWG from recall and general principle; not re-read against a specific decision this session - confirm on fedlex / SFCC"
+
+- id: AD-08
+  domain: advertising
+  jurisdiction: CH
+  title: "Prize draws, promotions and conditions stated clearly"
+  requirement: >
+    Promotional offers, competitions and prize draws must state their conditions
+    clearly and not mislead (e.g. the real cost, duration, eligibility, and the odds
+    or participation requirements). Misleading promotional mechanics are unfair under
+    the UWG.
+  test: >
+    FLAG promotions/draws where the material conditions (cost, duration, eligibility,
+    how to participate without purchase where relevant) are hidden or misleading.
+  evidence: Promotion/competition terms; how conditions are presented; any purchase-to-enter mechanics.
+  statute: Unfair Competition Act (UWG / LCD, SR 241)
+  citation: Art 3(1) (misleading methods incl. competitions/prize draws)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: State promotion and prize-draw conditions clearly and completely; do not mislead on cost, odds or eligibility.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
+    - https://www.seco.admin.ch/seco/en/home/Werbe_Geschaeftsmethoden.html
+  verification: "unverified - promotion/prize-draw transparency under UWG from recall and general principle; specific letter not re-read this session - confirm on fedlex / SFCC"

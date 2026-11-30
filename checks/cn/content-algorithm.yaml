@@ -1,0 +1,234 @@
+# Content & Algorithm domain (CN, mainland China) — checks obey tools/schema.json.
+# ID prefix: ALG-. Jurisdiction: CN (mainland). HK/Macau/Taiwan separate, OUT OF SCOPE.
+# Statutes: Internet Information Service Algorithmic Recommendation Management
+# Provisions (CAC et al., in force 1 Mar 2022); Provisions on the Administration of
+# Deep Synthesis of Internet Information Services (CAC et al., deep-synthesis rules);
+# Measures for Labelling AI-Generated Synthetic Content + mandatory standard
+# GB 45438-2025 (in force 1 Sep 2025); PIPL (automated decision-making, Art 24).
+# Article numbers for PIPL and the deep-synthesis rules are from recall and not
+# re-checked against primary text. The Algorithm Provisions (1 Mar 2022, incl. the
+# Art 24/26 filing-number display) and the AI-labelling Measures (in force 1 Sep
+# 2025) were verified via secondary sources on 2026-12-01.
+# Not legal advice. See docs/cn/content-algorithm.md.
+
+- id: ALG-01
+  domain: content-algorithm
+  jurisdiction: CN
+  title: "Algorithm filing and displayed filing number for influential recommenders"
+  requirement: >
+    A provider of algorithmic recommendation services with public-opinion
+    attributes or social-mobilization capability must file information about its
+    algorithm through the CAC's internet-information-service algorithm filing system
+    and complete a security self-assessment; once filed, it must display its filing
+    (record) number and a link to the public notice in a conspicuous place on its
+    website/app.
+  test: >
+    If the service uses recommendation algorithms and can shape public opinion, FLAG
+    if it has no algorithm filing, or FAIL if, having filed, it does not display the
+    filing number conspicuously.
+  evidence: Algorithm filing record; displayed filing number/link; security self-assessment.
+  statute: Internet Information Service Algorithmic Recommendation Management Provisions (2022)
+  citation: Art 24 (filing); Art 26 (display filing number + public-notice link)
+  severity: medium
+  enforceable_from: "2022-03-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: File the algorithm and run a self-assessment; display the filing number and public-notice link conspicuously.
+  sources:
+    - https://digichina.stanford.edu/work/translation-internet-information-service-algorithmic-recommendation-management-provisions-effective-march-1-2022/
+    - http://www.cac.gov.cn/
+  verification: "verified 2026-12-01 via secondary sources (DigiChina translation, Sheppard Mullin) — Algorithm Provisions in force 1 Mar 2022; Art 26 requires display of the filing number"
+
+- id: ALG-02
+  domain: content-algorithm
+  jurisdiction: CN
+  title: "User option to turn off algorithmic recommendation and tags"
+  requirement: >
+    A provider of algorithmic recommendation services must give users a convenient
+    option to turn OFF algorithmic recommendation, and must let users select, modify
+    or delete the user tags/characteristics used to push content. It must not use
+    algorithms to unreasonably differentiate treatment of users in violation of law.
+  test: >
+    Look for an algorithm-recommendation off switch and tag controls. FAIL if there
+    is no convenient way to turn off algorithmic recommendation or to manage the
+    interest tags used.
+  evidence: "Settings screenshots: recommendation off switch; interest-tag controls."
+  statute: Internet Information Service Algorithmic Recommendation Management Provisions (2022)
+  citation: Art 17 (option to turn off; manage tags)
+  severity: medium
+  enforceable_from: "2022-03-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a convenient "turn off algorithmic recommendation" switch and controls to select/modify/delete interest tags.
+  sources:
+    - https://digichina.stanford.edu/work/translation-internet-information-service-algorithmic-recommendation-management-provisions-effective-march-1-2022/
+    - http://www.cac.gov.cn/
+  verification: "verified 2026-12-01 via secondary sources — Algorithm Provisions Art 17 requires an off switch and user-tag controls (in force 1 Mar 2022)"
+
+- id: ALG-03
+  domain: content-algorithm
+  jurisdiction: CN
+  title: "Automated decision-making transparency; personalised-marketing opt-out"
+  requirement: >
+    Where PI is used for automated decision-making, the processor must ensure
+    transparency and fair/reasonable results and must not apply unreasonable
+    differential treatment on price or terms. For information push or commercial
+    marketing to an individual via automated decision-making, it must offer a
+    non-targeted option or an easy way to refuse; decisions with a major effect on
+    the individual carry a right to an explanation and to refuse an
+    automated-only decision.
+  test: >
+    Review personalised push/marketing. FAIL if there is no option to receive
+    non-targeted content or to opt out of personalised marketing, or no explanation
+    route for significant automated decisions.
+  evidence: Personalised-marketing settings; non-targeted option; explanation/appeal route.
+  statute: Personal Information Protection Law (PIPL)
+  citation: Art 24 (automated decision-making; marketing opt-out; explanation)
+  severity: high
+  enforceable_from: "2021-11-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Offer a non-targeted option and an easy opt-out for personalised marketing; provide explanation/appeal for significant automated decisions.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - PIPL Art 24 from recall, not re-checked against primary this session"
+
+- id: ALG-04
+  domain: content-algorithm
+  jurisdiction: CN
+  title: "AI-generated / synthetic content is labelled (explicit and implicit)"
+  requirement: >
+    Providers that offer AI/deep-synthesis generation (text, images, audio, video,
+    virtual scenes) must add BOTH an explicit label (visible/audible notice that the
+    content is AI-generated) and an implicit label (embedded metadata) to generated
+    synthetic content, under the Measures for Labelling AI-Generated Synthetic
+    Content and mandatory standard GB 45438-2025 (in force 1 Sep 2025). Content
+    distribution platforms must verify and surface such labels.
+  test: >
+    For any AI-generation feature, FAIL if generated content carries no visible
+    "AI-generated" label, or if the provider adds no embedded/metadata label; on a
+    distribution platform, FLAG if labels are not checked/displayed.
+  evidence: Sample AI outputs showing visible labels; metadata inspection; platform label handling.
+  statute: Measures for Labelling AI-Generated Synthetic Content + GB 45438-2025
+  citation: AI-labelling Measures (explicit + implicit labels); GB 45438-2025
+  severity: high
+  enforceable_from: "2025-09-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add visible "AI-generated" labels and embedded metadata labels to all synthetic content; have platforms verify and display them.
+  sources:
+    - https://www.chinalawtranslate.com/en/ai-labeling/
+    - https://en.people.cn/n3/2025/0326/c90000-20294303.html
+  verification: "verified 2026-12-01 via secondary sources (China Law Translate, People's Daily, Loeb) — Labelling Measures and GB 45438-2025 in force 1 Sep 2025; require explicit + implicit labels"
+
+- id: ALG-05
+  domain: content-algorithm
+  jurisdiction: CN
+  title: "Deep-synthesis service provider duties (consent, security, no unlawful use)"
+  requirement: >
+    A deep-synthesis service provider must not use the technology to produce or
+    disseminate unlawful information; must obtain the separate consent of any
+    individual whose biometric features (e.g. face, voice) are edited/synthesised;
+    must verify users' real identity; and must add labels to synthetic content that
+    could confuse or mislead the public (see ALG-04) under the Deep Synthesis
+    Provisions.
+  test: >
+    For face/voice-synthesis or other deep-synthesis features, FLAG if there is no
+    separate consent from the depicted person, no real-name check, or no label on
+    potentially misleading synthetic output.
+  evidence: Consent flow for biometric editing; real-name verification; labelling of synthetic media.
+  statute: Provisions on the Administration of Deep Synthesis of Internet Information Services (2023)
+  citation: Deep Synthesis Provisions (consent for biometric editing; labelling; no unlawful content)
+  severity: high
+  enforceable_from: "2023-01-10"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Obtain separate consent before editing a person's biometrics; verify user identity; label potentially misleading synthetic output.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.china-briefing.com/news/china-to-regulate-deep-synthesis-deep-fake-technology-starting-january-2023/
+  verification: "verified 2026-12-01 via secondary sources (China Briefing, IAPP) that the Deep Synthesis Provisions are in force from 10 Jan 2023; the specific duties/article numbers are from recall, not re-read against the CAC text"
+
+- id: ALG-06
+  domain: content-algorithm
+  jurisdiction: CN
+  title: "Real-identity verification of users of recommendation/content services"
+  requirement: >
+    Providers of information-publishing, deep-synthesis and (where applicable)
+    recommendation services must authenticate users' real identity based on mobile
+    number, ID or unified social-credit code, and must not provide the relevant
+    services to users who do not provide real identity information. The primary basis
+    is the Cybersecurity Law real-name rule (CSL Art 24) and the Deep Synthesis
+    Provisions; the Algorithmic Recommendation Provisions themselves do not impose a
+    standalone real-identity-verification duty (Art 7 only requires user-registration
+    management).
+  test: >
+    FLAG if users can post/generate content without any real-identity verification
+    at the account layer.
+  evidence: Registration/verification flow; publishing/generation gate.
+  statute: Cybersecurity Law + Deep Synthesis Provisions
+  citation: CSL Art 24 (real-identity); Deep Synthesis Provisions (real-name for deep synthesis)
+  severity: medium
+  enforceable_from: "2017-06-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Verify users' real identity (mobile/ID) before enabling content publishing or AI generation.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "corrected 2026-12-01: the Algorithm Provisions do NOT mandate real-identity verification (DigiChina translation shows only Art 7 user-registration management); real-name duty rests on CSL Art 24 (from recall) and the Deep Synthesis Provisions - confirm against primary"
+
+- id: ALG-07
+  domain: content-algorithm
+  jurisdiction: CN
+  title: "Protection of minors and elderly in recommendation services"
+  requirement: >
+    A recommendation-service provider that serves minors must not push content that
+    induces internet addiction or unhealthy behaviour and should offer
+    minors-mode/anti-addiction functions; where it serves the elderly it must guard
+    against fraud and support accessibility. It must not use algorithms to harm users'
+    lawful interests.
+  test: >
+    If the service reaches minors, FLAG if there is no minors mode / anti-addiction
+    control or if recommendations push addictive/harmful content to minors.
+  evidence: Minors mode / youth-mode settings; anti-addiction controls; elderly accessibility.
+  statute: Internet Information Service Algorithmic Recommendation Management Provisions (2022)
+  citation: Arts 18-19 (minors; elderly users)
+  severity: medium
+  enforceable_from: "2022-03-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Provide a minors/youth mode with anti-addiction limits; add elderly-user protections and accessibility.
+  sources:
+    - https://digichina.stanford.edu/work/translation-internet-information-service-algorithmic-recommendation-management-provisions-effective-march-1-2022/
+    - http://www.cac.gov.cn/
+  verification: "verified 2026-12-01 via secondary sources — Algorithm Provisions address minors/elderly (in force 1 Mar 2022); Arts 18-19 from recall"
+
+- id: ALG-08
+  domain: content-algorithm
+  jurisdiction: CN
+  title: "No unlawful algorithmic content or manipulation of information presentation"
+  requirement: >
+    A recommendation-service provider must uphold mainstream value orientation,
+    must not use algorithms to generate or amplify unlawful/harmful information, and
+    must not manipulate rankings/search results, suppress information, or run
+    improper competition (e.g. big-data price discrimination via algorithms, fake
+    trending topics). It must establish rules for content review, feature libraries
+    and model management.
+  test: >
+    FLAG if the provider uses algorithms to manipulate trending/rankings, suppress
+    lawful information, or amplify unlawful content, or lacks content-review/model
+    governance rules.
+  evidence: Content-review policy; ranking/trending governance; model-management records.
+  statute: Internet Information Service Algorithmic Recommendation Management Provisions (2022)
+  citation: Arts 6-15 (content ecosystem, no manipulation, governance duties)
+  severity: medium
+  enforceable_from: "2022-03-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Establish content-review and model-governance rules; stop ranking manipulation, suppression and unlawful-content amplification.
+  sources:
+    - https://digichina.stanford.edu/work/translation-internet-information-service-algorithmic-recommendation-management-provisions-effective-march-1-2022/
+    - http://www.cac.gov.cn/
+  verification: "partly verified 2026-12-01 via DigiChina translation: Art 6 (content governance), Art 13 (no fake news) and Art 14 (no ranking/search manipulation) confirmed; the full Arts 6-15 range cited from recall"

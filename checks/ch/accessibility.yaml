@@ -1,0 +1,225 @@
+# Accessibility domain (CH) — checks obey tools/schema.json.
+# ID prefix: AX-. KEY POINT: Switzerland is NOT the EU. There is no in-force Swiss
+# equivalent of the European Accessibility Act binding ordinary private e-commerce
+# sites. The binding web-accessibility duty runs through the Disability
+# Discrimination Act (BehiG / LHand, SR 151.3) and applies MAINLY to the FEDERAL
+# ADMINISTRATION and public / public-service bodies; the federal standard is
+# eCH-0059 (currently v3, requiring WCAG 2.1 level AA). Private-sector duties are
+# limited and contested (BehiG bites on publicly-accessible services and
+# discrimination by providers of general services, but there is no blanket private
+# web-accessibility mandate). So almost every private-sector check here is an
+# INDICATOR, and the public/private split is stated throughout. A Swiss shop that
+# also sells into the EU is separately caught by the EU Accessibility Act — see the
+# EU accessibility pack. WCAG 2.1 AA is used as the practical conformance target.
+# Verified 2026-12-01 (eCH-0059 v3 / WCAG 2.1 AA for the federal administration;
+# public-sector focus of BehiG — bit.admin.ch, ebgb.admin.ch, web search). BehiG
+# article numbers and any private-sector revision are from recall / unverified.
+# Not legal advice. See docs/ch/accessibility.md.
+
+- id: AX-01
+  domain: accessibility
+  jurisdiction: CH
+  title: "Public / public-service bodies meet BehiG web-accessibility duties"
+  requirement: >
+    Federal-administration and public-service websites and apps must be accessible to
+    people with disabilities under the Disability Discrimination Act (BehiG). In
+    practice this is met by conforming to eCH-0059 (v3), which requires WCAG 2.1 level
+    AA. This duty is clear for the federal administration and public-service
+    providers.
+  test: >
+    If the operator is a federal/public body or public-service provider: FAIL if the
+    site/app does not meet WCAG 2.1 AA. If it is an ordinary private shop, this check
+    is an indicator (see AX-02).
+  evidence: Whether the operator is public/public-service; a WCAG 2.1 AA audit of core journeys.
+  statute: Disability Discrimination Act (BehiG / LHand, SR 151.3) + eCH-0059 (WCAG 2.1 AA)
+  citation: BehiG (accessibility of services incl. the Confederation's websites); eCH-0059 v3 (WCAG 2.1 AA)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: For public/public-service operators, bring the site/app to WCAG 2.1 AA per eCH-0059 and publish an accessibility statement.
+  sources:
+    - https://www.bit.admin.ch/en/accessibility-in-the-federal-administration
+    - https://www.fedlex.admin.ch/eli/cc/2003/667/en
+  verification: "verified 2026-12-01 (federal administration must meet eCH-0059 v3 / WCAG 2.1 AA under BehiG; public-sector focus — bit.admin.ch, ebgb.admin.ch, web search); exact BehiG article numbers from recall, confirm on fedlex (SR 151.3)"
+
+- id: AX-02
+  domain: accessibility
+  jurisdiction: CH
+  title: "Private-sector duty assessed — no blanket Swiss web-accessibility mandate"
+  requirement: >
+    Unlike the EU, Switzerland has no in-force general statute that requires every
+    private e-commerce website to be accessible. The BehiG constrains discrimination
+    by providers of services available to the public, and sector rules may apply, but
+    a private online shop is not subject to a blanket WCAG mandate under current Swiss
+    law. The scope must be assessed, not assumed in either direction.
+  test: >
+    FLAG if the operator assumes an EU-style private accessibility mandate applies in
+    Switzerland (it generally does not), OR assumes it is wholly unregulated without
+    checking BehiG's services/discrimination provisions and any sector rules.
+  evidence: The operator's nature; whether it is a public-service or regulated-sector provider; any EU exposure.
+  statute: Disability Discrimination Act (BehiG / LHand, SR 151.3)
+  citation: BehiG (discrimination by providers of services available to the public)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Assess BehiG's services/discrimination scope and any sector rules; if selling into the EU, apply the EU Accessibility Act separately.
+  sources:
+    - https://www.ebg.admin.ch/en/accessibility-in-the-federal-administration
+    - https://www.fedlex.admin.ch/eli/cc/2003/667/en
+  verification: "verified 2026-12-01 (no in-force Swiss blanket private web-accessibility mandate; BehiG focuses on public/public-service and non-discrimination — web search across federal and legal sources); exact BehiG provisions from recall, confirm on fedlex"
+
+- id: AX-03
+  domain: accessibility
+  jurisdiction: CH
+  title: "EU Accessibility Act applies if the shop sells into the EU"
+  requirement: >
+    A Swiss business whose online shop offers goods/services to consumers in the EU is
+    caught by the European Accessibility Act (Directive (EU) 2019/882), whose
+    requirements apply from 28 June 2025 to e-commerce consumer services — regardless
+    of Swiss law. For that EU-facing activity, WCAG 2.1 AA conformance is effectively
+    required.
+  test: >
+    FLAG if the shop targets EU consumers (EU shipping/currencies/languages) but has
+    done no accessibility conformance work, relying on the lighter Swiss position.
+  evidence: Evidence of EU targeting; any EAA scope/exemption assessment; WCAG audit.
+  statute: European Accessibility Act, Directive (EU) 2019/882 (applied by scope to EU-facing e-commerce)
+  citation: EAA (e-commerce services in scope; application from 28 June 2025)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: If selling into the EU, treat the shop as in EAA scope; bring it to WCAG 2.1 AA; see the EU accessibility pack.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2019/882/oj
+    - https://www.w3.org/TR/WCAG21/
+  verification: "verified 2026-12-01 (EAA applies from 28 June 2025 to e-commerce consumer services — confirmed in the EU pack / EC sources); EU-exposure analysis for Swiss sellers is a cross-reference, confirm scope with counsel"
+
+- id: AX-04
+  domain: accessibility
+  jurisdiction: CH
+  title: "Perceivable: text alternatives, captions and sufficient contrast"
+  requirement: >
+    Against the WCAG 2.1 AA target (mandatory for public bodies via eCH-0059, good
+    practice elsewhere): non-text content has text alternatives, pre-recorded media
+    has captions, meaning is not conveyed by colour alone, and text/background
+    contrast meets AA (4.5:1 normal text, 3:1 large text / UI components).
+  test: >
+    FAIL (public body) / FLAG (private) if informative images lack alt text, videos
+    lack captions, colour alone carries meaning, or contrast falls below the AA ratios
+    on key content.
+  evidence: Alt-text coverage; caption presence; a contrast audit of key screens.
+  statute: eCH-0059 (WCAG 2.1 AA) under the Disability Discrimination Act (BehiG, SR 151.3)
+  citation: WCAG 2.1 AA (1.1, 1.2, 1.4); eCH-0059 v3
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add alt text and captions; remove colour-only cues; fix contrast to AA ratios.
+  sources:
+    - https://www.w3.org/TR/WCAG21/
+    - https://www.bit.admin.ch/en/accessibility
+  verification: "verified 2026-12-01 (eCH-0059 v3 adopts WCAG 2.1 AA for the federal administration — bit.admin.ch); WCAG 2.1 AA contrast/captions are the W3C standard"
+
+- id: AX-05
+  domain: accessibility
+  jurisdiction: CH
+  title: "Operable: keyboard access, visible focus, no pure-timing traps"
+  requirement: >
+    Against WCAG 2.1 AA: all functionality is operable by keyboard without a trap,
+    interactive elements show a visible focus indicator, essential time limits can be
+    extended, and content does not flash in a way that risks seizures.
+  test: >
+    FAIL (public body) / FLAG (private) if a core journey (search, add-to-cart,
+    checkout, account) cannot be completed by keyboard alone, focus is invisible, or a
+    time-out cannot be extended.
+  evidence: Keyboard-only walkthrough of key journeys; focus-indicator check.
+  statute: eCH-0059 (WCAG 2.1 AA) under the Disability Discrimination Act (BehiG, SR 151.3)
+  citation: WCAG 2.1 AA (2.1, 2.2, 2.4); eCH-0059 v3
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Ensure keyboard operability without traps, visible focus, and adjustable time limits across core flows.
+  sources:
+    - https://www.w3.org/TR/WCAG21/
+    - https://www.bit.admin.ch/en/accessibility
+  verification: "verified 2026-12-01 (eCH-0059 v3 / WCAG 2.1 AA for the federal administration — bit.admin.ch); WCAG operability criteria are the W3C standard"
+
+- id: AX-06
+  domain: accessibility
+  jurisdiction: CH
+  title: "Understandable & robust: labelled forms, text errors, assistive-tech compatibility"
+  requirement: >
+    Against WCAG 2.1 AA: form inputs have programmatic labels and instructions, errors
+    are identified in text (not colour alone) and described, navigation and naming are
+    consistent, and content is robust — valid markup with correct name/role/value so
+    screen readers can interpret custom controls.
+  test: >
+    FAIL (public body) / FLAG (private) if checkout/account forms have unlabelled
+    fields, colour-only error signalling, inconsistent navigation, or custom controls
+    with no accessible name/role.
+  evidence: Screen-reader pass of forms; error-handling behaviour; ARIA / name-role check.
+  statute: eCH-0059 (WCAG 2.1 AA) under the Disability Discrimination Act (BehiG, SR 151.3)
+  citation: WCAG 2.1 AA (3.3 input assistance, 4.1 robust); eCH-0059 v3
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add programmatic labels, text error messages, consistent navigation, and correct name/role/value on custom controls.
+  sources:
+    - https://www.w3.org/TR/WCAG21/
+    - https://www.bit.admin.ch/en/accessibility
+  verification: "verified 2026-12-01 (eCH-0059 v3 / WCAG 2.1 AA for the federal administration — bit.admin.ch); WCAG understandable/robust criteria are the W3C standard"
+
+- id: AX-07
+  domain: accessibility
+  jurisdiction: CH
+  title: "Accessibility statement published (public bodies) or offered as good practice"
+  requirement: >
+    Federal / public-service websites publish an accessibility statement describing
+    conformance and offering a feedback/contact route (the Federal Administration does
+    this). For private sites it is good practice rather than a general statutory duty
+    under Swiss law.
+  test: >
+    FAIL if a public-service site has no accessibility statement or feedback route.
+    FLAG a private site that offers no accessibility information (good-practice
+    indicator).
+  evidence: The accessibility statement; its feedback/contact mechanism.
+  statute: Disability Discrimination Act (BehiG / LHand, SR 151.3) + federal accessibility practice
+  citation: BehiG (public-sector accessibility); eCH-0059 (statement/feedback practice)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Publish an accessibility statement with a feedback route (required for public-service sites; good practice for private ones).
+  sources:
+    - https://www.bit.admin.ch/en/accessibility
+    - https://www.fedlex.admin.ch/eli/cc/2003/667/en
+  verification: "verified 2026-12-01 (federal administration publishes accessibility statements with feedback — bit.admin.ch/eda.admin.ch); private-sector status is good practice, not a general Swiss statutory duty — confirm scope with counsel"
+
+- id: AX-08
+  domain: accessibility
+  jurisdiction: CH
+  title: "Watch for pending BehiG / accessibility reform before relying on 'no duty'"
+  requirement: >
+    Swiss accessibility law is under reform pressure, and the private-sector position
+    may change. A business should not treat "no private duty today" as permanent:
+    monitor BehiG revision and any new accessibility legislation, especially if it
+    serves the public or sells into the EU.
+  test: >
+    FLAG if accessibility is dismissed outright on the basis that Swiss law imposes no
+    private duty, with no monitoring of pending reform or EU exposure.
+  evidence: Whether the operator tracks BehiG/accessibility reform; its EU-market exposure.
+  statute: Disability Discrimination Act (BehiG / LHand, SR 151.3) — reform watch
+  citation: BehiG revision process (status to be confirmed on fedlex / news.admin.ch)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Monitor BehiG/accessibility reform and EU exposure; do not treat the current limited private duty as permanent.
+  sources:
+    - https://www.ebg.admin.ch/en/accessibility-in-the-federal-administration
+    - https://www.fedlex.admin.ch/eli/cc/2003/667/en
+  verification: "unverified - a BehiG/private-sector accessibility revision is reported by secondary sources but NOT confirmed against a Federal Council release this session; dates in those sources conflict - confirm on news.admin.ch / fedlex before relying on any date"

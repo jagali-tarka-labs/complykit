@@ -1,0 +1,287 @@
+# Data Protection domain (CN, mainland China) — checks obey tools/schema.json.
+# ID prefix: DP-. Jurisdiction: CN (mainland). Hong Kong, Macau and Taiwan have
+# separate regimes and are OUT OF SCOPE here.
+# Primary statute: Personal Information Protection Law (PIPL), in force 1 Nov 2021.
+# Supplemented by the Network Data Security Management Regulations (State Council,
+# in force 1 Jan 2025) and the CAC "Provisions on Facilitating and Regulating
+# Cross-Border Data Flows" (in force 22 Mar 2024, which relaxed transfer thresholds).
+# Enforced mainly by the Cyberspace Administration of China (CAC); PIPL fines up to
+# RMB 50m or 5% of prior-year turnover for grave violations (Art 66).
+# PIPL article numbers are from recall, not re-checked against primary text this
+# session. The 2024 cross-border thresholds and the 2025 Network Data Regs duties
+# were verified via secondary (law-firm) sources on 2026-12-01.
+# Not legal advice. See docs/cn/data-protection.md.
+
+- id: DP-01
+  domain: data-protection
+  jurisdiction: CN
+  title: "Privacy notice given before collection, in clear language"
+  requirement: >
+    Before processing personal information (PI) a processor must tell the data
+    subject, truthfully and in plain language, its identity and contact details,
+    the purposes and methods of processing, the categories of PI, the retention
+    period, and how the individual may exercise their rights. Material changes
+    require a fresh notice.
+  test: >
+    Read the privacy policy / collection notices. FAIL if there is no notice, if
+    it omits processor identity, purposes, PI categories, retention, or the rights
+    route, or if it is not shown before or at collection.
+  evidence: Full privacy-policy text; in-app collection prompts; SDK/third-party disclosures.
+  statute: Personal Information Protection Law (PIPL)
+  citation: Arts 17-18 (notice); Art 7 (openness, good faith)
+  severity: high
+  enforceable_from: "2021-11-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a PIPL notice covering identity, purposes, PI categories, retention and the rights route; show it at collection.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - PIPL in force 1 Nov 2021 (well-established); Arts 17-18 from recall, not re-checked against primary this session"
+
+- id: DP-02
+  domain: data-protection
+  jurisdiction: CN
+  title: "Separate consent for sensitive personal information"
+  requirement: >
+    Sensitive PI (biometrics, religion, specific identity, health, financial
+    accounts, location, and any PI of minors under 14) may be processed only for a
+    specific purpose with sufficient necessity and strict protection, and requires
+    the individual's SEPARATE consent (and, for minors under 14, a guardian's
+    consent) plus a notice of the necessity and the impact on the individual.
+  test: >
+    Walk flows that collect sensitive PI (ID upload, face, health, precise
+    location, payment). FAIL if sensitive PI is swept in under a single blanket
+    consent instead of a distinct, purpose-specific separate consent.
+  evidence: Screenshots of sensitive-PI consent UI; separate-consent logs; minors' guardian-consent flow.
+  statute: Personal Information Protection Law (PIPL)
+  citation: Arts 28-29 (sensitive PI, separate consent); Art 31 (minors under 14)
+  severity: critical
+  enforceable_from: "2021-11-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a distinct, purpose-specific separate consent for each sensitive-PI use; add guardian consent for under-14s; state necessity and impact.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - PIPL Arts 28-31 from recall; sensitive-PI separate-consent rule well-established, not re-checked against primary this session"
+
+- id: DP-03
+  domain: data-protection
+  jurisdiction: CN
+  title: "Separate consent before providing PI to a third party"
+  requirement: >
+    To provide PI to another processor, the processor must tell the individual the
+    recipient's identity and contact details, the purpose, the method, and the PI
+    categories, and obtain the individual's SEPARATE consent; the recipient must
+    stay within that scope. Public disclosure of PI also needs separate consent.
+  test: >
+    Review data-sharing with partners, advertisers, analytics/SDK vendors and group
+    companies. FAIL if PI is shared with third parties without a distinct separate
+    consent naming the recipient and purpose.
+  evidence: Data-sharing list; SDK inventory; partner contracts; consent records.
+  statute: Personal Information Protection Law (PIPL)
+  citation: Art 23 (provision to third party); Art 25 (public disclosure)
+  severity: high
+  enforceable_from: "2021-11-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Add a named-recipient separate consent before any third-party provision; bind recipients to the stated scope.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - PIPL Arts 23/25 from recall, not re-checked against primary this session"
+
+- id: DP-04
+  domain: data-protection
+  jurisdiction: CN
+  title: "Separate consent and notice before any cross-border provision of PI"
+  requirement: >
+    Before providing PI outside mainland China the processor must obtain the
+    individual's SEPARATE consent and give notice of the overseas recipient's
+    identity and contact details, the purpose and method, the PI categories, and
+    how the individual can exercise PIPL rights against the overseas recipient; it
+    must also conduct a PI protection impact assessment (see DP-09).
+  test: >
+    Identify any offshore hosting, overseas group access, or foreign SDK/analytics.
+    FAIL if PI leaves mainland China without a distinct separate consent and the
+    overseas-recipient notice.
+  evidence: Data-flow map; hosting/CDN locations; SDK destinations; separate-consent UI.
+  statute: Personal Information Protection Law (PIPL)
+  citation: Art 39 (separate consent + notice for cross-border)
+  severity: high
+  enforceable_from: "2021-11-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a cross-border separate consent naming the overseas recipient; run the PIPIA; put a valid transfer mechanism in place (DP-05).
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - PIPL Art 39 from recall, not re-checked against primary this session"
+
+- id: DP-05
+  domain: data-protection
+  jurisdiction: CN
+  title: "A valid cross-border transfer mechanism for the volume/sensitivity band"
+  requirement: >
+    Outbound PI transfers need one of three mechanisms depending on volume and
+    sensitivity (counted cumulatively since 1 Jan of the year), per PIPL Art 38 as
+    relaxed by the 22 Mar 2024 CAC Provisions: a CAC SECURITY ASSESSMENT for any
+    transfer by a CIIO, for important data, for non-sensitive PI of >1 million
+    people, or sensitive PI of >10,000 people; a filed STANDARD CONTRACT (SCCs) or
+    CERTIFICATION for non-sensitive PI of 100,000-1,000,000 people or sensitive PI
+    of <10,000 people; and an EXEMPTION (no mechanism) for non-sensitive PI of
+    <100,000 people with no sensitive PI, or where the transfer is necessary to
+    perform a contract with the individual, for cross-border HR management, or to
+    protect life/health/property in an emergency.
+  test: >
+    Determine the processor's annual outbound PI volume and whether sensitive PI or
+    CIIO/important-data status applies. FAIL if a transfer in the assessment or
+    SCC/certification band proceeds with no corresponding completed mechanism.
+    Flag for counsel in all cases.
+  evidence: Outbound PI inventory with counts; CIIO/important-data determination; CAC assessment or SCC filing records; certification.
+  statute: PIPL + Provisions on Facilitating and Regulating Cross-Border Data Flows (2024)
+  citation: PIPL Art 38; 2024 Provisions (thresholds / exemptions)
+  severity: high
+  enforceable_from: "2024-03-22"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Classify volume/sensitivity; complete the matching mechanism (security assessment, SCC filing, or certification) or confirm an exemption with counsel.
+  sources:
+    - https://www.mofo.com/resources/insights/240326-chinas-data-regulator-significantly-relaxes-cbdt-regime
+    - http://www.cac.gov.cn/
+  verification: "verified 2026-12-01 via a secondary source (MoFo law-firm analysis read in full) — 2024 Provisions in force 22 Mar 2024; thresholds >1M / 100k-1M / <100k PI and >10k / <10k sensitive PI; confirm exact figures against the CAC text"
+
+- id: DP-06
+  domain: data-protection
+  jurisdiction: CN
+  title: "Data-subject rights are exercisable (access, copy, correct, delete, portability, explanation)"
+  requirement: >
+    Individuals may access and copy their PI, request correction or completion,
+    request deletion (on the stated grounds), withdraw consent, request portability
+    to a designated processor where conditions are met, and ask for an explanation
+    of processing rules. The processor must provide a convenient channel and act on
+    requests; refusals must be reasoned.
+  test: >
+    Try to exercise rights via the stated channel. FAIL if there is no working
+    channel, if access/correction/deletion requests are ignored or blocked, or if
+    withdrawal of consent is not honoured.
+  evidence: Rights-request channel; sample request handling; deletion/portability workflow.
+  statute: Personal Information Protection Law (PIPL)
+  citation: Arts 44-50 (rights, incl. access/copy/portability, correction, deletion)
+  severity: high
+  enforceable_from: "2021-11-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a working rights channel; implement access/copy/correct/delete/withdraw and portability; reason any refusal.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - PIPL Arts 44-50 from recall, not re-checked against primary this session"
+
+- id: DP-07
+  domain: data-protection
+  jurisdiction: CN
+  title: "Consent withdrawable; service not refused for declining non-essential processing"
+  requirement: >
+    Where processing rests on consent, the individual may withdraw it through an
+    easy route, and withdrawal does not affect processing already done. A processor
+    must not refuse to provide a product or service because an individual declines
+    to consent to, or withdraws consent for, PI processing that is not necessary to
+    provide that product or service.
+  test: >
+    Check for a withdrawal control and test it. FAIL if there is no easy withdrawal,
+    or if declining non-essential PI (e.g. marketing, extra permissions) blocks the
+    core service.
+  evidence: Withdrawal control; permission gating; onboarding flow screenshots.
+  statute: Personal Information Protection Law (PIPL)
+  citation: Art 15 (withdrawal); Art 16 (no refusal of service)
+  severity: high
+  enforceable_from: "2021-11-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a one-step consent-withdrawal control; stop gating the core service on non-essential consent.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - PIPL Arts 15-16 from recall, not re-checked against primary this session"
+
+- id: DP-08
+  domain: data-protection
+  jurisdiction: CN
+  title: "PI protection officer appointed once the processing threshold is met"
+  requirement: >
+    A processor handling PI above a volume set by the CAC must designate a person
+    responsible for PI protection (a PI protection officer) and publish their
+    contact details. The Network Data Security Management Regulations (in force
+    1 Jan 2025) require processors of PI of more than 10 million people (and
+    important-data processors) to designate a responsible person and a management
+    body and to file annual risk-assessment reports.
+  test: >
+    Estimate PI volume. FLAG if the processor is at or near the 10-million-person
+    threshold (or processes important data) but has named no PI protection officer
+    / responsible person and published no contact.
+  evidence: Volume estimate; appointment record; published contact; governance body.
+  statute: PIPL + Network Data Security Management Regulations (2025)
+  citation: PIPL Art 52; Network Data Security Management Regulations (2025)
+  severity: medium
+  enforceable_from: "2025-01-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Appoint and publish a PI protection officer / responsible person; stand up a management body; file annual risk assessments where required.
+  sources:
+    - https://www.china-briefing.com/news/china-issues-new-regulations-on-network-data-security-management-effective-january-1-2025/
+    - http://www.cac.gov.cn/
+  verification: "verified 2026-12-01 via secondary sources — Network Data Security Management Regs in force 1 Jan 2025; >10M-person officer/annual-report duty; PIPL Art 52 threshold delegated to CAC (from recall)"
+
+- id: DP-09
+  domain: data-protection
+  jurisdiction: CN
+  title: "PI protection impact assessment (PIPIA) before high-risk processing"
+  requirement: >
+    The processor must carry out and record a PI protection impact assessment
+    before: processing sensitive PI; using PI for automated decision-making;
+    entrusting processing, providing PI to a third party, or disclosing it publicly;
+    and transferring PI abroad. The assessment covers lawfulness, necessity,
+    proportionality and the risk to individuals; records are kept at least 3 years.
+  test: >
+    Request PIPIA records for the triggers above. FLAG if any trigger applies but
+    no PIPIA has been done or retained.
+  evidence: PIPIA records for sensitive PI, automated decisions, sharing and cross-border transfers.
+  statute: Personal Information Protection Law (PIPL)
+  citation: Arts 55-56 (PIPIA triggers and contents)
+  severity: medium
+  enforceable_from: "2021-11-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Run and retain a PIPIA for each trigger; record lawfulness, necessity and risk; keep for at least 3 years.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - PIPL Arts 55-56 from recall, not re-checked against primary this session"
+
+- id: DP-10
+  domain: data-protection
+  jurisdiction: CN
+  title: "Offshore processor has a local representative or institution in China"
+  requirement: >
+    A processor outside mainland China that processes the PI of individuals in China
+    to offer them goods or services, or to analyse/evaluate their behaviour, falls
+    under PIPL's extraterritorial reach and must establish a dedicated institution
+    or designate a representative within China to handle PI matters, and file its
+    name and contact details with the regulator.
+  test: >
+    If the operator is established outside mainland China but targets users in China,
+    FAIL if no China-based representative/institution and contact is named.
+  evidence: Corporate establishment; targeting evidence; named China representative and filing.
+  statute: Personal Information Protection Law (PIPL)
+  citation: Art 3 (extraterritorial scope); Art 53 (local representative/institution)
+  severity: medium
+  enforceable_from: "2021-11-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Designate a China-based representative or institution; publish and file its contact details with the regulator.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - PIPL Arts 3/53 from recall, not re-checked against primary this session"

@@ -1,0 +1,228 @@
+# South Africa consumer & e-commerce — Consumer Protection Act 68 of 2008 (CPA,
+# fully in force 1 Apr 2011) + Electronic Communications and Transactions Act 25
+# of 2002 (ECTA, in force 30 Aug 2002, Chapter VII consumer protection for
+# electronic transactions). IDs CP-01..CP-09, jurisdiction ZA.
+- id: CP-01
+  domain: consumer-ecommerce
+  jurisdiction: ZA
+  title: Electronic supplier information is disclosed on the website (ECTA s.43)
+  requirement: >
+    A supplier offering goods or services for sale, hire or exchange by way of an
+    electronic transaction must make specified information available to consumers
+    on the website: full name and legal/registration status, physical address and
+    telephone, website and email, a sufficient description of goods/services, the
+    full price (incl. transport, tax and any other fees), payment and security
+    arrangements, the return/refund policy and terms of agreement.
+  test: >
+    Read the site's legal/contact/terms pages. FAIL if it omits the supplier's
+    legal identity, physical address, full price, or return/refund terms, or these
+    are not accessible before the consumer places the order.
+  evidence: About/contact/legal pages; checkout disclosures; terms and refund policy.
+  statute: Electronic Communications and Transactions Act 25 of 2002 (ECTA)
+  citation: s.43 (information to be provided by supplier)
+  severity: high
+  enforceable_from: "2002-08-30"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish all s.43(1) particulars where the consumer can access them before ordering.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf
+  verification: "verified 2026-12-01 (ECTA Chapter VII in force since 2002)"
+
+- id: CP-02
+  domain: consumer-ecommerce
+  jurisdiction: ZA
+  title: Seven-day cooling-off right for electronic transactions is given (ECTA s.44)
+  requirement: >
+    A consumer is entitled to cancel, without reason and without penalty, an
+    electronic transaction for the supply of goods within 7 days of receipt, or of
+    services within 7 days of concluding the agreement. On cancellation the
+    consumer gets a refund within 30 days, bearing only the direct cost of
+    returning goods. Section 42(2)/44 exclusions apply (e.g. personalised goods,
+    perishables, audio/video/software unsealed, certain time-sensitive services).
+  test: >
+    Check the terms/refund policy. FAIL if no 7-day electronic cooling-off right is
+    offered for goods/services (outside the lawful exclusions), or if penalties
+    other than return cost are imposed.
+  evidence: Returns/cancellation policy; checkout terms; refund timelines.
+  statute: Electronic Communications and Transactions Act 25 of 2002 (ECTA)
+  citation: s.44 (cooling-off period); s.42(2) (exclusions)
+  severity: high
+  enforceable_from: "2002-08-30"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: State the 7-day cooling-off right, the 30-day refund, and any lawful exclusions in the returns policy.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf
+  verification: "verified 2026-12-01"
+
+- id: CP-03
+  domain: consumer-ecommerce
+  jurisdiction: ZA
+  title: Order process lets the consumer review and correct errors before confirming (ECTA s.43(5))
+  requirement: >
+    The supplier must give the consumer an opportunity to review the whole
+    electronic transaction, correct mistakes, and withdraw before finally placing
+    the order; and must provide confirmation of the transaction. Failure to give
+    this opportunity entitles the consumer to cancel within 14 days.
+  test: >
+    Walk the checkout. FAIL (indicator) if there is no order-review/edit step
+    before final confirmation, or no transaction confirmation is provided.
+  evidence: Checkout flow screenshots; order-review and confirmation screens/emails.
+  statute: Electronic Communications and Transactions Act 25 of 2002 (ECTA)
+  citation: s.43(5)-(6) (opportunity to review and correct; cancellation remedy)
+  severity: medium
+  enforceable_from: "2002-08-30"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Add an order-review/edit step before the final confirm, and send an order confirmation.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf
+  verification: "verified 2026-12-01"
+
+- id: CP-04
+  domain: consumer-ecommerce
+  jurisdiction: ZA
+  title: Marketing is fair — no bait, negative-option or misleading promotion (CPA)
+  requirement: >
+    A supplier must market goods and services in a fair, reasonable and honest
+    manner. Bait marketing (advertising at a price the supplier cannot meet),
+    negative-option marketing (treating silence as acceptance), and false,
+    misleading or deceptive representations are prohibited.
+  test: >
+    Review promotions and sign-up flows. FAIL if products are advertised that
+    cannot be supplied at the stated price, if a pre-checked add-on treats inaction
+    as consent, or if claims are misleading.
+  evidence: Promotional pages; sign-up/checkout defaults; advertised-vs-available stock.
+  statute: Consumer Protection Act 68 of 2008 (CPA)
+  citation: ss.29-31 (general standards; bait; negative-option marketing)
+  severity: high
+  enforceable_from: "2011-04-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove bait and negative-option tactics; ensure advertised stock/price can be honoured.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a68-08.pdf
+  verification: "verified 2026-12-01 (CPA fully in force 1 Apr 2011)"
+
+- id: CP-05
+  domain: consumer-ecommerce
+  jurisdiction: ZA
+  title: Five-business-day cooling-off for direct-marketing sales (CPA s.16)
+  requirement: >
+    A consumer may cancel, without reason or penalty, a transaction resulting from
+    direct marketing within 5 business days of the later of concluding the
+    agreement or delivery, and receive a refund. This CPA right is in addition to
+    the ECTA electronic cooling-off right.
+  test: >
+    Where a sale results from direct marketing, check the policy. FAIL if the CPA
+    5-business-day cooling-off right is not provided or is penalised.
+  evidence: Direct-marketing sale terms; cancellation policy; refund handling.
+  statute: Consumer Protection Act 68 of 2008 (CPA)
+  citation: s.16 (consumer's right to cooling-off after direct marketing)
+  severity: high
+  enforceable_from: "2011-04-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Offer the 5-business-day direct-marketing cooling-off right with a refund.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a68-08.pdf
+  verification: "verified 2026-12-01"
+
+- id: CP-06
+  domain: consumer-ecommerce
+  jurisdiction: ZA
+  title: Prices are displayed and the displayed price is honoured (CPA s.23)
+  requirement: >
+    A supplier must not display goods for sale without a price, and must not
+    charge more than the displayed price. Where two prices are displayed, the
+    lower applies. Prices shown to consumers must be inclusive of VAT.
+  test: >
+    Check product and checkout pages. FAIL if items lack a displayed price, if the
+    charged price exceeds the displayed price, or if VAT-inclusive pricing is not
+    shown to consumers.
+  evidence: Product listing prices; checkout totals; VAT treatment.
+  statute: Consumer Protection Act 68 of 2008 (CPA)
+  citation: s.23 (disclosure of price of goods or services)
+  severity: high
+  enforceable_from: "2011-04-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Display a clear VAT-inclusive price on every item; honour the displayed (or lower) price.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a68-08.pdf
+  verification: "verified 2026-12-01"
+
+- id: CP-07
+  domain: consumer-ecommerce
+  jurisdiction: ZA
+  title: Terms are fair and contain no prohibited or unfair provisions (CPA ss.48-52)
+  requirement: >
+    A supplier must not offer or enforce unfair, unreasonable or unjust contract
+    terms. Certain terms are prohibited outright; others must be specifically drawn
+    to the consumer's attention and separately assented to (e.g. clauses limiting
+    liability, assumptions of risk, indemnities, acknowledgements of fact).
+  test: >
+    Read the terms. FAIL (indicator) if they contain prohibited/unfair terms (e.g.
+    waiving non-excludable rights) or bury limitation/indemnity/risk clauses
+    without specifically drawing them to the consumer's attention.
+  evidence: Terms and conditions; checkout acceptance mechanics; highlighted clauses.
+  statute: Consumer Protection Act 68 of 2008 (CPA)
+  citation: ss.48-52 (unfair terms); s.51 (prohibited transactions and terms)
+  severity: medium
+  enforceable_from: "2011-04-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Remove prohibited/unfair terms; flag and obtain specific assent to s.49 risk/limitation clauses.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a68-08.pdf
+  verification: "verified 2026-12-01"
+
+- id: CP-08
+  domain: consumer-ecommerce
+  jurisdiction: ZA
+  title: Implied quality warranty and six-month return right are respected (CPA ss.55-56)
+  requirement: >
+    Consumers have a right to safe, good-quality goods. If goods fail, are
+    defective, unsafe or not fit for purpose within 6 months of delivery, the
+    consumer may return them and choose a repair, replacement or refund, at no
+    charge. This implied warranty cannot be contracted out of.
+  test: >
+    Review the returns/warranty policy. FAIL if the policy denies the 6-month
+    repair/replace/refund choice for defective goods, or charges the consumer for
+    returning non-conforming goods.
+  evidence: Warranty/returns policy; defect-handling procedure.
+  statute: Consumer Protection Act 68 of 2008 (CPA)
+  citation: ss.55-56 (right to safe, good-quality goods; implied warranty of quality)
+  severity: high
+  enforceable_from: "2011-04-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: State the 6-month implied warranty and the consumer's choice of repair/replacement/refund at no charge.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a68-08.pdf
+  verification: "verified 2026-12-01"
+
+- id: CP-09
+  domain: consumer-ecommerce
+  jurisdiction: ZA
+  title: Consumer-facing notices and terms are in plain language (CPA s.22)
+  requirement: >
+    Where the CPA requires a notice, document or visual representation to be given
+    to a consumer, it must be in plain language — such that an ordinary consumer
+    with average literacy and minimal experience could be expected to understand it
+    without undue effort.
+  test: >
+    Read the terms, privacy and returns notices. FAIL (indicator) if they are
+    dense legalese that an ordinary consumer could not reasonably understand.
+  evidence: Terms, returns and privacy notices; readability assessment.
+  statute: Consumer Protection Act 68 of 2008 (CPA)
+  citation: s.22 (right to information in plain and understandable language)
+  severity: low
+  enforceable_from: "2011-04-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Rewrite consumer notices in plain language an average consumer can follow.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a68-08.pdf
+  verification: "verified 2026-12-01"

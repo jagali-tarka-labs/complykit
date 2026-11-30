@@ -1,0 +1,238 @@
+# UK accessibility — Equality Act 2010 (reasonable adjustments, applied to websites
+# and digital services), WCAG 2.2 AA as the practical standard, and the Public Sector
+# Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018
+# for public-sector bodies. IDs AX-01..AX-10, jurisdiction UK.
+# Private-sector web accessibility is a reasonable-adjustment duty (law unsettled in
+# detail) — indicator; public-sector WCAG duties are statutory — hard.
+- id: AX-01
+  domain: accessibility
+  jurisdiction: UK
+  title: Reasonable adjustments made so disabled users can use the service
+  requirement: >
+    A service provider must take reasonable steps to avoid putting disabled people
+    at a substantial disadvantage; this anticipatory duty is widely understood to
+    extend to websites and apps through which services are provided.
+  test: >
+    Assess whether disabled users can access and complete the core journeys. FAIL
+    (indicator) if significant barriers exist (no keyboard access, unusable with a
+    screen reader) and no reasonable adjustments or alternatives are offered.
+  evidence: Accessibility testing results; alternative access routes; adjustment process.
+  statute: Equality Act 2010
+  citation: Equality Act 2010 ss.20-21, 29 (reasonable adjustments; services)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Test core journeys for barriers; make reasonable adjustments or provide an accessible alternative.
+  sources:
+    - https://www.legislation.gov.uk/ukpga/2010/15/part/2/chapter/2
+  verification: "verified 2026-12-01 (Equality Act live; precise web application is unsettled — treat as indicator)"
+
+- id: AX-02
+  domain: accessibility
+  jurisdiction: UK
+  title: WCAG 2.2 AA used as the practical conformance standard
+  requirement: >
+    WCAG 2.2 Level AA is the recognised practical benchmark for meeting digital
+    accessibility expectations in the UK; conforming to it is the pragmatic way to
+    evidence reasonable adjustments for a website or app.
+  test: >
+    Run an automated + manual WCAG 2.2 AA audit of key pages. FAIL (indicator) if
+    there are material Level A/AA failures with no plan or alternative.
+  evidence: WCAG 2.2 AA audit report; remediation backlog.
+  statute: Equality Act 2010 (WCAG 2.2 AA as practical standard)
+  citation: WCAG 2.2 AA (W3C) as evidence of reasonable adjustment
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Adopt WCAG 2.2 AA as the target; audit and fix Level A/AA failures.
+  sources:
+    - https://www.w3.org/TR/WCAG22/
+  verification: "verified 2026-12-01 (WCAG 2.2 is the current W3C recommendation; gov.uk public-sector guidance cites 2.2 AA)"
+
+- id: AX-03
+  domain: accessibility
+  jurisdiction: UK
+  title: Public-sector websites and apps meet WCAG 2.2 AA
+  requirement: >
+    A public sector body's website or mobile app must meet WCAG 2.2 Level AA,
+    unless doing so is a disproportionate burden (which must be assessed and
+    recorded).
+  test: >
+    Applies only to public sector bodies — SKIP otherwise. FAIL if a public-sector
+    site/app does not meet WCAG 2.2 AA and no documented disproportionate-burden
+    assessment covers the gaps.
+  evidence: WCAG 2.2 AA audit; disproportionate-burden assessment (if relied on).
+  statute: Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018
+  citation: SI 2018/952 regs 4-6
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Bring public-sector digital services to WCAG 2.2 AA; document any disproportionate-burden claim.
+  sources:
+    - https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps
+    - https://www.legislation.gov.uk/uksi/2018/952/contents
+  verification: "verified 2026-12-01 (gov.uk states the standard is WCAG 2.2 AA; public sector only)"
+
+- id: AX-04
+  domain: accessibility
+  jurisdiction: UK
+  title: Public-sector bodies publish an accessibility statement
+  requirement: >
+    A public sector body must publish, and keep reviewed, an accessibility
+    statement in the required format: how accessible the service is, non-accessible
+    content and why, and how to request content in an alternative format or report
+    problems.
+  test: >
+    Applies only to public sector bodies — SKIP otherwise. FAIL if there is no
+    accessibility statement, it is out of date, or it omits the required content.
+  evidence: The published accessibility statement; its last-review date.
+  statute: Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018
+  citation: SI 2018/952 reg 8 (accessibility statement)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a compliant accessibility statement; review it regularly.
+  sources:
+    - https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps
+  verification: "verified 2026-12-01 (public sector only)"
+
+- id: AX-05
+  domain: accessibility
+  jurisdiction: UK
+  title: All functionality is operable by keyboard
+  requirement: >
+    All interactive functionality should be operable through a keyboard, with a
+    visible focus indicator and no keyboard traps, so users who cannot use a mouse
+    can complete tasks.
+  test: >
+    Navigate key journeys using only the keyboard. FAIL (indicator) if controls are
+    unreachable, focus is invisible, or focus gets trapped.
+  evidence: Keyboard-navigation test notes; focus-visibility checks.
+  statute: Equality Act 2010 (WCAG 2.2 AA — operable)
+  citation: WCAG 2.2 success criteria 2.1.1, 2.1.2, 2.4.7
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Ensure full keyboard operability, a visible focus indicator, and no keyboard traps.
+  sources:
+    - https://www.w3.org/TR/WCAG22/
+  verification: "verified 2026-12-01"
+
+- id: AX-06
+  domain: accessibility
+  jurisdiction: UK
+  title: Images and non-text content have text alternatives
+  requirement: >
+    Informative images and other non-text content must have appropriate text
+    alternatives; decorative images should be hidden from assistive technology.
+  test: >
+    Inspect key images/icons/controls. FAIL (indicator) if informative images lack
+    meaningful alt text or icon-only controls have no accessible name.
+  evidence: Alt-text review; accessible names for controls.
+  statute: Equality Act 2010 (WCAG 2.2 AA)
+  citation: WCAG 2.2 success criterion 1.1.1
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add meaningful alt text to informative images; give icon-only controls accessible names.
+  sources:
+    - https://www.w3.org/TR/WCAG22/
+  verification: "verified 2026-12-01"
+
+- id: AX-07
+  domain: accessibility
+  jurisdiction: UK
+  title: Text and UI components have sufficient colour contrast
+  requirement: >
+    Text must meet minimum contrast ratios (4.5:1 for normal text, 3:1 for large
+    text), and UI components / graphical objects must meet 3:1, so content is
+    legible to users with low vision.
+  test: >
+    Sample text and key UI elements with a contrast checker. FAIL (indicator) if
+    body text or important controls fall below the WCAG AA ratios.
+  evidence: Contrast-ratio measurements for text and key components.
+  statute: Equality Act 2010 (WCAG 2.2 AA)
+  citation: WCAG 2.2 success criteria 1.4.3, 1.4.11
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Adjust colours so text meets 4.5:1 (3:1 large) and components meet 3:1.
+  sources:
+    - https://www.w3.org/TR/WCAG22/
+  verification: "verified 2026-12-01"
+
+- id: AX-08
+  domain: accessibility
+  jurisdiction: UK
+  title: Forms have labels and clear error identification
+  requirement: >
+    Form inputs must have programmatically associated labels/instructions, and
+    errors must be identified in text with guidance on how to fix them.
+  test: >
+    Submit forms (sign-up, checkout) with errors. FAIL (indicator) if inputs lack
+    labels, errors are signalled by colour alone, or no corrective guidance is
+    given.
+  evidence: Form markup/label review; error-handling behaviour.
+  statute: Equality Act 2010 (WCAG 2.2 AA)
+  citation: WCAG 2.2 success criteria 1.3.1, 3.3.1, 3.3.2, 3.3.3
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Associate labels with inputs; identify errors in text with correction guidance.
+  sources:
+    - https://www.w3.org/TR/WCAG22/
+  verification: "verified 2026-12-01"
+
+- id: AX-09
+  domain: accessibility
+  jurisdiction: UK
+  title: Audio and video have captions and alternatives
+  requirement: >
+    Pre-recorded video with audio needs captions, and pre-recorded audio/video
+    needs a transcript or audio description as applicable, so deaf and blind users
+    can access the content.
+  test: >
+    Review media content. FAIL (indicator) if videos lack captions or audio-only
+    content lacks a transcript.
+  evidence: Media inventory; captions/transcripts availability.
+  statute: Equality Act 2010 (WCAG 2.2 AA)
+  citation: WCAG 2.2 success criteria 1.2.1-1.2.5
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add captions to video and transcripts/descriptions to audio and video content.
+  sources:
+    - https://www.w3.org/TR/WCAG22/
+  verification: "verified 2026-12-01"
+
+- id: AX-10
+  domain: accessibility
+  jurisdiction: UK
+  title: Content reflows and is usable at 200% zoom / small screens
+  requirement: >
+    Content must reflow without loss of information or functionality and remain
+    usable when text is resized up to 200% and at narrow viewport widths, so users
+    with low vision and mobile users are not excluded.
+  test: >
+    Zoom to 200% and test at a narrow width. FAIL (indicator) if content is cut
+    off, requires two-dimensional scrolling, or controls become unusable.
+  evidence: Zoom/reflow testing at 200% and narrow widths.
+  statute: Equality Act 2010 (WCAG 2.2 AA)
+  citation: WCAG 2.2 success criteria 1.4.4, 1.4.10
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Make layouts reflow and remain usable at 200% zoom and narrow viewports.
+  sources:
+    - https://www.w3.org/TR/WCAG22/
+  verification: "verified 2026-12-01"

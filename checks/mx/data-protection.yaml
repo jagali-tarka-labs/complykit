@@ -1,0 +1,304 @@
+# Data Protection & Privacy domain (MEXICO) — checks obey tools/schema.json.
+# ID prefix: DP-. Jurisdiction: MX.
+#
+# 2025 OVERHAUL — read docs/mx/data-protection.md first:
+#  - A NEW Ley Federal de Protección de Datos Personales en Posesión de los
+#    Particulares (LFPDPPP) was published in the DOF on 20 March 2025 and entered
+#    into force on 21 March 2025, ABROGATING the 2010 law of the same name.
+#  - The INAI (data-protection authority under the old law) was ABOLISHED by the
+#    constitutional reform published in the DOF on 20 December 2024. Its private-
+#    sector data-protection functions passed to the SECRETARÍA ANTICORRUPCIÓN Y
+#    BUEN GOBIERNO (SABG). Do not cite INAI as the current regulator.
+#  - Secondary legislation (a new Reglamento) was still pending as of early 2026;
+#    the 2010 Reglamento's status under the new law is UNVERIFIED.
+#  - Article numbers below are from the 2025 law and differ from the 2010 law.
+#    Article text CONFIRMED via the mley.mx article-by-article compendium (which
+#    reproduces statute text): art. 7 (consent + revocation), art. 8 (sensitive =
+#    express written), art. 15 (aviso integral contents), art. 18 (security
+#    measures), art. 19 (breach notification, immediate), art. 20 (confidentiality).
+#    From SECONDARY legal sources only (not read in statute text): arts. 11, 16,
+#    26, 29, 31, 35, 36 — these carry an explicit note in their verification field.
+#    The diputados.gob.mx primary PDF was unreachable from this environment.
+# Verified 2026-12-01. Not legal advice.
+
+- id: DP-01
+  domain: data-protection
+  jurisdiction: MX
+  title: "Privacy notice reflects the NEW 2025 LFPDPPP, not the 2010 law or INAI"
+  requirement: >
+    A data controller (responsable) must give data subjects a full privacy notice
+    (aviso de privacidad integral) stating the controller's identity and address,
+    the personal data processed (flagging sensitive data), each purpose, the means
+    to limit use/disclosure, how to exercise ARCO rights, and how changes are
+    communicated, under the Ley Federal de Protección de Datos Personales en
+    Posesión de los Particulares published 20 March 2025 (in force 21 March 2025).
+  test: >
+    Read the privacy notice. FAIL if it cites the repealed 2010 LFPDPPP or names
+    the INAI as the authority/complaint route, or omits any required element of
+    art. 15 (identity, itemised data with sensitive flagged, purposes, limitation
+    options, ARCO mechanism).
+  evidence: Full aviso de privacidad text; any consent banner; footer links.
+  statute: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025)"
+  citation: "art. 15 (aviso integral); Transitorios (abrogation of 2010 law)"
+  severity: high
+  enforceable_from: "2025-03-21"
+  type: hard
+  applies_to: [website, app]
+  remediation: "Rewrite the aviso under the 2025 LFPDPPP; remove INAI references; route complaints to the Secretaría Anticorrupción y Buen Gobierno."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+    - https://www.diputados.gob.mx/LeyesBiblio/ref/lfpdppp.htm
+  verification: "verified 2026-12-01 (new law DOF 20-Mar-2025 confirmed via EY/KPMG/GT/Baker McKenzie; art. 15 notice contents confirmed via mley.mx compendium statute text)"
+
+- id: DP-02
+  domain: data-protection
+  jurisdiction: MX
+  title: "Simplified notice shown at the point of electronic data collection"
+  requirement: >
+    When data is collected directly, including through electronic, optical or
+    other technological means, the controller must make available at least a
+    simplified privacy notice (aviso simplificado) that states the purposes and
+    gives a mechanism to read the full (integral) notice.
+  test: >
+    Walk the signup/checkout/lead forms. FAIL if personal data is collected online
+    with no simplified notice at the point of collection, or with no link/route to
+    the full aviso integral.
+  evidence: Screenshots of each collection form; cookie/consent layer; the linked full notice.
+  statute: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025)"
+  citation: "art. 16 (aviso simplificado); art. 15 (aviso integral)"
+  severity: medium
+  enforceable_from: "2025-03-21"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Add a short notice at each collection point linking to the full aviso de privacidad."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+  verification: "art. 16 (aviso simplificado) from secondary source (usercentrics LFPDPPP guide); duty confirmed, exact article not read in primary/compendium text"
+
+- id: DP-03
+  domain: data-protection
+  jurisdiction: MX
+  title: "Consent is informed; tacit consent only where express is not required"
+  requirement: >
+    Tacit consent (consentimiento tácito) is the general rule once the notice has
+    been made available, but consent must be informed and tied to the stated
+    purposes. Where a legal provision requires it, consent must be express
+    (verbal, written, electronic, by unmistakable signs, or other technology).
+    Processing for a new purpose not in the notice requires fresh consent.
+  test: >
+    Review the consent flow and notice. FAIL if consent is obtained for purposes
+    not disclosed in the notice, if the notice is unavailable before collection,
+    or if the controller relies on purposes merely "compatible/analogous" with the
+    stated ones (removed by the 2025 law).
+  evidence: Consent UI wording; the aviso de privacidad; any pre-ticked boxes.
+  statute: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025)"
+  citation: "art. 7 (tacit vs express consent); art. 11 (new-purpose consent)"
+  severity: high
+  enforceable_from: "2025-03-21"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Make the notice available before collection; obtain fresh consent for any purpose not disclosed."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+  verification: "verified 2026-12-01 (art. 7 tacit/express consent confirmed via mley.mx compendium statute text; art. 11 new-purpose consent from secondary source; removal of compatible-purpose basis per White & Case/Hogan Lovells)"
+
+- id: DP-04
+  domain: data-protection
+  jurisdiction: MX
+  title: "Sensitive personal data require express written consent"
+  requirement: >
+    Processing sensitive personal data (datos personales sensibles) requires the
+    data subject's EXPRESS and WRITTEN consent, given by handwritten signature,
+    electronic signature or any authentication mechanism established for that
+    purpose. Databases of sensitive data may not be created without justified,
+    legitimate purposes.
+  test: >
+    Identify any sensitive data collected (health, biometrics, religion, political
+    opinion, sexual orientation, ethnic origin, etc.). FAIL if it is collected on
+    tacit/bundled consent rather than express written consent.
+  evidence: Data inventory; the consent capture for sensitive fields.
+  statute: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025)"
+  citation: "art. 8 (express written consent for sensitive data)"
+  severity: critical
+  enforceable_from: "2025-03-21"
+  type: hard
+  applies_to: [website, app]
+  remediation: "Gate sensitive-data collection behind an express written-consent step; justify the database's purpose."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+  verification: "verified 2026-12-01 (art. 8 express written consent for sensitive data confirmed via mley.mx compendium statute text)"
+
+- id: DP-05
+  domain: data-protection
+  jurisdiction: MX
+  title: "Consent can be revoked at any time via a disclosed mechanism"
+  requirement: >
+    A data subject may revoke consent at any time, without retroactive effect. The
+    privacy notice must describe the mechanism and procedure to revoke consent and
+    to limit the use or disclosure of the data.
+  test: >
+    Read the notice and test the stated route. FAIL if no revocation mechanism is
+    described, or the described route does not work / is materially harder than
+    giving consent was.
+  evidence: The notice's revocation clause; a test revocation attempt.
+  statute: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025)"
+  citation: "art. 7 (consent revocable any time; notice must state the revocation mechanism); art. 15 (limitation options in notice)"
+  severity: high
+  enforceable_from: "2025-03-21"
+  type: hard
+  applies_to: [website, app]
+  remediation: "Publish a working revocation channel in the notice; honour revocations promptly."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+  verification: "verified 2026-12-01 (art. 7 final paragraph: consent revocable any time, notice states the mechanism — confirmed via mley.mx compendium statute text)"
+
+- id: DP-06
+  domain: data-protection
+  jurisdiction: MX
+  title: "ARCO rights: a working channel and a named contact to exercise them"
+  requirement: >
+    Data subjects have ARCO rights — Access, Rectification, Cancellation and
+    Opposition. The controller must designate a person or department to handle
+    ARCO requests and must answer within the statutory deadline (reported as 20
+    days to respond, with a further period to effect the right).
+  test: >
+    Look for a stated ARCO channel and a named contact. FAIL if there is no means
+    to exercise ARCO, no responsible person/department named, or requests go
+    unanswered beyond the statutory deadline.
+  evidence: ARCO section of the notice; contact details; a test request and its timing.
+  statute: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025)"
+  citation: "art. 29 (responsible person/department); art. 31 (response deadlines) — article numbers from secondary source"
+  severity: high
+  enforceable_from: "2025-03-21"
+  type: hard
+  applies_to: [website, app]
+  remediation: "Name an ARCO contact; publish the request procedure; track and meet deadlines."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+  verification: "ARCO duty confirmed; arts. 29 and 31 and the 20-day deadline figure from secondary source (usercentrics LFPDPPP guide), not read in primary/compendium text"
+
+- id: DP-07
+  domain: data-protection
+  jurisdiction: MX
+  title: "Right to oppose automated decisions with legal or significant effects"
+  requirement: >
+    The 2025 law gives data subjects a right to oppose processing based solely on
+    automated means (including profiling) where it produces legal effects or
+    significantly affects them.
+  test: >
+    If the site/app makes automated decisions (credit, pricing, eligibility,
+    content moderation with user impact), check for a disclosure and an opposition
+    route. FLAG if automated decisioning exists with no notice or opposition path.
+  evidence: Description of any automated decisioning; the notice's treatment of it.
+  statute: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025)"
+  citation: "art. 26 (opposition to automated processing)"
+  severity: medium
+  enforceable_from: "2025-03-21"
+  type: indicator
+  applies_to: [website, app]
+  remediation: "Disclose automated decisioning in the notice and offer an opposition/human-review route."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+  verification: "art. 26 (opposition to automated processing) from secondary source (Chambers DP&P 2026 Mexico); not read in primary/compendium text"
+
+- id: DP-08
+  domain: data-protection
+  jurisdiction: MX
+  title: "Security measures proportionate to risk and data sensitivity"
+  requirement: >
+    The controller must establish and maintain administrative, technical and
+    physical security measures to protect personal data, proportionate to the
+    risk, the sensitivity of the data and technological development, under the
+    principle of accountability (responsabilidad).
+  test: >
+    Review the security posture (encryption, access control, logging, vendor
+    terms). FLAG if there are no documented safeguards, or sensitive data is held
+    without measures matching its risk.
+  evidence: Security policy; processing agreements; breach register.
+  statute: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025)"
+  citation: "art. 18 (administrative, technical and physical security measures); art. 20 (confidentiality controls)"
+  severity: high
+  enforceable_from: "2025-03-21"
+  type: indicator
+  applies_to: [website, app]
+  remediation: "Document and implement administrative/technical/physical safeguards sized to the data's risk."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+  verification: "verified 2026-12-01 (art. 18 'medidas de seguridad administrativas, técnicas y físicas' and art. 20 confidentiality confirmed via mley.mx compendium statute text)"
+
+- id: DP-09
+  domain: data-protection
+  jurisdiction: MX
+  title: "Security breaches notified to affected data subjects"
+  requirement: >
+    On a security breach (vulneración) that materially affects data subjects'
+    property or moral rights, the controller must inform the affected subjects
+    without delay so they can take steps to defend their rights.
+  test: >
+    Check for a breach-response procedure that includes notifying affected
+    subjects. FAIL (on a known incident) if affected subjects were not notified;
+    FLAG if no breach-notification procedure exists.
+  evidence: Incident-response plan; breach log; sample breach notice.
+  statute: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025)"
+  citation: "art. 19 (security breaches affecting subjects notified 'de forma inmediata' to the affected titulares)"
+  severity: critical
+  enforceable_from: "2025-03-21"
+  type: hard
+  applies_to: [website, app]
+  remediation: "Adopt a breach procedure that notifies affected subjects immediately with the facts and remediation steps."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+  verification: "verified 2026-12-01 (art. 19 immediate breach notification to affected titulares confirmed via mley.mx compendium statute text)"
+
+- id: DP-10
+  domain: data-protection
+  jurisdiction: MX
+  title: "Transfers disclosed; recipient bound by the same notice"
+  requirement: >
+    For transfers of personal data to third parties (domestic or cross-border),
+    the controller must inform the recipient of the privacy notice and the
+    purposes the subject consented to; the recipient assumes the transferor's
+    obligations. Certain transfers are exempt from fresh consent.
+  test: >
+    Map third-party/cross-border data flows (processors, ad/analytics, group
+    companies, cloud abroad). FAIL if transfers are not disclosed in the notice or
+    the recipient is not bound by equivalent terms. Treat non-exempt transfers
+    without consent as a violation.
+  evidence: Data-flow map; vendor/DPA terms; the transfer clause in the notice.
+  statute: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025)"
+  citation: "art. 35 (transfer; notice passed to recipient); art. 36 (transfers not requiring consent)"
+  severity: high
+  enforceable_from: "2025-03-21"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Disclose transfers in the notice; bind recipients by contract to the consented purposes and the law."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+  verification: "transfer duty confirmed; arts. 35-36 from secondary source (usercentrics LFPDPPP guide), not read in primary/compendium text"
+
+- id: DP-11
+  domain: data-protection
+  jurisdiction: MX
+  title: "Regulator transition — SABG replaces the abolished INAI"
+  requirement: >
+    Oversight, complaints and sanctioning for private-sector data protection are
+    now handled by the Secretaría Anticorrupción y Buen Gobierno (SABG). The INAI
+    was abolished by the constitutional reform published in the DOF on 20 December
+    2024, and the former powers of the Ministry of Economy in data matters were
+    also removed.
+  test: >
+    Check every reference to the regulator in notices, policies and complaint
+    routes. FAIL if the business still points data subjects to the INAI or to the
+    Ministry of Economy as the data-protection authority.
+  evidence: Any text naming the authority/complaint body in the notice or help centre.
+  statute: "Constitutional reform (organismos autónomos) + LFPDPPP 2025 Transitorios"
+  citation: "DOF 20-Dec-2024 (abolition of INAI); LFPDPPP 2025 (functions to SABG)"
+  severity: medium
+  enforceable_from: "2025-03-21"
+  type: indicator
+  applies_to: [website, app]
+  remediation: "Update all authority references to the Secretaría Anticorrupción y Buen Gobierno."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/ref/lfpdppp.htm
+    - https://iapp.org/news/a/new-authority-established-for-personal-data-protection-in-mexico
+  verification: "verified 2026-12-01 (INAI abolition DOF 20-Dec-2024 and SABG transfer per IAPP/KPMG/Mondaq/NatLawReview)"

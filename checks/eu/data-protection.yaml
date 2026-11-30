@@ -1,0 +1,333 @@
+# Data Protection & Privacy domain (EU) — checks obey tools/schema.json.
+# ID prefix: DP-. Statute: GDPR = Regulation (EU) 2016/679, directly applicable
+# in all Member States since 25 May 2018 (no transposition needed), so every GDPR
+# duty here is enforceable_from "live". Supervisory authorities enforce; fines up
+# to EUR 20m or 4% of worldwide annual turnover (Art 83).
+# Article numbers and the 25 May 2018 live date are cited from the GDPR's standard
+# structure / recall and were NOT re-checked against the primary text this session
+# (confirm on eur-lex); only the Digital Omnibus status below was verified by web
+# search on 2026-12-01. ELI: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+# Pending: the "Digital Omnibus" (Commission proposal, 19 Nov 2025) would amend
+# GDPR/ePrivacy (incl. moving cookie rules into GDPR and a possible breach-report
+# threshold change). STATUS (web search, Dec 2026): the AI part was agreed/approved
+# ~July 2026; the GDPR/ePrivacy "Data Omnibus" part — Council agreed its negotiating
+# position in 2026, Parliament not yet — is NOT adopted / not in the Official Journal.
+# These checks encode current law; re-verify before relying on any Omnibus change.
+# Not legal advice. See docs/eu/data-protection.md.
+
+- id: DP-01
+  domain: data-protection
+  jurisdiction: EU
+  title: "Every processing purpose rests on a valid lawful basis"
+  requirement: >
+    Personal data may be processed only on one of the six lawful bases in Art 6(1):
+    consent, contract, legal obligation, vital interests, public task, or legitimate
+    interests. The basis must be identified before processing and, for consent and
+    legitimate interests, be documented (a legitimate-interests assessment for the
+    latter). Special-category data (Art 9) needs an additional condition.
+  test: >
+    Read the privacy notice and processing register. FAIL if processing proceeds
+    with no identified lawful basis, if consent is claimed but not validly obtained
+    (see DP-02), or if special-category data (health, biometrics, etc.) is processed
+    with no Art 9 condition.
+  evidence: Privacy notice; records of processing; any legitimate-interests assessment.
+  statute: Regulation (EU) 2016/679 (GDPR)
+  citation: Art 6(1) (lawful basis); Art 9 (special categories)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Map each purpose to a lawful basis; run a LIA for legitimate interests; secure an Art 9 condition for special data.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    - https://commission.europa.eu/law/law-topic/data-protection_en
+  verification: "unverified - GDPR live since 25 May 2018 (well-established); Art 6/9 from the GDPR standard structure, not re-checked against primary this session - confirm on eur-lex"
+
+- id: DP-02
+  domain: data-protection
+  jurisdiction: EU
+  title: "Consent is freely given, specific, informed, unambiguous and withdrawable"
+  requirement: >
+    Where consent is the basis it must be a clear affirmative act, unbundled from
+    other matters, with granular choice per purpose, and as easy to withdraw as to
+    give. Silence, pre-ticked boxes or inactivity do not constitute consent, and the
+    controller must be able to demonstrate consent was given.
+  test: >
+    Walk the signup / consent flow. FAIL if consent is pre-ticked, bundled with
+    terms acceptance, a condition of a service that does not need it, or if there is
+    no equally easy withdrawal control.
+  evidence: Screenshots of consent UI; consent-record logs; withdrawal mechanism.
+  statute: Regulation (EU) 2016/679 (GDPR)
+  citation: Art 4(11) (definition); Art 7 (conditions, incl. Art 7(3) withdrawal)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Un-bundle consents; remove pre-ticked boxes; add a one-step withdrawal control; log consent.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en
+  verification: "unverified - GDPR Art 4(11)/7 from standard structure; EDPB consent guidelines 05/2020 cited but not re-read this session - confirm on eur-lex"
+
+- id: DP-03
+  domain: data-protection
+  jurisdiction: EU
+  title: "Transparent privacy notice with all Art 13/14 information"
+  requirement: >
+    At collection the controller must give the data subject a concise, transparent,
+    intelligible notice: identity and contact of controller (and DPO/EU rep where
+    applicable), purposes and lawful basis, recipients, transfers, retention period,
+    the data-subject rights, the right to complain to a supervisory authority, and —
+    where data is not obtained from the subject — the source (Art 14).
+  test: >
+    Read the privacy policy. FAIL if it omits lawful basis, retention period,
+    recipients/transfers, the full rights list, or the right to lodge a complaint
+    with a supervisory authority.
+  evidence: Full privacy-policy text; data-collection points; just-in-time notices.
+  statute: Regulation (EU) 2016/679 (GDPR)
+  citation: Art 12 (modalities); Art 13 (data from subject); Art 14 (data not from subject)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Add the missing Art 13/14 items — lawful basis, retention, transfers, rights, complaint route.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    - https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en
+  verification: "unverified - GDPR Arts 12-14 from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: DP-04
+  domain: data-protection
+  jurisdiction: EU
+  title: "Data-subject rights are published and exercisable within one month"
+  requirement: >
+    The controller must facilitate the rights of access, rectification, erasure
+    ("right to be forgotten"), restriction, data portability, and objection
+    (including to direct marketing and profiling), and respond without undue delay
+    and within one month (extendable by two months for complexity), free of charge.
+  test: >
+    Read the policy / help centre. FAIL if there is no route (form, email, in-app)
+    to exercise access/erasure/portability/objection, no stated response timeframe,
+    or a charge for a first request.
+  evidence: Rights section of the policy; any data-request form; stated timelines.
+  statute: Regulation (EU) 2016/679 (GDPR)
+  citation: Arts 15-22 (access, rectification, erasure, restriction, portability, objection)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a rights section with request routes and the one-month timeline; wire erasure and portability.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    - https://commission.europa.eu/law/law-topic/data-protection/reform/rights-citizens_en
+  verification: "unverified - GDPR Arts 15-22 and one-month deadline (Art 12(3)) from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: DP-05
+  domain: data-protection
+  jurisdiction: EU
+  title: "Children's consent for information-society services needs parental authorisation"
+  requirement: >
+    Where an online service is offered directly to a child on the basis of consent,
+    processing is lawful only if the child is at least 16, or, if younger, with the
+    consent/authorisation of the holder of parental responsibility. Member States may
+    lower the age by law to no less than 13, so the exact threshold is national.
+    Reasonable efforts must be made to verify parental consent.
+  test: >
+    FLAG if a consent-based service directed at or likely used by children has no
+    age-assurance or parental-consent step, or assumes a single EU-wide age. Confirm
+    the age used matches the relevant Member State's implementation.
+  evidence: Age-gate / parental-consent UI; the Member State(s) targeted.
+  statute: Regulation (EU) 2016/679 (GDPR)
+  citation: Art 8 (child's consent; age 16 default, MS floor 13)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Set the age per each target Member State (13-16); add age assurance and verifiable parental consent.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    - https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en
+  verification: "unverified - Art 8 age-16 default / MS floor 13 from recall (well-established), not re-checked against primary this session - confirm on eur-lex"
+
+- id: DP-06
+  domain: data-protection
+  jurisdiction: EU
+  title: "Records of processing activities maintained (Art 30)"
+  requirement: >
+    A controller/processor must keep records of processing activities. The
+    obligation does not apply to an organisation with fewer than 250 employees
+    unless the processing is likely to result in a risk to rights, is not occasional,
+    or includes special-category / criminal-offence data — which covers most
+    e-commerce, so the exemption is narrow in practice.
+  test: >
+    N/A for a very small, low-risk, occasional processor. Otherwise FLAG if no
+    record of processing activities (purposes, categories, recipients, transfers,
+    retention, security) is maintained.
+  evidence: The Art 30 record / processing register.
+  statute: Regulation (EU) 2016/679 (GDPR)
+  citation: Art 30 (records); Art 30(5) (<250-employee carve-out with exceptions)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Maintain a processing register; the <250 carve-out rarely applies to regular e-commerce processing.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  verification: "unverified - Art 30 and the <250-employee carve-out (Art 30(5)) from standard structure - confirm on eur-lex"
+
+- id: DP-07
+  domain: data-protection
+  jurisdiction: EU
+  title: "Data Protection Officer designated where required (Arts 37-39)"
+  requirement: >
+    A DPO must be designated where processing is carried out by a public authority,
+    or the core activities require regular and systematic monitoring of data subjects
+    on a large scale, or consist of large-scale processing of special-category /
+    criminal data. Where designated, the DPO's contact details must be published and
+    notified to the supervisory authority.
+  test: >
+    N/A if none of the Art 37(1) triggers apply. Otherwise FLAG if no DPO is
+    designated, or the DPO's contact is not published in the privacy notice.
+  evidence: DPO designation; published DPO contact; nature/scale of monitoring.
+  statute: Regulation (EU) 2016/679 (GDPR)
+  citation: Arts 37-39 (designation, position, tasks)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Assess the Art 37(1) triggers; if met, designate a DPO and publish and notify the contact.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    - https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en
+  verification: "unverified - Arts 37-39 DPO triggers from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: DP-08
+  domain: data-protection
+  jurisdiction: EU
+  title: "DPIA for high-risk processing (Art 35)"
+  requirement: >
+    Before processing likely to result in a high risk to rights (large-scale
+    special-category data, systematic monitoring of public areas, systematic
+    extensive profiling with legal/similar effects, or anything on the authority's
+    DPIA list), the controller must carry out a Data Protection Impact Assessment
+    and, where residual risk stays high, consult the supervisory authority (Art 36).
+  test: >
+    N/A if processing is not high-risk. Otherwise FLAG absence of a DPIA for
+    large-scale profiling, tracking, biometric or special-category processing.
+  evidence: DPIA documentation; the high-risk processing operations in scope.
+  statute: Regulation (EU) 2016/679 (GDPR)
+  citation: Art 35 (DPIA); Art 36 (prior consultation)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Run a DPIA for high-risk processing; consult the authority if residual risk remains high.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    - https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en
+  verification: "unverified - Arts 35-36 DPIA from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: DP-09
+  domain: data-protection
+  jurisdiction: EU
+  title: "Personal-data breach notified to authority within 72 hours (Art 33)"
+  requirement: >
+    On becoming aware of a personal-data breach the controller must notify the
+    competent supervisory authority without undue delay and, where feasible, within
+    72 hours, unless the breach is unlikely to result in a risk to individuals. Where
+    the breach is likely to result in a high risk, affected data subjects must also
+    be informed without undue delay (Art 34). Processors must alert controllers.
+  test: >
+    FLAG if the breach-response plan does not name the supervisory authority and the
+    72-hour window, or lacks a step to inform high-risk-affected individuals, or if
+    breaches are not logged in an internal register.
+  evidence: Breach-response plan; internal breach register; notification templates.
+  statute: Regulation (EU) 2016/679 (GDPR)
+  citation: Art 33 (authority, 72h); Art 34 (communication to data subjects)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Adopt a 72-hour notification runbook naming the lead authority; add high-risk data-subject notification and a breach log.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-012021-examples-regarding-personal-data-breach_en
+  verification: "unverified - Art 33 (72h) / Art 34 from standard structure, not re-checked this session; Digital Omnibus (data) still in the legislative process (see header) - confirm on eur-lex"
+
+- id: DP-10
+  domain: data-protection
+  jurisdiction: EU
+  title: "International transfers use a Chapter V mechanism (SCCs / adequacy)"
+  requirement: >
+    Transfers of personal data to a third country are permitted only where the
+    Commission has found adequacy, or appropriate safeguards are in place (notably
+    the 2021 Standard Contractual Clauses, binding corporate rules, or an approved
+    code/certification), with a transfer-impact assessment where needed (post-
+    Schrems II). Derogations in Art 49 are exceptional.
+  test: >
+    Identify sub-processors / hosting outside the EEA. FLAG if data is exported with
+    no adequacy decision, no SCCs/BCRs, or no transfer-impact assessment for non-
+    adequate countries.
+  evidence: Sub-processor list and locations; transfer clauses (SCCs) in DPAs; TIAs.
+  statute: Regulation (EU) 2016/679 (GDPR)
+  citation: Ch V — Arts 44-46 (transfers / safeguards), Art 49 (derogations)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Map transfers; put 2021 SCCs or BCRs in place; run transfer-impact assessments for non-adequate countries.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    - https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc_en
+  verification: "unverified - Ch V Arts 44-49 and 2021 SCCs (Decision 2021/914) from recall, not re-checked this session - confirm on eur-lex"
+
+- id: DP-11
+  domain: data-protection
+  jurisdiction: EU
+  title: "Security of processing appropriate to risk (Art 32)"
+  requirement: >
+    The controller and processor must implement appropriate technical and
+    organisational measures — including, as appropriate, encryption/pseudonymisation,
+    confidentiality, integrity, availability and resilience, and regular testing —
+    proportionate to the risk of the processing.
+  test: >
+    FLAG if there is no documented security measure, no encryption of data in transit
+    (TLS) and sensitive data at rest, no access control, or no process to test and
+    review controls.
+  evidence: Security policy / certifications; TLS and at-rest encryption; access controls.
+  statute: Regulation (EU) 2016/679 (GDPR)
+  citation: Art 32 (security of processing)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Document Art 32 measures; enforce TLS and at-rest encryption, access control, and periodic testing.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  verification: "unverified - Art 32 from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: DP-12
+  domain: data-protection
+  jurisdiction: EU
+  title: "Processor (and sub-processor) engaged under an Art 28 contract"
+  requirement: >
+    A controller may use a processor only under a binding contract setting out the
+    subject-matter, duration, nature and purpose, data types and subjects, and the
+    Art 28(3) obligations (process on documented instructions, confidentiality,
+    security, sub-processor authorisation, assistance, deletion/return, audits). A
+    sub-processor needs prior authorisation and back-to-back terms.
+  test: >
+    FLAG if any third party processing personal data (hosting, analytics, payment,
+    fulfilment, CRM) has no Data Processing Agreement, or sub-processors are used
+    without authorisation.
+  evidence: DPAs with each processor; sub-processor list and authorisations.
+  statute: Regulation (EU) 2016/679 (GDPR)
+  citation: Art 28 (processor); Art 28(3) (mandatory clauses); Art 28(2)/(4) (sub-processors)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Put Art 28 DPAs in place with every processor; authorise and flow down terms to sub-processors.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  verification: "unverified - Art 28 processor clauses from standard structure, not re-checked this session - confirm on eur-lex"

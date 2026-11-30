@@ -1,0 +1,240 @@
+# Consumer & E-commerce domain (BR) — checks obey tools/schema.json.
+# ID prefix: CP-. Statutes: CDC = Lei nº 8.078/1990 (Código de Defesa do
+# Consumidor) and Decreto nº 7.962/2013 (regulates e-commerce contracting under the
+# CDC). Both are in force, so duties here are enforceable_from "live". Decree Arts
+# 2, 4 and 5 and CDC Arts 30/31/35/37/49 verified against primary text on
+# planalto.gov.br on 2026-12-01. The new SAC Decree nº 11.034/2022 (replacing Dec
+# 6.523/2008) applies to federally-regulated sectors; general e-commerce customer
+# service is governed by Decree 7.962 Art 4. Not legal advice.
+# See docs/br/consumer-ecommerce.md.
+
+- id: CP-01
+  domain: consumer-ecommerce
+  jurisdiction: BR
+  title: "Supplier identity is displayed prominently (name + tax registration)"
+  requirement: >
+    An e-commerce site must show, in a prominent and easy-to-see place, the
+    supplier's corporate name and its registration number in the Finance Ministry's
+    registries for individuals or legal entities (CPF/CNPJ), plus a physical and
+    electronic address and other contact details (Decreto 7.962/2013, Art 2, I-II).
+  test: >
+    Check the homepage/footer, "about" and checkout pages. FAIL if the CNPJ (or CPF)
+    and corporate name are absent or hidden, or if no physical/electronic contact
+    address is given.
+  evidence: Footer; "quem somos"/about page; contact page; checkout confirmation.
+  statute: Decreto nº 7.962/2013 (regulamenta o comércio eletrônico — CDC)
+  citation: Art 2, I (razão social e CNPJ/CPF); Art 2, II (endereço físico e eletrônico)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish corporate name, CNPJ/CPF and a physical + electronic address conspicuously.
+  sources:
+    - https://www.planalto.gov.br/Ccivil_03/_Ato2011-2014/2013/Decreto/D7962.Htm
+  verification: "verified 2026-12-01 (primary: planalto, Decreto 7.962 Art 2)"
+
+- id: CP-02
+  domain: consumer-ecommerce
+  jurisdiction: BR
+  title: "Pre-contract product, price and offer information is complete"
+  requirement: >
+    Before contracting, the site must give the essential characteristics of the
+    product/service (including health/safety risks), itemise any additional charges
+    such as delivery or insurance, and state the full offer conditions and payment
+    terms (Decreto 7.962, Art 2, III-V). Information must be correct, clear, precise,
+    prominent and in Portuguese (CDC Art 31).
+  test: >
+    Inspect a product page and checkout. FAIL if essential characteristics are
+    missing, if delivery/insurance or other add-on costs are not shown before
+    payment, or if the total price is not clear in Portuguese.
+  evidence: Product detail page; cart; checkout breakdown; shipping/fees page.
+  statute: Decreto nº 7.962/2013; Lei nº 8.078/1990 (CDC)
+  citation: Decreto 7.962 Art 2, III-V; CDC Art 31 (information on offers)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Show full product specs, itemised extra costs and total price before checkout, in Portuguese.
+  sources:
+    - https://www.planalto.gov.br/Ccivil_03/_Ato2011-2014/2013/Decreto/D7962.Htm
+    - https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm
+  verification: "verified 2026-12-01 (primary: planalto, Decreto 7.962 Art 2 + CDC Art 31)"
+
+- id: CP-03
+  domain: consumer-ecommerce
+  jurisdiction: BR
+  title: "7-day right of regret (direito de arrependimento) is honoured and disclosed"
+  requirement: >
+    For distance/off-premises purchases (incl. online), the consumer may withdraw
+    within 7 days of signing or of receiving the product/service, with no need to
+    justify; amounts paid during the reflection period are refunded immediately and
+    monetarily updated (CDC Art 49). The supplier must clearly inform consumers of
+    the means to exercise this right (Decreto 7.962, Art 5).
+  test: >
+    Read the terms/exchange policy. FAIL if there is no 7-day withdrawal right for
+    online purchases, if it is shortened/conditioned, if a fee is charged, or if
+    refunds are not described as immediate.
+  evidence: Returns/exchange policy; terms of use; FAQ; checkout terms.
+  statute: Lei nº 8.078/1990 (CDC); Decreto nº 7.962/2013
+  citation: CDC Art 49 (arrependimento, 7 dias); Decreto 7.962 Art 5 (meios de exercício)
+  severity: critical
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Grant an unconditional 7-day withdrawal with immediate full refund; state it plainly.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm
+    - https://www.planalto.gov.br/Ccivil_03/_Ato2011-2014/2013/Decreto/D7962.Htm
+  verification: "verified 2026-12-01 (primary: planalto, CDC Art 49 + Decreto 7.962 Art 5)"
+
+- id: CP-04
+  domain: consumer-ecommerce
+  jurisdiction: BR
+  title: "Right-of-regret mechanism is self-service with immediate confirmation"
+  requirement: >
+    The consumer may exercise the right of regret through the same tool used to make
+    the purchase; exercising it rescinds related contracts at no cost; the supplier
+    must immediately notify the card issuer/financial institution to reverse the
+    charge and must immediately send the consumer confirmation that the request was
+    received (Decreto 7.962, Art 5 §§1-4).
+  test: >
+    Check whether a regret request can be made through the same channel as the
+    purchase and whether confirmation is immediate. FAIL if withdrawal forces a
+    different, harder channel (e.g. phone-only) or gives no receipt confirmation.
+  evidence: Returns flow in the app/site; confirmation email/screen; account order history.
+  statute: Decreto nº 7.962/2013
+  citation: Art 5 §1 (same tool); Art 5 §3 (notify card issuer); Art 5 §4 (immediate confirmation)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Offer in-channel withdrawal, auto-notify the acquirer, and send an immediate receipt.
+  sources:
+    - https://www.planalto.gov.br/Ccivil_03/_Ato2011-2014/2013/Decreto/D7962.Htm
+  verification: "verified 2026-12-01 (primary: planalto, Decreto 7.962 Art 5)"
+
+- id: CP-05
+  domain: consumer-ecommerce
+  jurisdiction: BR
+  title: "An effective electronic customer-service (SAC) channel exists"
+  requirement: >
+    The supplier must maintain an adequate, effective electronic service channel
+    that handles information requests, doubts, complaints, and requests to suspend or
+    cancel the contract; receipt of such demands must be confirmed immediately on the
+    same channel, and the supplier must answer within 5 days (Decreto 7.962, Art 4,
+    V-VI and sole paragraph).
+  test: >
+    Look for a working electronic support channel (email/chat/form) that covers
+    complaints and cancellation. FAIL if the only contact is a phone line, if there
+    is no acknowledgement of requests, or if cancellation cannot be requested online.
+  evidence: Contact/help page; SAC channel; cancellation flow; acknowledgement email.
+  statute: Decreto nº 7.962/2013
+  citation: Art 4, V-VI (electronic SAC + immediate confirmation); Art 4, parágrafo único (5-day reply)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Provide an electronic SAC covering complaints and cancellation, with immediate acknowledgement and 5-day replies.
+  sources:
+    - https://www.planalto.gov.br/Ccivil_03/_Ato2011-2014/2013/Decreto/D7962.Htm
+  verification: "verified 2026-12-01 (primary: planalto, Decreto 7.962 Art 4)"
+
+- id: CP-06
+  domain: consumer-ecommerce
+  jurisdiction: BR
+  title: "Acceptance is confirmed immediately and the contract is made available"
+  requirement: >
+    The supplier must present a prior contract summary highlighting rights-limiting
+    clauses, provide tools to correct input errors before concluding, confirm receipt
+    of the consumer's acceptance immediately, and make the contract available right
+    after conclusion in a form the consumer can keep and reproduce (Decreto 7.962,
+    Art 4, I-IV).
+  test: >
+    Place a test order up to confirmation. FAIL if there is no order confirmation on
+    acceptance, no way to correct errors before paying, or no retainable contract/
+    order record afterwards.
+  evidence: Checkout review step; order-confirmation screen/email; downloadable receipt/contract.
+  statute: Decreto nº 7.962/2013
+  citation: Art 4, I-IV (summary, error correction, acceptance confirmation, retainable contract)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Add a review step, error-correction, immediate order confirmation and a retainable order record.
+  sources:
+    - https://www.planalto.gov.br/Ccivil_03/_Ato2011-2014/2013/Decreto/D7962.Htm
+  verification: "verified 2026-12-01 (primary: planalto, Decreto 7.962 Art 4)"
+
+- id: CP-07
+  domain: consumer-ecommerce
+  jurisdiction: BR
+  title: "Offers are not misleading and binding promises are honoured"
+  requirement: >
+    Sufficiently precise advertised information binds the supplier and forms part of
+    the contract (CDC Art 30); misleading or abusive advertising is prohibited (CDC
+    Art 37). If a supplier refuses to honour the offer, the consumer may demand
+    performance, an equivalent substitute, or rescission with refund (CDC Art 35).
+  test: >
+    Compare advertised price/claims/availability against what checkout delivers.
+    FAIL if advertised prices or stock promises are not honoured; FLAG claims that
+    look misleading (e.g. fake discounts, countdown pressure without basis).
+  evidence: Product/offer pages; banners and promo emails; checkout totals; stock labels.
+  statute: Lei nº 8.078/1990 (CDC)
+  citation: Art 30 (binding offer); Art 35 (remedies); Art 37 (misleading/abusive)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Honour advertised prices/claims; remove unsubstantiated urgency and false discounts.
+  sources:
+    - https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm
+  verification: "verified 2026-12-01 (primary: planalto, CDC Arts 30/35/37)"
+
+- id: CP-08
+  domain: consumer-ecommerce
+  jurisdiction: BR
+  title: "Marketplaces and collective-buying sites meet their added duties"
+  requirement: >
+    Sites that intermediate or run collective purchases must additionally show the
+    minimum quantity for the deal to take effect, the validity period of the offer,
+    and the identity of the actual supplier behind each offer (Decreto 7.962, Art 3),
+    on top of the Art 2 duties.
+  test: >
+    If the site is a marketplace or group-buy, check each listing names the real
+    seller (with its CNPJ) and, for collective deals, the minimum quantity and
+    validity window. FLAG missing seller identity on third-party listings.
+  evidence: Marketplace listing pages; seller profile; group-buy deal terms.
+  statute: Decreto nº 7.962/2013
+  citation: Art 3 (compras coletivas); Art 2 (identificação do fornecedor)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, website]
+  remediation: Surface the real seller's identity/CNPJ per listing and the collective-offer terms.
+  sources:
+    - https://www.planalto.gov.br/Ccivil_03/_Ato2011-2014/2013/Decreto/D7962.Htm
+  verification: "verified 2026-12-01 (primary: planalto, Decreto 7.962 Arts 2-3)"
+
+- id: CP-09
+  domain: consumer-ecommerce
+  jurisdiction: BR
+  title: "Payment and consumer data use effective security mechanisms"
+  requirement: >
+    The supplier must use effective security mechanisms for payment and for the
+    handling of consumer data (Decreto 7.962, Art 4, VII), consistent with the LGPD
+    security duty (see DP-09).
+  test: >
+    Check that checkout and login run over TLS and that card data is not exposed or
+    handled insecurely. FLAG payment pages served over HTTP or that collect card
+    data into non-PCI flows.
+  evidence: TLS on checkout/login; payment integration; any mixed-content warnings.
+  statute: Decreto nº 7.962/2013
+  citation: Art 4, VII (mecanismos de segurança para pagamento e dados)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Serve payment/login over TLS and route card data through a PCI-compliant processor.
+  sources:
+    - https://www.planalto.gov.br/Ccivil_03/_Ato2011-2014/2013/Decreto/D7962.Htm
+  verification: "verified 2026-12-01 (primary: planalto, Decreto 7.962 Art 4)"

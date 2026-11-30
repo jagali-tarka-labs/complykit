@@ -1,0 +1,273 @@
+# Canada data protection — federal PIPEDA (live) + Quebec Law 25 (now fully in
+# force). IDs DP-01..DP-10, jurisdiction CA.
+# Federal reform note: Bill C-27 (which contained the Consumer Privacy Protection
+# Act, CPPA) DIED on the Order Paper when Parliament was prorogued 2025-01-06; it
+# never became law. A successor, Bill C-36 (Protecting Privacy and Consumer Data
+# Act), was tabled 2026-06-15. Neither is in force, so no check is written for
+# them — PIPEDA remains the live federal baseline. See docs/ca/data-protection.md.
+# Quebec Law 25 phases: 2022-09-22 (privacy officer, breach log), 2023-09-22 (most
+# duties: consent, privacy-by-default, PIA, transfer assessment, de-indexing),
+# 2024-09-22 (data portability). All now live.
+- id: DP-01
+  domain: data-protection
+  jurisdiction: CA
+  title: Meaningful consent obtained for collection, use and disclosure (PIPEDA)
+  requirement: >
+    Under PIPEDA an organization must obtain an individual's knowledge and consent
+    for the collection, use or disclosure of personal information, except where an
+    exception applies. Consent is only valid if it is reasonable to expect that the
+    individual understands the nature, purpose and consequences of what they agree
+    to (meaningful consent).
+  test: >
+    Review sign-up, checkout and marketing flows. FAIL if personal data is
+    collected or shared with no notice and no opt-in/opt-out as appropriate, if
+    consent is bundled so it cannot be declined, or if purposes are not stated at
+    or before collection.
+  evidence: Sign-up and checkout forms; consent banners; privacy policy; marketing opt-ins.
+  statute: Personal Information Protection and Electronic Documents Act (PIPEDA)
+  citation: PIPEDA s. 6.1 and Schedule 1, Principle 4.3 (Consent)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: State purposes at collection; make consent granular and declinable; align form to the privacy policy.
+  sources:
+    - https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/
+    - https://laws-lois.justice.gc.ca/eng/acts/P-8.6/
+  verification: "verified 2026-12-01 (PIPEDA live; OPC meaningful-consent guidelines current)"
+
+- id: DP-02
+  domain: data-protection
+  jurisdiction: CA
+  title: Privacy policy reflects the ten fair information principles (PIPEDA Schedule 1)
+  requirement: >
+    PIPEDA is built on ten fair information principles: accountability; identifying
+    purposes; consent; limiting collection; limiting use, disclosure and retention;
+    accuracy; safeguards; openness; individual access; and challenging compliance.
+    An organization must make its personal-information policies and practices
+    readily available (openness).
+  test: >
+    Read the privacy policy. FAIL if there is no policy, or if it omits purposes,
+    the contact for privacy questions, how to access or correct data, or how to
+    complain — i.e. it does not make practices "readily available".
+  evidence: Full privacy-policy text; where it is linked from.
+  statute: Personal Information Protection and Electronic Documents Act (PIPEDA)
+  citation: PIPEDA Schedule 1 (Principles 4.1-4.10); Principle 4.8 (Openness)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a PIPEDA-complete policy covering all ten principles; link it from every collection point.
+  sources:
+    - https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/
+    - https://laws-lois.justice.gc.ca/eng/acts/P-8.6/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: DP-03
+  domain: data-protection
+  jurisdiction: CA
+  title: Individuals can access and correct their personal information
+  requirement: >
+    On request, an organization must inform an individual of the existence, use and
+    disclosure of their personal information and give them access to it, and must
+    allow them to challenge its accuracy and completeness and have it amended.
+    Generally this must be done at minimal or no cost and within a set time.
+  test: >
+    Check for a documented access/correction route (a privacy contact or form).
+    FAIL if there is no way to request one's data, or the policy denies access
+    outright with no lawful exception.
+  evidence: Privacy policy's access section; any data-request form or contact.
+  statute: Personal Information Protection and Electronic Documents Act (PIPEDA)
+  citation: PIPEDA Schedule 1, Principles 4.9 (Individual Access) and 4.6 (Accuracy)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish an access/correction procedure and a privacy contact; respond within the statutory time.
+  sources:
+    - https://www.priv.gc.ca/en/privacy-topics/access-to-personal-information/
+    - https://laws-lois.justice.gc.ca/eng/acts/P-8.6/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: DP-04
+  domain: data-protection
+  jurisdiction: CA
+  title: Breaches of security safeguards reported to the OPC (real risk of significant harm)
+  requirement: >
+    Since 2018 an organization must report to the Privacy Commissioner of Canada,
+    and notify affected individuals, any breach of security safeguards where it is
+    reasonable to believe the breach creates a "real risk of significant harm"
+    (RROSH). It must also keep records of every breach, regardless of risk.
+  test: >
+    Check for an internal breach-response procedure and breach log. FAIL (indicator)
+    if there is no breach-assessment process, no RROSH threshold applied, or no
+    breach record-keeping.
+  evidence: Incident-response / breach policy; breach register; notification templates.
+  statute: Personal Information Protection and Electronic Documents Act (PIPEDA)
+  citation: PIPEDA ss. 10.1-10.3 (Breach of security safeguards); Breach Regs SOR/2018-64
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Adopt a breach-response plan applying the RROSH test; keep a breach register; use OPC report templates.
+  sources:
+    - https://www.priv.gc.ca/en/privacy-topics/business-privacy/safeguards-and-breaches/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/
+    - https://laws-lois.justice.gc.ca/eng/acts/P-8.6/
+  verification: "verified 2026-12-01 (PIPEDA breach provisions live since 2018-11-01)"
+
+- id: DP-05
+  domain: data-protection
+  jurisdiction: CA
+  title: An individual is accountable for the organization's privacy compliance
+  requirement: >
+    An organization is responsible for personal information under its control and
+    must designate an individual (often a privacy officer) accountable for its
+    compliance, including for information transferred to third-party processors.
+    The identity of that person must be made available on request.
+  test: >
+    Check whether a privacy contact or officer is named or reachable. FAIL
+    (indicator) if no one is accountable, or processor contracts impose no privacy
+    protections.
+  evidence: Privacy policy contact; data-processing agreements with vendors.
+  statute: Personal Information Protection and Electronic Documents Act (PIPEDA)
+  citation: PIPEDA Schedule 1, Principle 4.1 (Accountability)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Name a privacy-accountable person; bind processors by contract; publish the privacy contact.
+  sources:
+    - https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/
+    - https://laws-lois.justice.gc.ca/eng/acts/P-8.6/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: DP-06
+  domain: data-protection
+  jurisdiction: CA
+  title: Collection limited, retention bounded, and data safeguarded
+  requirement: >
+    An organization may collect only information necessary for the purposes it has
+    identified, by fair and lawful means; must not use or retain it longer than
+    needed; and must protect it with safeguards appropriate to its sensitivity.
+  test: >
+    Review data collected at sign-up/checkout against stated purposes. FAIL
+    (indicator) if clearly excessive data is collected, there is no retention
+    limit, or no security statement exists.
+  evidence: Collection forms; retention schedule; security/safeguards statement.
+  statute: Personal Information Protection and Electronic Documents Act (PIPEDA)
+  citation: PIPEDA Schedule 1, Principles 4.4 (Limiting Collection), 4.5 (Retention), 4.7 (Safeguards)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Minimise fields to what the purpose needs; set retention periods; document safeguards.
+  sources:
+    - https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/
+    - https://laws-lois.justice.gc.ca/eng/acts/P-8.6/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: DP-07
+  domain: data-protection
+  jurisdiction: CA
+  title: "Quebec Law 25: strict consent and privacy by default"
+  requirement: >
+    For personal information of Quebec residents, Law 25 requires consent that is
+    clear, free and informed and given for specific purposes, with heightened rules
+    for sensitive data, and requires that any product or service with privacy
+    settings be set to the highest level of privacy by default (no consent needed
+    to activate that default).
+  test: >
+    If the business serves Quebec, review consent and default settings. FAIL if
+    consent is bundled or implied for sensitive data, or if default settings (e.g.
+    public profiles, tracking) are not privacy-protective out of the box.
+  evidence: Consent flows for Quebec users; default account/privacy settings; cookie defaults.
+  statute: "Act respecting the protection of personal information in the private sector (Quebec, as amended by Law 25 / Act 25)"
+  citation: "CQLR c. P-39.1, ss. 8.1-9.1 (privacy by default), s. 14 (consent)"
+  severity: high
+  enforceable_from: "2023-09-22"
+  type: hard
+  applies_to: [website, app]
+  remediation: Unbundle and specify consent; set privacy-protective defaults for Quebec-facing settings.
+  sources:
+    - https://www.cai.gouv.qc.ca/protection-renseignements-personnels/
+    - https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1
+  verification: "verified 2026-12-01 (Law 25 main privacy duties in force 2023-09-22)"
+
+- id: DP-08
+  domain: data-protection
+  jurisdiction: CA
+  title: "Quebec Law 25: privacy officer, PIAs and a confidentiality-incident log"
+  requirement: >
+    Law 25 requires each enterprise to designate a person in charge of the
+    protection of personal information (by default the most senior person), to
+    conduct a privacy impact assessment (PIA) for any system acquisition or project
+    involving personal information, to keep a register of confidentiality incidents,
+    and to publish governance policies.
+  test: >
+    If serving Quebec, check for a named privacy officer, a PIA process, and an
+    incident register. FAIL (indicator) if none exist or governance rules are not
+    published on the website.
+  evidence: Named privacy officer; PIA templates/records; incident register; posted governance policy.
+  statute: "Act respecting the protection of personal information in the private sector (Quebec, Law 25)"
+  citation: "CQLR c. P-39.1, s. 3.1 (person in charge), s. 3.3 (PIA), s. 3.8 (incident register)"
+  severity: high
+  enforceable_from: "2023-09-22"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Appoint and publish a privacy officer; adopt a PIA procedure; maintain a confidentiality-incident register.
+  sources:
+    - https://www.cai.gouv.qc.ca/protection-renseignements-personnels/
+    - https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1
+  verification: "verified 2026-12-01 (officer/incident log in force 2022-09-22; PIA duty 2023-09-22)"
+
+- id: DP-09
+  domain: data-protection
+  jurisdiction: CA
+  title: "Quebec Law 25: de-indexing, cessation and data portability rights honoured"
+  requirement: >
+    Law 25 gives Quebec residents the right to have personal information
+    de-indexed or its dissemination ceased in defined circumstances, and (since
+    2024-09-22) the right to receive computerized personal information they
+    provided in a structured, commonly used technological format (portability).
+  test: >
+    If serving Quebec, check whether de-indexing/cessation and portability requests
+    can be made and are described. FAIL (indicator) if there is no route to exercise
+    these rights.
+  evidence: Rights section of the Quebec privacy notice; request intake for de-indexing and portability.
+  statute: "Act respecting the protection of personal information in the private sector (Quebec, Law 25)"
+  citation: "CQLR c. P-39.1, s. 28.1 (de-indexing/cessation), s. 27 (portability)"
+  severity: medium
+  enforceable_from: "2024-09-22"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Add de-indexing, cessation and portability request routes for Quebec users.
+  sources:
+    - https://www.cai.gouv.qc.ca/protection-renseignements-personnels/
+    - https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1
+  verification: "verified 2026-12-01 for portability (live 2024-09-22, confirmed this session); de-indexing/cessation date and s.28.1 citation from pre-2026 knowledge — verify with counsel"
+
+- id: DP-10
+  domain: data-protection
+  jurisdiction: CA
+  title: "Quebec Law 25: assessment before transferring data outside Quebec"
+  requirement: >
+    Before communicating personal information outside Quebec (including to a cloud
+    processor), an enterprise must conduct a privacy impact assessment weighing the
+    sensitivity of the information, the purposes, the protections and the legal
+    framework of the destination, and the transfer must afford adequate protection.
+  test: >
+    If serving Quebec, check whether cross-border/cloud transfers are assessed.
+    FAIL (indicator) if personal data of Quebec residents is sent to foreign
+    processors with no transfer assessment on record.
+  evidence: Transfer-impact assessments; data-residency and sub-processor list.
+  statute: "Act respecting the protection of personal information in the private sector (Quebec, Law 25)"
+  citation: "CQLR c. P-39.1, s. 17 (communication outside Quebec)"
+  severity: medium
+  enforceable_from: "2023-09-22"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Run a transfer-impact assessment before using non-Quebec processors; document adequacy.
+  sources:
+    - https://www.cai.gouv.qc.ca/protection-renseignements-personnels/
+    - https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1
+  verification: "verified 2026-12-01 (transfer-assessment duty in force 2023-09-22)"

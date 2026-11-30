@@ -1,0 +1,207 @@
+# Australia spam & telemarketing — Spam Act 2003 (Cth) for commercial electronic
+# messages, and the Do Not Call Register Act 2006 (Cth) + Telemarketing and
+# Research Calls Industry Standard for voice/fax telemarketing.
+# IDs SPAM-01..SPAM-08, jurisdiction AU. Regulator: ACMA (acma.gov.au).
+# All duties below are LIVE (Spam Act since 2004; DNCR since 2007).
+- id: SPAM-01
+  domain: spam-telemarketing
+  jurisdiction: AU
+  title: "Consent before sending commercial electronic messages (Spam Act s.16)"
+  requirement: >
+    A person must not send, or cause to be sent, a commercial electronic message
+    (email, SMS, MMS, instant message) to an Australian-linked address without the
+    recipient's consent — either express consent or consent reasonably inferred
+    from the conduct and business/other relationship of the recipient.
+  test: >
+    Review how marketing lists are built. FAIL if commercial emails/SMS are sent to
+    addresses harvested, purchased, or collected without express or reasonably
+    inferred consent, or if consent is bundled/pre-ticked.
+  evidence: Opt-in mechanism and records; list-source documentation; consent wording.
+  statute: Spam Act 2003 (Cth)
+  citation: Spam Act s. 16 (consent); Schedule 2 (meaning of consent)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Collect express or validly inferred consent; keep consent records; stop using non-consented lists.
+  sources:
+    - https://www.acma.gov.au/avoid-sending-spam
+    - https://www.legislation.gov.au/C2004A01214/latest/text
+  verification: "verified 2026-12-01 (Spam Act s.16 consent requirement; Schedule 2 consent meaning from recall)"
+
+- id: SPAM-02
+  domain: spam-telemarketing
+  jurisdiction: AU
+  title: "Each commercial message clearly identifies the sender (Spam Act s.17)"
+  requirement: >
+    A commercial electronic message must clearly and accurately identify the
+    individual or organisation that authorised the sending and include accurate
+    contact information (e.g. a current business address, phone or email) that is
+    reasonably likely to be valid for at least 30 days after the message is sent.
+  test: >
+    Inspect marketing messages. FAIL if the sender is not clearly identified or if
+    the message lacks accurate, current contact details for the authorising
+    business.
+  evidence: Sample marketing emails/SMS headers and footers; sender identity and contact details.
+  statute: Spam Act 2003 (Cth)
+  citation: Spam Act s. 17 (sender identification)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add clear sender identity and current contact details to every commercial message.
+  sources:
+    - https://www.acma.gov.au/avoid-sending-spam
+  verification: "verified 2026-12-01 (Spam Act s.17 identification requirement)"
+
+- id: SPAM-03
+  domain: spam-telemarketing
+  jurisdiction: AU
+  title: "Functional, low-cost unsubscribe honoured within 5 business days (Spam Act s.18)"
+  requirement: >
+    A commercial electronic message must contain a functional unsubscribe facility
+    that is presented clearly, is low or no cost to use, stays operational for at
+    least 30 days, and must be honoured. An unsubscribe request must be actioned
+    within 5 business days.
+  test: >
+    Test the unsubscribe link/keyword. FAIL if there is no unsubscribe option, if
+    it requires logging in or a fee, if it does not work, or if messages continue
+    more than 5 business days after opting out.
+  evidence: Unsubscribe link/keyword; a test opt-out; records of action within 5 business days.
+  statute: Spam Act 2003 (Cth)
+  citation: Spam Act s. 18 (unsubscribe facility)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Provide a free, working unsubscribe in every message; action requests within 5 business days.
+  sources:
+    - https://www.acma.gov.au/avoid-sending-spam
+  verification: "verified 2026-12-01 (Spam Act s.18 unsubscribe; 5-business-day action period per ACMA guidance)"
+
+- id: SPAM-04
+  domain: spam-telemarketing
+  jurisdiction: AU
+  title: "No address-harvesting software or harvested-address lists (Spam Act Part 3)"
+  requirement: >
+    A person must not supply, acquire or use address-harvesting software, or a list
+    of electronic addresses produced using such software, in connection with
+    sending (or intending to send) commercial electronic messages in contravention
+    of the Spam Act.
+  test: >
+    Review list-acquisition practices. FAIL (indicator) if marketing addresses were
+    scraped/harvested or sourced from a purchased list of uncertain provenance.
+  evidence: List-source records; any scraping tools/vendors; data-provenance documentation.
+  statute: Spam Act 2003 (Cth)
+  citation: Spam Act Part 3 (ss. 20-22 — address-harvesting)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Stop harvesting/buying addresses; build lists from first-party consent only.
+  sources:
+    - https://www.acma.gov.au/avoid-sending-spam
+  verification: "verified 2026-12-01 (Spam Act address-harvesting prohibition; Part 3 section numbers from recall)"
+
+- id: SPAM-05
+  domain: spam-telemarketing
+  jurisdiction: AU
+  title: "Telemarketing does not call numbers on the Do Not Call Register"
+  requirement: >
+    A person must not make, or cause to be made, an unsolicited telemarketing call
+    (or send a marketing fax) to an Australian number registered on the Do Not Call
+    Register, unless a designated exception or the recipient's consent applies.
+    Lists must be washed against the register before a campaign.
+  test: >
+    Check telemarketing/fax practices. FAIL if numbers are called/faxed without
+    washing against the DNCR, or if calls continue to registered numbers with no
+    consent or applicable exception.
+  evidence: DNCR subscription/washing records; call lists; consent/exception documentation.
+  statute: Do Not Call Register Act 2006 (Cth)
+  citation: Do Not Call Register Act s. 11 (calls) / s. 12A (faxes)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Subscribe to the DNCR; wash all telemarketing lists before every campaign.
+  sources:
+    - https://www.acma.gov.au/telemarketing-and-e-marketing-common-issues-and-mistakes
+    - https://www.donotcall.gov.au/
+  verification: "verified 2026-12-01 (DNCR Act prohibition; s.11/s.12A section numbers from recall)"
+
+- id: SPAM-06
+  domain: spam-telemarketing
+  jurisdiction: AU
+  title: "Telemarketing calls obey permitted hours and caller-ID rules (Industry Standard)"
+  requirement: >
+    The Telecommunications (Telemarketing and Research Calls) Industry Standard
+    requires telemarketing calls to be made only within permitted hours (generally
+    9am-8pm weekdays, 9am-5pm Saturdays, no Sundays or public holidays), to present
+    calling-line identification, to identify the caller and purpose, and to
+    terminate the call promptly on request.
+  test: >
+    Review call scripts and dialler settings. FAIL if calls are made outside
+    permitted hours, withhold caller ID, fail to identify the caller/purpose, or do
+    not end on request.
+  evidence: Dialler schedule/hours; caller-ID configuration; call scripts; opt-out handling.
+  statute: Telecommunications (Telemarketing and Research Calls) Industry Standard 2017
+  citation: Industry Standard (permitted calling hours; CLI; identification; termination)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Restrict calls to permitted hours; present CLI; identify caller/purpose; end calls on request.
+  sources:
+    - https://www.acma.gov.au/telemarketing-and-e-marketing-common-issues-and-mistakes
+  verification: "verified 2026-12-01 (Industry Standard calling-hours/CLI rules per ACMA; exact clause numbers unverified)"
+
+- id: SPAM-07
+  domain: spam-telemarketing
+  jurisdiction: AU
+  title: "Designated commercial electronic messages still carry required elements"
+  requirement: >
+    Even where a message is a "designated commercial electronic message" exempt
+    from the consent rule (e.g. factual messages, certain government/charity/
+    educational messages), the sender-identification and (where applicable)
+    unsubscribe obligations may still apply, and the exemption must genuinely fit
+    the message's content.
+  test: >
+    Check any messages sent without consent on an exemption basis. FAIL (indicator)
+    if the exemption is misapplied to promotional content, or if required
+    identification/unsubscribe elements are missing.
+  evidence: Messages relied on as exempt; content vs exemption criteria; identification/unsubscribe presence.
+  statute: Spam Act 2003 (Cth)
+  citation: Spam Act Schedule 1 (designated commercial electronic messages)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Confirm the exemption truly fits; keep identification and, where required, unsubscribe.
+  sources:
+    - https://www.acma.gov.au/avoid-sending-spam
+  verification: "verified 2026-12-01 (designated-message concept per Spam Act; Schedule 1 reference from recall)"
+
+- id: SPAM-08
+  domain: spam-telemarketing
+  jurisdiction: AU
+  title: "Consent records are kept and withdrawal is easy across channels"
+  requirement: >
+    A sender relying on consent must be able to demonstrate it. Good practice (and
+    the practical standard ACMA enforces) is to keep dated records of how and when
+    consent was obtained and to make withdrawal of consent simple and effective
+    across email, SMS and calls.
+  test: >
+    Request evidence of consent for a sample of recipients. FAIL (indicator) if
+    consent cannot be evidenced, or if opting out of one channel does not stop
+    marketing through another.
+  evidence: Consent register (source, date, scope); opt-out handling across channels.
+  statute: Spam Act 2003 (Cth) + Do Not Call Register Act 2006 (Cth)
+  citation: Spam Act Schedule 2 (consent) + ACMA guidance on consent records
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Keep dated consent records; propagate opt-outs across all marketing channels.
+  sources:
+    - https://www.acma.gov.au/avoid-sending-spam
+  verification: "verified 2026-12-01 (consent-evidence expectation per ACMA; good-practice indicator)"

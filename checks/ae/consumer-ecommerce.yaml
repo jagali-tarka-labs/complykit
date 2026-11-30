@@ -1,0 +1,249 @@
+# Consumer Protection & E-commerce domain (UAE / AE) — checks obey tools/schema.json.
+# ID prefix: CP-.
+# PRIMARY LAWS:
+#  - Consumer Protection Law: Federal Law No. 15 of 2020 (as amended by Federal
+#    Decree-Law No. 5 of 2023), with Executive Regulation Cabinet Decision No. 66
+#    of 2023 (effective 14 October 2023). Regulator: Ministry of Economy (MoEc).
+#  - E-Commerce / "Trading Through Modern Technology Means": Federal Decree-Law
+#    No. 14 of 2023 (in force September 2023).
+#  - Electronic Transactions and Trust Services Law: Federal Decree-Law No. 46 of
+#    2021 (electronic records, signatures and contract validity).
+# Scope note: the consumer regime applies to providers supplying goods/services in
+# the UAE; the e-commerce provider-identity duty (Art 25) is aimed at providers
+# registered in the UAE. Verified 2026-12-01. See docs/ae/consumer-ecommerce.md.
+# Not legal advice.
+
+- id: CP-01
+  domain: consumer-ecommerce
+  jurisdiction: AE
+  title: "Prices displayed clearly and inclusive of VAT"
+  requirement: >
+    A provider must display the price of goods/services clearly and prominently.
+    Prices shown to UAE consumers must be inclusive of the 5% Value Added Tax, so
+    the advertised figure is the figure the consumer pays; the currency must be
+    clear. Misstating or hiding the final price is a consumer-protection breach.
+  test: >
+    Browse product and checkout pages. FAIL if prices are not shown, are shown
+    exclusive of VAT without the inclusive price, or if the final payable price
+    differs from the advertised one without disclosure.
+  evidence: Product pages; cart/checkout totals; any "VAT extra" wording.
+  statute: Federal Law No. 15 of 2020 (Consumer Protection Law) + Cabinet Decision No. 66 of 2023
+  citation: Consumer Protection Law & Executive Regulation (price display / disclosure)
+  severity: high
+  enforceable_from: "2023-10-14"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Show VAT-inclusive prices prominently in the display currency; ensure the advertised price equals the payable price.
+  sources:
+    - https://uaelegislation.gov.ae/en/legislations/1455
+    - https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+  verification: "verified 2026-12-01 (Consumer Protection Law 15/2020; Exec Reg Cabinet Decision 66/2023 effective 2023-10-14; VAT at 5% Federal Decree-Law 8/2017)"
+
+- id: CP-02
+  domain: consumer-ecommerce
+  jurisdiction: AE
+  title: "Essential product and transaction information disclosed before purchase"
+  requirement: >
+    The provider must give the consumer accurate, complete information about the
+    good/service before contracting — nature, characteristics, quantity, origin
+    where relevant, total price, delivery terms, and the terms of the transaction —
+    so the consumer can make an informed decision.
+  test: >
+    Read a product listing and checkout flow. FAIL if essential information
+    (specification, total price incl. delivery, delivery timeframe, key terms) is
+    missing or materially unclear before the consumer commits.
+  evidence: Product descriptions; delivery and total-cost disclosure; terms shown pre-checkout.
+  statute: Federal Law No. 15 of 2020 (Consumer Protection Law) + Cabinet Decision No. 66 of 2023
+  citation: Consumer Protection Law & Executive Regulation (consumer right to information)
+  severity: high
+  enforceable_from: "2023-10-14"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Disclose specification, total cost (incl. delivery), delivery timeframe and key terms before the order is placed.
+  sources:
+    - https://uaelegislation.gov.ae/en/legislations/1455
+    - https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+  verification: "verified 2026-12-01 (Consumer Protection Law 15/2020 right to information; Exec Reg Cabinet Decision 66/2023)"
+
+- id: CP-03
+  domain: consumer-ecommerce
+  jurisdiction: AE
+  title: "E-commerce seller identity and contact details published"
+  requirement: >
+    An e-commerce provider registered in the UAE must disclose to consumers (and
+    the competent authorities) its identity — name, legal status and address — and
+    a means of contact, so consumers know and can reach the seller behind the
+    online store.
+  test: >
+    Check the site/app footer, "About", contact and terms pages. FAIL if the legal
+    seller name, legal status and a contactable address are not identifiable.
+  evidence: Seller-identity page; contact details; legal/company information.
+  statute: Federal Law No. 15 of 2020 (Consumer Protection Law)
+  citation: Art 25 (e-commerce provider notification of identity/legal status/address)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish the legal seller name, legal status, registered address and a contact channel.
+  sources:
+    - https://uaelegislation.gov.ae/en/legislations/1455
+    - https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+  verification: "verified 2026-12-01 (Consumer Protection Law 15/2020 Art 25 e-commerce provider identity; applies to UAE-registered providers; article number per published text)"
+
+- id: CP-04
+  domain: consumer-ecommerce
+  jurisdiction: AE
+  title: "Trading through modern technology (E-Commerce Law) obligations met"
+  requirement: >
+    Federal Decree-Law No. 14 of 2023 on Trading Through Modern Technology Means
+    governs e-commerce transactions — covering provider duties, consumer rights in
+    digital sales, and record/data obligations for trading over electronic
+    platforms. Providers selling to UAE consumers via apps/websites must meet it
+    alongside the Consumer Protection Law.
+  test: >
+    FLAG if an online store selling to UAE consumers has not assessed its duties
+    under Federal Decree-Law 14/2023 (platform/provider obligations, consumer
+    rights in digital transactions, record-keeping).
+  evidence: Compliance assessment against Federal Decree-Law 14/2023; platform terms.
+  statute: Federal Decree-Law No. 14 of 2023 (Trading Through Modern Technology Means)
+  citation: Federal Decree-Law No. 14 of 2023 (E-Commerce Law)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Map the store's obligations under Federal Decree-Law 14/2023 and align platform terms and records.
+  sources:
+    - https://uaelegislation.gov.ae
+    - https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+  verification: "verified 2026-12-01 (Federal Decree-Law 14/2023 on Trading Through Modern Technology Means, in force Sept 2023)"
+
+- id: CP-05
+  domain: consumer-ecommerce
+  jurisdiction: AE
+  title: "Defective-goods remedy: repair, replace or refund"
+  requirement: >
+    Where a good is defective or does not conform to what was agreed, the consumer
+    is entitled to a remedy — repair, replacement, or a refund — and the provider
+    must bear the related cost. Conditions of return/exchange must be disclosed and
+    honoured.
+  test: >
+    Read the returns/refund policy and test a defect scenario. FAIL if there is no
+    remedy for defective/non-conforming goods, or the policy excludes the
+    repair/replace/refund right the law gives.
+  evidence: Returns/refund/exchange policy; warranty statements; a defect-handling case.
+  statute: Federal Law No. 15 of 2020 (Consumer Protection Law) + Cabinet Decision No. 66 of 2023
+  citation: Consumer Protection Law & Executive Regulation (defective goods / return & replacement)
+  severity: high
+  enforceable_from: "2023-10-14"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Offer repair/replace/refund for defective or non-conforming goods and state the conditions plainly.
+  sources:
+    - https://uaelegislation.gov.ae/en/legislations/1455
+    - https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+  verification: "verified 2026-12-01 (Consumer Protection Law 15/2020 + Exec Reg Cabinet Decision 66/2023 remedy for defective goods)"
+
+- id: CP-06
+  domain: consumer-ecommerce
+  jurisdiction: AE
+  title: "No misleading, deceptive or false commercial practices"
+  requirement: >
+    A provider must not mislead the consumer through false or deceptive data about
+    the nature, characteristics, quantity, price, origin or benefits of a good or
+    service, nor use deceptive commercial practices. This covers fake discounts,
+    false "original price" strike-throughs, and misdescribed products.
+  test: >
+    Review listings, discounts and claims. FAIL if there is a false/inflated
+    reference price, a fabricated discount, a misdescribed product, or an
+    unsubstantiated benefit claim.
+  evidence: Product claims; discount/"was" pricing; before/after price records.
+  statute: Federal Law No. 15 of 2020 (Consumer Protection Law)
+  citation: Consumer Protection Law (prohibition of commercial fraud / misleading practices)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove false reference prices and fabricated discounts; make claims truthful and substantiated.
+  sources:
+    - https://uaelegislation.gov.ae/en/legislations/1455
+    - https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+  verification: "verified 2026-12-01 (Consumer Protection Law 15/2020 prohibits misleading/deceptive practices)"
+
+- id: CP-07
+  domain: consumer-ecommerce
+  jurisdiction: AE
+  title: "Electronic contracts and records are validly formed"
+  requirement: >
+    Federal Decree-Law No. 46 of 2021 on Electronic Transactions and Trust Services
+    gives legal effect to electronic records, signatures and contracts. An online
+    store relying on click-to-accept terms, electronic order confirmations and
+    e-signatures should ensure they meet the law so the contract and records are
+    enforceable and admissible.
+  test: >
+    FLAG if the checkout/contract flow relies on electronic acceptance or
+    e-signatures without alignment to Federal Decree-Law 46/2021 (clear acceptance
+    step, retained electronic record, reliable e-signature where used).
+  evidence: Checkout acceptance flow; order-confirmation records; e-signature method.
+  statute: Federal Decree-Law No. 46 of 2021 (Electronic Transactions and Trust Services)
+  citation: Federal Decree-Law No. 46 of 2021 (validity of electronic records, signatures, contracts)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Align e-contract acceptance and record retention with Federal Decree-Law 46/2021; use reliable e-signatures where required.
+  sources:
+    - https://uaelegislation.gov.ae
+    - https://tdra.gov.ae
+  verification: "verified 2026-12-01 (Federal Decree-Law 46/2021 Electronic Transactions and Trust Services Law)"
+
+- id: CP-08
+  domain: consumer-ecommerce
+  jurisdiction: AE
+  title: "Promotions, sales and discounts are permitted and honestly run"
+  requirement: >
+    Sales promotions and discounts are regulated: providers must run them honestly,
+    disclose terms and duration, and (for certain promotions/raffles) hold the
+    required permit from the competent authority. Advertised discounts must reflect
+    genuine prior prices.
+  test: >
+    Review any sale/discount/giveaway. FLAG if discount terms/duration are not
+    disclosed, a required promotion permit is absent, or the "before" price is not
+    genuine.
+  evidence: Promotion terms and dates; permit where required; prior-price evidence.
+  statute: Federal Law No. 15 of 2020 (Consumer Protection Law) + Cabinet Decision No. 66 of 2023
+  citation: Consumer Protection Law & Executive Regulation (sales promotions / discounts)
+  severity: medium
+  enforceable_from: "2023-10-14"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Disclose promotion terms and duration; obtain any required permit; base discounts on genuine prior prices.
+  sources:
+    - https://uaelegislation.gov.ae/en/legislations/1455
+    - https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+  verification: "verified 2026-12-01 (Consumer Protection Law 15/2020 + Exec Reg Cabinet Decision 66/2023 regulate promotions; permit requirements vary by emirate)"
+
+- id: CP-09
+  domain: consumer-ecommerce
+  jurisdiction: AE
+  title: "Consumer complaint and redress channel is available"
+  requirement: >
+    The provider must handle consumer complaints and provide a means of redress.
+    Consumers may also escalate to the Ministry of Economy's consumer-protection
+    channel (e.g. the consumer complaints service / 'Consumer Protection'
+    app/hotline). A store should name its own complaint route and cooperate with
+    the authority.
+  test: >
+    FLAG if there is no visible complaint/support channel, or no information on how
+    a consumer can escalate a dispute.
+  evidence: Support/complaints page; stated response process; escalation information.
+  statute: Federal Law No. 15 of 2020 (Consumer Protection Law)
+  citation: Consumer Protection Law (consumer right to complain / redress)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Publish a complaint channel and response process; point consumers to the Ministry of Economy consumer-protection route.
+  sources:
+    - https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+    - https://uaelegislation.gov.ae/en/legislations/1455
+  verification: "verified 2026-12-01 (Consumer Protection Law 15/2020; the Ministry of Economy operates the national consumer-protection complaints service)"

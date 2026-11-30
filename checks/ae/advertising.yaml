@@ -1,0 +1,211 @@
+# Advertising domain (UAE / AE) — checks obey tools/schema.json.
+# ID prefix: AD-.
+# PRIMARY RULES: the UAE media/advertising content regime administered by the
+# national media regulator — the UAE Media Council, whose national functions
+# passed to the National Media Authority (NMA) in late 2025 — together with the
+# misleading-advertising prohibition under the Consumer Protection Law (Federal
+# Law No. 15 of 2020). KEY REQUIREMENT: anyone posting promotional content on
+# social media needs an ADVERTISER PERMIT / media licence from the regulator;
+# enforcement of the advertiser-permit requirement was extended to 31 January
+# 2026, and the licence number must be displayed on the creator's accounts. Paid
+# influencers also need a trade licence (e.g. ADDED in Abu Dhabi).
+# Verified 2026-12-01. See docs/ae/advertising.md. Not legal advice.
+
+- id: AD-01
+  domain: advertising
+  jurisdiction: AE
+  title: "Advertising is truthful and not misleading"
+  requirement: >
+    Advertising must not mislead consumers about the nature, characteristics,
+    price, origin or benefits of a good or service. Misleading or deceptive
+    advertising is prohibited under the Consumer Protection Law and the media
+    content rules.
+  test: >
+    Review ads, landing pages and promotional claims. FAIL if an advertisement
+    makes a false, exaggerated or unsubstantiated claim, or a deceptive price
+    representation.
+  evidence: Ad creative and copy; landing pages; claim-substantiation material.
+  statute: Federal Law No. 15 of 2020 (Consumer Protection Law) + UAE media content rules
+  citation: Consumer Protection Law (misleading advertising) + media advertising content standards
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove false or exaggerated claims; ensure every advertising claim is accurate and substantiated.
+  sources:
+    - https://uaelegislation.gov.ae/en/legislations/1455
+    - https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+  verification: "verified 2026-12-01 (Consumer Protection Law 15/2020 prohibits misleading advertising; media content rules apply)"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: AE
+  title: "Advertising claims are substantiated before publication"
+  requirement: >
+    Factual claims in advertising (performance, health, savings, "best/No.1",
+    comparative statements) must be capable of substantiation. The advertiser
+    should hold evidence supporting the claim before it is published.
+  test: >
+    Pick measurable claims. FLAG if the advertiser cannot show supporting evidence
+    for a performance, health, savings or superiority claim.
+  evidence: Substantiation files; test results; sources for superiority/comparison claims.
+  statute: Federal Law No. 15 of 2020 (Consumer Protection Law) + UAE media content rules
+  citation: Consumer Protection Law / media rules (no unsubstantiated claims)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Hold substantiation for every factual claim before publishing the ad.
+  sources:
+    - https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+  verification: "verified 2026-12-01 (substantiation follows from the misleading-advertising prohibition; no standalone section number)"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: AE
+  title: "Social-media promotion holds the required advertiser permit / media licence"
+  requirement: >
+    Anyone who posts promotional/advertising content on social media with a UAE
+    nexus must hold an advertiser permit / media licence from the national media
+    regulator (UAE Media Council, now the National Media Authority). The
+    requirement applies whether or not the content is paid, and the licence number
+    must be displayed on the account. Enforcement of the advertiser-permit
+    requirement was extended to 31 January 2026.
+  test: >
+    Check influencer/creator and brand-ambassador arrangements. FLAG if promotional
+    social content is run by or with a creator who holds no advertiser permit /
+    media licence, or whose licence number is not displayed.
+  evidence: Advertiser permit / media-licence number; where it is displayed; influencer contracts.
+  statute: UAE media law / National Media Authority (advertiser permit regime)
+  citation: Advertiser permit / media licence for promotional social-media content
+  severity: high
+  enforceable_from: "2026-01-31"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Engage only licensed creators; obtain the advertiser permit / media licence and display the licence number.
+  sources:
+    - https://uaemc.gov.ae
+    - https://www.thenationalnews.com/news/uae/2026/01/13/uae-influencers-have-two-weeks-to-sign-up-to-mandatory-licensing-scheme-what-you-need-to-know
+  verification: "verified 2026-12-01 (advertiser permit mandatory; enforcement extended to 2026-01-31; regulator renamed National Media Authority late 2025 — confirm current portal/name)"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: AE
+  title: "Paid influencer promotion is also commercially licensed (trade licence)"
+  requirement: >
+    An influencer/creator who earns income from promoting products or services must
+    also hold a commercial/trade licence (e.g. from the relevant economic
+    department such as ADDED in Abu Dhabi) in addition to the media advertiser
+    permit. Brands should verify both before engaging a paid promoter.
+  test: >
+    FLAG if a paid promoter engaged for a UAE campaign does not hold a trade/
+    commercial licence in addition to the media advertiser permit.
+  evidence: Promoter's trade licence; media advertiser permit; engagement contract.
+  statute: UAE commercial-licensing rules + media law
+  citation: Trade/commercial licence for paid promotion (e.g. ADDED) + advertiser permit
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Verify a paid promoter holds both a trade/commercial licence and the media advertiser permit before engaging.
+  sources:
+    - https://uaemc.gov.ae
+    - https://www.thenationalnews.com/future/technology/2025/08/01/uae-influencer-advertiser-permit
+  verification: "verified 2026-12-01 (paid influencers need a trade licence in addition to the media licence; fines e.g. up to AED 10,000 reported — confirm with the relevant economic department)"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: AE
+  title: "Paid / sponsored content is disclosed as advertising"
+  requirement: >
+    Promotional content for which the creator is paid or otherwise rewarded must be
+    identifiable as advertising/sponsored, so the audience is not deceived into
+    treating a paid promotion as independent opinion. This follows from the
+    prohibition on misleading practices and the advertising content rules.
+  test: >
+    Review influencer and native-ad posts. FLAG if paid/sponsored content is not
+    clearly labelled as an ad/sponsored/partnership.
+  evidence: Sample sponsored posts; disclosure labels; influencer briefs.
+  statute: Federal Law No. 15 of 2020 (Consumer Protection Law) + UAE media content rules
+  citation: Misleading-practices prohibition + advertising disclosure expectation
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Require clear "ad/sponsored/partnership" labelling on all paid promotional content.
+  sources:
+    - https://uaemc.gov.ae
+    - https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+  verification: "verified 2026-12-01 (disclosure flows from the misleading-practices prohibition and media advertising rules)"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: AE
+  title: "Advertising content respects UAE content standards"
+  requirement: >
+    Advertising content must comply with UAE media content standards — it must not
+    offend public morals, religious values or public order, must respect the rules
+    on restricted categories, and must meet media-regulator content requirements.
+  test: >
+    Review ad creative against UAE content standards. FLAG content that is likely
+    to breach public-morals/religious-values rules or restricted-category limits.
+  evidence: Ad creative; content-review record against UAE media standards.
+  statute: UAE media law / National Media Authority content standards
+  citation: UAE media content standards (public morals, religion, public order, restricted categories)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Review creative against UAE media content standards; avoid content breaching public-morals / restricted-category rules.
+  sources:
+    - https://uaemc.gov.ae
+  verification: "verified 2026-12-01 (UAE media content standards administered by the national media regulator / NMA)"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: AE
+  title: "Comparative and superlative claims used lawfully"
+  requirement: >
+    Comparative advertising and absolute/superlative claims ("cheapest", "No.1",
+    "best") must be truthful, fair and substantiable, and must not denigrate or
+    mislead about competitors or their products.
+  test: >
+    FLAG comparative or superlative claims that are unsubstantiated, unfair, or
+    denigrate a competitor.
+  evidence: Comparative/superlative ad copy; substantiation; competitor references.
+  statute: Federal Law No. 15 of 2020 (Consumer Protection Law) + UAE media content rules
+  citation: Misleading-advertising prohibition applied to comparative/superlative claims
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Substantiate comparative/superlative claims; keep comparisons fair and non-denigratory.
+  sources:
+    - https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+  verification: "verified 2026-12-01 (comparative/superlative claims governed by the misleading-advertising prohibition)"
+
+- id: AD-08
+  domain: advertising
+  jurisdiction: AE
+  title: "Price, discount and promotion advertising is honest and permitted"
+  requirement: >
+    Advertised prices, discounts and promotions must be genuine and not misleading:
+    "sale" and "was" prices must reflect real prior prices, promotion terms and
+    durations must be stated, and certain promotions require a permit from the
+    competent authority.
+  test: >
+    Review advertised discounts/promotions. FAIL if a "was"/reference price is
+    fabricated or inflated; FLAG promotions missing terms/duration or a required
+    permit.
+  evidence: Advertised and prior prices; promotion terms and dates; any required permit.
+  statute: Federal Law No. 15 of 2020 (Consumer Protection Law) + Cabinet Decision No. 66 of 2023
+  citation: Consumer Protection Law & Executive Regulation (price/discount/promotion advertising)
+  severity: medium
+  enforceable_from: "2023-10-14"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Base advertised discounts on genuine prior prices; state promotion terms/duration; obtain any required promotion permit.
+  sources:
+    - https://uaelegislation.gov.ae/en/legislations/1455
+    - https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+  verification: "verified 2026-12-01 (Consumer Protection Law 15/2020 + Exec Reg Cabinet Decision 66/2023 govern price/promotion advertising)"

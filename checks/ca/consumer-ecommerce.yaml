@@ -1,0 +1,240 @@
+# Canada consumer & e-commerce — federal Competition Act deceptive marketing
+# (civil s.74.01 / criminal s.52) including the 2022 drip-pricing and 2024-2026
+# greenwashing amendments, plus provincial consumer-protection / internet-contract
+# rules (ON, QC, BC). IDs CP-01..CP-09, jurisdiction CA.
+# Drip pricing: in force 2022-06-23. Greenwashing product claims (s.74.01(1)(b.1))
+# and business/activity claims (s.74.01(1)(b.2)): added by Bill C-59, royal assent
+# 2024-06-20. Bill C-15 (royal assent 2026-03-26) removed the "internationally
+# recognized methodology" wording from (b.2) and removed private Tribunal access
+# for (b.2) business-activity claims. Ontario's Consumer Protection Act, 2023
+# (Bill 142) received royal assent 2023-12-06 but is NOT yet proclaimed in force;
+# the live Ontario statute remains the Consumer Protection Act, 2002 + O.Reg 17/05.
+- id: CP-01
+  domain: consumer-ecommerce
+  jurisdiction: CA
+  title: No false or misleading representations to the public (general impression)
+  requirement: >
+    The Competition Act prohibits making a representation to the public that is
+    false or misleading in a material respect, judged by both the literal meaning
+    and the general impression it conveys. This runs as a civil reviewable matter
+    (s. 74.01) and, for knowing/reckless conduct, as a criminal offence (s. 52).
+  test: >
+    Review product pages, banners and claims. FAIL if any material claim is false
+    or creates a misleading general impression (e.g. fake urgency, inflated savings,
+    unsupported "best/only").
+  evidence: Screenshots of claims; promotional banners; product descriptions.
+  statute: Competition Act
+  citation: "Competition Act s. 74.01(1)(a) (civil); s. 52 (criminal); general-impression test s. 52(4)/74.03(5)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Correct or substantiate claims; test the general impression, not just literal wording.
+  sources:
+    - https://competition-bureau.canada.ca/deceptive-marketing-practices
+    - https://laws-lois.justice.gc.ca/eng/acts/C-34/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: CP-02
+  domain: consumer-ecommerce
+  jurisdiction: CA
+  title: All-in pricing — no drip pricing of unavoidable fees
+  requirement: >
+    It is a reviewable deceptive practice to advertise a price that is not
+    attainable because of fixed obligatory charges or fees added later (drip
+    pricing), unless the additional amount is imposed by law (e.g. sales tax). The
+    advertised price must be the price the consumer can actually obtain.
+  test: >
+    Add an item to cart and proceed to checkout. FAIL if mandatory, non-tax fees
+    (service, booking, "processing") appear only late in the flow and were not in
+    the advertised price.
+  evidence: Advertised price vs. final checkout total; fee breakdown at each step.
+  statute: Competition Act
+  citation: "Competition Act s. 74.01(1.1) (drip pricing); in force 2022-06-23"
+  severity: high
+  enforceable_from: "2022-06-23"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Show the real all-in price up front; only government-imposed taxes may be added at checkout.
+  sources:
+    - https://www.canada.ca/en/competition-bureau/news/2022/06/important-amendments-to-the-competition-act-come-into-effect.html
+    - https://laws-lois.justice.gc.ca/eng/acts/C-34/
+  verification: "verified 2026-12-01 (drip-pricing provision in force 2022-06-23 per Competition Bureau)"
+
+- id: CP-03
+  domain: consumer-ecommerce
+  jurisdiction: CA
+  title: Environmental product claims backed by adequate and proper testing
+  requirement: >
+    A representation about a product's environmental benefits (e.g. "biodegradable",
+    "carbon neutral product") must be based on an adequate and proper test, the
+    proof of which lies on the person making the claim, before it is made.
+  test: >
+    Review any green/eco product claim. FAIL (indicator) if an environmental
+    product benefit is claimed with no substantiation on record.
+  evidence: Green claims on product pages; underlying test/substantiation evidence.
+  statute: Competition Act (anti-greenwashing amendments, Bill C-59)
+  citation: "Competition Act s. 74.01(1)(b.1) (environmental product claims); added 2024-06-20"
+  severity: medium
+  enforceable_from: "2024-06-20"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Substantiate each environmental product claim with adequate and proper testing held before publication.
+  sources:
+    - https://www.canada.ca/en/competition-bureau/news/2025/06/competition-bureau-issues-final-guidelines-regarding-environmental-claims.html
+    - https://laws-lois.justice.gc.ca/eng/acts/C-34/
+  verification: "verified 2026-12-01 (s.74.01(1)(b.1) added by Bill C-59, royal assent 2024-06-20; unchanged by Bill C-15 2026-03-26)"
+
+- id: CP-04
+  domain: consumer-ecommerce
+  jurisdiction: CA
+  title: Environmental business/activity claims adequately substantiated
+  requirement: >
+    A representation about the environmental benefits of a business or business
+    activity (e.g. "net zero by 2030", "our operations are green") must be based on
+    adequate and proper substantiation. The burden is on the business making the
+    claim.
+  test: >
+    Review corporate/ESG green claims on the site. FAIL (indicator) if a business
+    or activity environmental claim is made with no substantiation on record.
+  evidence: ESG / "about" / sustainability-page claims; supporting substantiation.
+  statute: Competition Act (anti-greenwashing amendments, Bill C-59 as amended by Bill C-15)
+  citation: "Competition Act s. 74.01(1)(b.2); added 2024-06-20; amended 2026-03-26"
+  severity: medium
+  enforceable_from: "2024-06-20"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Keep adequate and proper substantiation for business/activity environmental claims before publishing them.
+  sources:
+    - https://www.canada.ca/en/competition-bureau/news/2025/06/competition-bureau-issues-final-guidelines-regarding-environmental-claims.html
+    - https://laws-lois.justice.gc.ca/eng/acts/C-34/
+  verification: "verified 2026-12-01 (Bill C-15 royal assent 2026-03-26 removed the 'internationally recognized methodology' wording and private Tribunal access for (b.2); general substantiation standard remains)"
+
+- id: CP-05
+  domain: consumer-ecommerce
+  jurisdiction: CA
+  title: "Sale and bargain prices reflect a genuine ordinary selling price"
+  requirement: >
+    A representation that a product is on sale or that an ordinary (regular) price
+    is a stated amount must be truthful: the regular price must be one at which a
+    substantial volume was sold, or which was offered in good faith for a
+    substantial period (the volume or time test).
+  test: >
+    Check "was/now", "% off" and strike-through pricing. FAIL if the "regular"
+    price was never genuinely charged (permanently discounted / inflated anchor).
+  evidence: Price history; "was" vs "now"; duration of the claimed regular price.
+  statute: Competition Act
+  citation: "Competition Act s. 74.01 (ordinary/regular price — volume or time test)"
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Use real regular prices meeting the volume or time test; remove permanent fake discounts.
+  sources:
+    - https://competition-bureau.canada.ca/deceptive-marketing-practices
+    - https://laws-lois.justice.gc.ca/eng/acts/C-34/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: CP-06
+  domain: consumer-ecommerce
+  jurisdiction: CA
+  title: Internet/distance contracts disclose required information before purchase
+  requirement: >
+    Provincial consumer-protection laws require that, before a consumer enters an
+    internet or distance agreement, the supplier disclose prescribed information —
+    identity and contact, a full description, itemised price and all charges,
+    delivery and cancellation terms — and provide a copy of the agreement after.
+  test: >
+    Review the pre-purchase disclosures and post-sale confirmation. FAIL (indicator)
+    if required items (total price, supplier identity, delivery, cancellation) are
+    not disclosed before the order or no copy is provided afterward.
+  evidence: Checkout disclosures; order-confirmation email; terms page.
+  statute: "Provincial consumer-protection acts (e.g. Ontario Consumer Protection Act, 2002 + O.Reg 17/05; Quebec Consumer Protection Act; BC Business Practices and Consumer Protection Act)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Disclose all prescribed internet-contract terms pre-purchase; email a copy of the agreement after.
+  sources:
+    - https://www.ontario.ca/laws/statute/02c30
+    - https://ised-isde.canada.ca/site/office-consumer-affairs/en/connected-consumer/online-shopping
+  verification: "verified 2026-12-01 (Ontario CPA 2002 + O.Reg 17/05 live). Ontario CPA 2023 had not been proclaimed in force per early-2025 sources; a 2026 proclamation was not reconfirmed this session — verify commencement. Provincial section numbers from pre-2026 knowledge"
+
+- id: CP-07
+  domain: consumer-ecommerce
+  jurisdiction: CA
+  title: Cancellation and chargeback rights for internet agreements honoured
+  requirement: >
+    Provincial internet-contract rules give consumers cancellation rights where the
+    supplier fails to make required disclosures or to deliver (e.g. a right to
+    cancel within a set period and a right to a credit-card chargeback), and
+    goods/services must be delivered within the rules (often 30 days where no date
+    is set).
+  test: >
+    Review the refund/cancellation and delivery policy. FAIL (indicator) if
+    cancellation rights or chargeback requests are refused contrary to the
+    applicable provincial act, or delivery timeframes are not honoured.
+  evidence: Refund/cancellation policy; delivery terms; chargeback handling.
+  statute: "Provincial consumer-protection acts (ON/QC/BC internet or distance agreement rules)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Align cancellation, delivery-timeframe and chargeback handling with the applicable provincial act.
+  sources:
+    - https://www.ontario.ca/laws/statute/02c30
+    - https://ised-isde.canada.ca/site/office-consumer-affairs/en/connected-consumer/online-shopping
+  verification: "verified 2026-12-01 (provincial internet-agreement rules live; section numbers vary by province — verify with counsel)"
+
+- id: CP-08
+  domain: consumer-ecommerce
+  jurisdiction: CA
+  title: Negative-option billing and auto-renewal require clear consent and disclosure
+  requirement: >
+    Consumers must not be charged for goods or services they did not request
+    (negative-option/inertia selling). Subscriptions and automatic renewals must be
+    disclosed clearly before purchase, with the renewal terms, price and an easy way
+    to cancel, consistent with federal deceptive-marketing rules and provincial
+    consumer-protection law.
+  test: >
+    Review any subscription/auto-renew offer. FAIL (indicator) if renewal terms are
+    hidden, pre-ticked, or cancellation is obstructed.
+  evidence: Subscription sign-up screens; renewal-term disclosure; cancellation flow.
+  statute: "Competition Act (misleading representations) + provincial consumer-protection acts"
+  citation: "Competition Act s. 74.01(1)(a); provincial negative-option provisions"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Disclose renewal price and date before purchase; no pre-ticked renewals; provide easy cancellation.
+  sources:
+    - https://competition-bureau.canada.ca/deceptive-marketing-practices
+    - https://ised-isde.canada.ca/site/office-consumer-affairs/en/connected-consumer/online-shopping
+  verification: "verified 2026-12-01 (general duties live; exact provincial auto-renewal sections vary — verify with counsel)"
+
+- id: CP-09
+  domain: consumer-ecommerce
+  jurisdiction: CA
+  title: Quebec distance-contract rules and French-language commerce honoured
+  requirement: >
+    For Quebec consumers, the Consumer Protection Act imposes specific distance
+    (remote) contract rules — mandatory pre-contract disclosure, a copy of the
+    contract, and cancellation rights where disclosure or delivery fails — and
+    Quebec law requires that commercial communications and contracts be available
+    in French.
+  test: >
+    If serving Quebec, review the distance-contract disclosures and language
+    availability. FAIL (indicator) if Quebec distance-contract disclosures are
+    missing or French is not offered where required.
+  evidence: Quebec-facing checkout disclosures; French availability of terms and messages.
+  statute: "Consumer Protection Act (Quebec) + Charter of the French Language"
+  citation: "CQLR c. P-40.1 (distance contracts, ss. 54.1 ff.); CQLR c. C-11 (French language)"
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Apply Quebec distance-contract disclosures and offer French-language terms and communications.
+  sources:
+    - https://www.opc.gouv.qc.ca/en/
+    - https://www.legisquebec.gouv.qc.ca/en/document/cs/p-40.1
+  verification: "verified 2026-12-01 (Quebec CPA distance-contract regime and French-language rules live; confirm section numbers with counsel)"

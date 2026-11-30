@@ -1,0 +1,228 @@
+# Singapore consumer / e-commerce — Consumer Protection (Fair Trading) Act 2003
+# (CPFTA), administered/enforced by the Competition and Consumer Commission of
+# Singapore (CCCS). Includes the Lemon Law (Part 3, in force 1 Sep 2012) and
+# CASE/CCCS e-commerce and price-transparency guidance. IDs CP-01..CP-09,
+# jurisdiction SG. CPFTA applies to business-to-consumer transactions only.
+- id: CP-01
+  domain: consumer-ecommerce
+  jurisdiction: SG
+  title: No unfair practices under the CPFTA
+  requirement: >
+    A supplier must not engage in an unfair practice in a consumer transaction —
+    making a false claim, misleading/deceiving a consumer, or taking advantage of a
+    consumer unable to protect their own interests. The CPFTA defines unfair
+    practice and lists specific examples in the Second Schedule.
+  test: >
+    Review product claims, pricing and checkout. FAIL if the site makes false or
+    misleading claims, misrepresents goods/services, or uses any practice listed in
+    the CPFTA Second Schedule.
+  evidence: Product pages; promotional claims; checkout and T&Cs.
+  statute: Consumer Protection (Fair Trading) Act 2003
+  citation: s. 4 (unfair practice) + Second Schedule (specific unfair practices)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove false/misleading claims; substantiate representations; review against the Second Schedule list.
+  sources:
+    - https://www.ccs.gov.sg/legislation/consumer-protection-fair-trading-act
+    - https://sso.agc.gov.sg/Act/CPFTA2003
+  verification: "verified 2026-12-01 (CPFTA s.4 + Second Schedule; CCCS page confirms unfair-practice framework)"
+
+- id: CP-02
+  domain: consumer-ecommerce
+  jurisdiction: SG
+  title: Lemon Law remedies for goods that do not conform to contract
+  requirement: >
+    Under the CPFTA Lemon Law, where goods do not conform to the contract at the
+    time of delivery, the consumer may require the retailer to repair or replace
+    them within a reasonable time, and failing that to a reduction in price or a
+    refund. Non-conformity found within 6 months of delivery is presumed to have
+    existed at delivery (reverse burden on the retailer), with limited exceptions.
+  test: >
+    Read the returns / warranty / refund policy. FAIL (indicator) if the policy
+    denies repair/replacement/refund rights for defective goods, or contracts out of
+    the Lemon Law, or imposes a blanket "no refunds/exchanges" on faulty goods.
+  evidence: Returns & refund policy; warranty terms; defective-goods handling.
+  statute: Consumer Protection (Fair Trading) Act 2003 (Lemon Law)
+  citation: Part 3 (additional rights for non-conforming goods); 6-month presumption
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Align the returns policy with the Lemon Law repair/replace/refund ladder; honour the 6-month presumption for faulty goods.
+  sources:
+    - https://sso.agc.gov.sg/Act/CPFTA2003
+    - https://www.cccs.gov.sg/resources/faqs/consumer-protection
+  verification: "unverified - Lemon Law exists under CPFTA (confirmed by CCCS) but its Part number, the 6-month presumption and the 1 Sep 2012 commencement are from general knowledge, not read from the statute; confirm on sso.agc.gov.sg/Act/CPFTA2003"
+
+- id: CP-03
+  domain: consumer-ecommerce
+  jurisdiction: SG
+  title: Total price shown upfront, inclusive of GST and unavoidable fees
+  requirement: >
+    Under CCCS price-transparency guidance, prices presented to consumers should be
+    accurate and not misleading. The price a consumer sees should include GST and
+    any unavoidable fees, and drip-pricing (adding compulsory charges late in
+    checkout) is a practice CCCS treats as potentially misleading under the CPFTA.
+  test: >
+    Add an item to cart and proceed to checkout. FAIL if mandatory fees or GST
+    appear only at the final step, or if the displayed price is materially lower than
+    the unavoidable total.
+  evidence: Listed price vs final checkout total; fee breakdown; GST treatment.
+  statute: Consumer Protection (Fair Trading) Act 2003 + CCCS price-transparency guidance
+  citation: s. 4 (misleading practice); CCCS guidance on price transparency
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Show a GST-inclusive, all-in price upfront; surface any unavoidable fee before, not during, final checkout.
+  sources:
+    - https://www.cccs.gov.sg/resources/faqs/consumer-protection
+  verification: "unverified - CPFTA s.4 misleading-practice anchor confirmed via CCCS CPFTA page; the specific CCCS price-transparency guidance (GST-inclusive display, drip-pricing) was not read from primary source — confirm on cccs.gov.sg"
+
+- id: CP-04
+  domain: consumer-ecommerce
+  jurisdiction: SG
+  title: Pre-contract information and clear terms before purchase
+  requirement: >
+    Consumers should be given the key information needed to make an informed
+    decision before buying — a clear description, the total price, delivery terms,
+    and the trader's identity/contact. CCCS e-commerce guidance expects online
+    sellers to present accurate product information and transparent terms.
+  test: >
+    Review a product listing and the checkout. FAIL (indicator) if there is no clear
+    description, total price, delivery detail, or identifiable seller/contact before
+    the consumer commits to buy.
+  evidence: Product listing; checkout summary; seller identity/contact; delivery terms.
+  statute: Consumer Protection (Fair Trading) Act 2003 + CCCS e-commerce guidance
+  citation: s. 4 (unfair practice); CCCS e-commerce guidance
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Present description, all-in price, delivery terms and seller identity before purchase.
+  sources:
+    - https://www.cccs.gov.sg/resources/faqs/consumer-protection
+  verification: "unverified - CPFTA s.4 unfair-practice anchor confirmed; the specific CCCS e-commerce consumer guidance was not read from primary source — confirm on cccs.gov.sg"
+
+- id: CP-05
+  domain: consumer-ecommerce
+  jurisdiction: SG
+  title: Fake or misleading discounts and "was/now" pricing avoided
+  requirement: >
+    Reference/strike-through ("was/now") prices and discount claims must be genuine.
+    Displaying an inflated or fictitious former price, or a perpetual "sale", to
+    exaggerate a saving is a misleading practice under the CPFTA.
+  test: >
+    Check discount and strike-through claims. FAIL (indicator) if a "usual"/"was"
+    price was never genuinely charged, or a "limited time" offer runs permanently.
+  evidence: Price history; "was/now" labels; countdown/urgency claims.
+  statute: Consumer Protection (Fair Trading) Act 2003
+  citation: s. 4 + Second Schedule (false/misleading price representations)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Use only genuine reference prices actually charged; end "limited" offers when stated.
+  sources:
+    - https://www.ccs.gov.sg/legislation/consumer-protection-fair-trading-act
+  verification: "verified 2026-12-01 (misleading price representations fall under CPFTA s.4 / Second Schedule)"
+
+- id: CP-06
+  domain: consumer-ecommerce
+  jurisdiction: SG
+  title: No high-pressure or deceptive sales / dark patterns at checkout
+  requirement: >
+    Taking advantage of a consumer through undue pressure, pre-ticked add-ons,
+    hidden subscriptions, or obstructive cancellation can amount to an unfair
+    practice. Consent to extras and recurring charges must be active and informed.
+  test: >
+    Walk the purchase flow. FAIL (indicator) if add-ons/insurance are pre-selected,
+    a subscription is enrolled without clear disclosure, or cancellation is hidden or
+    obstructed.
+  evidence: Checkout flow; pre-ticked options; subscription disclosure; cancellation path.
+  statute: Consumer Protection (Fair Trading) Act 2003
+  citation: s. 4 (taking advantage / misleading practice) + Second Schedule
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Make add-ons opt-in; disclose recurring charges clearly; provide an easy cancellation path.
+  sources:
+    - https://www.ccs.gov.sg/legislation/consumer-protection-fair-trading-act
+  verification: "unverified - CPFTA s.4 unfair-practice framing confirmed; the characterisation of pre-ticked add-ons / dark patterns as unfair practices is an inferred CCCS enforcement position, not read from a CCCS dark-patterns publication"
+
+- id: CP-07
+  domain: consumer-ecommerce
+  jurisdiction: SG
+  title: Delivery, cancellation and refund terms stated and honoured
+  requirement: >
+    Online sellers should state delivery timeframes, cancellation terms and the
+    refund process clearly, and honour them. Failing to supply, or persistently
+    delaying without remedy, can be an unfair practice under the CPFTA.
+  test: >
+    Read the shipping/returns pages. FAIL (indicator) if delivery times, cancellation
+    rights or the refund process are undisclosed, contradictory, or not honoured.
+  evidence: Shipping policy; cancellation terms; refund process and timelines.
+  statute: Consumer Protection (Fair Trading) Act 2003
+  citation: s. 4 (unfair practice — non-supply / misrepresentation)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Publish clear delivery, cancellation and refund terms; meet the stated timelines.
+  sources:
+    - https://www.cccs.gov.sg/resources/faqs/consumer-protection
+  verification: "unverified - non-supply / misrepresentation sit under CPFTA s.4 (confirmed); the delivery/cancellation/refund-terms expectation attributed to CCCS guidance was not read from primary source"
+
+- id: CP-08
+  domain: consumer-ecommerce
+  jurisdiction: SG
+  title: Marketplace operators do not facilitate unfair practices
+  requirement: >
+    A marketplace / platform should not itself make misleading representations and
+    should have measures against sellers engaging in unfair practices. CCCS has
+    acted against platforms and sellers for misleading reviews, fake listings and
+    drip-pricing.
+  test: >
+    If the service is a marketplace, review platform-level claims and seller
+    controls. FAIL (indicator) if the platform presents misleading aggregate claims
+    (e.g. fake "sold out"/review counts) or has no mechanism against seller unfair
+    practices. SKIP if the service is a single first-party seller.
+  evidence: Platform claims; review-integrity measures; seller onboarding/terms.
+  statute: Consumer Protection (Fair Trading) Act 2003 + CCCS e-commerce guidance
+  citation: s. 4 (unfair practice) applied to platform conduct
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace]
+  remediation: Police seller claims; ensure review integrity; remove misleading platform-level representations.
+  sources:
+    - https://www.cccs.gov.sg/resources/faqs/consumer-protection
+  verification: "unverified - CPFTA s.4 applies to a platform's own conduct (confirmed); the claim that CCCS enforcement extends to marketplace seller-controls is from secondary commentary, not read from a CCCS marketplace guidance — applicability is service-specific"
+
+- id: CP-09
+  domain: consumer-ecommerce
+  jurisdiction: SG
+  title: Clear business identity, terms of service and dispute route
+  requirement: >
+    A consumer-facing site should identify the trading entity and provide
+    accessible terms of service and a route to raise disputes (e.g. contact and, for
+    many sellers, CASE/CCCS or the Small Claims Tribunals as escalation). Hiding the
+    trader's identity undermines consumer redress.
+  test: >
+    Check footer/about/terms pages. FAIL (indicator) if the trading entity is not
+    identifiable, terms of service are missing, or there is no contact/complaint
+    route.
+  evidence: About/contact/terms pages; business registration identity; complaint channel.
+  statute: Consumer Protection (Fair Trading) Act 2003 (consumer redress context)
+  citation: CPFTA framework; CCCS / CASE consumer-redress guidance
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Name the trading entity; publish terms of service and a contact/complaint route.
+  sources:
+    - https://www.cccs.gov.sg/resources/faqs/consumer-protection
+  verification: "verified 2026-12-01 (identity/terms transparency supports CPFTA redress; a good-practice indicator, not a standalone statutory offence)"

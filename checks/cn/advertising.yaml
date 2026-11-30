@@ -1,0 +1,218 @@
+# Advertising domain (CN, mainland China) — checks obey tools/schema.json.
+# ID prefix: AD-. Jurisdiction: CN (mainland). HK/Macau/Taiwan separate, OUT OF SCOPE.
+# Statutes: Advertising Law of the PRC (in force 1994, major revision in force
+# 1 Sep 2015, further amended 2018 and 2021); Measures for the Administration of
+# Internet Advertising (SAMR, in force 1 May 2023 — replaced the 2016 Interim
+# Measures; cover livestream/influencer marketing and ad identifiability).
+# Enforced by the market-regulation authorities (SAMR / local AMRs).
+# Advertising Law article numbers are from recall and not re-checked against primary
+# text. The 1 May 2023 Internet Advertising Measures were verified via secondary
+# (Morgan Lewis, Hogan Lovells) sources on 2026-12-01.
+# Not legal advice. See docs/cn/advertising.md.
+
+- id: AD-01
+  domain: advertising
+  jurisdiction: CN
+  title: "No false or misleading advertising"
+  requirement: >
+    Advertising must be truthful and lawful and must not contain false or misleading
+    content or deceive/mislead consumers. Claims about performance, function, origin,
+    use, quality, awards, price or any material matter must match reality and, where
+    used to prove the product, be backed by evidence.
+  test: >
+    Review ad copy and product claims. FAIL if claims are false, unsubstantiated, or
+    likely to mislead on a material point (e.g. efficacy, results, price).
+  evidence: Ad creatives; landing-page claims; substantiation for performance claims.
+  statute: Advertising Law of the PRC
+  citation: Arts 3-4 (truthful, lawful); Art 28 (false advertising defined)
+  severity: high
+  enforceable_from: "2015-09-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove or substantiate unproven claims; align all material statements with evidence.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - Advertising Law (2015 revision) in force 1 Sep 2015; Arts 3-4/28 from recall, not re-checked against primary this session"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: CN
+  title: "No absolute superlatives or banned terms"
+  requirement: >
+    Advertising must not use "national-level" (国家级), "highest-grade" (最高级),
+    "the best" (最佳), or similar absolute/superlative terms. In practice this
+    extends to unverifiable top-ranking claims such as "No.1", "number one brand"
+    and "最好".
+  test: >
+    Scan copy for banned superlatives. FAIL on any use of 国家级/最高级/最佳/"No.1"/
+    "best"-type absolute claims (in Chinese or other languages targeting China).
+  evidence: Ad/product copy; banners; livestream scripts.
+  statute: Advertising Law of the PRC
+  citation: Art 9 (prohibited absolute/superlative terms)
+  severity: high
+  enforceable_from: "2015-09-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Delete all absolute superlatives; replace with specific, provable claims.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - Advertising Law Art 9 from recall; the superlative ban is well-established, not re-checked against primary this session"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: CN
+  title: "Restrictions on health, medical, drug, food and finance claims"
+  requirement: >
+    Ads for drugs, medical devices, health food and formula food must not claim
+    efficacy/safety assurances, cure rates, or compare efficacy, and health-food ads
+    must carry the "not a substitute for medicine" caution. Ordinary food and goods
+    must not claim disease-treatment or medical effect. Investment/financial ads must
+    not promise returns or guarantee against loss.
+  test: >
+    Review claims in regulated categories. FAIL if a non-drug product claims to
+    treat/cure disease, if a health-food ad omits the caution, or if a financial ad
+    guarantees returns.
+  evidence: Category claims; required cautions; any medical/efficacy language.
+  statute: Advertising Law of the PRC
+  citation: Arts 16-19 (medical/drug/health-food/food); Art 25 (investment risk)
+  severity: high
+  enforceable_from: "2015-09-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Strip disease/medical claims from non-drug products; add required health-food cautions; remove guaranteed-return language from financial ads.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - Advertising Law Arts 16-25 from recall, not re-checked against primary this session"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: CN
+  title: "Advertisements identifiable as ads; paid search marked"
+  requirement: >
+    Advertising must be identifiable so consumers can tell it is an advertisement.
+    Internet ads must be marked "广告" (advertisement); paid search results that are
+    advertising must be distinctly marked off from natural results. This covers
+    sponsored posts, seeding/种草 content and paid placements.
+  test: >
+    Review on-site/in-app ads, sponsored content and paid search. FAIL if ads or
+    paid placements are not labelled "广告"/clearly marked as advertising.
+  evidence: Ad units; sponsored-content labels; paid-search markings.
+  statute: Advertising Law + Internet Advertising Measures (2023)
+  citation: Ad Law Art 14 (identifiable); Internet Ad Measures Art 9 (mark "广告")
+  severity: medium
+  enforceable_from: "2023-05-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Mark all ads and paid placements "广告"; distinctly separate paid search from organic results.
+  sources:
+    - https://morganlewis.com/pubs/2023/04/new-measures-for-online-advertising-in-china-what-you-need-to-know
+    - http://www.cac.gov.cn/
+  verification: "verified 2026-12-01 via secondary sources — Internet Advertising Measures in force 1 May 2023 require ads marked '广告'; Ad Law Art 14 from recall"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: CN
+  title: "Endorser/spokesperson liability; must have used the product"
+  requirement: >
+    An advertising endorser must rely on facts, must not recommend goods/services
+    they have not used, and may not endorse products in areas where ads are
+    restricted (e.g. medical, health food). Endorsers can bear joint liability with
+    the advertiser for false ads that harm consumers, especially in health and
+    life/property categories.
+  test: >
+    Review endorsements/testimonials. FLAG if an endorser recommends a product with
+    no evidence of actual use, or endorses a restricted (e.g. medical) product.
+  evidence: Endorsement contracts; usage evidence; category of endorsed product.
+  statute: Advertising Law of the PRC
+  citation: Art 38 (endorser duties and liability)
+  severity: medium
+  enforceable_from: "2015-09-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Require proof of actual use before endorsing; bar endorsements in restricted categories.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "unverified - Advertising Law Art 38 from recall, not re-checked against primary this session"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: CN
+  title: "Livestream commerce carries advertising-agent/publisher duties"
+  requirement: >
+    Where livestream marketing (直播带货) activity constitutes commercial advertising,
+    the livestream room operator and livestreamers who provide design, production,
+    agency or publishing of ads take on the obligations of advertising agents /
+    publishers, and a streamer who recommends goods under their own name/image is
+    treated as an endorser. Ads delivered in livestreams must still be identifiable
+    and truthful.
+  test: >
+    If selling via livestream, FLAG if streamers make unidentified ad claims, promote
+    products they have not used, or make banned/false claims without the operator
+    applying agent/publisher review.
+  evidence: Livestream scripts/recordings; streamer agreements; ad-review process.
+  statute: Measures for the Administration of Internet Advertising (2023)
+  citation: Internet Ad Measures (livestream marketing as advertising activity)
+  severity: medium
+  enforceable_from: "2023-05-01"
+  type: indicator
+  applies_to: [app, marketplace]
+  remediation: Apply ad-publisher review to livestream selling; require identifiable, truthful claims and endorser compliance from streamers.
+  sources:
+    - https://morganlewis.com/pubs/2023/04/new-measures-for-online-advertising-in-china-what-you-need-to-know
+    - http://www.cac.gov.cn/
+  verification: "verified 2026-12-01 via secondary sources (Morgan Lewis, Hogan Lovells) — Internet Advertising Measures (in force 1 May 2023) impose agent/publisher duties on livestream marketing"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: CN
+  title: "Pop-up / internet ads have a genuine one-click close"
+  requirement: >
+    Internet ads shown via pop-ups must be closable in one click and must not use
+    deceptive close buttons, false countdowns, or links disguised as a close control
+    to force continued viewing; ads inserted in links or that open on clicking must
+    be clearly marked with a close option.
+  test: >
+    Trigger on-site/in-app pop-up and interstitial ads. FAIL if there is no clear
+    one-click close, or if the "close" control instead opens/continues the ad.
+  evidence: Pop-up/interstitial ad behaviour; close-button screenshots.
+  statute: Measures for the Administration of Internet Advertising (2023)
+  citation: Internet Ad Measures Art 10 (one-click close, no deceptive close)
+  severity: medium
+  enforceable_from: "2023-05-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Give every pop-up/interstitial a working one-click close; remove fake/deceptive close controls.
+  sources:
+    - https://morganlewis.com/pubs/2023/04/new-measures-for-online-advertising-in-china-what-you-need-to-know
+    - http://www.cac.gov.cn/
+  verification: "partly verified 2026-12-01: Internet Advertising Measures in force 1 May 2023 (secondary sources); the one-click-close duty and its Art 10 placement are from recall, not separately confirmed this session"
+
+- id: AD-08
+  domain: advertising
+  jurisdiction: CN
+  title: "Prohibited-product and minor-protection advertising limits"
+  requirement: >
+    Certain ads are banned or tightly limited: no tobacco advertising in mass media,
+    public places or online; prescription-drug and certain health claims are
+    restricted; and ads must not harm minors' physical/mental health. Ads targeting
+    minors (e.g. for medical, cosmetics, games, alcohol) are specially restricted,
+    and ads must not induce unhealthy behaviour in minors.
+  test: >
+    Review the ad inventory for banned categories (e.g. tobacco) and any content
+    aimed at or harmful to minors. FLAG violations for counsel.
+  evidence: Ad categories; audience targeting; any tobacco/restricted content.
+  statute: Advertising Law of the PRC
+  citation: Art 22 (tobacco ban in media/public/online); Art 40 (ads involving minors); Art 20 (breast-milk-substitute ban)
+  severity: medium
+  enforceable_from: "2015-09-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Remove banned-category ads (e.g. tobacco); restrict and vet any ads aimed at minors.
+  sources:
+    - http://www.cac.gov.cn/
+    - https://www.gov.cn/
+  verification: "partly verified 2026-12-01 via secondary source (WIPO Lex summary): tobacco ban sits at Art 22 and breast-milk-substitute ban at Art 20 of the 2015 revision; Art 40 (minors) and exact text from recall, not re-read against primary"

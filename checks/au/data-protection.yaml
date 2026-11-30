@@ -1,0 +1,306 @@
+# Australia data protection & privacy — Privacy Act 1988 + 13 Australian Privacy
+# Principles (APPs), the Notifiable Data Breaches (NDB) scheme, and the 2024
+# Privacy and Other Legislation Amendment Act (first-tranche reform).
+# IDs DP-01..DP-11, jurisdiction AU. Regulator: OAIC (oaic.gov.au).
+# Most APP duties are LIVE (APPs in force since 12 Mar 2014; NDB since 22 Feb 2018).
+# New reform items carry their own commencement:
+#   - statutory tort for serious invasions of privacy: 2025-06-10
+#   - automated-decision transparency in the privacy policy: 2026-12-10
+#   - Children's Online Privacy Code: to be registered by 2026-12-10 (still in development)
+# Threshold: businesses with annual turnover <= A$3m are generally exempt unless an
+# exception applies (health service provider, trading in personal information,
+# Commonwealth contractor, residential-tenancy database operator, or opt-in).
+- id: DP-01
+  domain: data-protection
+  jurisdiction: AU
+  title: "APP 1: an up-to-date, clearly expressed privacy policy is published"
+  requirement: >
+    An APP entity must take reasonable steps to implement practices that ensure
+    compliance with the APPs and must have a clearly expressed, up-to-date privacy
+    policy describing the kinds of personal information collected, how it is
+    collected and held, the purposes, how an individual may access/correct their
+    information and complain, and whether information is disclosed overseas.
+  test: >
+    Read the privacy policy. FAIL if there is none, if it is not free and easily
+    accessible, or if it omits collection purposes, access/correction, the
+    complaint process, or overseas disclosure. SKIP if the entity is an exempt
+    small business (turnover <= A$3m with no exception).
+  evidence: Full privacy-policy text; link placement; any collection notices.
+  statute: Privacy Act 1988 (Cth), Schedule 1 — Australian Privacy Principles
+  citation: APP 1 (ss. 1.3-1.5)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a free, accessible APP 1 privacy policy covering all required contents; review it periodically.
+  sources:
+    - https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-quick-reference
+    - https://www.legislation.gov.au/C2004A03712/latest/text
+  verification: "verified 2026-12-01 (APP 1 contents per OAIC quick reference; APPs-live-since-12-Mar-2014 date from recall, OAIC page not opened — 403 to automated fetch)"
+
+- id: DP-02
+  domain: data-protection
+  jurisdiction: AU
+  title: "APP 5: notice is given at or before the point of collection"
+  requirement: >
+    At or before the time (or as soon as practicable after) an APP entity collects
+    personal information, it must take reasonable steps to notify the individual of
+    matters including the entity's identity and contact details, the purposes of
+    collection, the consequences if the information is not collected, the entity's
+    APP privacy policy, and whether information is likely to be disclosed overseas.
+  test: >
+    Check sign-up, checkout and contact forms. FAIL if personal information is
+    collected with no collection notice or link to the policy at the point of
+    collection, or if the stated purposes do not match what is actually collected.
+  evidence: Collection points (forms, account creation, checkout); collection notices.
+  statute: Privacy Act 1988 (Cth), Schedule 1 — Australian Privacy Principles
+  citation: APP 5 (ss. 5.1-5.2)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a short collection notice (or link) at every point personal information is collected.
+  sources:
+    - https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-5-app-5-notification-of-the-collection-of-personal-information
+  verification: "verified 2026-12-01 (APP 5 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall))"
+
+- id: DP-03
+  domain: data-protection
+  jurisdiction: AU
+  title: "APP 3: collection limited to what is reasonably necessary, with consent for sensitive data"
+  requirement: >
+    An APP entity must only collect personal information that is reasonably
+    necessary for its functions or activities, by lawful and fair means. Sensitive
+    information (health, biometric, racial/ethnic origin, sexual orientation,
+    etc.) must not be collected without the individual's consent unless an
+    exception applies.
+  test: >
+    Compare fields collected against stated purpose. FAIL if excessive personal
+    information is collected, if collection is by unfair means, or if sensitive
+    information is collected without consent and no exception applies.
+  evidence: Field list on each form; stated purposes; any consent mechanism for sensitive data.
+  statute: Privacy Act 1988 (Cth), Schedule 1 — Australian Privacy Principles
+  citation: APP 3 (ss. 3.1-3.6)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Trim collection to what is necessary; obtain explicit consent before collecting sensitive information.
+  sources:
+    - https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-3-app-3-collection-of-solicited-personal-information
+  verification: "verified 2026-12-01 (APP 3 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall))"
+
+- id: DP-04
+  domain: data-protection
+  jurisdiction: AU
+  title: "APP 6 / APP 7: personal information used only for notified purposes; direct-marketing opt-out"
+  requirement: >
+    Personal information may generally be used or disclosed only for the primary
+    purpose of collection, or a related secondary purpose the individual would
+    reasonably expect (APP 6). Direct marketing using personal information is
+    restricted under APP 7, which applies to the extent the Spam Act and Do Not Call
+    Register Act do NOT (APP 7.8): email/SMS marketing is governed by the Spam Act
+    (see SPAM-), while APP 7 catches other direct marketing and requires a simple
+    opt-out.
+  test: >
+    Review marketing emails/SMS and data uses. FAIL if personal information is used
+    for an unrelated purpose without consent, or if direct-marketing messages lack
+    a functioning opt-out / unsubscribe.
+  evidence: Sample marketing messages; stated purposes; opt-out mechanism.
+  statute: Privacy Act 1988 (Cth), Schedule 1 — Australian Privacy Principles
+  citation: APP 6; APP 7 (incl. APP 7.8 Spam Act / DNCR Act carve-out)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Limit secondary uses; add a working opt-out to all APP 7 direct marketing (also meet the Spam Act — see SPAM-).
+  sources:
+    - https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-7-app-7-direct-marketing
+  verification: "verified 2026-12-01 (APP 6/7 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall); APP 7.8 Spam Act/DNCR carve-out confirmed via ACMA direct-marketing guidance search; subclause number from recall)"
+
+- id: DP-05
+  domain: data-protection
+  jurisdiction: AU
+  title: "APP 8: cross-border disclosure accountability for overseas recipients"
+  requirement: >
+    Before disclosing personal information to an overseas recipient, an APP entity
+    must take reasonable steps to ensure the recipient does not breach the APPs,
+    and in general remains accountable for the recipient's acts. The privacy
+    policy must state whether information is likely to be disclosed overseas and,
+    where practicable, the countries involved.
+  test: >
+    List overseas processors/recipients (hosting, analytics, support). FAIL if the
+    policy does not disclose overseas disclosure, or if there are no contractual/
+    other reasonable steps binding the recipient to APP-equivalent handling.
+  evidence: Sub-processor/recipient list and locations; data-transfer clauses; policy wording.
+  statute: Privacy Act 1988 (Cth), Schedule 1 — Australian Privacy Principles
+  citation: APP 8 (s. 8.1); s. 16C (accountability)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Disclose overseas transfers; bind overseas recipients to APP-equivalent handling by contract.
+  sources:
+    - https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-8-app-8-cross-border-disclosure-of-personal-information
+  verification: "verified 2026-12-01 (APP 8 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall); s.16C section number from recall)"
+
+- id: DP-06
+  domain: data-protection
+  jurisdiction: AU
+  title: "APP 12 / APP 13: access and correction rights are honoured"
+  requirement: >
+    On request, an APP entity must give an individual access to the personal
+    information it holds about them (APP 12), generally within 30 days, and must
+    correct personal information that is inaccurate, out of date, incomplete,
+    irrelevant or misleading (APP 13).
+  test: >
+    Check for an access/correction route. FAIL if there is no way to request access
+    or correction, if unreasonable fees are charged for access, or if requests are
+    not actioned within a reasonable period (30 days per OAIC guidance).
+  evidence: Access/correction request channel; a worked example; stated timeframes/fees.
+  statute: Privacy Act 1988 (Cth), Schedule 1 — Australian Privacy Principles
+  citation: APP 12; APP 13
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish an access/correction route; respond within 30 days; do not charge to make a correction.
+  sources:
+    - https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-12-app-12-access-to-personal-information
+  verification: "verified 2026-12-01 (APP 12/13 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall))"
+
+- id: DP-07
+  domain: data-protection
+  jurisdiction: AU
+  title: "APP 11: reasonable security and destruction/de-identification when no longer needed"
+  requirement: >
+    An APP entity must take reasonable steps to protect personal information from
+    misuse, interference, loss, and unauthorised access, modification or
+    disclosure, and must destroy or de-identify personal information it no longer
+    needs for any permitted purpose.
+  test: >
+    Review security controls and retention. FAIL if there is no access control,
+    encryption in transit, or breach-response capability for personal data, or if
+    data is retained indefinitely with no destruction/de-identification routine.
+  evidence: Security measures (TLS, access control, MFA); retention/destruction policy.
+  statute: Privacy Act 1988 (Cth), Schedule 1 — Australian Privacy Principles
+  citation: APP 11 (ss. 11.1-11.2)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Apply reasonable technical and organisational security; destroy or de-identify data no longer needed.
+  sources:
+    - https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-11-app-11-security-of-personal-information
+  verification: "verified 2026-12-01 (APP 11 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall))"
+
+- id: DP-08
+  domain: data-protection
+  jurisdiction: AU
+  title: "Notifiable Data Breaches: eligible breaches notified to the OAIC and individuals"
+  requirement: >
+    Under the NDB scheme an APP entity must, on becoming aware of reasonable grounds
+    to believe an eligible data breach has occurred (unauthorised access/disclosure
+    or loss of personal information likely to result in serious harm), prepare a
+    statement and notify the OAIC and affected individuals as soon as practicable,
+    and must assess a suspected breach within 30 days.
+  test: >
+    Review the incident-response plan. FAIL if there is no data-breach procedure
+    naming the OAIC, no assessment process with the 30-day limit, or no criteria/
+    template for notifying affected individuals of an eligible breach.
+  evidence: Data-breach response plan; breach register; OAIC notification template.
+  statute: Privacy Act 1988 (Cth), Part IIIC — Notifiable Data Breaches scheme
+  citation: ss. 26WE-26WL (eligible breach, assessment, notification)
+  severity: critical
+  enforceable_from: "2018-02-22"
+  type: hard
+  applies_to: [website, app]
+  remediation: "Adopt an NDB runbook: assess within 30 days, notify the OAIC and individuals of eligible breaches."
+  sources:
+    - https://www.oaic.gov.au/privacy/notifiable-data-breaches
+  verification: "unverified - NDB scheme established (Part IIIC); 22-Feb-2018 commencement and ss.26WE-26WL numbers cited from recall, OAIC page not opened (403 to automated fetch)"
+
+- id: DP-09
+  domain: data-protection
+  jurisdiction: AU
+  title: "Automated-decision transparency: privacy policy discloses significant automated decisions"
+  requirement: >
+    From its commencement, the 2024 reform requires an APP entity's privacy policy
+    to include information about automated decision-making where personal
+    information is used in computer programs to make, or substantially help make,
+    decisions that could reasonably be expected to significantly affect an
+    individual's rights or interests — including the kinds of decisions and the
+    kinds of personal information used.
+  test: >
+    If the entity makes significant automated decisions (automated eligibility,
+    pricing, credit, content moderation), FAIL (from 2026-12-10) if the privacy
+    policy does not disclose the automated decision-making and the information used.
+    SKIP if no such automated decisions are made.
+  evidence: Description of automated decisioning; privacy-policy wording on ADM.
+  statute: Privacy and Other Legislation Amendment Act 2024 (Cth), amending the Privacy Act 1988 (APP 1)
+  citation: Schedule 1, Part 15 (new APP 1.7-1.8, automated decision-making transparency)
+  severity: medium
+  enforceable_from: "2026-12-10"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Before 10 Dec 2026, add an automated-decision-making section to the privacy policy.
+  sources:
+    - https://www.legislation.gov.au/C2024A00128/asmade/text
+    - https://www.oaic.gov.au/privacy/privacy-legislation/privacy-reforms
+  verification: "verified 2026-12-01 (commencement 10 Dec 2026 per legislation.gov.au s.2 table item 7; APP 1.7/1.8 numbering from recall)"
+
+- id: DP-10
+  domain: data-protection
+  jurisdiction: AU
+  title: "Children's Online Privacy Code compliance (code to be registered by Dec 2026)"
+  requirement: >
+    The 2024 reform requires the Information Commissioner to develop and register a
+    Children's Online Privacy Code (within 24 months of Royal Assent, i.e. by
+    10 Dec 2026) that specifies how the APPs apply to the personal information of
+    children for social media and certain other services likely to be accessed by
+    children. Once registered, in-scope services must comply.
+  test: >
+    Assess whether children are likely to access the service. If so, FAIL
+    (indicator) once the Code is registered if default settings are not
+    child-protective or data practices do not meet the Code. SKIP if not
+    child-accessible. Until registration, treat as a watch item.
+  evidence: Whether service is likely accessed by children; default settings; age-assurance approach.
+  statute: Privacy and Other Legislation Amendment Act 2024 (Cth), amending the Privacy Act 1988
+  citation: Schedule 1, Part 4 (new s. 26GC — Children's Online Privacy Code)
+  severity: medium
+  enforceable_from: "2026-12-10"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Track the OAIC Children's Online Privacy Code; apply child-protective defaults when it is registered.
+  sources:
+    - https://www.oaic.gov.au/privacy/privacy-registers/privacy-codes/childrens-online-privacy-code
+    - https://www.legislation.gov.au/C2024A00128/asmade/text
+  verification: "verified 2026-12-01 (Code NOT yet registered — still 'Privacy (Children's Online Privacy) Code 2026' exposure draft; OAIC consulted on exposure draft Mar-Jun 2026; registration targeted by 10 Dec 2026, the 24-month deadline from 10 Dec 2024 assent; s.26GC number from recall)"
+
+- id: DP-11
+  domain: data-protection
+  jurisdiction: AU
+  title: "Statutory tort for serious invasions of privacy — exposure review"
+  requirement: >
+    Since 10 Jun 2025 a statutory cause of action exists for serious invasions of
+    privacy (intrusion upon seclusion or misuse of information) that were intentional
+    or reckless, where a person had a reasonable expectation of privacy and the
+    public interest in privacy outweighs any countervailing public interest. It is
+    actionable without proof of damage.
+  test: >
+    Review practices likely to intrude or expose personal information (covert
+    tracking, publishing user data, data-driven profiling). FLAG (indicator) any
+    practice that could found a serious-invasion claim for legal review. This is a
+    litigation-risk indicator, not a checklist pass/fail.
+  evidence: Tracking/surveillance practices; data-exposure points; any publication of personal information.
+  statute: Privacy Act 1988 (Cth), Schedule 2 (inserted by the Privacy and Other Legislation Amendment Act 2024)
+  citation: Schedule 2 — statutory tort for serious invasions of privacy
+  severity: medium
+  enforceable_from: "2025-06-10"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Have counsel review intrusive/data-exposing practices against the new statutory tort.
+  sources:
+    - https://www.legislation.gov.au/C2024A00128/asmade/text
+    - https://www.oaic.gov.au/privacy/privacy-legislation/privacy-reforms
+  verification: "verified 2026-12-01 (tort commenced 10 Jun 2025 — Proclamation-or-default per legislation.gov.au s.2 table item 8)"

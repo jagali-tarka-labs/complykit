@@ -1,0 +1,211 @@
+# E-commerce Tax domain (MEXICO) — checks obey tools/schema.json.
+# ID prefix: TX-. Jurisdiction: MX.
+#
+# Digital-economy tax regime, in force since 1 June 2020:
+#  - IVA (VAT): foreign residents without a permanent establishment that provide
+#    digital services to recipients in Mexico owe 16% IVA and have registration,
+#    legal-representative, invoicing and filing duties — Ley del IVA arts. 18-B to
+#    18-M (18-D obligations; 18-J intermediation-platform withholding; 18-H Bis to
+#    18-H Quintus blocking/suspension).
+#  - ISR: digital intermediation platforms withhold ISR from resident sellers —
+#    Ley del ISR arts. 113-A to 113-D (113-A rates; 113-B definitive-payment
+#    option; 113-C platform formal duties).
+# Rates/thresholds move; treat specific percentages as indicators. The 2026
+# economic package extended platform withholding to legal entities (personas
+# morales) — treated as an unverified indicator here. Keep concise.
+# Verified 2026-12-01. Not legal advice.
+
+- id: TX-01
+  domain: ecommerce-tax
+  jurisdiction: MX
+  title: "Foreign digital-service providers register with the SAT (RFC)"
+  requirement: >
+    A foreign resident with no permanent establishment in Mexico that supplies
+    digital services to recipients located in Mexico must register in the Federal
+    Taxpayer Registry (RFC) with the SAT and appoint a legal representative and a
+    tax domicile in Mexico.
+  test: >
+    If the platform/app serves Mexican users from abroad, confirm SAT (RFC)
+    registration and a Mexican legal representative. FAIL if it charges Mexican
+    users without registering.
+  evidence: SAT RFC registration; legal-representative appointment.
+  statute: "Ley del Impuesto al Valor Agregado (IVA)"
+  citation: "art. 18-D (registration, legal representative, domicile for foreign digital providers)"
+  severity: high
+  enforceable_from: "2020-06-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Register the foreign provider with the SAT (RFC) and appoint a Mexican legal representative."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf
+    - https://www.sat.gob.mx/minisitio/PlataformasTecnologicas/PlataformasTecnologicas_ServiciosDigitales/documentos/PreguntasGeneralesEsquema.pdf
+  verification: "digital-services regime in force 1-Jun-2020 (SAT guidance); RFC/legal-rep duty confirmed, LIVA arts. 18-B/18-D numbers from secondary sources (SAT FAQ/tax firms), primary text not read"
+
+- id: TX-02
+  domain: ecommerce-tax
+  jurisdiction: MX
+  title: "Charge and show 16% IVA on digital services to Mexican users"
+  requirement: >
+    Digital services provided to recipients in Mexico are subject to 16% IVA; the
+    provider must charge it and show it separately (expressly) to the customer.
+  test: >
+    Check pricing/receipts for Mexican users. FAIL if 16% IVA is not charged or not
+    shown separately on digital-service charges.
+  evidence: Price display and receipt/CFDI for Mexican customers.
+  statute: "Ley del Impuesto al Valor Agregado (IVA)"
+  citation: "arts. 18-B, 18-D (16% IVA charged and shown on digital services)"
+  severity: high
+  enforceable_from: "2020-06-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Apply 16% IVA to Mexican users and itemise it on the charge/receipt."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf
+  verification: "16% IVA on digital services confirmed (SAT guidance); LIVA arts. 18-B/18-D numbers from secondary sources, primary text not read"
+
+- id: TX-03
+  domain: ecommerce-tax
+  jurisdiction: MX
+  title: "Issue receipts/CFDI and file the periodic IVA returns"
+  requirement: >
+    Registered foreign digital providers must issue receipts with the IVA shown,
+    keep the required records, and file the periodic (monthly) IVA return and the
+    informative returns the SAT requires.
+  test: >
+    Confirm monthly IVA filing and that customers receive receipts showing IVA.
+    FLAG missing filings or receipts.
+  evidence: Filed IVA returns; informative returns; customer receipts.
+  statute: "Ley del Impuesto al Valor Agregado (IVA)"
+  citation: "art. 18-D (receipts, records, monthly and informative returns)"
+  severity: medium
+  enforceable_from: "2020-06-01"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "File monthly IVA and informative returns; issue IVA-showing receipts."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf
+  verification: "filing/receipt duties confirmed (SAT guidance); LIVA art. 18-D number from secondary sources, primary text not read"
+
+- id: TX-04
+  domain: ecommerce-tax
+  jurisdiction: MX
+  title: "Intermediation platforms withhold and remit IVA on sellers"
+  requirement: >
+    A digital intermediation platform that processes payments on behalf of sellers
+    must withhold IVA on the sellers' taxed activities and remit it to the SAT
+    (reported at 50% of the IVA charged, rising to 100% where the seller does not
+    provide an RFC), remitting by the 17th of the following month.
+  test: >
+    If the business is a marketplace/intermediation platform, confirm IVA
+    withholding on seller transactions and timely remittance. FAIL if it
+    facilitates sales and payment without withholding.
+  evidence: Withholding configuration; constancias issued to sellers; remittance records.
+  statute: "Ley del Impuesto al Valor Agregado (IVA)"
+  citation: "art. 18-J (IVA withholding by intermediation platforms; 100% where no RFC)"
+  severity: high
+  enforceable_from: "2020-06-01"
+  type: hard
+  applies_to: [marketplace, app, website]
+  remediation: "Configure IVA withholding on seller transactions and remit by the 17th of the following month."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf
+    - https://www.sat.gob.mx/minisitio/PlataformasTecnologicas/PlataformasTecnologicas_Intermediacion/documentos/PreguntasGenerales_esquema_intermediacion.pdf
+  verification: "IVA withholding by intermediation platforms confirmed (SAT guidance); LIVA art. 18-J number and 50%/100% rates from secondary sources, primary text not read"
+
+- id: TX-05
+  domain: ecommerce-tax
+  jurisdiction: MX
+  title: "Intermediation platforms withhold ISR from resident sellers"
+  requirement: >
+    A digital intermediation platform must withhold ISR from the income it pays to
+    individuals selling goods/services through it, at rates by activity (reported
+    as 1% for goods/general services, 2.1% for ground transport/delivery, 4% for
+    lodging), rising to 20% where the seller does not provide an RFC.
+  test: >
+    For marketplaces paying individual sellers, confirm ISR withholding at the
+    applicable rate (and the no-RFC rate). FLAG missing or incorrect ISR
+    withholding.
+  evidence: ISR withholding setup; constancias to sellers.
+  statute: "Ley del Impuesto Sobre la Renta (ISR)"
+  citation: "art. 113-A (ISR withholding rates by activity; higher rate where no RFC)"
+  severity: medium
+  enforceable_from: "2020-06-01"
+  type: indicator
+  applies_to: [marketplace, app, website]
+  remediation: "Apply the correct ISR withholding to individual sellers; verify rates against the current SAT schedule."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf
+    - https://www.sat.gob.mx/minisitio/PlataformasTecnologicas/PersonasFisicas/documentos/DisposicionesFiscales_aplicables_a_PF.pdf
+  verification: "ISR platform withholding on individuals confirmed (SAT guidance); LISR art. 113-A number and specific rates from secondary sources, primary text not read — rates move"
+
+- id: TX-06
+  domain: ecommerce-tax
+  jurisdiction: MX
+  title: "Platform constancias, remittance timing and seller final-payment option"
+  requirement: >
+    Platforms must issue withholding statements (constancias) to sellers, remit
+    withheld ISR and IVA by the 17th of the following month, and account for the
+    seller's option to treat the withholding as a final (definitive) payment where
+    eligible.
+  test: >
+    Confirm constancias are issued and withheld tax is remitted on time. FLAG if
+    sellers get no constancia or remittance is late.
+  evidence: Constancias; remittance records; seller elections.
+  statute: "Ley del Impuesto Sobre la Renta (ISR)"
+  citation: "art. 113-C (platform formal duties); art. 113-B (definitive-payment option)"
+  severity: low
+  enforceable_from: "2020-06-01"
+  type: indicator
+  applies_to: [marketplace, app, website]
+  remediation: "Issue constancias, remit by the 17th, and support the final-payment election where it applies."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf
+  verification: "constancias/remittance/final-payment duties confirmed (SAT guidance); LISR arts. 113-B/113-C numbers from secondary sources, primary text not read"
+
+- id: TX-07
+  domain: ecommerce-tax
+  jurisdiction: MX
+  title: "2026 extension of platform withholding to legal entities (persons morales)"
+  requirement: >
+    The 2026 economic package extended platform-based withholding to legal entities
+    selling goods/services through platforms (reported as a 4% ISR withholding on
+    gross income, rising to 20% where the entity does not provide its RFC). Verify
+    the enacted text and rates before relying on them.
+  test: >
+    For platforms paying corporate sellers, FLAG whether the new entity-withholding
+    regime applies and is configured.
+  evidence: The enacted 2026 reform text; platform withholding configuration for entities.
+  statute: "Ley del Impuesto Sobre la Renta (ISR) — 2026 reform"
+  citation: "ISR platform-withholding reform (paquete económico 2026)"
+  severity: low
+  enforceable_from: "2026-01-01"
+  type: indicator
+  applies_to: [marketplace, app, website]
+  remediation: "Confirm the enacted 2026 entity-withholding rules and configure platform withholding accordingly."
+  sources:
+    - https://www.ey.com/content/dam/ey-unified-site/ey-com/es-mx/technical/tax/documents/ey-tax-flas-paquete-economico-2026-plataformas-digitales.pdf
+  verification: "unverified - 2026 reform; rates (4%/20%) from a single secondary source (EY), enactment and effective date to be confirmed against the DOF"
+
+- id: TX-08
+  domain: ecommerce-tax
+  jurisdiction: MX
+  title: "Non-compliance exposes foreign platforms to access blocking"
+  requirement: >
+    Foreign digital-service providers that fail to meet their Mexican tax duties
+    (registration, filing, representative) can, as a last resort after unmet
+    requirements, have their access to the Mexican market temporarily blocked by
+    order of the SAT.
+  test: >
+    Treat registration/filing gaps for foreign providers as high-risk given the
+    blocking sanction. FLAG unresolved compliance gaps.
+  evidence: The provider's SAT compliance status.
+  statute: "Ley del Impuesto al Valor Agregado (IVA)"
+  citation: "arts. 18-H Bis to 18-H Quintus (temporary blocking of non-compliant foreign providers)"
+  severity: medium
+  enforceable_from: "2020-06-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: "Close any SAT registration/filing gaps to avoid a blocking order."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf
+  verification: "blocking/suspension mechanism for non-compliant foreign providers confirmed (SAT/tax-firm commentary); LIVA arts. 18-H Bis-Quintus numbers from secondary sources, primary text not read"

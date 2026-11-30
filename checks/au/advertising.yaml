@@ -1,0 +1,202 @@
+# Australia advertising & marketing — Australian Consumer Law (ACL) enforced by the
+# ACCC, plus the AANA Code of Ethics (self-regulation via Ad Standards).
+# IDs AD-01..AD-08, jurisdiction AU. Regulator: ACCC (accc.gov.au); industry: AANA.
+# Core ACL advertising duties are LIVE.
+- id: AD-01
+  domain: advertising
+  jurisdiction: AU
+  title: "Advertising claims are truthful and substantiated (ACL ss.18, 29)"
+  requirement: >
+    Advertising must not be misleading or deceptive or make false or misleading
+    representations. Performance, quality, benefit and comparative claims must be
+    accurate and capable of substantiation before publication; the ACCC can issue a
+    substantiation notice requiring evidence.
+  test: >
+    Review advertising claims (performance, "best", comparative, health/benefit).
+    FAIL if any claim cannot be substantiated or creates a misleading overall
+    impression.
+  evidence: Ad copy and creatives; substantiation evidence for each claim.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL s. 18; s. 29; s. 219 (substantiation notices)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Hold substantiation for every claim before it runs; withdraw unsubstantiated claims.
+  sources:
+    - https://www.accc.gov.au/business/advertising-and-promotions/managing-advertising-and-selling-risks
+  verification: "verified 2026-12-01 (ACL ss.18/29 advertising; s.219 substantiation-notice number from recall)"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: AU
+  title: "Influencer and paid partnerships are clearly disclosed"
+  requirement: >
+    Paid or incentivised endorsements (including influencer posts and affiliate
+    content) must be clearly disclosed so they are not misleading as to their
+    commercial nature. The ACCC treats undisclosed paid promotion as misleading
+    conduct under the ACL, and the AANA Code requires advertising to be clearly
+    distinguishable as such.
+  test: >
+    Review influencer/affiliate content linked to the brand. FAIL (indicator) if
+    paid/gifted partnerships are not clearly labelled (e.g. "#ad", "paid partnership")
+    or affiliate links are presented as independent opinion.
+  evidence: Influencer/affiliate posts; brand agreements; disclosure labels used.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010) + AANA Code of Ethics
+  citation: ACL s. 18; AANA Code of Ethics clause 2.7 (clearly distinguishable advertising)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Require clear, prominent disclosure on all paid/gifted/affiliate content.
+  sources:
+    - https://www.accc.gov.au/about-us/publications/influencers-and-the-australian-consumer-law
+    - https://aana.com.au/self-regulation/codes-guidelines/code-of-ethics/
+  verification: "verified 2026-12-01 (ACCC influencer position under ACL; AANA clause 2.7 number from recall)"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: AU
+  title: "No fake, incentivised or manipulated reviews and testimonials (ACL s.29(1)(e))"
+  requirement: >
+    A business must not publish fake reviews, write reviews posing as a genuine
+    customer, selectively suppress negative reviews, or offer undisclosed
+    incentives for reviews. Testimonials must be genuine and representations about
+    them must not be false or misleading.
+  test: >
+    Audit on-site reviews/testimonials. FAIL if reviews are fabricated, incentivised
+    without disclosure, filtered to hide negatives, or testimonials are not from
+    real customers.
+  evidence: Review-moderation policy; incentive arrangements; sample reviews and their provenance.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL s. 29(1)(e)-(f) (testimonials / representations)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish only genuine reviews; disclose incentives; do not selectively suppress negatives.
+  sources:
+    - https://www.accc.gov.au/business/advertising-and-promotions/managing-online-reviews
+  verification: "verified 2026-12-01 (ACCC position on fake reviews under ACL s.29; subsection from recall)"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: AU
+  title: "Was/now and sale-price claims are genuine (ACL s.29(1)(i))"
+  requirement: >
+    "Was/now", strike-through, percentage-off and "sale" claims must be genuine:
+    the "was" price must have been a real, recent selling price, and comparisons
+    must not create a false impression of savings.
+  test: >
+    Review discount and strike-through pricing. FAIL if the "was" price was not a
+    genuine prior selling price, if "sale" pricing is effectively permanent, or if
+    savings claims are inflated.
+  evidence: Price history for discounted items; duration of "sale" periods; strike-through sources.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL s. 29(1)(i) (price representations); s. 18
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Base "was" prices on genuine recent selling prices; avoid permanent "sales".
+  sources:
+    - https://www.accc.gov.au/business/pricing/comparing-prices-and-sales
+  verification: "verified 2026-12-01 (ACL price-representation rules; s.29(1)(i) subsection from recall)"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: AU
+  title: "All-inclusive price shown in advertising (component pricing, ACL s.48)"
+  requirement: >
+    Advertised prices directed at consumers must prominently state a single total
+    price including all quantifiable components (taxes, unavoidable fees). A
+    component price must not be more prominent than the single total price.
+  test: >
+    Review advertised prices across channels. FAIL if ads promote a part-price
+    (e.g. "+ booking fee") more prominently than, or instead of, the all-inclusive
+    total.
+  evidence: Advertisements with prices; any excluded unavoidable fees; prominence of totals.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL s. 48 (single price)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Advertise a prominent single all-inclusive price; include unavoidable fees.
+  sources:
+    - https://www.accc.gov.au/business/pricing/displaying-prices
+  verification: "verified 2026-12-01 (ACL s.48 single-price rule in advertising)"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: AU
+  title: "Environmental / 'green' claims are accurate and substantiated"
+  requirement: >
+    Environmental and sustainability claims ("carbon neutral", "eco", "recyclable",
+    "sustainable") must be truthful, specific and substantiated, and must not
+    overstate benefits (greenwashing). The ACCC has issued guidance and is actively
+    enforcing against misleading green claims.
+  test: >
+    Review any environmental claims. FAIL (indicator) if green claims are vague,
+    unqualified, or unsupported by evidence (e.g. broad "eco-friendly" with no basis).
+  evidence: Environmental claims; supporting evidence/certifications; qualifications shown.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL s. 18; s. 29 (as applied to environmental claims)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Make green claims specific and evidenced; remove vague unqualified environmental claims.
+  sources:
+    - https://www.accc.gov.au/business/advertising-and-promotions/greenwashing
+  verification: "verified 2026-12-01 (ACCC greenwashing guidance under ACL ss.18/29)"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: AU
+  title: "No undisclosed drip pricing or hidden conditions in promotions"
+  requirement: >
+    Promotional offers ("free", "$X off", "from $Y") must disclose material
+    conditions with the headline claim, and must not rely on fees or conditions
+    revealed only later (drip pricing) to undercut the advertised deal.
+  test: >
+    Follow each advertised offer to checkout. FAIL if material conditions or
+    unavoidable fees are disclosed only after the consumer engages, or if "free"/
+    "from" claims are contradicted by the real cost.
+  evidence: Offer creatives; conditions placement; end-to-end cost at checkout.
+  statute: Australian Consumer Law (Schedule 2, Competition and Consumer Act 2010)
+  citation: ACL s. 18; s. 48 (and forthcoming Unfair Trading Practices reform, from 1 Jul 2027)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Disclose material conditions with the headline claim; eliminate late-revealed charges.
+  sources:
+    - https://www.accc.gov.au/business/advertising-and-promotions/managing-advertising-and-selling-risks
+  verification: "verified 2026-12-01 (misleading conduct/drip pricing under ACL; Unfair Trading reform commences 1 Jul 2027)"
+
+- id: AD-08
+  domain: advertising
+  jurisdiction: AU
+  title: "Targeted / children's advertising follows the AANA Codes"
+  requirement: >
+    Advertising must comply with the AANA Code of Ethics and relevant AANA codes
+    (including the Children's Advertising Code), covering clearly distinguishable
+    advertising, no misleading claims, and restrictions on advertising directed to
+    children. Complaints are determined by Ad Standards.
+  test: >
+    If the brand advertises to or around children, or uses heavily targeted
+    advertising, FLAG (indicator) content that may breach the AANA Children's or
+    Ethics Codes for review.
+  evidence: Creatives and placements directed at children; targeting parameters; any Ad Standards complaints.
+  statute: AANA Code of Ethics + AANA Children's Advertising Code (self-regulation, Ad Standards)
+  citation: AANA Codes (industry self-regulation)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Review child-directed/targeted advertising against the AANA Codes before publishing.
+  sources:
+    - https://aana.com.au/self-regulation/codes-guidelines/
+    - https://adstandards.com.au/
+  verification: "verified 2026-12-01 (AANA codes are industry self-regulation, not statute — hence indicator)"

@@ -1,0 +1,224 @@
+# Singapore online safety — applies mainly where a service HOSTS USER-GENERATED
+# CONTENT or is an online/e-commerce platform. Three overlapping regimes:
+#  (1) Broadcasting Act Part 10A (Online Safety amendments, in force 1 Feb 2023) +
+#      IMDA Code of Practice for Online Safety for DESIGNATED social media services
+#      (s.45K / s.45I);
+#  (2) Online Criminal Harms Act 2023 (OCHA, in force 1 Feb 2024) — directions +
+#      Codes of Practice for designated online services (first codes 24 Jun 2024;
+#      new Messaging/Social Media/E-Commerce codes issued 17 Aug 2026);
+#  (3) Online Safety (Relief and Accountability) Act 2025 (OSRAA) — Online Safety
+#      Commission operational 29 Jun 2026, can order removal/relief for online harms.
+# APPLICABILITY: OSA-01 is the scoping gate; most later checks are N/A (SKIP) for a
+# service with no user-generated content and that is not a designated platform.
+# IDs OSA-01..OSA-08, jurisdiction SG.
+- id: OSA-01
+  domain: online-safety
+  jurisdiction: SG
+  title: Applicability gate — does the service host user content or is it a platform?
+  requirement: >
+    Singapore's online-safety regimes bite on services that host or distribute
+    third-party / user-generated content (social media, communication services,
+    marketplaces, UGC platforms) and, for the strictest duties, on services the
+    regulator has DESIGNATED. A purely first-party brochure/commerce site with no
+    user content is largely out of scope (though OCHA directions and OSRAA relief
+    orders can still reach content it hosts).
+  test: >
+    Determine whether the service lets users post, share, message or review content,
+    or is a designated platform. PASS/N-A if it only publishes first-party content
+    and hosts no user content. If it hosts user content, this gate is met and
+    OSA-02..OSA-08 apply (several only once designated).
+  evidence: Product description; presence of posting/messaging/review features; any designation notice.
+  statute: Broadcasting Act (Part 10A) + Online Criminal Harms Act 2023 + OSRAA 2025
+  citation: scoping gate (service-specific); Broadcasting Act Part 10A; OCHA 2023; OSRAA 2025
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Record whether the service hosts user content / is designated; if in scope, work through OSA-02..OSA-08.
+  sources:
+    - https://www.mddi.gov.sg/newsroom/online-safety-act-takes-effect-on-1-february-2023/
+    - https://sso.agc.gov.sg/Act/OCHA2023
+  verification: "verified 2026-12-01 (Broadcasting Act Part 10A live 1 Feb 2023; OCHA live 1 Feb 2024; applicability is service-specific)"
+
+- id: OSA-02
+  domain: online-safety
+  jurisdiction: SG
+  title: Comply with IMDA directions on egregious content (online communication services)
+  requirement: >
+    Under Part 10A of the Broadcasting Act, an online communication service (e.g. a
+    social media service) accessible in Singapore must disable Singapore users'
+    access to specified egregious content (child sexual abuse material, terrorism,
+    content inciting violence, etc.) when directed by IMDA. Non-compliance with a
+    direction is an offence.
+  test: >
+    SKIP if OSA-01 is N/A, or if the service is not an online communication service
+    accessible in Singapore (the egregious-content direction power targets such
+    services; it does not reach every UGC host equally). FAIL (indicator) if an
+    online communication service hosting user content has no process to receive and
+    act on an IMDA egregious-content direction (removal/geo-blocking for SG users).
+  evidence: Content-moderation / takedown process; regulator-direction handling runbook.
+  statute: Broadcasting Act (Online Safety provisions, Part 10A)
+  citation: Broadcasting Act Part 10A (directions to disable access to egregious content)
+  severity: high
+  enforceable_from: "2023-02-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Build a process to receive and comply with IMDA directions; be able to block egregious content for SG users.
+  sources:
+    - https://www.mddi.gov.sg/newsroom/online-safety-act-takes-effect-on-1-february-2023/
+    - https://www.imda.gov.sg/regulations-and-licensing-listing/content-standards-and-classification/standards-and-classification/internet
+  verification: "verified 2026-12-01 (Broadcasting Act Part 10A in force 1 Feb 2023; egregious-content direction power; non-compliance is an offence)"
+
+- id: OSA-03
+  domain: online-safety
+  jurisdiction: SG
+  title: Designated social media services meet the Code of Practice for Online Safety
+  requirement: >
+    A social media service DESIGNATED under s.45K of the Broadcasting Act must comply
+    with IMDA's Code of Practice for Online Safety — user-safety measures, tools to
+    minimise exposure to harmful content (with stronger protection for children),
+    user reporting and resolution mechanisms, and annual accountability reporting.
+  test: >
+    SKIP unless the service is a designated social media service. FAIL if a
+    designated service lacks the Code's required safety tools, reporting mechanisms
+    or accountability reporting.
+  evidence: Designation status; safety tooling; reporting/resolution flows; online-safety report.
+  statute: Broadcasting Act + IMDA Code of Practice for Online Safety
+  citation: Broadcasting Act s.45K (designation); Code of Practice for Online Safety (designated social media services)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: If designated, implement the Code's user-safety, reporting and accountability requirements.
+  sources:
+    - https://www.imda.gov.sg/regulations-and-licensing-listing/content-standards-and-classification/standards-and-classification/internet
+  verification: "verified 2026-12-01 (Code of Practice for Online Safety applies to s.45K-designated social media services — applicability by designation)"
+
+- id: OSA-04
+  domain: online-safety
+  jurisdiction: SG
+  title: Comply with OCHA directions to counter online criminal activity
+  requirement: >
+    Under the Online Criminal Harms Act 2023, the Competent Authority can issue
+    directions (disabling, stop-communication, account-restriction, access-blocking,
+    app-removal) to online services where there is suspected criminal activity,
+    especially scams and malicious cyber activity. A service must be able to receive
+    and comply with such directions.
+  test: >
+    SKIP if OSA-01 is N/A. FAIL (indicator) if the service hosts user content /
+    facilitates transactions but has no channel/process to receive and act on an OCHA
+    direction.
+  evidence: Abuse/fraud reporting channel; direction-handling process; takedown capability.
+  statute: Online Criminal Harms Act 2023
+  citation: OCHA 2023 (directions — disabling / stop-communication / account / access-blocking)
+  severity: high
+  enforceable_from: "2024-02-01"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Provide a point of contact for OCHA directions; build capability to act on them quickly.
+  sources:
+    - https://www.mha.gov.sg/media-room/newsroom/commencement-of-the-online-criminal-harms-act-ocha-on-1-february-2024/
+    - https://sso.agc.gov.sg/Act/OCHA2023
+  verification: "verified 2026-12-01 (OCHA direction powers in force 1 Feb 2024 per MHA)"
+
+- id: OSA-05
+  domain: online-safety
+  jurisdiction: SG
+  title: Designated services follow OCHA Codes of Practice (scams / e-commerce)
+  requirement: >
+    OCHA Codes of Practice require providers of designated online services (e.g.
+    online communication services, and e-commerce services for marketplaces) to put
+    in place systems and measures to counter scams and malicious cyber activity. New
+    Messaging, Social Media and E-Commerce Codes were issued on 17 Aug 2026.
+  test: >
+    SKIP unless the service is a designated online communication or e-commerce
+    service. FAIL (indicator) if a designated service lacks the anti-scam / user-
+    verification / reporting measures its applicable OCHA Code requires.
+  evidence: Designation status; anti-scam controls; seller/user verification; reporting tools.
+  statute: Online Criminal Harms Act 2023 (Codes of Practice)
+  citation: OCHA 2023 Codes of Practice (Online Communication / E-Commerce; 2024, updated 2026)
+  severity: medium
+  enforceable_from: "2024-06-24"
+  type: indicator
+  applies_to: [marketplace, app, website]
+  remediation: If designated, implement the applicable OCHA Code's anti-scam and reporting measures.
+  sources:
+    - https://www.police.gov.sg/media-hub/news/2026/08/20260818_issuance_of_codes_of_practice_under_the_online_criminal_harms_act
+    - https://www.allenandgledhill.com/sg/perspectives/articles/28487/sgkh-framework-in-online-criminal-harms-act-2023-for-codes-of-practice-and-directives-to-counter-scams-and-malicious-cyber-activities-in-force
+  verification: "verified 2026-12-01 (OCHA Codes framework in force 24 Jun 2024; new Messaging/Social Media/E-Commerce Codes issued 17 Aug 2026 — applicability by designation)"
+
+- id: OSA-06
+  domain: online-safety
+  jurisdiction: SG
+  title: User reporting, moderation and timely takedown of harmful content
+  requirement: >
+    A service hosting user content should provide accessible in-service reporting
+    tools and act on valid reports of harmful/illegal content within a reasonable
+    time. Slow platform response (IMDA found ~5+ days average) was a key driver of
+    the 2025 reforms; prompt action reduces regulatory and OSRAA exposure.
+  test: >
+    SKIP if OSA-01 is N/A. FAIL (indicator) if there is no user-reporting mechanism
+    for harmful content, or reports are not actioned within a reasonable time.
+  evidence: In-service reporting flow; moderation SLAs; sample report outcomes.
+  statute: Broadcasting Act Part 10A / IMDA codes + OSRAA 2025 (context)
+  citation: user-reporting & timely-action expectation (codes + OSRAA context)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Add in-service reporting; set and meet moderation SLAs for harmful content.
+  sources:
+    - https://www.imda.gov.sg/regulations-and-licensing-listing/content-standards-and-classification/standards-and-classification/internet
+    - https://www.mlaw.gov.sg/the-online-safety-commission-begins-operations-on-29-june-2026/
+  verification: "verified 2026-12-01 (reporting/timely-action expectations in IMDA codes; reinforced by OSRAA rationale — specific duties depend on designation)"
+
+- id: OSA-07
+  domain: online-safety
+  jurisdiction: SG
+  title: Comply with Online Safety Commission directions (OSRAA 2025)
+  requirement: >
+    Under the Online Safety (Relief and Accountability) Act 2025, the Online Safety
+    Commission (operational 29 Jun 2026) can issue binding directions — removing or
+    restricting harmful content (online harassment, doxxing, stalking, intimate-image
+    abuse, etc.), disabling accounts, or blocking platforms. Services hosting content
+    must be able to receive and comply with OSC directions.
+  test: >
+    SKIP if OSA-01 is N/A. FAIL (indicator) if a service hosting user content has no
+    process to receive and comply with an OSC removal/restriction direction.
+  evidence: Harm-reporting channel; OSC-direction handling process; takedown capability.
+  statute: Online Safety (Relief and Accountability) Act 2025
+  citation: OSRAA 2025 (Online Safety Commission directions)
+  severity: medium
+  enforceable_from: "2026-06-29"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Establish a process to receive and act on OSC directions; be able to remove/restrict targeted content.
+  sources:
+    - https://www.mlaw.gov.sg/online-safety-commission-and-online-safety-relief-and-accountability-act-2025-to-start-on-29-june-2026/
+    - https://onlinesafety.mlaw.gov.sg/resources/osraa/
+  verification: "verified 2026-12-01 (OSRAA 2025 passed 5 Nov 2025; OSC operational 29 Jun 2026 — partial commencement; confirm which provisions apply to a given service)"
+
+- id: OSA-08
+  domain: online-safety
+  jurisdiction: SG
+  title: Child-safety measures where minors can access the service
+  requirement: >
+    Where children can access a service hosting user content, it should apply
+    heightened safety measures — age-appropriate defaults, tools to limit exposure to
+    harmful content, and protections against grooming/abuse — consistent with the
+    Code of Practice for Online Safety's child-protection focus.
+  test: >
+    SKIP if the service is not accessible to / used by children, or OSA-01 is N/A.
+    FAIL (indicator) if children can access user-content features with no additional
+    safety measures or age-appropriate protections.
+  evidence: Age-assurance approach; child-safety tooling; default settings for minors.
+  statute: Broadcasting Act + IMDA Code of Practice for Online Safety (child protection)
+  citation: Code of Practice for Online Safety (enhanced protection for children)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Apply age-appropriate defaults and stronger child-safety tooling where minors can access the service.
+  sources:
+    - https://www.imda.gov.sg/regulations-and-licensing-listing/content-standards-and-classification/standards-and-classification/internet
+  verification: "verified 2026-12-01 (child-protection emphasis in the Code of Practice for Online Safety; applicability depends on child access and designation)"

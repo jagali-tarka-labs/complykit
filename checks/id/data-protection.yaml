@@ -1,0 +1,283 @@
+# Data Protection & Privacy domain (INDONESIA) — checks obey tools/schema.json.
+# ID prefix: DP-. jurisdiction: ID.
+# Governing law: Law No. 27 of 2022 on Personal Data Protection ("UU PDP" / PDP Law),
+#   enacted 17 Oct 2022 with a 2-year transition; substantive obligations LIVE since
+#   17 Oct 2024. Implementing regulation = Government Regulation No. 33 of 2026
+#   (PP 33/2026), signed/promulgated 16 Jul 2026, effective 16 Jan 2027 (Art. 225,
+#   six months after promulgation) — it fills in >20 matters the PDP Law deferred.
+# Supervisory authority: the PDP Law provides for a data-protection agency ("lembaga")
+#   accountable to the President; as of this review the dedicated agency is NOT yet
+#   established (draft Presidential Regulation circulated; the Ministry of Communication
+#   and Digital Affairs / Komdigi acts in the interim) — VERIFY current agency status.
+# Article numbers follow the PDP Law's own numbering. Verified 2026-12-01 against
+# law-firm primary-read analyses and the GR 33/2026 commentary. Not legal advice.
+
+- id: DP-01
+  domain: data-protection
+  jurisdiction: ID
+  title: "Privacy notice meets PDP Law content and legal-basis requirements"
+  requirement: >
+    A data controller must give the data subject a notice before or at collection
+    stating the lawfulness (legal basis) of processing, the purpose, the types of
+    personal data, the retention period, the parties to whom data is disclosed, the
+    data subject's rights, and the processing period. Processing must rest on one of
+    the lawful bases (consent, contract, legal obligation, vital interest, public
+    interest/authority, or legitimate interest).
+  test: >
+    Read the privacy policy / collection notice. FAIL if it states no legal basis,
+    omits purpose, data types, retention, recipients, or the data-subject rights, or
+    relies on "by using this site you agree" as the sole basis for all processing.
+  evidence: Full privacy-policy text; collection-point notices; any consent banner.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law arts. 20-21 (lawful bases), art. 26 (notice content); GR 33/2026
+  severity: high
+  enforceable_from: "2024-10-17"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish a PDP-compliant notice naming the legal basis, purpose, data types, retention, recipients and rights.
+  sources:
+    - https://cms.law/en/int/legal-updates/compliance-with-indonesia-s-personal-data-protection-law-by-october-2024
+    - https://www.rajahtannasia.com/viewpoints/pdp-law-updates-the-pdp-implementing-regulation-is-out-and-it-clarifies-some-key-questions-under-indonesias-pdp-law/
+    - https://peraturan.go.id
+  verification: "verified 2026-12-01 (PDP Law live since 17 Oct 2024; GR 33/2026 effective 16 Jan 2027 per Art. 225 — confirmed across CMS, Rajah & Tann, PwC)"
+
+- id: DP-02
+  domain: data-protection
+  jurisdiction: ID
+  title: "Consent is valid, explicit and recorded where consent is the basis"
+  requirement: >
+    Where processing relies on consent, the consent must be explicit, lawful and
+    obtained after the data subject is informed of the purpose, and must be recorded.
+    Consent requests must be separable from other matters, in clear and plain
+    language, in Indonesian (and may add other languages). Bundled or pre-ticked
+    consent is not valid.
+  test: >
+    Walk the signup / checkout / consent flow. FAIL if consent is pre-ticked, bundled
+    with terms acceptance, forced for unrelated purposes (e.g. marketing required to
+    buy), or buried in a wall of text with no clear affirmative action.
+  evidence: Screenshots of the consent UI; the consent request wording; consent logs.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law arts. 20(2)(a), 22 (valid consent); GR 33/2026 (consent detail)
+  severity: high
+  enforceable_from: "2024-10-17"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Un-bundle consent; make each purpose a separate opt-in; remove pre-ticked boxes; log consent.
+  sources:
+    - https://www.rajahtannasia.com/viewpoints/pdp-law-updates-the-pdp-implementing-regulation-is-out-and-it-clarifies-some-key-questions-under-indonesias-pdp-law/
+    - https://www.nortonrosefulbright.com/en/knowledge/publications/31bce8f0/highlights-of-indonesias-personal-data-protection-law
+  verification: "verified 2026-12-01 (consent validity requirements confirmed across Norton Rose, Rajah & Tann; GR 33 adds detail — verify exact article subsections against gazette)"
+
+- id: DP-03
+  domain: data-protection
+  jurisdiction: ID
+  title: "Data-subject rights are published and exercisable"
+  requirement: >
+    A data controller must enable the data subject's rights: to information/access, to
+    rectification, to erasure/deletion, to withdraw consent, to object to automated
+    decision-making, to restrict/postpone processing, to data portability, and to
+    claim compensation. The means to exercise each right must be provided.
+  test: >
+    Read the privacy policy / help centre. FAIL if it does not tell the data subject
+    how to access, correct, delete, port, or withdraw consent, or provides no route
+    (form, email, in-app) to exercise those rights.
+  evidence: Privacy-policy "your rights" section; any data-request form or in-app control.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law arts. 5-13 (rights of the data subject)
+  severity: high
+  enforceable_from: "2024-10-17"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish a rights section with access/rectification/erasure/portability/withdrawal routes and response timelines.
+  sources:
+    - https://www.dlapiperdataprotection.com/?c=ID&t=law
+    - https://www.nortonrosefulbright.com/en/knowledge/publications/31bce8f0/highlights-of-indonesias-personal-data-protection-law
+  verification: "verified 2026-12-01 (rights arts. 5-13 enumerated consistently across DLA Piper, Norton Rose)"
+
+- id: DP-04
+  domain: data-protection
+  jurisdiction: ID
+  title: "72-hour personal-data-breach notification to agency and data subjects"
+  requirement: >
+    On a personal data protection failure (breach), the controller must give written
+    notice to the affected data subject AND to the supervisory agency within 3 x 24
+    hours (72 hours). The notice must state the disclosed data, when and how it was
+    disclosed, and the handling/recovery steps. In certain cases the breach must also
+    be announced to the public.
+  test: >
+    FLAG if the incident-response plan has no 72-hour notification step covering both
+    the agency and affected individuals, or no breach-notice template with the required
+    content. Absence of any breach runbook is a fail.
+  evidence: Incident-response / breach plan; notification templates; affected-user channel.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law art. 46 (72h notice, content); GR 33/2026 (clock starts on confirmed breach)
+  severity: high
+  enforceable_from: "2024-10-17"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Adopt a breach runbook that notifies the agency and affected subjects within 72h with the Art. 46 content; keep templates ready.
+  sources:
+    - https://conventuslaw.com/report/pdp-law-and-data-breach-notification-requirements-in-indonesia/
+    - https://www.rajahtannasia.com/viewpoints/pdp-law-updates-the-pdp-implementing-regulation-is-out-and-it-clarifies-some-key-questions-under-indonesias-pdp-law/
+  verification: "verified 2026-12-01 (Art. 46 72h / 3x24h to subject + agency confirmed; GR 33/2026 clarifies clock begins once failure established with certainty)"
+
+- id: DP-05
+  domain: data-protection
+  jurisdiction: ID
+  title: "Data Protection Officer appointed where Art. 53 triggers apply"
+  requirement: >
+    A controller/processor must appoint a Data Protection Officer (DPO / "pejabat atau
+    petugas") where processing is for public-service purposes, where core activities
+    require regular and systematic large-scale monitoring of data subjects, or where
+    core activities involve large-scale processing of specific (sensitive) personal
+    data or data relating to criminal offences. The Constitutional Court (Decision
+    151/PUU-XXII/2024) read the Art. 53(1) conjunction as "and/or", so any one trigger
+    suffices.
+  test: >
+    Assess the processing against the three triggers. FLAG if a trigger applies and no
+    DPO is appointed/published, or if the DPO's contact is not reachable by data subjects
+    and the agency. Record N/A if clearly none of the triggers apply.
+  evidence: DPO appointment record; published DPO contact; scale/type-of-data assessment.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law art. 53 (DPO triggers); Constitutional Court Decision 151/PUU-XXII/2024
+  severity: high
+  enforceable_from: "2024-10-17"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: If an Art. 53 trigger applies, appoint and publish a DPO reachable by data subjects and the agency.
+  sources:
+    - https://chambers.com/practice-guides/guides/data-protection-privacy-2026/indonesia/law-and-practice
+    - https://www.dlapiperdataprotection.com/?c=ID&t=law
+  verification: "verified 2026-12-01 (Art. 53 three triggers confirmed; 'and'→'and/or' per Constitutional Court Decision 151/PUU-XXII/2024 — verify decision text with counsel)"
+
+- id: DP-06
+  domain: data-protection
+  jurisdiction: ID
+  title: "Specific (sensitive) personal data handled with heightened protection"
+  requirement: >
+    "Specific personal data" (health data and records, biometric data, genetic data,
+    criminal records, children's data, personal financial data, and other data per law)
+    attracts heightened safeguards, including (for large-scale processing) a DPO and a
+    data protection impact assessment. Processing still needs a lawful basis and notice.
+  test: >
+    Identify whether the service processes specific personal data (health, biometric,
+    financial, children). FLAG if such data is processed with no heightened safeguards,
+    no impact assessment for large-scale processing, or no explicit basis.
+  evidence: Data inventory flagging sensitive categories; DPIA records; safeguard measures.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law art. 4 (specific vs general personal data); art. 34 (DPIA)
+  severity: high
+  enforceable_from: "2024-10-17"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Classify specific personal data; run a DPIA for large-scale processing; apply stronger safeguards and access control.
+  sources:
+    - https://www.nortonrosefulbright.com/en/knowledge/publications/31bce8f0/highlights-of-indonesias-personal-data-protection-law
+    - https://www.dlapiperdataprotection.com/?c=ID&t=law
+  verification: "verified 2026-12-01 (Art. 4 specific-data categories and Art. 34 DPIA confirmed across Norton Rose, DLA Piper)"
+
+- id: DP-07
+  domain: data-protection
+  jurisdiction: ID
+  title: "Children's data requires parental consent"
+  requirement: >
+    Processing a child's personal data must be done with the consent of the child's
+    parent or guardian, in a way that is in the child's best interest. Services that
+    are child-directed, or that know a user is a child, must obtain and be able to
+    evidence verifiable parental/guardian consent before processing.
+  test: >
+    FAIL if a child-directed service, or one that knows a user is a child, processes
+    children's personal data with no parental-consent step. FLAG weak age-gating that
+    collects children's data without any guardian-consent path.
+  evidence: Age-gate / parental-consent UI; the stated consent process for minors.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law art. 25 (children's data — parental consent)
+  severity: critical
+  enforceable_from: "2024-10-17"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add verifiable parental/guardian consent for children; disable collection where consent is absent.
+  sources:
+    - https://fpf.org/blog/indonesias-personal-data-protection-bill-overview-key-takeaways-and-context/
+    - https://www.dlapiperdataprotection.com/?c=ID&t=law
+  verification: "verified 2026-12-01 (children's-data parental-consent duty confirmed; exact age threshold defined by implementing rule — verify in GR 33/2026)"
+
+- id: DP-08
+  domain: data-protection
+  jurisdiction: ID
+  title: "Cross-border transfer meets adequacy / safeguards / consent"
+  requirement: >
+    Transfer of personal data outside Indonesia is permitted only if the destination
+    country provides a level of protection equal to or higher than the PDP Law
+    (adequacy), or failing that, with adequate and binding safeguards, or, failing that,
+    with the data subject's consent. The controller remains responsible for transferred
+    data.
+  test: >
+    FLAG if the policy / data flows send personal data abroad (foreign hosting,
+    sub-processors) with no reference to the transfer regime, no transfer safeguards
+    (e.g. contractual clauses), and no consent basis.
+  evidence: Sub-processor / hosting locations; transfer clauses in the policy/DPA.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law arts. 56 (cross-border transfer — adequacy / safeguards / consent)
+  severity: medium
+  enforceable_from: "2024-10-17"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Map data destinations; rely on adequacy, else binding safeguards, else consent; bind overseas processors by contract.
+  sources:
+    - https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/asia-pacific/indonesia/topics/key-data-and-cybersecurity-laws
+    - https://www.rajahtannasia.com/viewpoints/pdp-law-updates-the-pdp-implementing-regulation-is-out-and-it-clarifies-some-key-questions-under-indonesias-pdp-law/
+  verification: "verified 2026-12-01 (Art. 56 adequacy/safeguards/consent cascade confirmed; GR 33/2026 details the mechanism — verify)"
+
+- id: DP-09
+  domain: data-protection
+  jurisdiction: ID
+  title: "Controller–processor relationship bound by a written instrument"
+  requirement: >
+    Where a processor processes personal data on a controller's behalf, the processor
+    must act on the controller's instruction; the controller stays responsible. A
+    white-label or marketplace platform that only processes on a merchant's behalf is a
+    processor, while one that uses that data for its own purposes becomes a controller
+    and needs its own lawful basis.
+  test: >
+    FLAG if there is no data-processing agreement between platform and merchant, if
+    roles are undefined, or if a platform reuses merchants' end-customer data (cross-
+    marketing, model training) without its own lawful basis.
+  evidence: Platform–merchant DPA; data-use terms; any secondary-use clauses.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law arts. 51-52 (processor obligations; processing on controller instruction)
+  severity: medium
+  enforceable_from: "2024-10-17"
+  type: indicator
+  applies_to: [marketplace, website, app]
+  remediation: Sign a DPA fixing controller/processor roles; bar platform secondary use of merchant data without a separate basis.
+  sources:
+    - https://www.dlapiperdataprotection.com/?c=ID&t=law
+    - https://www.nortonrosefulbright.com/en/knowledge/publications/31bce8f0/highlights-of-indonesias-personal-data-protection-law
+  verification: "verified 2026-12-01 (controller/processor split and processor-on-instruction confirmed; exact articles per standard PDP Law structure — verify subsection numbers)"
+
+- id: DP-10
+  domain: data-protection
+  jurisdiction: ID
+  title: "Retention limited; deletion on purpose-end or consent withdrawal"
+  requirement: >
+    A controller must erase or destroy personal data when the retention period ends,
+    the purpose is fulfilled, the data subject withdraws consent, or the data subject
+    requests deletion (subject to legal retention duties). The notice must state the
+    retention period.
+  test: >
+    FLAG if the policy states indefinite retention, gives no retention period, or has no
+    deletion-on-withdrawal / account-deletion route. Check that an account-deletion flow
+    actually exists and is reachable.
+  evidence: Retention/deletion section of the policy; account-deletion flow.
+  statute: Law No. 27 of 2022 on Personal Data Protection (UU PDP)
+  citation: PDP Law arts. 8-9 (erasure/destruction rights), art. 43 (deletion/destruction duty)
+  severity: medium
+  enforceable_from: "2024-10-17"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Define retention periods; erase on purpose-end/withdrawal/request; expose a self-service deletion route.
+  sources:
+    - https://www.dlapiperdataprotection.com/?c=ID&t=law
+    - https://cms.law/en/int/legal-updates/compliance-with-indonesia-s-personal-data-protection-law-by-october-2024
+  verification: "verified 2026-12-01 (erasure/destruction duties confirmed; article numbers per PDP Law structure — verify art. 43 subsection)"

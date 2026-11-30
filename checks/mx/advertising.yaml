@@ -1,0 +1,204 @@
+# Advertising domain (MEXICO) — checks obey tools/schema.json.
+# ID prefix: AD-. Jurisdiction: MX.
+#
+# Primary law: Ley Federal de Protección al Consumidor (LFPC), enforced by PROFECO.
+# Core rule: art. 32 — commercial information and advertising must be truthful,
+# verifiable and clear, and free of text, dialogue, sound, image, brand,
+# denomination of origin or other description that misleads or can mislead the
+# consumer by being deceptive (engañosa) or abusive (abusiva). PROFECO may order
+# suspension of information/advertising and corrective advertising.
+#
+# Influencer/endorsement disclosure: Mexico has no standalone influencer statute;
+# PROFECO applies the art. 32 truthfulness rule to paid/undisclosed endorsements
+# (PROFECO "Publicidad Enmascarada" guidance). Those checks are indicators.
+# Verified 2026-12-01. Not legal advice.
+
+- id: AD-01
+  domain: advertising
+  jurisdiction: MX
+  title: "Advertising is truthful, verifiable and clear"
+  requirement: >
+    All commercial information and advertising directed at consumers must be
+    truthful, verifiable and clear, and must not mislead or be capable of
+    misleading consumers about the goods or services.
+  test: >
+    Review ad claims (performance, origin, savings, "free", "best", health/benefit
+    claims). FAIL if a claim cannot be substantiated or is likely to mislead.
+  evidence: Ad creatives and landing claims; substantiation held by the advertiser.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 32 (truthful, verifiable, clear advertising)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Hold substantiation for every claim; remove or qualify claims you cannot prove."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+    - https://www.gob.mx/profeco
+  verification: "verified 2026-12-01 (art. 32 veraz/comprobable/clara confirmed via sdv.com.mx compendium statute text)"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: MX
+  title: "No deceptive or abusive advertising"
+  requirement: >
+    Advertising must not be deceptive (engañosa) or abusive — e.g. misrepresenting
+    origin, components, benefits, price, or omitting material conditions — in a way
+    that induces error about the product or the transaction.
+  test: >
+    Check for hidden conditions, fake urgency/scarcity, bait pricing, or omitted
+    material terms. FAIL where omissions or claims induce error.
+  evidence: The advertisement in context; disclosed vs omitted conditions.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 32 (prohibition of deceptive/abusive advertising)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Disclose all material conditions; drop deceptive urgency, bait pricing and misleading omissions."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+  verification: "verified 2026-12-01 (art. 32 prohibition of engañosa/abusiva advertising, incl. inexacta/falsa/exagerada, confirmed via sdv.com.mx compendium statute text)"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: MX
+  title: "Price advertising, offers and promotions honoured on stated terms"
+  requirement: >
+    When goods/services are offered with a price, discount, offer or promotion,
+    the advertised terms (price, duration, stock conditions, "from/up to" caveats)
+    must be clear and must be honoured for the consumer.
+  test: >
+    Compare the advertised price/promotion with what is charged and delivered.
+    FAIL if the charged price exceeds the advertised one, or offer terms are not
+    honoured.
+  evidence: Advertised offer; final price charged; promotion conditions.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "arts. 46-48 (ofertas y promociones); art. 7 (honour offered terms)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "State offer conditions clearly and honour the advertised price and promotion."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+  verification: "honour-offered-price/promotion duty exists under the LFPC; arts. 46-48 and art. 7 from recall, exact article numbers not read in statute text"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: MX
+  title: "Comparative advertising is verifiable and not denigrating"
+  requirement: >
+    Comparative advertising is permitted only where the compared features are
+    true, verifiable and objectively comparable, and it must not denigrate
+    competitors or mislead.
+  test: >
+    Review any comparison to competitors. FLAG unverifiable, cherry-picked or
+    denigrating comparisons.
+  evidence: The comparative claim; supporting data.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 32 (truthful/verifiable; non-misleading comparison)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: "Compare only on true, verifiable, like-for-like features; avoid denigration."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+  verification: "verified 2026-12-01 (art. 32 expressly covers comparative advertising — confirmed via sdv.com.mx compendium statute text)"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: MX
+  title: "Advertising in Spanish with required legends"
+  requirement: >
+    Information and advertising for goods and services must be given in Spanish and
+    include the legally required legends/warnings so the consumer can understand
+    the offer and any conditions.
+  test: >
+    Check that key offer terms and mandatory legends appear in Spanish. FLAG
+    material terms shown only in another language or without required legends.
+  evidence: The advertisement; required legends.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 34 (Spanish; comprehensible terms)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: "Present advertising and material terms in Spanish with the required legends."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+  verification: "Spanish-language/legend duty exists under the LFPC; art. 34 from recall, exact article number not read in statute text"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: MX
+  title: "Influencer / paid endorsements disclosed"
+  requirement: >
+    Paid or incentivised endorsements (influencer posts, affiliate content) must
+    be identifiable as advertising so they do not mislead consumers; PROFECO
+    applies the truthfulness rule to disguised advertising (publicidad
+    enmascarada).
+  test: >
+    Review influencer/affiliate content promoting the brand. FLAG paid promotion
+    presented as independent opinion without a clear ad/paid disclosure.
+  evidence: Influencer posts; the commercial arrangement; disclosure labels.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 32 (truthful, non-deceptive advertising); PROFECO guidance on publicidad enmascarada"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: "Require clear paid/ad disclosure on all sponsored influencer and affiliate content."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+    - https://www.gob.mx/profeco
+  verification: "verified 2026-12-01 (no standalone influencer statute; art. 32 + PROFECO guidance — treated as indicator, not a free-standing rule)"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: MX
+  title: "PROFECO suspension / corrective-advertising exposure"
+  requirement: >
+    PROFECO may order the suspension of information or advertising that breaches
+    the LFPC and may require corrective advertising. Businesses should be able to
+    respond to such orders.
+  test: >
+    Confirm the advertiser can substantiate claims on request and act on a PROFECO
+    order. FLAG high-risk claims with no substantiation file.
+  evidence: Substantiation file; process for responding to PROFECO.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "PROFECO power to order suspension of information/advertising (art. 35 from recall, exact article unverified)"
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: "Keep a claims substantiation file and a process to comply with PROFECO suspension/corrective orders."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+  verification: "PROFECO suspension/corrective-advertising power exists under the LFPC; exact article from recall, not read in statute text"
+
+- id: AD-08
+  domain: advertising
+  jurisdiction: MX
+  title: "Health, food and 'miracle' product claims (COFEPRIS overlap)"
+  requirement: >
+    Advertising of food, supplements, remedies, cosmetics and health-related
+    products is additionally restricted; "miracle" (milagro) health claims are
+    prohibited, and much health-product advertising requires COFEPRIS compliance
+    alongside the LFPC.
+  test: >
+    If the product is food/health/beauty, FLAG therapeutic or "miracle" claims and
+    check COFEPRIS advertising rules apply.
+  evidence: Product category; the claims made; any COFEPRIS permit.
+  statute: "Ley General de Salud / COFEPRIS advertising rules + LFPC art. 32"
+  citation: "LFPC art. 32; Ley General de Salud (advertising of health products)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: "Remove 'miracle'/therapeutic claims; meet COFEPRIS advertising requirements for regulated products."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+    - https://www.gob.mx/cofepris
+  verification: "verified 2026-12-01 (LFPC art. 32 + COFEPRIS/Ley General de Salud overlap — indicator, counsel to confirm product-specific rules)"

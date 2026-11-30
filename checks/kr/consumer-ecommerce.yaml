@@ -1,0 +1,217 @@
+# Consumer / E-commerce domain (KR) — checks obey tools/schema.json.
+# ID prefix: CP-. Primary statute: Act on the Consumer Protection in Electronic
+# Commerce ("E-Commerce Act"), enacted 2002, amended repeatedly. Related: Act on
+# Fair Labeling and Advertising (false/exaggerated ads) — see checks/kr/advertising.yaml.
+# Regulator: Korea Fair Trade Commission (KFTC / FTC), ftc.go.kr.
+# These article numbers were VERIFIED 2026-12-01 against the E-Commerce Act English text
+# on the Korea Legislation Research Institute (elaw.klri.re.kr, hseq=69592): cybermall
+# identity Art 10(1); mail-order ad identity Art 13(1); pre-contract info Art 13(2);
+# order confirmation Art 14; timely supply Art 15(1); cooling-off Art 17(1)/(3);
+# escrow/insurance for prepayment Art 24(2)/(3). The refund duty on withdrawal (CP-06,
+# cited to Art 18) was NOT in the fetched portion of the text and is from recall.
+# Not legal advice. See docs/kr/consumer-ecommerce.md.
+
+- id: CP-01
+  domain: consumer-ecommerce
+  jurisdiction: KR
+  title: "Cybermall operator discloses trade name, representative, address and registration"
+  requirement: >
+    An operator of a cyber mall must display, on a screen easy for consumers to find,
+    its trade name and representative's name, business address, telephone number and
+    email, business registration number, and the cyber mall's terms and conditions
+    (Art 10(1)). This is the seller-identity baseline for a Korean storefront.
+  test: >
+    Check the site/app footer, "company info" or terms page. FAIL if trade name,
+    representative, address, phone, email or business registration number is missing.
+  evidence: Footer / business-information page; terms & conditions link.
+  statute: Act on the Consumer Protection in Electronic Commerce
+  citation: Art 10(1) (identity disclosure by cyber-mall operator)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish full operator identity (name, representative, address, phone, email, registration no.) in an easily findable place.
+  sources:
+    - https://www.ftc.go.kr/
+    - https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=69592
+  verification: "verified 2026-12-01 (E-Commerce Act Art 10(1), KLRI English text)"
+
+- id: CP-02
+  domain: consumer-ecommerce
+  jurisdiction: KR
+  title: "Mail-order ads carry seller identity and the FTC/local-government report details"
+  requirement: >
+    A mail-order distributor must, in advertisements soliciting orders, state its trade
+    name, representative, address, telephone, email, and the verifiable particulars of
+    its mail-order business report filed with the Fair Trade Commission or the local
+    government (Art 13(1)). Selling without that report, or hiding it, is a violation.
+  test: >
+    Check product/listing pages and ads. FAIL if the mail-order report number (통신판매업
+    신고번호) and seller identity are absent, or the seller cannot show a filed report.
+  evidence: Product/ad pages; the displayed mail-order report number; proof of the filing.
+  statute: Act on the Consumer Protection in Electronic Commerce
+  citation: Art 13(1) (mail-order distributor information in ads)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: File the mail-order business report; display the report number and seller identity on listings and ads.
+  sources:
+    - https://www.ftc.go.kr/
+    - https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=69592
+  verification: "verified 2026-12-01 (E-Commerce Act Art 13(1), KLRI English text)"
+
+- id: CP-03
+  domain: consumer-ecommerce
+  jurisdiction: KR
+  title: "Transaction terms are clearly presented before the contract is concluded"
+  requirement: >
+    Before a contract is concluded the distributor must clearly provide the consumer
+    with the transaction terms — the goods' name and content, price, payment method,
+    delivery method and timing, and the terms and procedure for withdrawal/cancellation
+    (Art 13(2)) — and must provide a written contract-contents document before supply.
+  test: >
+    Walk the checkout. FAIL if price, delivery timing, payment method, or the
+    withdrawal terms are not shown before the consumer commits to the order.
+  evidence: Product detail and checkout screens; the contract-contents / order document.
+  statute: Act on the Consumer Protection in Electronic Commerce
+  citation: Art 13(2) (information before contract)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Surface all Art 13(2) terms pre-purchase; deliver a contract-contents document before shipping.
+  sources:
+    - https://www.ftc.go.kr/
+    - https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=69592
+  verification: "verified 2026-12-01 (E-Commerce Act Art 13(2), KLRI English text)"
+
+- id: CP-04
+  domain: consumer-ecommerce
+  jurisdiction: KR
+  title: "Order is confirmed and the consumer can verify, correct or cancel before paying"
+  requirement: >
+    The distributor must promptly confirm the consumer's intent to order (Art 14(1))
+    and must provide procedures that let the consumer accurately confirm the order and
+    correct or cancel it before the contract is concluded (Art 14(2)) — guarding
+    against mistaken or manipulated orders.
+  test: >
+    Walk the order flow. FAIL if there is no order-confirmation step, or no way to
+    review and correct/cancel the order before payment is taken.
+  evidence: Order-review / confirmation screens; edit-and-cancel controls at checkout.
+  statute: Act on the Consumer Protection in Electronic Commerce
+  citation: Art 14 (confirmation of order; correction/cancellation)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Add an order-confirmation step with review, correct and cancel options before payment.
+  sources:
+    - https://www.ftc.go.kr/
+    - https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=69592
+  verification: "verified 2026-12-01 (E-Commerce Act Art 14, KLRI English text)"
+
+- id: CP-05
+  domain: consumer-ecommerce
+  jurisdiction: KR
+  title: "Consumers get a 7-day cooling-off right to withdraw the order"
+  requirement: >
+    A consumer may withdraw a subscription/order within 7 days of receiving the
+    contract-contents document (or of supply, if later) without reason (Art 17(1)).
+    Where the goods differ from the advertisement or the contract terms, the window is
+    3 months from receipt, or 30 days from when the consumer knew or could have known
+    of the discrepancy (Art 17(3)). Limited exceptions apply (Art 17(2)).
+  test: >
+    Read the returns/withdrawal policy. FAIL if it denies the 7-day no-reason
+    withdrawal, imposes conditions beyond Art 17(2), or omits the extended window for
+    misdescribed goods.
+  evidence: Returns / withdrawal / refund policy text; any stated conditions or exclusions.
+  statute: Act on the Consumer Protection in Electronic Commerce
+  citation: Art 17 (withdrawal of subscription / cooling-off)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: State the 7-day no-reason withdrawal and the 3-month window for misdescribed goods; limit exclusions to Art 17(2).
+  sources:
+    - https://www.ftc.go.kr/
+    - https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=69592
+  verification: "verified 2026-12-01 (E-Commerce Act Art 17(1)/(3), KLRI English text)"
+
+- id: CP-06
+  domain: consumer-ecommerce
+  jurisdiction: KR
+  title: "Refund / restoration follows a valid withdrawal within the statutory period"
+  requirement: >
+    After a valid withdrawal the distributor must refund the price already paid, and
+    where payment was by card must request the payment provider to stop or reverse the
+    charge, within the period set by Art 18 (generally 3 business days of returned
+    goods / of the withdrawal), without imposing a penalty or cancellation fee.
+  test: >
+    Check the refund policy and a test return. FAIL if refunds are delayed beyond the
+    statutory period, or a cancellation penalty/restocking fee is charged on a lawful
+    cooling-off withdrawal.
+  evidence: Refund-timing policy; a sample withdrawal/refund; any fees charged.
+  statute: Act on the Consumer Protection in Electronic Commerce
+  citation: Art 18 (effect of withdrawal; refund)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Refund within the Art 18 period; reverse card charges; drop penalty fees on lawful cooling-off withdrawals.
+  sources:
+    - https://www.ftc.go.kr/
+    - https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=69592
+  verification: "verified substance 2026-12-01 (refund-on-withdrawal is an E-Commerce Act duty per FTC/practitioner summaries); Art 18 number + exact refund-day count from recall, NOT in the fetched text - confirm on law.go.kr"
+
+- id: CP-07
+  domain: consumer-ecommerce
+  jurisdiction: KR
+  title: "Prepaid orders are protected by escrow or consumer-damage insurance"
+  requirement: >
+    For prepaid mail orders (payment before delivery), the distributor must let the
+    consumer use a third-party payment-deposit ("escrow") system, or must hold a
+    consumer-damage compensation insurance / deposit arrangement, so prepaid money is
+    protected until supply (Art 24(2)). Certain transactions (e.g. card payment,
+    installment, escrow-exempt categories) are excluded (Art 24(3)).
+  test: >
+    For any pay-first flow, check whether escrow or an equivalent guarantee is offered.
+    FAIL if consumers prepay by bank transfer with no escrow / insurance option and the
+    transaction is not within the Art 24(3) exclusions.
+  evidence: Payment options at checkout; any escrow (결제대금예치) or insurance badge/terms.
+  statute: Act on the Consumer Protection in Electronic Commerce
+  citation: Art 24 (consumer-protection measures for prepayment / escrow)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Offer an escrow option or consumer-damage insurance for prepaid, non-exempt orders.
+  sources:
+    - https://www.ftc.go.kr/
+    - https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=69592
+  verification: "verified 2026-12-01 (E-Commerce Act Art 24(2)/(3), KLRI English text)"
+
+- id: CP-08
+  domain: consumer-ecommerce
+  jurisdiction: KR
+  title: "Prepaid goods are supplied within the statutory timeframe"
+  requirement: >
+    Where the consumer has prepaid, the distributor must take the measures needed for
+    supply (shipment) within 3 business days of receiving payment, unless otherwise
+    agreed (Art 15(1)), and must inform the consumer if supply is delayed.
+  test: >
+    Review stated dispatch/delivery timing and actual performance for prepaid orders.
+    FAIL if prepaid goods are routinely not dispatched within 3 business days and no
+    agreed or notified exception applies.
+  evidence: Stated dispatch SLA; order timestamps vs shipment timestamps for prepaid orders.
+  statute: Act on the Consumer Protection in Electronic Commerce
+  citation: Art 15(1) (supply of goods for prepayment)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Dispatch prepaid orders within 3 business days or notify and agree a delay with the consumer.
+  sources:
+    - https://www.ftc.go.kr/
+    - https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=69592
+  verification: "verified 2026-12-01 (E-Commerce Act Art 15(1), KLRI English text)"

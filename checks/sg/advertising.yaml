@@ -1,0 +1,204 @@
+# Singapore advertising — the Singapore Code of Advertising Practice (SCAP) and the
+# ASAS Guidelines on Interactive Marketing Communications & Social Media (2016),
+# administered by the Advertising Standards Authority of Singapore (ASAS, a council
+# under CASE). SCAP is SELF-REGULATORY (no force of law): ASAS can require ads to be
+# amended or withdrawn but cannot impose statutory penalties. Hard/legal exposure
+# for misleading advertising runs through the CPFTA (enforced by CCCS). IDs
+# AD-01..AD-08, jurisdiction SG.
+- id: AD-01
+  domain: advertising
+  jurisdiction: SG
+  title: Advertisements are legal, decent, honest and truthful (SCAP core)
+  requirement: >
+    Under the Singapore Code of Advertising Practice, all advertisements should be
+    legal, decent, honest and truthful, prepared with a sense of responsibility to
+    consumers and society, and should not bring advertising into disrepute.
+  test: >
+    Review headline ad claims. FAIL (indicator) if advertising is indecent,
+    dishonest, or likely to mislead, measured against the SCAP core principles.
+  evidence: Ad creative; landing pages; campaign claims.
+  statute: Singapore Code of Advertising Practice (SCAP) — self-regulatory (ASAS/CASE)
+  citation: SCAP general principles (legal, decent, honest, truthful)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Bring ads in line with the SCAP core principles; remove indecent or dishonest content.
+  sources:
+    - https://asas.org.sg/
+  verification: "unverified - SCAP core principles per ASAS; current SCAP text not read from primary source (confirm on asas.org.sg)"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: SG
+  title: No false or misleading claims (CPFTA — the legal backstop)
+  requirement: >
+    Making a false claim or misleading representation about goods/services in a
+    consumer transaction is an unfair practice under the CPFTA, enforceable by CCCS
+    regardless of the self-regulatory SCAP. Claims must be accurate and capable of
+    substantiation.
+  test: >
+    Check product/service claims in advertising and on-site. FAIL if a claim is
+    false, misleading or unsubstantiated (e.g. efficacy, savings, "No. 1", "free").
+  evidence: Advertised claims; substantiation/evidence held; CPFTA Second Schedule items.
+  statute: Consumer Protection (Fair Trading) Act 2003
+  citation: s. 4 (unfair practice) + Second Schedule (false/misleading representations)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Remove or substantiate every advertised claim; align with the CPFTA.
+  sources:
+    - https://www.ccs.gov.sg/legislation/consumer-protection-fair-trading-act
+    - https://sso.agc.gov.sg/Act/CPFTA2003
+  verification: "verified 2026-12-01 (misleading advertising is an unfair practice under CPFTA s.4 / Second Schedule; CCCS-enforceable)"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: SG
+  title: Influencer and sponsored content is clearly disclosed
+  requirement: >
+    Under the ASAS Guidelines on Interactive Marketing Communications & Social
+    Media, advertising content and commercial/material relationships must be made
+    clear to consumers. An influencer/affiliate post must carry a prominent,
+    platform-appropriate disclosure (e.g. #ad / #sponsored) that is not hidden in a
+    hashtag string or behind "see more".
+  test: >
+    Review influencer/affiliate/sponsored posts linked to the brand. FAIL
+    (indicator) if a paid or gifted relationship is undisclosed or the disclosure is
+    buried/ambiguous.
+  evidence: Influencer posts; brand-ambassador agreements; disclosure wording/placement.
+  statute: ASAS Guidelines on Interactive Marketing Communications & Social Media (SCAP) — self-regulatory
+  citation: ASAS social-media guidelines (disclosure of advertising / material relationships)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Require prominent #ad/#sponsored disclosure on all paid or gifted content; audit creators.
+  sources:
+    - https://asas.org.sg/
+    - https://www.mddi.gov.sg/newsroom/mci-response-to-pq-on-safety-legal-nets-for-social-media/
+  verification: "partly verified 2026-12-01 - a govt parliamentary reply confirms undisclosed sponsored content breaches the SCAP/ASAS Code and ASAS will require amend/removal. UNVERIFIED: the governing guidelines version — the 2016 ASAS social-media guidelines are cited, but a 2025 ASAS guidelines update was reported and not read; confirm current text on asas.org.sg"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: SG
+  title: Testimonials and reviews are genuine and not fabricated
+  requirement: >
+    Testimonials, endorsements and user reviews used in advertising must be genuine,
+    current and representative. Fabricated reviews, undisclosed incentivised reviews
+    or fake scarcity/popularity claims mislead consumers (SCAP and CPFTA).
+  test: >
+    Review testimonials/reviews used in marketing. FAIL (indicator) if reviews are
+    fabricated, incentivised without disclosure, or unrepresentative cherry-picks.
+  evidence: Testimonials/reviews; proof of genuineness; incentive disclosure.
+  statute: Consumer Protection (Fair Trading) Act 2003 + SCAP
+  citation: CPFTA s. 4 (misleading practice); SCAP (testimonials must be genuine)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Use only genuine, disclosed testimonials/reviews; remove fabricated or undisclosed-incentivised ones.
+  sources:
+    - https://asas.org.sg/
+    - https://www.ccs.gov.sg/legislation/consumer-protection-fair-trading-act
+  verification: "verified 2026-12-01 (genuine-testimonial expectation under SCAP; fake reviews are misleading under CPFTA s.4)"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: SG
+  title: Price, "free" and promotion claims are accurate and complete
+  requirement: >
+    Advertised prices, "free", "sale" and savings claims must be accurate and must
+    disclose material conditions. Hidden conditions, inflated reference prices or
+    costs described as "free" when they are not, mislead consumers.
+  test: >
+    Review price/promotion advertising. FAIL (indicator) if "free"/discount claims
+    omit material conditions, or reference/"was" prices are not genuine.
+  evidence: Promotional ads; terms/conditions of offers; reference-price basis.
+  statute: Consumer Protection (Fair Trading) Act 2003 + SCAP
+  citation: CPFTA s. 4 + Second Schedule; SCAP (price claims)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: State material conditions with every price/"free"/promotion claim; use genuine reference prices.
+  sources:
+    - https://asas.org.sg/
+    - https://www.ccs.gov.sg/legislation/consumer-protection-fair-trading-act
+  verification: "verified 2026-12-01 (misleading price/'free' claims fall under CPFTA s.4 / Second Schedule and SCAP)"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: SG
+  title: Sector-restricted advertising follows additional rules
+  requirement: >
+    Certain sectors face extra advertising controls — e.g. financial products
+    ("finfluencer" conduct standards under MAS guidelines), health/therapeutic and
+    medicinal claims (HSA), alcohol, and tobacco/vaping (prohibited). Advertising in
+    these sectors must follow the applicable regulator's rules in addition to SCAP.
+  test: >
+    Identify any regulated-sector advertising (finance, health claims, alcohol,
+    tobacco/vape). FAIL (indicator) if sector rules appear breached (e.g.
+    unsubstantiated therapeutic claims, undisclosed financial promotions, tobacco
+    ads). SKIP if the business advertises no regulated-sector products.
+  evidence: Sector of goods/services advertised; claims made; applicable regulator rules.
+  statute: Sector regimes (MAS guidelines; Health Products Act / HSA; Tobacco (Control of Advertisements and Sale) Act) + SCAP
+  citation: Applicable sector regulator rules (service-specific)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Apply the relevant sector regulator's advertising rules on top of SCAP; substantiate regulated claims.
+  sources:
+    - https://cms.law/en/sgp/legal-updates/singapore-regulator-introduces-conduct-requirements-for-digital-advertising-activities-of-fis-and-warns-finfluencers
+    - https://asas.org.sg/
+  verification: "unverified - sector-specific; applicability and exact regulator rules depend on the product advertised (confirm per sector)"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: SG
+  title: Comparative advertising is fair and substantiated
+  requirement: >
+    Comparative advertising (naming or alluding to competitors) must be accurate,
+    verifiable and not denigrate competitors unfairly, under SCAP; misleading
+    comparisons also expose the advertiser under the CPFTA.
+  test: >
+    Review any comparative claims. FAIL (indicator) if comparisons are
+    unsubstantiated, cherry-picked, or unfairly denigrate a competitor.
+  evidence: Comparative ad claims; substantiation; competitor references.
+  statute: Singapore Code of Advertising Practice (SCAP) + CPFTA
+  citation: SCAP (comparisons); CPFTA s. 4 (misleading practice)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Substantiate all comparisons; keep them fair and verifiable.
+  sources:
+    - https://asas.org.sg/
+  verification: "unverified - SCAP comparative-advertising rules per ASAS; primary SCAP text not read (confirm on asas.org.sg)"
+
+- id: AD-08
+  domain: advertising
+  jurisdiction: SG
+  title: Advertising to children is responsible
+  requirement: >
+    Advertising directed at or likely to be seen by children must not exploit their
+    inexperience or credulity, and should follow SCAP's provisions on advertising to
+    minors (including for age-restricted products). Mark N/A where the audience is
+    clearly adult-only.
+  test: >
+    If the product/audience involves children, review the advertising. FAIL
+    (indicator) if it exploits children's credulity or promotes age-restricted
+    products to minors. SKIP if the service is not child-facing.
+  evidence: Target audience; ad creative; age-gating of restricted products.
+  statute: Singapore Code of Advertising Practice (SCAP) — self-regulatory
+  citation: SCAP (advertising and children)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Apply SCAP's children's-advertising provisions; age-gate restricted products.
+  sources:
+    - https://asas.org.sg/
+  verification: "unverified - SCAP children's-advertising provisions per ASAS; applicability is audience-specific (confirm current SCAP text)"

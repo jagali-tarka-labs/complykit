@@ -1,0 +1,274 @@
+# Singapore data protection — Personal Data Protection Act 2012 (PDPA), as amended
+# by the Personal Data Protection (Amendment) Act 2020 (mandatory breach
+# notification, data portability, higher penalties). Regulator: PDPC.
+# IDs DP-01..DP-10, jurisdiction SG. Core duties LIVE since 2014; the 2020
+# amendments: mandatory breach notification live 1 Feb 2021, higher penalty cap
+# from 1 Oct 2022, data portability (Part 6B) enacted but NOT yet commenced.
+# Section numbers follow the current PDPA 2012 structure; verify exact section
+# text on sso.agc.gov.sg/Act/PDPA2012 before relying on a citation.
+- id: DP-01
+  domain: data-protection
+  jurisdiction: SG
+  title: Consent obtained (or a valid exception applies) before collecting personal data
+  requirement: >
+    An organisation may collect, use or disclose personal data only with the
+    individual's consent, unless an exception applies. Consent must be for a
+    purpose a reasonable person would consider appropriate; it cannot be a
+    condition of a product/service beyond what is reasonable, and individuals may
+    withdraw consent at any time on reasonable notice.
+  test: >
+    Read the privacy policy, sign-up and checkout flows. FAIL if personal data is
+    collected with no consent mechanism, if consent is bundled as a forced
+    condition of service, or if there is no way to withdraw consent.
+  evidence: Privacy policy; consent checkboxes/notices at each collection point; withdrawal route.
+  statute: Personal Data Protection Act 2012
+  citation: ss. 13-14 (consent), s. 16 (withdrawal of consent)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add purpose-specific consent at each collection point; unbundle it from service; provide a consent-withdrawal route.
+  sources:
+    - https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Resource-for-Organisation/Data-Protection-Obligations-under-the-PDPA.pdf
+    - https://sso.agc.gov.sg/Act/PDPA2012
+  verification: "verified 2026-12-01 (consent obligation live since PDPA came into force 2014; section numbers per PDPC resource)"
+
+- id: DP-02
+  domain: data-protection
+  jurisdiction: SG
+  title: Deemed-consent / legitimate-interests exceptions used only within scope
+  requirement: >
+    Where the organisation relies on deemed consent (including deemed consent by
+    contractual necessity or by notification) or on the legitimate-interests or
+    business-improvement exceptions instead of express consent, it must meet the
+    statutory conditions, including — for legitimate interests — a documented
+    assessment that the benefit outweighs any adverse effect, and making the
+    reliance known.
+  test: >
+    Identify any processing done without express consent. FAIL (indicator) if the
+    legitimate-interests exception is relied on with no assessment on record, or if
+    deemed-consent-by-notification is used without giving individuals a reasonable
+    opt-out period.
+  evidence: Lawful-basis mapping; legitimate-interests assessment; notification + opt-out records.
+  statute: Personal Data Protection Act 2012
+  citation: ss. 15-15A (deemed consent), s. 17 & First Schedule (exceptions incl. legitimate interests)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Document a legitimate-interests assessment; give a real opt-out window for deemed consent by notification.
+  sources:
+    - https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/advisory-guidelines/ag-on-key-concepts/advisory-guidelines-on-key-concepts-in-the-pdpa-17-may-2022.pdf
+    - https://sso.agc.gov.sg/Act/PDPA2012
+  verification: "verified 2026-12-01 (deemed consent by notification & legitimate interests added by PDP (Amendment) Act 2020, live 1 Feb 2021; exact section text to confirm on SSO)"
+
+- id: DP-03
+  domain: data-protection
+  jurisdiction: SG
+  title: Purpose notified at or before collection and processing limited to it
+  requirement: >
+    An organisation must notify individuals of the purposes for which their
+    personal data will be collected, used or disclosed, on or before collection,
+    and may only collect/use/disclose data for purposes a reasonable person would
+    consider appropriate and that have been notified or consented to.
+  test: >
+    Read the privacy notice and collection points. FAIL if purposes are not stated
+    at collection, or if data is used for materially different, un-notified purposes
+    (e.g. marketing from data collected only to fulfil an order).
+  evidence: Privacy notice; just-in-time notices at forms; stated purposes vs actual use.
+  statute: Personal Data Protection Act 2012
+  citation: s. 18 (purpose limitation), s. 20 (notification obligation)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: State each purpose at the point of collection; keep use within notified purposes.
+  sources:
+    - https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Resource-for-Organisation/Data-Protection-Obligations-under-the-PDPA.pdf
+    - https://sso.agc.gov.sg/Act/PDPA2012
+  verification: "verified 2026-12-01 (notification & purpose-limitation obligations live; section numbers per PDPC resource)"
+
+- id: DP-04
+  domain: data-protection
+  jurisdiction: SG
+  title: Access and correction requests are honoured
+  requirement: >
+    On request, an organisation must give an individual access to their personal
+    data in its possession/control and information about how it has been used or
+    disclosed, and must correct an error or omission in that data, subject to the
+    statutory exceptions.
+  test: >
+    Check for an access/correction route (contact or form) and a sample response.
+    FAIL if there is no way to request access or correction, or requests are
+    ignored/refused without a valid exception.
+  evidence: Access/correction request channel; worked example; response timelines.
+  statute: Personal Data Protection Act 2012
+  citation: s. 21 (access), s. 22 (correction)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish an access/correction request route; log and respond to requests; record any exception relied on.
+  sources:
+    - https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Resource-for-Organisation/Data-Protection-Obligations-under-the-PDPA.pdf
+  verification: "verified 2026-12-01 (access & correction obligations live; section numbers per PDPC resource)"
+
+- id: DP-05
+  domain: data-protection
+  jurisdiction: SG
+  title: A Data Protection Officer is designated and their business contact is public
+  requirement: >
+    Every organisation must designate at least one individual (a Data Protection
+    Officer) to ensure PDPA compliance, and must make the DPO's business contact
+    information available to the public. The DPO duty applies regardless of
+    organisation size, including sole proprietorships.
+  test: >
+    Look for named/role DPO contact (e.g. a dpo@ email or a stated DPO/contact) in
+    the privacy policy or contact page. FAIL if no DPO contact is published.
+  evidence: Privacy policy / contact page; DPO business contact details.
+  statute: Personal Data Protection Act 2012
+  citation: s. 11(3) (designate DPO), s. 11(5) (make business contact public)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Appoint at least one DPO; publish a DPO business contact (email/number) in the privacy policy.
+  sources:
+    - https://www.pdpc.gov.sg/Overview-of-PDPA/Data-Protection/Business-Owner/Data-Protection-Officers
+  verification: "verified 2026-12-01 (s.11 accountability / DPO duty live; PDPC: at least one DPO, contact must be public)"
+
+- id: DP-06
+  domain: data-protection
+  jurisdiction: SG
+  title: Mandatory data breach notification to PDPC and affected individuals
+  requirement: >
+    An organisation must assess a suspected data breach and, where it is a
+    notifiable data breach — one that results in or is likely to result in
+    significant harm to an affected individual, OR affects not fewer than 500
+    individuals — notify the PDPC as soon as practicable and in any case within 3
+    calendar days of determining it is notifiable, and notify affected individuals
+    where significant harm is likely. Certain data categories are deemed to cause
+    significant harm. PDPC guidance expects the assessment to be completed promptly
+    (as a rule of thumb, within 30 days of having credible grounds).
+  test: >
+    Review the incident-response / breach plan. FAIL if there is no breach
+    procedure naming the PDPC, the 500-individual / significant-harm thresholds and
+    the 3-calendar-day PDPC deadline, or no criteria/route for notifying affected
+    individuals.
+  evidence: Breach-response plan; breach log/register; notification templates.
+  statute: Personal Data Protection Act 2012 (Part 6A) + PDP (Notification of Data Breaches) Regulations 2021
+  citation: Part 6A, ss. 26A-26E; s. 26B(3)(a) (500 individuals); Reg. for prescribed categories
+  severity: critical
+  enforceable_from: "2021-02-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Adopt a breach runbook with the 500/significant-harm test, the 3-day PDPC deadline and an individual-notification test; keep a breach log.
+  sources:
+    - https://sso.agc.gov.sg/SL/PDPA2012-S64-2021
+    - https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Other-Guides/Guide-on-Managing-and-Notifying-Data-Breaches-under-the-PDPA-15-Mar-2021.pdf
+  verification: "verified 2026-12-01 for the core regime (live 1 Feb 2021; 500-individual threshold under s.26B(3)(a) per PDP (Notification of Data Breaches) Regulations 2021; PDPC notification within 3 calendar days). UNVERIFIED: the 30-day assessment window (PDPC guidance rule-of-thumb, primary guide not read) — confirm in the PDPC Breach Guide"
+
+- id: DP-07
+  domain: data-protection
+  jurisdiction: SG
+  title: Reasonable security and defined retention / disposal
+  requirement: >
+    An organisation must protect personal data in its possession/control with
+    reasonable security arrangements, and must cease to retain personal data (or
+    anonymise it) once the purpose for which it was collected is no longer served
+    and retention is no longer necessary for legal or business purposes.
+  test: >
+    Check security measures and the retention policy. FAIL (indicator) if there is
+    no retention schedule / "indefinite" retention is the default, or if there are
+    obvious protection gaps (e.g. data sent over plain HTTP, no access controls).
+  evidence: Security measures (encryption, access control); retention/disposal schedule.
+  statute: Personal Data Protection Act 2012
+  citation: s. 24 (protection), s. 25 (retention limitation)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Apply reasonable security controls; publish and enforce a retention/disposal schedule.
+  sources:
+    - https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Resource-for-Organisation/Data-Protection-Obligations-under-the-PDPA.pdf
+  verification: "verified 2026-12-01 (protection & retention obligations live; section numbers per PDPC resource)"
+
+- id: DP-08
+  domain: data-protection
+  jurisdiction: SG
+  title: Overseas transfers meet the Transfer Limitation Obligation
+  requirement: >
+    An organisation transferring personal data outside Singapore must ensure the
+    recipient is bound by legally enforceable obligations (e.g. contract, binding
+    corporate rules, or a certification such as the ASEAN/APEC CBPR) to provide a
+    standard of protection comparable to the PDPA.
+  test: >
+    List overseas processors/recipients (hosting, analytics, support). FAIL
+    (indicator) if personal data is transferred overseas with no contractual or
+    other enforceable comparable-protection safeguard in place.
+  evidence: Sub-processor list and locations; data-transfer agreements / BCRs / certifications.
+  statute: Personal Data Protection Act 2012 + PDP Regulations 2021
+  citation: s. 26 (transfer limitation); PDP Regulations 2021 (prescribed conditions)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Put comparable-protection transfer clauses in place for overseas recipients; record the mechanism.
+  sources:
+    - https://sso.agc.gov.sg/SL/PDPA2012-S63-2021
+    - https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/advisory-guidelines/ag-on-key-concepts/advisory-guidelines-on-key-concepts-in-the-pdpa-17-may-2022.pdf
+  verification: "verified 2026-12-01 (transfer limitation live; conditions in PDP Regulations 2021)"
+
+- id: DP-09
+  domain: data-protection
+  jurisdiction: SG
+  title: Do Not Call register checked before sending marketing messages
+  requirement: >
+    Before sending a "specified message" (telemarketing voice call, text or fax) to
+    a Singapore telephone number, an organisation must check the Do Not Call (DNC)
+    register and not send unless the number is not listed or the user has given
+    clear and unambiguous consent. Marketing messages must identify the sender and
+    must not conceal the calling line identity.
+  test: >
+    Review the telemarketing / SMS process. FAIL if numbers are messaged without a
+    DNC check or valid consent, if the sender is not identified, or if the calling
+    line identity is withheld.
+  evidence: DNC-check records; consent records; sample marketing messages showing sender ID.
+  statute: Personal Data Protection Act 2012 (Do Not Call provisions)
+  citation: s. 43 (duty to check register); Part 9 (Do Not Call provisions)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Check the DNC register (or hold valid consent) before each telemarketing message; identify the sender; do not hide CLI.
+  sources:
+    - https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Advisory-Guidelines/Advisory-Guidelines-on-the-DNC-Provisions-1-Feb-2021.pdf
+    - https://pdpc.gov.sg/Overview-of-PDPA/Do-Not-Call-Registry/Business-Owner/Do-Not-Call-Registry-and-Your-Business
+  verification: "verified 2026-12-01 (DNC duty to check register live under s.43; consent exemption per PDPC DNC guidelines)"
+
+- id: DP-10
+  domain: data-protection
+  jurisdiction: SG
+  title: Data portability readiness (obligation enacted, not yet in force)
+  requirement: >
+    The PDP (Amendment) Act 2020 adds a Data Portability Obligation (new Part 6B)
+    requiring an organisation, at an individual's request, to transmit their data to
+    another organisation in a commonly used machine-readable format. These
+    provisions were enacted but have NOT yet been brought into force, pending a
+    commencement notification and subsidiary regulations.
+  test: >
+    Treat as a readiness indicator only. FLAG for counsel if the business handles
+    large volumes of consumer data and has no plan to support portability once the
+    obligation commences. Do not fail a site solely for lacking portability today.
+  evidence: Data-export capability (if any); roadmap for portability support.
+  statute: Personal Data Protection Act 2012 (Part 6B, inserted by PDP (Amendment) Act 2020)
+  citation: Part 6B (data portability) — not yet commenced
+  severity: low
+  enforceable_from: "not-yet-in-force"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Monitor PDPC for the commencement notification; plan a machine-readable data-export capability.
+  sources:
+    - https://sso.agc.gov.sg/Acts-Supp/40-2020/
+    - https://www.allenandgledhill.com/sg/publication/articles/17160/personal-data-protection-amendment-bill-passed-to-introduce-mandatory-data-breanotification-data-portability-requirement-and-increased-financial-penalty-cap
+  verification: "unverified - Part 6B enacted by PDP (Amendment) Act 2020 but no commencement notification found as of 2026-12-01; confirm current status on SSO/PDPC before relying"

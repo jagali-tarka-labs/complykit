@@ -1,0 +1,288 @@
+# Data protection domain (CH) — checks obey tools/schema.json.
+# ID prefix: DP-. Statute: revised Federal Act on Data Protection (revFADP /
+# nFADP; German DSG, SR 235.1) + the Data Protection Ordinance (DPO / DSV,
+# SR 235.11). Both IN FORCE SINCE 1 SEPTEMBER 2023. Supervisory authority: the
+# Federal Data Protection and Information Commissioner (FDPIC / EDOeB).
+# The revFADP is GDPR-flavoured but NOT identical: there is no general "legal
+# basis / consent" gate for private controllers (processing is lawful unless it
+# breaches the principles or an express prohibition), breach notice is "as soon
+# as possible" with no 72-hour clock, and criminal fines fall on INDIVIDUALS,
+# not the company. Swiss businesses that also target the EU must still meet the
+# EU GDPR in parallel (see docs/ch/data-protection.md).
+# Verified 2026-12-01 against edoeb.admin.ch, kmu.admin.ch and the FDPIC
+# guidance where marked; article numbers flagged "confirm on fedlex" are from
+# recall. Fedlex: https://www.fedlex.admin.ch/eli/cc/2022/491/en (SR 235.1)
+# Not legal advice. See docs/ch/data-protection.md.
+
+- id: DP-01
+  domain: data-protection
+  jurisdiction: CH
+  title: "Privacy policy meets the revFADP information duty, not only the old 1992 DPA"
+  requirement: >
+    A controller must inform the data subject, at the time of collection, of at
+    least the controller's identity and contact details, the purpose of the
+    processing, and (where applicable) the recipients or categories of recipients
+    and any export of data abroad. Under the revFADP the duty to inform is general
+    and proactive, not limited to sensitive data. A compliant privacy policy is the
+    usual way to discharge it.
+  test: >
+    Read the privacy policy. FAIL if there is none, if it still cites only the 1992
+    Act, or if it omits the controller's identity/contact, the processing purposes,
+    recipient categories, or the fact and destinations of any transfer abroad.
+  evidence: Full privacy-policy text; the collection points (forms, account signup, checkout).
+  statute: revised Federal Act on Data Protection (revFADP / DSG, SR 235.1)
+  citation: Arts 19-21 (duty to inform on collection)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a revFADP notice giving identity/contact, purposes, recipient categories and any export abroad; name a contact for data-protection queries.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/2022/491/en
+    - https://www.kmu.admin.ch/kmu/en/home/fakten-und-trends/digitalisierung/datenschutz/neues-datenschutzgesetz-revdsg.html
+  verification: "verified 2026-12-01 (revFADP in force 1 Sep 2023 and a proactive information duty — kmu.admin.ch, edoeb.admin.ch); exact Art 19-21 numbering from recall, confirm on fedlex"
+
+- id: DP-02
+  domain: data-protection
+  jurisdiction: CH
+  title: "Processing rests on the revFADP principles — no general consent gate, but transparency"
+  requirement: >
+    Unlike the GDPR, the revFADP does not require a positive legal basis for every
+    processing by a private controller. Processing is lawful so long as it respects
+    the principles — lawfulness, good faith, proportionality, purpose limitation,
+    accuracy, data security — and is not an unlawful breach of personality that the
+    data subject has not justified. Consent is needed only in specific cases (e.g.
+    high-risk profiling, sensitive data disclosed to third parties). Transparency is
+    mandatory regardless.
+  test: >
+    FLAG if the site treats a GDPR-style "consent for everything" banner as the
+    compliance model yet fails transparency, or conversely relies on silence where
+    the revFADP does require consent (sensitive-data sharing, high-risk profiling).
+  evidence: Stated basis for core processing; consent flows for sensitive data / profiling.
+  statute: revised Federal Act on Data Protection (revFADP / DSG, SR 235.1)
+  citation: Arts 6 (principles) & 31 (justification); Art 5 (definitions, incl. sensitive data)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Map processing to the revFADP principles; reserve consent for the cases that need it; do not import GDPR consent assumptions wholesale.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/2022/491/en
+    - https://www.edoeb.admin.ch/en
+  verification: "verified 2026-12-01 (no general legal-basis/consent requirement for private controllers — edoeb/legal commentary, web search); Art 6/31 numbering from recall, confirm on fedlex"
+
+- id: DP-03
+  domain: data-protection
+  jurisdiction: CH
+  title: "Data-subject right of access is honoured, free and within the time limit"
+  requirement: >
+    Any person may ask a controller whether personal data about them is processed
+    and obtain the information needed to assert their rights, including the data
+    itself, the purpose, retention, origin and recipients. The information must in
+    principle be provided free of charge and within 30 days.
+  test: >
+    FAIL if there is no access channel, if access is routinely charged for without a
+    legal basis, or if the stated response time materially exceeds 30 days.
+  evidence: The access/DSAR route; stated fees and response time; a test request if feasible.
+  statute: revised Federal Act on Data Protection (revFADP / DSG, SR 235.1)
+  citation: Art 25 (right of access); Art 19 DPO (30-day / free-of-charge rule)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Provide a free access channel; answer within 30 days; cover data, purposes, retention, origin and recipients.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/2022/491/en
+    - https://www.edoeb.admin.ch/en
+  verification: "unverified - right of access and the free/30-day default from recall and commentary; Art 25 DSG / Art 19 DPO numbering not re-read this session - confirm on fedlex"
+
+- id: DP-04
+  domain: data-protection
+  jurisdiction: CH
+  title: "Records of processing activities kept (Art 12), unless the SME carve-out applies"
+  requirement: >
+    Controllers and processors must keep a record of their processing activities
+    (purposes, data categories, recipients, retention, security, transfers abroad).
+    Companies with fewer than 250 employees are exempt UNLESS their processing
+    carries a high risk to the personality or fundamental rights of data subjects
+    (e.g. large-scale sensitive-data or high-risk profiling), per the Data Protection
+    Ordinance.
+  test: >
+    FLAG if no record of processing exists and the small-business exemption is simply
+    assumed, without checking whether high-risk processing removes the exemption.
+  evidence: The record of processing (RoPA); headcount; whether high-risk/sensitive processing occurs.
+  statute: revised Federal Act on Data Protection (revFADP / DSG, SR 235.1) + Data Protection Ordinance (DPO / DSV, SR 235.11)
+  citation: Art 12 DSG (records); DPO exemption for undertakings <250 staff with low-risk processing
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Maintain a record of processing; rely on the <250-employee exemption only after confirming the processing is not high-risk.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/2022/491/en
+    - https://www.fedlex.admin.ch/eli/cc/2022/568/en
+  verification: "verified 2026-12-01 (records-of-processing duty with a small-business carve-out exists — edoeb/commentary); exact Art 12 DSG number and the DPO <250/high-risk wording from recall, confirm on fedlex (SR 235.11)"
+
+- id: DP-05
+  domain: data-protection
+  jurisdiction: CH
+  title: "Data protection impact assessment done for high-risk processing"
+  requirement: >
+    Where processing is likely to result in a high risk to the personality or
+    fundamental rights of data subjects, the controller must carry out a data
+    protection impact assessment beforehand, and consult the FDPIC if residual high
+    risk remains despite mitigation.
+  test: >
+    FLAG if high-risk processing (large-scale profiling, systematic monitoring,
+    sensitive data at scale) runs with no DPIA on file, or no FDPIC consultation
+    where residual high risk remains.
+  evidence: Any DPIA documents; the risk profile of the processing; records of FDPIC consultation.
+  statute: revised Federal Act on Data Protection (revFADP / DSG, SR 235.1)
+  citation: Art 22 (DPIA); Art 23 (prior consultation of the FDPIC)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Run a DPIA before high-risk processing; consult the FDPIC where residual high risk remains after mitigation.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/2022/491/en
+    - https://www.edoeb.admin.ch/en
+  verification: "unverified - DPIA / prior-consultation duty from recall and commentary; Art 22/23 DSG numbering not re-read this session - confirm on fedlex"
+
+- id: DP-06
+  domain: data-protection
+  jurisdiction: CH
+  title: "Data-breach notification to the FDPIC as soon as possible (Art 24)"
+  requirement: >
+    The controller must notify the FDPIC of a breach of data security as soon as
+    possible where the breach is likely to lead to a high risk to the personality or
+    fundamental rights of the data subjects. There is NO fixed 72-hour deadline. The
+    data subject must be informed where necessary for their protection or if the
+    FDPIC requires it. Processors must alert the controller as soon as possible.
+  test: >
+    FLAG if there is no breach-response process mapped to the FDPIC "as soon as
+    possible / high risk" standard, or if the team assumes the GDPR 72-hour clock or
+    a general "every breach is reportable" rule.
+  evidence: Incident-response plan; breach register; notification templates and criteria.
+  statute: revised Federal Act on Data Protection (revFADP / DSG, SR 235.1)
+  citation: Art 24 (notification of data-security breaches to the FDPIC)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Adopt a breach process keyed to "high risk" + "as soon as possible"; define when data subjects are told; have processors report to you promptly.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/2022/491/en
+    - https://www.edoeb.admin.ch/en
+  verification: "verified 2026-12-01 (Art 24: notify FDPIC as soon as possible, high-risk threshold, no 72h deadline, data subjects informed if needed — FDPIC Art 24 guide / edoeb, web search)"
+
+- id: DP-07
+  domain: data-protection
+  jurisdiction: CH
+  title: "Cross-border transfers use an adequate country, SCCs, or an Art 17 exception"
+  requirement: >
+    Personal data may be disclosed abroad only to a country the Federal Council has
+    recognised as providing adequate protection (the list in Annex 1 to the Data
+    Protection Ordinance), or, failing that, under appropriate safeguards (Federal
+    Council / FDPIC-approved standard contractual clauses, binding corporate rules)
+    or a narrow Art 17 exception. The US is adequate ONLY for recipients certified
+    under the Swiss-US Data Privacy Framework (in force 15 Sep 2024).
+  test: >
+    FLAG transfers to non-adequate countries (incl. uncertified US recipients) with
+    no SCCs/BCRs and no Art 17 exception, or a privacy policy that lists exports
+    abroad with no mechanism named.
+  evidence: Data-flow / sub-processor map with destinations; transfer mechanism per destination; US recipients' DPF certification.
+  statute: revised Federal Act on Data Protection (revFADP / DSG, SR 235.1) + Data Protection Ordinance (DPO / DSV, SR 235.11)
+  citation: Arts 16-17 DSG (disclosure abroad); Annex 1 DPO (adequacy list); Swiss-US DPF (eff. 15 Sep 2024)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Map each export; rely on Annex 1 adequacy, SCCs/BCRs, or an Art 17 exception; for the US, confirm the recipient's Swiss-US DPF certification.
+  sources:
+    - https://www.edoeb.admin.ch/en/cross-border-transfer-of-personal-data
+    - https://www.admin.ch/gov/en/start/documentation/media-releases.msg-id-102054.html
+  verification: "verified 2026-12-01 (adequacy list in Annex 1 DPO decided by the Federal Council; US added for Swiss-US DPF-certified recipients, in force 15 Sep 2024 — admin.ch media release, edoeb, bj.admin.ch); Art 16-17 numbering from recall"
+
+- id: DP-08
+  domain: data-protection
+  jurisdiction: CH
+  title: "Foreign controller appoints a Swiss representative where Art 14 is triggered"
+  requirement: >
+    A private controller domiciled abroad must designate a representative in
+    Switzerland when it processes the data of people in Switzerland AND the
+    processing is in connection with offering goods/services or monitoring behaviour,
+    is large-scale, is regular, and carries a high risk to the data subjects. The
+    representative is the contact point for data subjects and the FDPIC, keeps the
+    record of processing, and the controller must publish the representative's name
+    and address.
+  test: >
+    For a non-Swiss operator serving people in Switzerland: FLAG if the Art 14
+    conditions are met (large-scale, regular, high-risk) but no Swiss representative
+    is designated or published, or if its name/address is not published.
+  evidence: The operator's domicile; scale/regularity/risk of the Swiss processing; any named Swiss representative and where it is published.
+  statute: revised Federal Act on Data Protection (revFADP / DSG, SR 235.1)
+  citation: Art 14 (representative of controllers abroad); Art 15 (duties of the representative)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Assess the four Art 14 conditions; if all are met, appoint and publish a Swiss representative and have it hold the processing record.
+  sources:
+    - https://www.edoeb.admin.ch/en/representatives-in-accordance-with-article-14-fadp
+    - https://www.fedlex.admin.ch/eli/cc/2022/491/en
+  verification: "verified 2026-12-01 (Art 14: foreign private controller appoints a Swiss representative when processing of persons in Switzerland is large-scale, regular and high-risk; contact point for data subjects/FDPIC; name/address published — edoeb.admin.ch Art 14 page)"
+
+- id: DP-09
+  domain: data-protection
+  jurisdiction: CH
+  title: "Privacy by design and privacy by default built in"
+  requirement: >
+    The controller must configure data processing to meet the data-protection
+    principles from the design stage (privacy by design) and, by default, limit
+    processing to the minimum needed for the purpose (privacy by default) — e.g.
+    the least privacy-intrusive settings are the out-of-the-box defaults.
+  test: >
+    FLAG if default settings are maximally data-collecting (profiling/sharing on by
+    default), or if there is no evidence data-minimising defaults were considered.
+  evidence: Default account/privacy settings; data-minimisation at signup; design records if available.
+  statute: revised Federal Act on Data Protection (revFADP / DSG, SR 235.1)
+  citation: Art 7 (data protection by design and by default)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Ship privacy-protective defaults; minimise data collected by default; document design-stage data-protection decisions.
+  sources:
+    - https://www.fedlex.admin.ch/eli/cc/2022/491/en
+    - https://www.edoeb.admin.ch/en
+  verification: "unverified - privacy by design/default duty from recall and commentary; Art 7 DSG numbering not re-read this session - confirm on fedlex"
+
+- id: DP-10
+  domain: data-protection
+  jurisdiction: CH
+  title: "Beware individual criminal liability — fines up to CHF 250,000 on persons"
+  requirement: >
+    The revFADP's criminal sanctions fall on RESPONSIBLE INDIVIDUALS (not primarily
+    the company): on complaint, a private person who intentionally breaches certain
+    duties — e.g. the information/access duties, due-diligence duties (unlawful data
+    export, using a non-compliant processor, inadequate security), professional
+    confidentiality, or an FDPIC order — faces a fine of up to CHF 250,000. A company
+    can be fined directly only up to CHF 50,000 and only where identifying the
+    individual would need disproportionate effort. Cantonal authorities prosecute.
+  test: >
+    FLAG if accountability for the revFADP duties (information, export, processor
+    contracts, security, FDPIC orders) is unassigned, leaving individual officers
+    exposed to personal criminal fines.
+  evidence: Who is accountable for each duty; processor contracts; security measures; handling of any FDPIC order.
+  statute: revised Federal Act on Data Protection (revFADP / DSG, SR 235.1)
+  citation: Arts 60-63 (criminal provisions; up to CHF 250,000, intentional); Art 64 (direct corporate fine <=CHF 50,000)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Assign clear ownership of the revFADP duties; close the gaps that create personal criminal exposure (export, processor contracts, security, FDPIC orders).
+  sources:
+    - https://www.edoeb.admin.ch/en/criminal-law
+    - https://www.fedlex.admin.ch/eli/cc/2022/491/en
+  verification: "verified 2026-12-01 (criminal fines up to CHF 250,000 on individuals for intentional breaches, Arts 60-63; direct corporate fine <=CHF 50,000 under Art 64; cantonal, complaint-based — edoeb criminal-law page, onlinekommentar, legal commentary)"

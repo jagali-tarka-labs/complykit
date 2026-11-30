@@ -1,0 +1,312 @@
+# Digital Services domain (EU) — checks obey tools/schema.json.
+# ID prefix: DSA-. Statute: Digital Services Act, Regulation (EU) 2022/2065 — a
+# REGULATION, directly applicable; fully applicable to all in-scope services from
+# 17 FEB 2024 (VLOPs/VLOSEs designated earlier faced duties from late Aug 2023).
+# Duties are TIERED by role: all intermediaries < hosting < online platforms <
+# marketplaces < VLOPs. Micro and small enterprises are exempt from the
+# platform-specific duties (Art 19). Enforcement: national Digital Services
+# Coordinators + Commission; fines up to 6% of worldwide annual turnover.
+# Note the DMA (Reg (EU) 2022/1925) applies only to designated gatekeepers (DSA-12).
+# DSA/DMA article numbers and the 17 Feb 2024 full-application date are from the
+# standard structure / recall and were NOT re-checked against the primary text this
+# session — confirm on eur-lex.
+# Not legal advice. See docs/eu/digital-services.md. ELI: /eli/reg/2022/2065/oj
+
+- id: DSA-01
+  domain: digital-services
+  jurisdiction: EU
+  title: "Trader traceability (KYBC) on marketplaces"
+  requirement: >
+    An online platform allowing consumers to conclude distance contracts with
+    traders must obtain, before allowing the trader to use the service, and make best
+    efforts to assess the reliability of: the trader's name, address, phone and email,
+    payment-account details, trade-register/ID, and a self-certification to offer only
+    compliant products/services. It must also design the interface so traders can
+    comply with their own pre-contract and product-information duties.
+  test: >
+    N/A if the service is not a marketplace (no consumer-trader contracts) or is a
+    micro/small enterprise. Otherwise FLAG if traders can list without verified
+    identity/contact/registration details being collected.
+  evidence: Seller-onboarding/KYBC flow; data collected; trader info shown to buyers.
+  statute: Digital Services Act, Regulation (EU) 2022/2065
+  citation: Art 30 (traceability of traders); Art 31 (compliance by design); Art 32 (informing consumers)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace]
+  remediation: Collect and best-effort-verify trader identity/contact/registration before listing; surface it to consumers.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
+  verification: "unverified - DSA fully applicable 17 Feb 2024; Arts 30-32 from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: DSA-02
+  domain: digital-services
+  jurisdiction: EU
+  title: "Notice-and-action mechanism for illegal content"
+  requirement: >
+    A hosting service must operate easy-to-access, user-friendly electronic
+    mechanisms allowing any person to notify specific items they consider illegal
+    content, capturing a sufficiently substantiated explanation, the location (e.g.
+    URL), the notifier's name/email, and a good-faith statement. Notices that allow
+    identification of illegality give rise to actual knowledge.
+  test: >
+    N/A if the service hosts no third-party content. Otherwise FAIL if there is no
+    accessible notice/report mechanism meeting the Art 16 elements.
+  evidence: The report/notice flow; fields captured; acknowledgement to notifier.
+  statute: Digital Services Act, Regulation (EU) 2022/2065
+  citation: Art 16 (notice and action mechanisms)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [marketplace, website, app]
+  remediation: Add an Art 16-compliant notice-and-action flow with the required fields and acknowledgements.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
+  verification: "unverified - DSA Art 16 from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: DSA-03
+  domain: digital-services
+  jurisdiction: EU
+  title: "Statement of reasons for content moderation decisions"
+  requirement: >
+    When a hosting provider removes, disables, demotes, demonetises or restricts
+    content, or suspends/terminates an account, it must give the affected user a
+    clear, specific statement of reasons: the restriction and its scope, the facts
+    and legal/contractual ground relied on, whether automated means were used, and
+    the redress options.
+  test: >
+    FLAG if moderation/removal actions are taken with no statement of reasons to the
+    affected user, or the statement omits the ground and redress routes.
+  evidence: A sample statement-of-reasons; moderation-notice templates.
+  statute: Digital Services Act, Regulation (EU) 2022/2065
+  citation: Art 17 (statement of reasons)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, website, app]
+  remediation: Issue an Art 17 statement of reasons for every moderation action, with the ground and redress options.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
+  verification: "unverified - DSA Art 17 from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: DSA-04
+  domain: digital-services
+  jurisdiction: EU
+  title: "Terms & conditions transparency, including moderation and algorithms"
+  requirement: >
+    Intermediaries must set out in their terms, in clear, plain, intelligible,
+    user-friendly and unambiguous language, any restrictions imposed on use,
+    including policies, procedures, measures and tools used for content moderation
+    (including algorithmic decision-making and human review) and the internal
+    complaint-handling rules. Changes must be notified.
+  test: >
+    FAIL if the terms do not disclose content-moderation policies and tools
+    (including any automated moderation) and the complaint process in accessible
+    language.
+  evidence: Terms of service; moderation policy; any algorithmic-moderation disclosure.
+  statute: Digital Services Act, Regulation (EU) 2022/2065
+  citation: Art 14 (terms and conditions)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [marketplace, website, app]
+  remediation: Rewrite terms to disclose moderation policies/tools (incl. automation) and the complaint mechanism in plain language.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
+  verification: "unverified - DSA Art 14 from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: DSA-05
+  domain: digital-services
+  jurisdiction: EU
+  title: "No dark patterns in the platform interface"
+  requirement: >
+    An online-platform provider must not design, organise or operate its online
+    interface in a way that deceives or manipulates users or materially distorts/
+    impairs their ability to make free and informed decisions (e.g. nagging,
+    obstruction, default traps, visual tricks). The ban does not cover practices
+    already addressed by the UCPD or the GDPR.
+  test: >
+    N/A if not an online platform. Otherwise FLAG manipulative interface design —
+    pre-selected costly options, obstructed cancellation, confirm-shaming, false
+    urgency — that is not already caught by UCPD/GDPR checks.
+  evidence: Screens of the suspect flows (cancellation, consent, upsell, checkout).
+  statute: Digital Services Act, Regulation (EU) 2022/2065
+  citation: Art 25 (online interface design and organisation / dark patterns)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, website, app]
+  remediation: Remove manipulative patterns; make choices symmetric and cancellation as easy as sign-up.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
+  verification: "unverified - DSA Art 25 and the UCPD/GDPR carve-out (Art 25(2)) from standard structure - confirm on eur-lex"
+
+- id: DSA-06
+  domain: digital-services
+  jurisdiction: EU
+  title: "Online advertising transparency and labelling"
+  requirement: >
+    On an online platform, each advertisement must be clearly identifiable as such in
+    real time, show on whose behalf it is presented and who paid, and give meaningful
+    information about the main parameters used to target it (and how to change them).
+    No ads may be targeted using profiling on special-category data.
+  test: >
+    N/A if the platform shows no advertising. Otherwise FLAG ads not labelled as ads,
+    not naming the advertiser/payer, or with no explanation of targeting parameters.
+  evidence: Ad units and their labels; "why am I seeing this" disclosures.
+  statute: Digital Services Act, Regulation (EU) 2022/2065
+  citation: Art 26 (advertising transparency); Art 26(3) (no special-category targeting)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, website, app]
+  remediation: Label every ad, name advertiser/payer, disclose targeting parameters, and stop special-category ad targeting.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
+  verification: "unverified - DSA Art 26 from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: DSA-07
+  domain: digital-services
+  jurisdiction: EU
+  title: "Recommender-system transparency"
+  requirement: >
+    An online platform using recommender systems must set out in its terms, in plain
+    language, the main parameters used in its recommender systems and any options for
+    the user to modify or influence them.
+  test: >
+    N/A if no recommender/ranking of content is used. Otherwise FLAG if the main
+    recommender parameters and any user controls are not explained in the terms.
+  evidence: Recommender-parameters disclosure; any user feed/ranking controls.
+  statute: Digital Services Act, Regulation (EU) 2022/2065
+  citation: Art 27 (recommender system transparency)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, website, app]
+  remediation: Describe the main recommender parameters and provide user options to adjust them.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
+  verification: "unverified - DSA Art 27 from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: DSA-08
+  domain: digital-services
+  jurisdiction: EU
+  title: "Internal complaint-handling and out-of-court dispute options"
+  requirement: >
+    An online platform must provide, for at least six months after a moderation
+    decision, a free, electronic internal complaint-handling system, and inform
+    users of available out-of-court dispute-settlement bodies and of judicial
+    redress. Trusted-flagger notices must be given priority (Art 22).
+  test: >
+    N/A if not an online platform. Otherwise FLAG if there is no internal appeal
+    against moderation decisions, or no mention of out-of-court/judicial redress.
+  evidence: Appeal/complaint flow against a moderation decision; redress disclosures.
+  statute: Digital Services Act, Regulation (EU) 2022/2065
+  citation: Art 20 (internal complaint-handling); Art 21 (out-of-court dispute settlement); Art 22 (trusted flaggers)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, website, app]
+  remediation: Add a free internal appeal (6-month window) and signpost out-of-court and judicial redress.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
+  verification: "unverified - DSA Arts 20-22 from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: DSA-09
+  domain: digital-services
+  jurisdiction: EU
+  title: "Points of contact and legal representative published"
+  requirement: >
+    An intermediary must designate a single electronic point of contact for
+    authorities and another for users (Arts 11-12), and a provider without an
+    establishment in the EU that offers services in the EU must designate a legal
+    representative in a Member State where it operates (Art 13), with details made
+    public.
+  test: >
+    FLAG if no contact point for users/authorities is published, or if a non-EU
+    provider serving the EU names no EU legal representative.
+  evidence: Published contact points; legal-representative details for non-EU providers.
+  statute: Digital Services Act, Regulation (EU) 2022/2065
+  citation: Arts 11-12 (points of contact); Art 13 (legal representatives)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, website, app]
+  remediation: Publish contact points for users and authorities; appoint and publish an EU legal representative if non-EU.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
+  verification: "unverified - DSA Arts 11-13 from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: DSA-10
+  domain: digital-services
+  jurisdiction: EU
+  title: "Transparency reporting on moderation"
+  requirement: >
+    Providers of intermediary services must publish, at least annually, machine-
+    readable reports on their content moderation (orders from authorities, notices
+    received and actioned, own-initiative moderation, complaints and their outcomes).
+    Micro/small enterprises are exempt unless they are a VLOP.
+  test: >
+    N/A for micro/small enterprises. Otherwise FLAG the absence of an annual DSA
+    transparency report covering moderation volumes and outcomes.
+  evidence: The published transparency report; its coverage and cadence.
+  statute: Digital Services Act, Regulation (EU) 2022/2065
+  citation: Art 15 (transparency reporting); Art 24 (additional online-platform reporting)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, website, app]
+  remediation: Publish an annual machine-readable transparency report per Arts 15/24 (if not micro/small-exempt).
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
+  verification: "unverified - DSA Arts 15/24 and micro/small exemption (Art 19) from standard structure - confirm on eur-lex"
+
+- id: DSA-11
+  domain: digital-services
+  jurisdiction: EU
+  title: "Protection of minors; no profiling-based ads to minors"
+  requirement: >
+    An online platform accessible to minors must put in place appropriate and
+    proportionate measures to ensure a high level of privacy, safety and security for
+    minors, and must not present advertising based on profiling using the personal
+    data of a user it knows with reasonable certainty to be a minor.
+  test: >
+    N/A if the platform is not accessible to minors. Otherwise FLAG profiling-based
+    advertising shown to known-minor users, or absence of minor-safety measures.
+  evidence: Minor-safety measures; ad-targeting settings for known-minor accounts.
+  statute: Digital Services Act, Regulation (EU) 2022/2065
+  citation: Art 28 (online protection of minors; no profiling-based ads to minors)
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, website, app]
+  remediation: Add proportionate minor-safety measures; disable profiling-based ads for known-minor users.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
+  verification: "unverified - DSA Art 28 from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: DSA-12
+  domain: digital-services
+  jurisdiction: EU
+  title: "DMA gatekeeper obligations (only if designated)"
+  requirement: >
+    If the undertaking has been designated a gatekeeper for a core platform service
+    under the Digital Markets Act, additional obligations apply — e.g. no self-
+    preferencing, data-combination limits requiring consent, interoperability, fair
+    access and anti-steering/parity rules. This applies only to designated
+    gatekeepers (large platforms meeting the thresholds).
+  test: >
+    N/A unless the undertaking is a designated gatekeeper. If designated, FLAG any
+    self-preferencing, consent-less data combination, or anti-steering clause
+    inconsistent with the DMA.
+  evidence: Gatekeeper-designation status; the relevant core platform service terms.
+  statute: Digital Markets Act, Regulation (EU) 2022/1925
+  citation: Arts 5-7 (gatekeeper obligations); Art 3 (designation thresholds)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, app]
+  remediation: If designated, align core-platform-service terms with DMA Arts 5-7; otherwise record as N/A.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2022/1925/oj
+  verification: "unverified - DMA Reg 2022/1925 Arts 3-7 and its dates from recall, not re-checked this session - confirm on eur-lex"

@@ -1,0 +1,301 @@
+# Consumer & e-Commerce domain (EU) — checks obey tools/schema.json.
+# ID prefix: CP-. Instruments:
+#   - Consumer Rights Directive 2011/83/EU (CRD) — DIRECTIVE, via national law.
+#   - Omnibus / "Enforcement & Modernisation" Directive (EU) 2019/2161 — amends
+#     CRD + UCPD; Member States apply its rules from 28 MAY 2022 (live).
+#   - Directive (EU) 2023/2673 — adds a withdrawal FUNCTION/button to the CRD;
+#     transposition 19 Dec 2025, APPLIES FROM 19 JUNE 2026.
+#   - e-Commerce Directive 2000/31/EC — DIRECTIVE, info duties.
+#   - Geo-blocking Regulation (EU) 2018/302 — REGULATION, directly applicable (live).
+# The Omnibus (Dir (EU) 2019/2161) amends FOUR instruments: 93/13/EEC (unfair terms),
+# 98/6/EC (price indication — the 30-day prior-price rule), 2005/29/EC (UCPD — review
+# and ranking duties) and 2011/83/EU (CRD) — confirmed against the Omnibus text on
+# eur-lex. The CP-06/07/11 citations and the 28 May 2022 Omnibus date, plus the AI
+# Act / 2023/2673 / 2024/825 dates, were verified 2026-12-01; the core CRD /
+# e-Commerce / Geo-blocking article numbers (CP-01-04, 09, 10) are from recall and
+# NOT re-checked this session — confirm on eur-lex. Not legal advice.
+# See docs/eu/consumer-ecommerce.md.
+
+- id: CP-01
+  domain: consumer-ecommerce
+  jurisdiction: EU
+  title: "Pre-contractual information given before a distance order"
+  requirement: >
+    Before a consumer is bound by a distance contract, the trader must give, in a
+    clear and comprehensible way: the main characteristics; the trader's identity,
+    geographic address and contact details; the total price inclusive of taxes (and
+    all delivery/extra charges or that they may be payable); payment, delivery and
+    performance arrangements; the existence and conditions of the right of
+    withdrawal; and the duration/termination of the contract.
+  test: >
+    Review the product and checkout pages. FAIL if total price (incl. taxes and
+    delivery), trader identity and address, or the withdrawal right are not disclosed
+    before the order is placed.
+  evidence: Product page; checkout steps; terms; imprint/legal-notice page.
+  statute: Consumer Rights Directive 2011/83/EU
+  citation: Art 6(1) (information requirements for distance/off-premises contracts)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Disclose all Art 6(1) items — tax-inclusive total, trader identity/address, withdrawal right — before order placement.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2011/83/oj
+  verification: "unverified - CRD Art 6(1) from standard structure, not re-checked against primary this session - confirm on eur-lex"
+
+- id: CP-02
+  domain: consumer-ecommerce
+  jurisdiction: EU
+  title: "14-day right of withdrawal for distance contracts"
+  requirement: >
+    For distance and off-premises contracts the consumer has 14 days to withdraw
+    without reason or cost (beyond return postage where disclosed). The period runs
+    from delivery of goods (or conclusion for services). If the trader fails to inform
+    the consumer of the right, the period extends by up to 12 months. Certain
+    contracts are exempt (e.g. custom-made goods, sealed items unsealed, dated
+    accommodation/transport).
+  test: >
+    Read the returns/withdrawal policy. FAIL if no 14-day cooling-off is offered for
+    eligible distance sales, or if the policy imposes a restocking fee / reason
+    requirement contrary to the statutory right.
+  evidence: Returns/withdrawal policy; cancellation terms; exemption claims.
+  statute: Consumer Rights Directive 2011/83/EU
+  citation: Arts 9-16 (right of withdrawal; 14 days; extension; exceptions Art 16)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Offer a 14-day no-reason withdrawal for eligible sales; drop reason requirements and unlawful fees.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2011/83/oj
+  verification: "unverified - CRD Arts 9-16 (14-day withdrawal, Art 16 exceptions) from standard structure - confirm on eur-lex"
+
+- id: CP-03
+  domain: consumer-ecommerce
+  jurisdiction: EU
+  title: "Withdrawal information and model withdrawal form provided"
+  requirement: >
+    The trader must give the consumer the conditions, time limit and procedure for
+    exercising withdrawal and the model withdrawal form set out in Annex I(B) of the
+    CRD. The information may be supplied via the model instructions in Annex I(A).
+  test: >
+    FAIL if the site does not provide withdrawal instructions and a model withdrawal
+    form (or an equivalent clearly-described method of cancelling).
+  evidence: Withdrawal instructions; presence of a model cancellation form/link.
+  statute: Consumer Rights Directive 2011/83/EU
+  citation: Art 6(1)(h) + Art 11; Annex I(A) instructions and (B) model form
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish withdrawal instructions and the CRD Annex I model withdrawal form.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2011/83/oj
+  verification: "unverified - CRD Art 11 + Annex I model form from standard structure - confirm on eur-lex"
+
+- id: CP-04
+  domain: consumer-ecommerce
+  jurisdiction: EU
+  title: "Order button labelled to show a payment obligation"
+  requirement: >
+    If placing the order triggers an obligation to pay, the trader must ensure the
+    consumer explicitly acknowledges this; the order button/function must be labelled
+    only with "order with obligation to pay" or a corresponding unambiguous wording.
+    If not, the consumer is not bound.
+  test: >
+    Reach the final confirmation step. FAIL if the button says only "Order",
+    "Confirm", "Continue" etc. without an unambiguous pay-obligation label.
+  evidence: Screenshot of the final order/pay button and its label.
+  statute: Consumer Rights Directive 2011/83/EU
+  citation: Art 8(2) (confirm-order button labelling)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Label the final button "Order with obligation to pay" (or an equivalent unambiguous phrase).
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2011/83/oj
+  verification: "unverified - CRD Art 8(2) button-labelling from standard structure - confirm on eur-lex"
+
+- id: CP-05
+  domain: consumer-ecommerce
+  jurisdiction: EU
+  title: "Online withdrawal function ('cancel here' button) for contracts concluded online"
+  requirement: >
+    For contracts concluded through an online interface, the trader must provide a
+    withdrawal function allowing the consumer to cancel online, labelled "withdraw
+    from contract here" (or an unambiguous equivalent), continuously available
+    throughout the withdrawal period, easy to access and prominent. Added to the CRD
+    by Directive (EU) 2023/2673.
+  test: >
+    FLAG (from 19 June 2026) if an online-concluded contract offers no online
+    withdrawal function, or withdrawal can only be done by email/post while ordering
+    was one-click.
+  evidence: Account/order area withdrawal control; its label and availability.
+  statute: Consumer Rights Directive 2011/83/EU as amended by Directive (EU) 2023/2673
+  citation: New CRD Art 11a (withdrawal function); applies from 19 June 2026
+  severity: medium
+  enforceable_from: "2026-06-19"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a persistent online "withdraw from contract here" function available throughout the 14-day period.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2023/2673/oj
+    - https://eur-lex.europa.eu/eli/dir/2011/83/oj
+  verification: "date verified 2026-12-01 (Dir (EU) 2023/2673 withdrawal function: transposition 19 Dec 2025, applies 19 June 2026 - web search); new CRD Art 11a number from recall - confirm on eur-lex"
+
+- id: CP-06
+  domain: consumer-ecommerce
+  jurisdiction: EU
+  title: "Price-reduction announcements show the prior (lowest 30-day) price"
+  requirement: >
+    Any announcement of a price reduction must state the prior price, defined as the
+    lowest price the trader applied during at least the 30 days before the reduction.
+    This blocks inflating a reference price just before a "sale". (Omnibus-added
+    Price Indication Directive 98/6/EC, new Art 6a(2); applies to goods.)
+  test: >
+    Check sale/discount displays. FAIL if a "was/now" or "% off" claim shows a struck
+    price that is not the lowest price of the previous 30 days, or shows no prior
+    price at all.
+  evidence: Sale-page screenshots; price history of the discounted items.
+  statute: Price Indication Directive 98/6/EC as amended by Directive (EU) 2019/2161 (Omnibus)
+  citation: Dir 98/6/EC new Art 6a(2) (prior price = lowest in >=30 days); Omnibus rules apply from 28 May 2022
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Display the lowest 30-day prior price as the reference for every reduction; stop pre-sale price inflation.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2019/2161/oj
+    - https://eur-lex.europa.eu/eli/dir/2011/83/oj
+  verification: "verified 2026-12-01 vs eur-lex Dir (EU) 2019/2161: prior-price rule is Price Indication Dir 98/6/EC new Art 6a(2) (lowest price in >=30 days); Omnibus rules apply from 28 May 2022"
+
+- id: CP-07
+  domain: consumer-ecommerce
+  jurisdiction: EU
+  title: "Consumer reviews: disclose whether and how authenticity is verified"
+  requirement: >
+    A trader giving access to consumer reviews must state whether and how it ensures
+    the reviews come from consumers who actually bought/used the product. Stating
+    that reviews are from genuine users without reasonable, proportionate checks, and
+    submitting or commissioning fake reviews or endorsements, are prohibited.
+  test: >
+    Read the reviews section and its disclosures. FAIL if the site shows reviews with
+    no statement on verification, implies all are genuine without checks, or hosts
+    fake/incentivised reviews presented as independent.
+  evidence: Reviews UI; the verification-process disclosure; any paid-review policy.
+  statute: UCPD 2005/29/EC + CRD, as amended by Directive (EU) 2019/2161 (Omnibus)
+  citation: UCPD 2005/29 Art 7(6) (review-verification disclosure); UCPD Annex I points 23b-23c (fake reviews, per se banned)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Publish how review authenticity is checked; remove fake/undisclosed-incentivised reviews.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2019/2161/oj
+    - https://eur-lex.europa.eu/eli/dir/2005/29/oj
+  verification: "verified 2026-12-01 vs eur-lex Dir (EU) 2019/2161: review-verification disclosure is UCPD 2005/29 Art 7(6); fake-review bans UCPD Annex I points 23b-23c; live from 28 May 2022"
+
+- id: CP-08
+  domain: consumer-ecommerce
+  jurisdiction: EU
+  title: "Personalised pricing is disclosed"
+  requirement: >
+    Where the price presented has been personalised on the basis of automated
+    decision-making (profiling of consumer behaviour), the trader must inform the
+    consumer of that fact, so they know the price may differ from what others see.
+    (Omnibus-added CRD information duty.)
+  test: >
+    FLAG if prices are algorithmically personalised (by profile, history, device)
+    with no disclosure to the consumer that the price was individualised.
+  evidence: Pricing logic / personalisation config; any personalised-price notice.
+  statute: Consumer Rights Directive 2011/83/EU as amended by Directive (EU) 2019/2161 (Omnibus)
+  citation: CRD Art 6(1)(ea) (personalised-pricing disclosure); applied from 28 May 2022
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Where price is personalised by automated profiling, add a clear pre-contract notice that the price was individualised.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2019/2161/oj
+    - https://eur-lex.europa.eu/eli/dir/2011/83/oj
+  verification: "date verified 2026-12-01 (Omnibus personalised-pricing disclosure live from 28 May 2022 - web search); CRD Art 6(1)(ea) subsection from recall - confirm on eur-lex"
+
+- id: CP-09
+  domain: consumer-ecommerce
+  jurisdiction: EU
+  title: "e-Commerce Directive information and ordering duties"
+  requirement: >
+    An information-society service provider must make easily, directly and
+    permanently accessible: its name, geographic address, email, trade-register and
+    VAT number where applicable, and any supervisory authority. Commercial
+    communications must be clearly identifiable; and for electronic orders the
+    provider must acknowledge receipt without undue delay and provide a way to
+    identify and correct input errors before ordering.
+  test: >
+    FAIL if the legal notice/imprint omits the provider's identity, address, email or
+    VAT number, or if the order flow has no error-correction step and no order
+    acknowledgement.
+  evidence: Imprint/legal-notice page; order-confirmation email; input-review step.
+  statute: e-Commerce Directive 2000/31/EC
+  citation: Art 5 (general information); Art 6 (commercial comms); Arts 10-11 (ordering)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Publish a complete imprint; add an error-correction step and an order acknowledgement.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2000/31/oj
+  verification: "unverified - e-Commerce Dir 2000/31 Arts 5-6, 10-11 from standard structure, not re-checked this session - confirm on eur-lex"
+
+- id: CP-10
+  domain: consumer-ecommerce
+  jurisdiction: EU
+  title: "No unjustified geo-blocking of EU customers"
+  requirement: >
+    A trader must not, within the Regulation's scope, block or limit a customer's
+    access to its online interface for reasons of nationality, residence or place of
+    establishment, must not apply different general access conditions to goods/
+    services in defined situations, and must not re-route the customer to a different
+    country version without consent. Payment must not be discriminated by location of
+    the account within accepted means.
+  test: >
+    FLAG if EU customers are auto-redirected by IP without consent, denied checkout
+    by country, or refused an EU-issued card for the customer's country.
+  evidence: Behaviour on cross-border access/redirect; checkout country/card handling.
+  statute: Geo-blocking Regulation (EU) 2018/302
+  citation: Arts 3-5 (access to interfaces; access to goods/services; non-discrimination in payment)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Stop consent-less geo-redirects; allow cross-border checkout and EU card payment per the Regulation.
+  sources:
+    - https://eur-lex.europa.eu/eli/reg/2018/302/oj
+  verification: "unverified - Geo-blocking Reg 2018/302 applicable since 3 Dec 2018 and Arts 3-5 from recall, not re-checked this session - confirm on eur-lex"
+
+- id: CP-11
+  domain: consumer-ecommerce
+  jurisdiction: EU
+  title: "Search-ranking and 'sponsored' placement transparency"
+  requirement: >
+    Where a consumer can search for products, the trader must disclose the main
+    parameters determining ranking and their relative importance, and must clearly
+    label paid placement/advertising that affects ranking. (Omnibus-added UCPD
+    Art 7(4a) + Annex I 11a; the marketplace variant is CRD Art 6a(1)(a); on
+    marketplaces this complements DSA ad-transparency.)
+  test: >
+    FLAG if search results are ordered by undisclosed paid placement, or there is no
+    accessible explanation of the main ranking parameters.
+  evidence: Ranking-parameters disclosure; labelling of sponsored/paid results.
+  statute: Consumer Rights Directive 2011/83/EU as amended by Directive (EU) 2019/2161 (Omnibus)
+  citation: UCPD 2005/29 Art 7(4a) (main ranking parameters); UCPD Annex I point 11a (undisclosed paid ranking); CRD Art 6a(1)(a) is the marketplace variant
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [marketplace, website]
+  remediation: Disclose the main ranking parameters and clearly label paid/sponsored placements.
+  sources:
+    - https://eur-lex.europa.eu/eli/dir/2019/2161/oj
+    - https://eur-lex.europa.eu/eli/dir/2005/29/oj
+  verification: "verified 2026-12-01 vs eur-lex Dir (EU) 2019/2161: main-ranking-parameter disclosure is UCPD 2005/29 Art 7(4a), undisclosed paid ranking UCPD Annex I point 11a (marketplace variant CRD Art 6a(1)(a)); live from 28 May 2022"

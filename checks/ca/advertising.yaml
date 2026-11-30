@@ -1,0 +1,206 @@
+# Canada advertising — Competition Bureau deceptive marketing practices
+# (Competition Act), reinforced by the self-regulatory Canadian Code of
+# Advertising Standards (Ad Standards). IDs AD-01..AD-08, jurisdiction CA.
+# Core deceptive-marketing provisions are live. Note: the 2022 amendments
+# strengthened digital-economy enforcement; 2024-2025 brought explicit attention
+# to fake reviews and testimonials.
+- id: AD-01
+  domain: advertising
+  jurisdiction: CA
+  title: Advertising claims substantiated before they are made (performance claims)
+  requirement: >
+    A representation about a product's performance, efficacy or length of life must
+    be based on an adequate and proper test, made before the claim is published,
+    and the person making the claim bears the onus of proving substantiation.
+  test: >
+    Review performance/efficacy claims (e.g. "lasts 2x longer", "clinically
+    proven"). FAIL if such a claim is made with no adequate and proper test held
+    beforehand.
+  evidence: Performance claims; the underlying tests/studies and their dates.
+  statute: Competition Act
+  citation: "Competition Act s. 74.01(1)(b) (performance claims — adequate and proper test)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Hold adequate and proper testing before publishing any performance or efficacy claim.
+  sources:
+    - https://competition-bureau.canada.ca/deceptive-marketing-practices
+    - https://laws-lois.justice.gc.ca/eng/acts/C-34/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: AD-02
+  domain: advertising
+  jurisdiction: CA
+  title: Influencer and paid endorsements disclose the material connection
+  requirement: >
+    Endorsements and reviews must reflect genuine opinion and must disclose any
+    material connection (payment, free product, employment, affiliation) between the
+    endorser and the brand. The Competition Bureau treats undisclosed paid
+    endorsements as deceptive marketing; Ad Standards' influencer guidelines say the
+    same.
+  test: >
+    Review influencer/affiliate posts and on-site testimonials. FAIL (indicator) if
+    paid or incentivised endorsements do not clearly disclose the connection (e.g.
+    #ad, "paid partnership").
+  evidence: Influencer posts; affiliate arrangements; on-site testimonials and their sourcing.
+  statute: Competition Act (deceptive marketing) + Ad Standards influencer guidelines
+  citation: "Competition Act s. 74.01(1)(a); s. 74.02 (untrue testimonials)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Require clear, upfront disclosure of material connections on every paid or incentivised endorsement.
+  sources:
+    - https://competition-bureau.canada.ca/deceptive-marketing-practices
+    - https://adstandards.ca/code/the-code-online/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: AD-03
+  domain: advertising
+  jurisdiction: CA
+  title: Testimonials and reviews are genuine — no fake or undisclosed reviews
+  requirement: >
+    It is a deceptive practice to publish a testimonial that is not genuine, or to
+    misrepresent reviews (e.g. fabricated reviews, suppressing negative reviews,
+    or reviews not reflecting real customers). Testimonials must be authorised and
+    accurately presented.
+  test: >
+    Review on-site ratings and reviews. FAIL (indicator) if reviews appear
+    fabricated, incentivised without disclosure, or filtered to hide negatives.
+  evidence: Review sources and moderation policy; ratings methodology.
+  statute: Competition Act
+  citation: "Competition Act s. 74.02 (testimonials); s. 74.01(1)(a)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Publish only genuine, authorised reviews; disclose incentives; do not selectively suppress negatives.
+  sources:
+    - https://competition-bureau.canada.ca/deceptive-marketing-practices
+    - https://laws-lois.justice.gc.ca/eng/acts/C-34/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: AD-04
+  domain: advertising
+  jurisdiction: CA
+  title: Price advertising is accurate (bargain, regular and comparative prices)
+  requirement: >
+    Representations about price — bargain prices, double ticketing, comparisons to
+    a regular or competitor price — must be truthful and not create a false general
+    impression of savings.
+  test: >
+    Review price promotions and comparisons. FAIL if savings or comparative claims
+    are not genuine (e.g. inflated reference price, misleading "up to X% off").
+  evidence: Promotional price claims; comparison basis; ticketed vs charged price.
+  statute: Competition Act
+  citation: "Competition Act s. 74.01 (bargain/regular-price claims — volume or time test); s. 74.05 (double ticketing)"
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Base price and comparison claims on genuine figures; charge the lower of two shown prices.
+  sources:
+    - https://competition-bureau.canada.ca/deceptive-marketing-practices
+    - https://laws-lois.justice.gc.ca/eng/acts/C-34/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: AD-05
+  domain: advertising
+  jurisdiction: CA
+  title: Advertising conforms to the Canadian Code of Advertising Standards
+  requirement: >
+    Ad Standards' Canadian Code of Advertising Standards is the principal
+    self-regulatory benchmark: advertising must be truthful, not disparage
+    unfairly, not exploit, and present comparisons fairly. Complaints are
+    adjudicated by Ad Standards.
+  test: >
+    Review marketing against the Code (accuracy, unacceptable depictions, unfair
+    comparison). FAIL (indicator) where content likely breaches a Code clause.
+  evidence: Marketing creative and copy; comparative claims; depictions.
+  statute: Canadian Code of Advertising Standards (self-regulatory, Ad Standards)
+  citation: "Canadian Code of Advertising Standards, Clauses 1-14"
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Review creative against the Code before publishing; fix clauses likely to draw complaints.
+  sources:
+    - https://adstandards.ca/code/the-code-online/
+    - https://adstandards.ca/
+  verification: "verified 2026-12-01 (self-regulatory code; not a statute)"
+
+- id: AD-06
+  domain: advertising
+  jurisdiction: CA
+  title: Contests and promotional contests disclose material rules
+  requirement: >
+    A business conducting a promotional contest must adequately and fairly disclose
+    the number and approximate value of prizes, the areas to which they relate, any
+    fact materially affecting the chances of winning, and the distribution of
+    prizes. Contests are also subject to Criminal Code rules.
+  test: >
+    Review any contest/sweepstakes. FAIL (indicator) if prize odds, value, regional
+    allocation or a skill requirement and the "no purchase necessary" route are not
+    adequately disclosed.
+  evidence: Contest rules and entry pages; prize and odds disclosure.
+  statute: Competition Act + Criminal Code
+  citation: "Competition Act s. 74.06 (promotional contests); Criminal Code s. 206"
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: "Publish full contest rules: prize count/value, odds, regional allocation, skill test and free entry."
+  sources:
+    - https://competition-bureau.canada.ca/deceptive-marketing-practices
+    - https://laws-lois.justice.gc.ca/eng/acts/C-34/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: AD-07
+  domain: advertising
+  jurisdiction: CA
+  title: Comparative advertising is accurate and not disparaging
+  requirement: >
+    Comparisons to competitors' products or prices must be accurate, substantiated
+    and not create a false general impression; they must not unfairly disparage or
+    misrepresent a competitor.
+  test: >
+    Review any "vs competitor" or category-superiority claim. FAIL (indicator) if
+    the comparison is unsubstantiated or misleading.
+  evidence: Comparative claims; substantiation of each compared attribute.
+  statute: Competition Act
+  citation: "Competition Act s. 74.01(1)(a)-(b)"
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Substantiate every comparative claim; ensure the overall impression is accurate and fair.
+  sources:
+    - https://competition-bureau.canada.ca/deceptive-marketing-practices
+    - https://laws-lois.justice.gc.ca/eng/acts/C-34/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+
+- id: AD-08
+  domain: advertising
+  jurisdiction: CA
+  title: Disclaimers and fine print do not contradict the main claim
+  requirement: >
+    Material information (conditions, limits, extra costs) must be presented clearly
+    and prominently; a disclaimer in fine print cannot cure a misleading general
+    impression created by the headline claim.
+  test: >
+    Review headline offers and their disclaimers. FAIL (indicator) if a prominent
+    claim is materially qualified or contradicted only by fine print the consumer is
+    unlikely to see.
+  evidence: Headline claims and accompanying disclaimers; placement and prominence.
+  statute: Competition Act
+  citation: "Competition Act s. 74.03(5) (general impression incl. disclaimers)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Move material terms into the main claim; make disclaimers clear, proximate and prominent.
+  sources:
+    - https://competition-bureau.canada.ca/deceptive-marketing-practices
+    - https://laws-lois.justice.gc.ca/eng/acts/C-34/
+  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"

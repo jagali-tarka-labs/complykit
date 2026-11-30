@@ -1,0 +1,200 @@
+# South Africa e-marketing — POPIA s.69 (opt-in consent for electronic direct
+# marketing; POPIA fully in force 1 Jul 2021) + ECTA s.45 (unsolicited
+# communications opt-out; in force 2002) + CPA direct-marketing controls (ss.11-12,
+# in force 2011). IDs EM-01..EM-08, jurisdiction ZA.
+- id: EM-01
+  domain: e-marketing
+  jurisdiction: ZA
+  title: Electronic direct marketing requires prior opt-in consent (POPIA s.69)
+  requirement: >
+    Direct marketing by automated calling machine, SMS, email or other electronic
+    communication is prohibited unless the data subject has given prior consent, or
+    is an existing customer within the s.69(3) exception. A data subject who is not
+    a customer may be contacted only once, in the prescribed manner, to seek that
+    consent.
+  test: >
+    Review the marketing list source and opt-in flow. FAIL if electronic marketing
+    is sent to non-customers without recorded prior consent, or consent is assumed
+    from purchased lists.
+  evidence: List provenance; opt-in form/records; campaign send criteria.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: s.69(1) (prohibition; consent requirement)
+  severity: high
+  enforceable_from: "2021-07-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Send electronic marketing only to consented recipients or s.69(3) existing customers; drop bought lists.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+  verification: "verified 2026-12-01"
+
+- id: EM-02
+  domain: e-marketing
+  jurisdiction: ZA
+  title: Non-customer consent uses the prescribed one-time request (POPIA s.69(2), Form 4)
+  requirement: >
+    A responsible party may approach a data subject who has not previously
+    withheld consent, and who is not an existing customer, only once to request
+    consent for direct marketing, and must do so in the form and manner prescribed
+    (Regulation Form 4).
+  test: >
+    Check how consent is solicited from non-customers. FAIL (indicator) if the same
+    non-customer is approached repeatedly, or the consent request does not follow
+    the prescribed Form 4 manner.
+  evidence: Consent-request template; send logs showing one-time contact; Form 4 usage.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: s.69(2) and Regulation Form 4 (request for consent)
+  severity: medium
+  enforceable_from: "2021-07-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Request non-customer consent once, using the prescribed Form 4; suppress on no response.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+    - https://inforegulator.org.za/
+  verification: "verified 2026-12-01"
+
+- id: EM-03
+  domain: e-marketing
+  jurisdiction: ZA
+  title: Existing-customer marketing stays within the s.69(3) similar-products limit
+  requirement: >
+    An existing customer may be marketed to electronically without fresh consent
+    only where contact details were obtained in the context of a sale, the
+    marketing is of the responsible party's own similar products/services, and the
+    customer was given a reasonable opportunity to opt out — free of charge — at
+    collection and in every subsequent message.
+  test: >
+    Review existing-customer campaigns. FAIL if they market unrelated products, or
+    omit a free opt-out at collection and in each message.
+  evidence: Campaign content; data-collection context; opt-out mechanics.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: s.69(3)-(4) (existing-customer exception)
+  severity: medium
+  enforceable_from: "2021-07-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Limit no-consent marketing to own similar products; offer a free opt-out at collection and every send.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+  verification: "verified 2026-12-01"
+
+- id: EM-04
+  domain: e-marketing
+  jurisdiction: ZA
+  title: Unsolicited electronic communications carry an opt-out and sender identity (ECTA s.45)
+  requirement: >
+    Any person sending unsolicited commercial communications to consumers must
+    give the consumer the option to cancel their subscription to the mailing list,
+    and must, on request, identify the source from which the personal information
+    was obtained. Sending after opt-out, or without these, is an offence.
+  test: >
+    Inspect marketing messages. FAIL if there is no working unsubscribe/opt-out, or
+    the sender cannot/does not identify the data source on request.
+  evidence: Message footers; unsubscribe link behaviour; data-source disclosure process.
+  statute: Electronic Communications and Transactions Act 25 of 2002 (ECTA)
+  citation: s.45 (unsolicited goods, services and communications)
+  severity: high
+  enforceable_from: "2002-08-30"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add a working opt-out to every message; disclose the data source on request; honour opt-outs.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf
+  verification: "verified 2026-12-01 (POPIA s.69 opt-in is the stricter standard and prevails for electronic direct marketing)"
+
+- id: EM-05
+  domain: e-marketing
+  jurisdiction: ZA
+  title: Each marketing message clearly identifies the sender and is not disguised
+  requirement: >
+    Direct-marketing communications must honestly identify the sender/supplier and
+    not use false or misleading headers, sender names or subject lines. Marketing
+    must be recognisable as such and not disguised as non-commercial content.
+  test: >
+    Review message headers and content. FAIL if sender identity is spoofed/hidden,
+    or marketing is disguised (e.g. fake "RE:" threads, misleading subject lines).
+  evidence: Message headers; sender display names; subject lines.
+  statute: Consumer Protection Act 68 of 2008 (CPA) + ECTA
+  citation: CPA s.29-30 (honest marketing); ECTA s.45
+  severity: medium
+  enforceable_from: "2011-04-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Use truthful sender identity and subject lines; make marketing clearly identifiable.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a68-08.pdf
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf
+  verification: "verified 2026-12-01"
+
+- id: EM-06
+  domain: e-marketing
+  jurisdiction: ZA
+  title: Consumers can pre-emptively block and opt out of direct marketing (CPA s.11)
+  requirement: >
+    A consumer has the right to refuse, restrict or pre-emptively block the receipt
+    of direct marketing. A supplier must provide a means to opt out, and must not
+    charge for it. Consumers may also register a pre-emptive block (e.g. a
+    recognised do-not-contact/opt-out registry).
+  test: >
+    Check whether opt-out / do-not-contact is honoured and free. FAIL if there is
+    no opt-out mechanism, opt-outs are ignored, or a registered pre-emptive block
+    is not respected.
+  evidence: Opt-out mechanism; suppression-list handling; registry checks.
+  statute: Consumer Protection Act 68 of 2008 (CPA)
+  citation: s.11 (right to restrict unwanted direct marketing)
+  severity: high
+  enforceable_from: "2011-04-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Provide a free opt-out; maintain a suppression list; respect pre-emptive blocks.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a68-08.pdf
+  verification: "verified 2026-12-01"
+
+- id: EM-07
+  domain: e-marketing
+  jurisdiction: ZA
+  title: Direct marketing is not sent during prohibited times (CPA s.12)
+  requirement: >
+    Direct marketing to consumers at home must not occur at times or on days
+    prohibited by regulation (e.g. Sundays, public holidays, and outside
+    prescribed hours). This primarily governs calling and in-person contact but
+    informs timing practice for broader direct marketing.
+  test: >
+    Review send/call scheduling. FAIL (indicator) if direct marketing calls/contact
+    are scheduled on prohibited days or outside permitted hours.
+  evidence: Campaign scheduling; call-centre hours; contact-time policy.
+  statute: Consumer Protection Act 68 of 2008 (CPA)
+  citation: s.12 and regulations (regulated times for direct marketing)
+  severity: low
+  enforceable_from: "2011-04-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Restrict direct-marketing contact to permitted days and hours.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/a68-08.pdf
+  verification: "verified 2026-12-01"
+
+- id: EM-08
+  domain: e-marketing
+  jurisdiction: ZA
+  title: Consent and opt-out records are kept to prove accountability
+  requirement: >
+    As the responsible party is accountable for lawful processing, it must be able
+    to demonstrate the consent relied on for marketing and the opt-outs it has
+    received, and must suppress opted-out contacts across channels.
+  test: >
+    Ask for consent/opt-out records for a sample campaign. FAIL (indicator) if the
+    sender cannot show the consent basis or evidence that opt-outs are suppressed.
+  evidence: Consent/opt-out logs; suppression-list exports; audit trail.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: s.8 (accountability); s.69 (direct marketing)
+  severity: medium
+  enforceable_from: "2021-07-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Log consent and opt-outs; maintain a cross-channel suppression list; retain proof.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+  verification: "verified 2026-12-01"

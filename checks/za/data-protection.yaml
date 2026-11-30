@@ -1,0 +1,290 @@
+# South Africa data protection — POPIA (Protection of Personal Information Act 4
+# of 2013). Commenced 1 Jul 2020; the one-year grace period ended and the Act
+# became FULLY ENFORCEABLE on 1 Jul 2021. Regulator: the Information Regulator
+# (South Africa). IDs DP-01..DP-11, jurisdiction ZA. Most core duties live.
+- id: DP-01
+  domain: data-protection
+  jurisdiction: ZA
+  title: Processing meets the eight conditions for lawful processing
+  requirement: >
+    A responsible party must process personal information in line with POPIA's
+    eight conditions: accountability, processing limitation (lawful, minimal),
+    purpose specification, further-processing limitation, information quality,
+    openness, security safeguards, and data-subject participation.
+  test: >
+    Review the privacy/processing notice and data practices. FAIL if processing
+    has no identified lawful basis, collects more than needed for the stated
+    purpose, reuses data for incompatible purposes, or cannot show accountability
+    for the eight conditions.
+  evidence: Privacy notice; data-collection forms; records of processing/purpose.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: s.4 and Chapter 3 (ss.8-25), the eight conditions
+  severity: high
+  enforceable_from: "2021-07-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Map each purpose to a condition; minimise fields; document accountability for all eight conditions.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+    - https://inforegulator.org.za/
+  verification: "verified 2026-12-01 (POPIA fully enforceable since 1 Jul 2021)"
+
+- id: DP-02
+  domain: data-protection
+  jurisdiction: ZA
+  title: A lawful justification (consent or other s.11 ground) exists for processing
+  requirement: >
+    Personal information may only be processed where it is justified: the data
+    subject consents, or processing is necessary for a contract, a legal
+    obligation, to protect a legitimate interest of the data subject, for a public
+    task, or for the legitimate interests of the responsible party or a third
+    party. Consent must be voluntary, specific and informed.
+  test: >
+    Identify the justification relied on. FAIL if consent is claimed but bundled,
+    pre-ticked or forced, or if no s.11 ground applies to a given processing
+    purpose. Consent withdrawal must be possible.
+  evidence: Consent banners/wording; opt-in records; lawful-basis mapping.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: s.11 (consent, justification and objection)
+  severity: high
+  enforceable_from: "2021-07-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Record a s.11 justification per purpose; make consent genuine and withdrawable.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+  verification: "verified 2026-12-01"
+
+- id: DP-03
+  domain: data-protection
+  jurisdiction: ZA
+  title: Data subjects are notified at collection (openness / privacy notice)
+  requirement: >
+    When collecting personal information, a responsible party must take reasonably
+    practicable steps to make the data subject aware of the information collected,
+    the purpose, whether supply is voluntary or mandatory, the recipients, that
+    the responsible party intends a cross-border transfer, and the data subject's
+    rights, including the right to complain to the Information Regulator.
+  test: >
+    Read the collection-point notice/privacy policy. FAIL if it omits purpose,
+    recipients, cross-border intent, the data subject's rights, or the Regulator
+    complaint route, or is not available where data is collected.
+  evidence: Privacy notice text; sign-up / checkout collection points.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: s.18 (notification to data subject); s.17 (documentation)
+  severity: high
+  enforceable_from: "2021-07-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a s.18-complete notice; link it from every collection point.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+    - https://inforegulator.org.za/
+  verification: "verified 2026-12-01"
+
+- id: DP-04
+  domain: data-protection
+  jurisdiction: ZA
+  title: An Information Officer is appointed and registered with the Information Regulator
+  requirement: >
+    Every responsible party has an Information Officer (by default the head /
+    CEO of a private body), who must be registered with the Information Regulator
+    before taking up POPIA duties. Deputy Information Officers may be designated.
+    The Information Officer must ensure POPIA compliance and handle requests.
+  test: >
+    Check whether an Information Officer is appointed and registered on the
+    Regulator's portal, and named/contactable in the privacy notice. FAIL if no
+    Information Officer is registered or there is no contact route for one.
+  evidence: Information Officer registration confirmation; privacy-notice contact; PAIA manual.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: ss.55-56 and Regulation 4 (duties & registration of Information Officers)
+  severity: high
+  enforceable_from: "2021-07-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Appoint and register the Information Officer (and any deputies) on the Regulator's portal; publish contact details.
+  sources:
+    - https://inforegulator.org.za/registration-of-information-officers/
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+  verification: "verified 2026-12-01 (registration is compulsory and a prerequisite to acting; the original 30 Jun/1 Jul 2021 registration deadline was withdrawn, but registration itself remains mandatory)"
+
+- id: DP-05
+  domain: data-protection
+  jurisdiction: ZA
+  title: Data-subject rights (access, correction, deletion, objection) are honoured
+  requirement: >
+    A data subject may request confirmation of and access to their personal
+    information, request correction or deletion of inaccurate, irrelevant,
+    excessive or unlawfully obtained data, object to processing, and not be
+    subject to certain solely-automated decision-making.
+  test: >
+    Review the rights-request route and a sample response. FAIL if there is no
+    way to request access/correction/deletion, if objection is not possible, or if
+    requests are ignored or charged beyond the prescribed fee.
+  evidence: Rights-request channel; access/correction procedure; a worked example.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: s.5 (rights); ss.23-25 (access & correction); s.71 (automated decisions)
+  severity: high
+  enforceable_from: "2021-07-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish an access/correction/deletion/objection route; log and answer requests within POPIA timeframes.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+  verification: "verified 2026-12-01"
+
+- id: DP-06
+  domain: data-protection
+  jurisdiction: ZA
+  title: Security safeguards protect the integrity and confidentiality of data (s.19)
+  requirement: >
+    A responsible party must secure the integrity and confidentiality of personal
+    information by taking appropriate, reasonable technical and organisational
+    measures to prevent loss, damage, unauthorised destruction, and unlawful
+    access or processing, informed by generally accepted information-security
+    practices.
+  test: >
+    Review the security posture (encryption in transit/at rest, access control,
+    risk assessment). FAIL if there is no evidence of reasonable safeguards, no
+    risk identification, or plainly poor controls (e.g. passwords in plaintext,
+    no TLS on data forms).
+  evidence: Security policy; TLS/encryption config; access-control and risk-assessment records.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: s.19 (security measures on integrity and confidentiality)
+  severity: high
+  enforceable_from: "2021-07-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Identify risks; apply reasonable technical/organisational safeguards; review against accepted practice.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+  verification: "verified 2026-12-01"
+
+- id: DP-07
+  domain: data-protection
+  jurisdiction: ZA
+  title: Operators (processors) are bound by a written contract and secure processing
+  requirement: >
+    Where an operator processes personal information on behalf of a responsible
+    party, it must do so only with the responsible party's knowledge/authorisation,
+    treat it as confidential, and secure it under s.19. The arrangement must be
+    governed by a written contract requiring equivalent security measures.
+  test: >
+    List processors (hosting, analytics, payment, support, email). FAIL (indicator)
+    if there is no written operator agreement imposing confidentiality and s.19-
+    equivalent security, or if operators process beyond instructions.
+  evidence: Sub-processor list; operator/data-processing agreements; security clauses.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: ss.20-21 (information processed by operator; security measures)
+  severity: medium
+  enforceable_from: "2021-07-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Put written operator agreements in place requiring confidentiality and s.19-equivalent security.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+  verification: "verified 2026-12-01"
+
+- id: DP-08
+  domain: data-protection
+  jurisdiction: ZA
+  title: Security compromises are notified to the Regulator and affected data subjects (s.22)
+  requirement: >
+    Where there are reasonable grounds to believe personal information has been
+    accessed or acquired by an unauthorised person, the responsible party must
+    notify the Information Regulator and the affected data subjects as soon as
+    reasonably possible after discovery, in the prescribed manner, unless the
+    identity cannot be established.
+  test: >
+    Review the incident-response plan. FAIL if there is no breach procedure naming
+    the Information Regulator and data-subject notification, no breach log, or no
+    notification template/criteria.
+  evidence: Incident-response/breach plan; breach log; notification templates.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: s.22 (notification of security compromises)
+  severity: high
+  enforceable_from: "2021-07-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Adopt a breach runbook that notifies the Regulator and data subjects as soon as reasonably possible; keep a breach log.
+  sources:
+    - https://inforegulator.org.za/enforcement-notices/
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+  verification: "verified 2026-12-01 (Regulator has issued enforcement notices for s.22-related failures, e.g. Dis-Chem 2023-24)"
+
+- id: DP-09
+  domain: data-protection
+  jurisdiction: ZA
+  title: Special personal information and children's data have a lawful exception
+  requirement: >
+    Processing of special personal information (religion, race, health, sex life,
+    biometric, criminal behaviour, trade-union membership, political persuasion)
+    is prohibited unless a s.27 exception or Regulator authorisation applies.
+    Processing of the personal information of children is prohibited unless a s.35
+    ground applies (e.g. competent person's consent).
+  test: >
+    Identify any special PI (health claims, biometric login, ID numbers) or
+    children's data collected. FAIL (indicator) if collected with no s.27/s.35
+    ground or Regulator authorisation.
+  evidence: Data inventory; forms capturing health/biometric/children's data; consent grounds.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: ss.26-27 (special PI); ss.34-35 (children's PI)
+  severity: high
+  enforceable_from: "2021-07-01"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Map a s.27/s.35 ground before processing special or children's data; seek Regulator authorisation where required.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+  verification: "verified 2026-12-01"
+
+- id: DP-10
+  domain: data-protection
+  jurisdiction: ZA
+  title: Cross-border transfers of personal information meet a s.72 condition
+  requirement: >
+    Personal information may be transferred to a recipient in a foreign country
+    only where: the recipient is subject to a law/binding rules/agreement giving
+    adequate, substantially similar protection; the data subject consents; the
+    transfer is necessary for a contract with or in the interest of the data
+    subject; or it benefits the data subject and consent is impracticable.
+  test: >
+    List recipients/processors outside South Africa (hosting, analytics, support).
+    FAIL if transfers occur with none of the s.72 conditions met (e.g. no adequate-
+    protection agreement and no consent).
+  evidence: Sub-processor locations; transfer agreements/clauses; consent records.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: s.72 (transfers of personal information outside the Republic)
+  severity: high
+  enforceable_from: "2021-07-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Put binding-rules/contract clauses giving substantially similar protection in place, or rely on a valid s.72 ground.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+  verification: "verified 2026-12-01"
+
+- id: DP-11
+  domain: data-protection
+  jurisdiction: ZA
+  title: Electronic direct marketing uses opt-in consent (s.69)
+  requirement: >
+    Direct marketing by means of any form of electronic communication (automated
+    calling, SMS, email) is prohibited unless the data subject has consented, or
+    is an existing customer within the s.69(3) exception. A non-customer may be
+    approached only once to request consent, in the prescribed manner (Form 4).
+  test: >
+    Review marketing opt-in. FAIL if electronic marketing is sent to non-customers
+    without prior consent, if consent is not recorded, or if the one-time consent
+    request mechanism is not used.
+  evidence: Marketing consent flow; consent/suppression records; message footers.
+  statute: Protection of Personal Information Act 4 of 2013 (POPIA)
+  citation: s.69 (direct marketing by means of unsolicited electronic communications)
+  severity: high
+  enforceable_from: "2021-07-01"
+  type: hard
+  applies_to: [website, app]
+  remediation: Collect POPIA-compliant opt-in consent (Form 4 for non-customers); keep consent and opt-out records.
+  sources:
+    - https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+  verification: "verified 2026-12-01 (see also the e-marketing pack, EM-01/EM-02)"

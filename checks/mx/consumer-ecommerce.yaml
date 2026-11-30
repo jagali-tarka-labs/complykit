@@ -1,0 +1,267 @@
+# Consumer & E-commerce domain (MEXICO) — checks obey tools/schema.json.
+# ID prefix: CP-. Jurisdiction: MX.
+#
+# Primary law: Ley Federal de Protección al Consumidor (LFPC), enforced by PROFECO.
+# E-commerce sits in LFPC art. 76 Bis (Capítulo on transactions by electronic,
+# optical or other technological means) and art. 76 Bis 1.
+#
+# CORRECTION TO THE BRIEF: NOM-247 (NOM-247-SE-2021) is NOT an e-commerce standard.
+# NOM-247-SE-2021 governs commercial information and advertising of RESIDENTIAL
+# REAL ESTATE and the minimum contents of those contracts (DOF 22-Mar-2022). It
+# is NOT cited here. The e-commerce reference instruments are LFPC art. 76 Bis,
+# the Mexican standard NMX-COE-001-SCFI-2018, the Código de Ética en materia de
+# Comercio Electrónico, and PROFECO's Distintivo Digital — the last three are
+# VOLUNTARY, so they are marked as indicators.
+#
+# Dec 2025 reform: a decree published in the DOF on 12 December 2025 added
+# fractions VIII and IX to art. 76 Bis (recurring charges; immediate
+# cancellation of subscriptions/memberships). Entry into force reported as the
+# day after publication (~13-Dec-2025); the exact transitory is unverified.
+# Verified 2026-12-01. Not legal advice.
+
+- id: CP-01
+  domain: consumer-ecommerce
+  jurisdiction: MX
+  title: "Supplier identity and physical contact details disclosed"
+  requirement: >
+    A supplier selling through electronic means must disclose its legal name /
+    denomination, physical address (domicilio), telephone and electronic contact
+    so the consumer can locate and reach it before and after the purchase.
+  test: >
+    Inspect the storefront footer, terms and checkout. FAIL if the trading entity,
+    a physical address in Mexico and a working contact channel are not all
+    disclosed.
+  evidence: Footer/"about"/contact pages; checkout confirmation; legal notice.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 76 Bis, fr. III (physical address, phone and means for claims before closing)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Publish the legal entity, a Mexican physical address, phone and email reachable by consumers."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+    - https://www.diputados.gob.mx/LeyesBiblio/ref/lfpc.htm
+  verification: "verified 2026-12-01 (art. 76 Bis fr. III supplier address/contact confirmed via sdv.com.mx compendium statute text)"
+
+- id: CP-02
+  domain: consumer-ecommerce
+  jurisdiction: MX
+  title: "Full price and all charges shown before the consumer commits"
+  requirement: >
+    Before the transaction is confirmed, the supplier must give the consumer the
+    total price and all applicable charges (taxes, shipping, handling, surcharges),
+    the terms and conditions, and the accepted means of payment, clearly and
+    truthfully.
+  test: >
+    Walk checkout to the confirmation step. FAIL if the all-in price (incl. IVA,
+    shipping and fees) is not shown before the consumer confirms, or fees appear
+    only after payment.
+  evidence: Screenshots of cart, shipping/fee breakdown and confirmation screen.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 76 Bis, fr. V (consumer may know all terms, conditions, costs, additional charges and payment methods)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Show the all-in price and every charge before the confirm/pay step."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+  verification: "verified 2026-12-01 (art. 76 Bis fr. V right-to-know-all-costs confirmed via sdv.com.mx compendium statute text)"
+
+- id: CP-03
+  domain: consumer-ecommerce
+  jurisdiction: MX
+  title: "Transaction terms confirmable and a record provided"
+  requirement: >
+    The consumer must be able to know the full terms before confirming, and the
+    supplier must provide confirmation / a record of the transaction (what was
+    bought, price, supplier identity).
+  test: >
+    Complete a test order. FAIL if the consumer cannot review full terms before
+    confirming, or receives no order confirmation/record.
+  evidence: The pre-confirmation review screen; the confirmation email/record.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 76 Bis, fr. V (consumer may know all terms before the operation)"
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Add a review step and send an order confirmation with full details."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+  verification: "verified 2026-12-01 (art. 76 Bis fr. V confirmed via sdv.com.mx compendium; confirmation-record practice is good-practice framing)"
+
+- id: CP-04
+  domain: consumer-ecommerce
+  jurisdiction: MX
+  title: "Recurring/automatic charges disclosed with express consent and renewal notice"
+  requirement: >
+    If a service involves automatic recurring charges, the supplier must disclose
+    this clearly and prominently — frequency, amount and charge date — and obtain
+    the consumer's express, informed authorisation. Where a contract auto-renews,
+    the supplier must warn at least five calendar days in advance and let the
+    consumer cancel without penalty.
+  test: >
+    Check any subscription/auto-renew offer. FAIL if recurring terms are hidden or
+    not expressly authorised, or auto-renewal lacks a 5-day advance notice and a
+    penalty-free cancellation.
+  evidence: Subscription signup UI; the recurring-charge disclosure; renewal notices.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 76 Bis, fr. VIII (added DOF 12-Dec-2025)"
+  severity: high
+  enforceable_from: "2025-12-13"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Disclose recurring terms, capture express consent, and send a 5-day renewal notice allowing free cancellation."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/ref/lfpc.htm
+    - https://dof.gob.mx/nota_detalle.php?codigo=5775999&fecha=12/12/2025
+  verification: "verified 2026-12-01 (art. 76 Bis fr. VIII, added by DOF 12-Dec-2025, confirmed via sdv.com.mx compendium statute text; entry-into-force ~13-Dec-2025 is a secondary-source inference, transitory unverified)"
+
+- id: CP-05
+  domain: consumer-ecommerce
+  jurisdiction: MX
+  title: "Subscriptions and memberships cancellable immediately"
+  requirement: >
+    The supplier must provide mechanisms to cancel services, subscriptions or
+    memberships immediately (de manera inmediata), without prejudice to what the
+    contract validly provides.
+  test: >
+    Try to cancel a subscription. FAIL if cancellation is unavailable online,
+    requires calling/retention gauntlets, or is materially harder than signing up.
+  evidence: The cancellation flow vs the signup flow.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 76 Bis, fr. IX (added DOF 12-Dec-2025)"
+  severity: high
+  enforceable_from: "2025-12-13"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Offer an immediate self-service cancellation at least as easy as signup."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/ref/lfpc.htm
+    - https://dof.gob.mx/nota_detalle.php?codigo=5775999&fecha=12/12/2025
+  verification: "verified 2026-12-01 (art. 76 Bis fr. IX immediate cancellation, added by DOF 12-Dec-2025, confirmed via sdv.com.mx compendium statute text; entry-into-force ~13-Dec-2025 is a secondary-source inference, transitory unverified)"
+
+- id: CP-06
+  domain: consumer-ecommerce
+  jurisdiction: MX
+  title: "Consumer information kept confidential and used only as agreed"
+  requirement: >
+    In electronic transactions the supplier must use the information the consumer
+    provides confidentially and may not disseminate or transmit it to other
+    suppliers without the consumer's express authorisation; it must also use
+    technical elements to give security and confidentiality to the information.
+  test: >
+    Review data handling and third-party sharing in the e-commerce flow. FAIL if
+    consumer data is shared/sold without express authorisation, or the checkout
+    lacks basic security (e.g. no TLS).
+  evidence: Privacy terms; third-party integrations; TLS/security of the checkout.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 76 Bis, fr. I (confidentiality, no unauthorised sharing) and fr. II (technical security elements)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Secure the checkout, restrict data to the agreed purpose, and get express consent before any sharing."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+  verification: "verified 2026-12-01 (art. 76 Bis fr. I confidentiality and fr. II security confirmed via sdv.com.mx compendium statute text)"
+
+- id: CP-07
+  domain: consumer-ecommerce
+  jurisdiction: MX
+  title: "Adhesion contracts: clear, in Spanish, no abusive clauses"
+  requirement: >
+    Adhesion contracts (contratos de adhesión) used online must be written in
+    Spanish, in legible terms, must not contain abusive or unfair clauses, and —
+    where a contract type is subject to a registration requirement — must be
+    registered with PROFECO.
+  test: >
+    Read the terms of service / contract. FLAG clauses that waive consumer rights,
+    impose one-sided penalties, or are not in clear Spanish; confirm registration
+    where the contract type requires it.
+  evidence: The terms/contract text; any PROFECO registration number.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "arts. 85-87, 90 (contratos de adhesión); art. 90 (abusive clauses void)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: "Rewrite terms in clear Spanish, strip abusive clauses, register the contract type if required."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+  verification: "adhesion-contract regime confirmed in substance; arts. 85-90 from secondary/recall, exact article numbers not read in statute text"
+
+- id: CP-08
+  domain: consumer-ecommerce
+  jurisdiction: MX
+  title: "Advertised price and conditions honoured; no misleading commercial info"
+  requirement: >
+    Commercial information and advertising must be truthful, verifiable and clear,
+    free of text or images that mislead or confuse. The supplier must honour the
+    advertised price, terms and conditions, and any promotion offered.
+  test: >
+    Compare advertised price/promotion with the price charged and the conditions
+    delivered. FAIL if the charged price exceeds the advertised one, or advertised
+    conditions are not honoured.
+  evidence: Advertised listing vs final cart; promotion terms.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "art. 32 (truthful advertising); honour-offered-terms duty (art. 7, number from recall)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: "Charge the advertised price; honour promotions; fix misleading listings."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+  verification: "verified 2026-12-01 (art. 32 truthful/non-misleading advertising confirmed via sdv.com.mx compendium; art. 7 number from recall)"
+
+- id: CP-09
+  domain: consumer-ecommerce
+  jurisdiction: MX
+  title: "Warranties, returns and cancellation rights disclosed"
+  requirement: >
+    The supplier must disclose warranty terms and the consumer's rights to return
+    defective goods or, for certain sales, to cancel within the statutory window.
+    Goods/services must match what was offered.
+  test: >
+    Check for published warranty, return and cancellation terms. FLAG if absent,
+    or if they purport to exclude statutory consumer remedies.
+  evidence: Warranty/returns/cancellation pages.
+  statute: "Ley Federal de Protección al Consumidor"
+  citation: "arts. 92-93 (returns/remedies); art. 56 (5-day cancellation for applicable sales)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: "Publish warranty, return and cancellation terms consistent with the LFPC."
+  sources:
+    - https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf
+  verification: "warranty/return/cancellation rights exist under the LFPC; arts. 92-93 and 56 from recall, exact article numbers not read in statute text"
+
+- id: CP-10
+  domain: consumer-ecommerce
+  jurisdiction: MX
+  title: "Voluntary e-commerce standards and PROFECO Distintivo Digital"
+  requirement: >
+    Beyond the mandatory LFPC rules, suppliers may adopt the Mexican standard
+    NMX-COE-001-SCFI-2018, the Código de Ética en materia de Comercio Electrónico,
+    and PROFECO's Distintivo Digital. These are voluntary, but once adopted the
+    commitments become binding on the supplier.
+  test: >
+    If the site displays the Distintivo Digital or claims adherence to the e-
+    commerce code/NMX, verify the commitments are actually met. FLAG a displayed
+    badge without the underlying practices.
+  evidence: Any Distintivo Digital badge; stated code/NMX adherence; matching practices.
+  statute: "NMX-COE-001-SCFI-2018 / Código de Ética en Comercio Electrónico / Distintivo Digital PROFECO (voluntary)"
+  citation: "LFPC art. 76 Bis 1 (reference to NMX-COE-001-SCFI-2018)"
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: "Only display the badge/claims if the underlying voluntary commitments are met."
+  sources:
+    - https://www.gob.mx/cms/uploads/attachment/file/621262/Acuerdo_por_el_que_se_emite_el_Codigo_de_Etica_en_materia_de_Comercio_Electronico.pdf
+    - https://www.gob.mx/cms/uploads/attachment/file/621261/Acuerdo_por_el_que_se_dan_a_conocer_los_lineamientos_para_la_solicitud__uso_y_registro_del_Distintivo_Digital_Profeco.pdf
+  verification: "verified 2026-12-01 (art. 76 Bis 1 reference to NMX confirmed via sdv.com.mx compendium; voluntary instruments; NOM-247-SE-2021 confirmed to be a REAL-ESTATE norm, not e-commerce, so excluded)"

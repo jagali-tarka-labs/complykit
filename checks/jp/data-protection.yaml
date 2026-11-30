@@ -1,0 +1,270 @@
+# Data protection domain (JP) — checks obey tools/schema.json.
+# ID prefix: DP-. Instrument:
+#   - Act on the Protection of Personal Information (APPI / 個人情報の保護に関する法律),
+#     Act No. 57 of 2003, as amended. The major amendment in force since 1 April 2022
+#     made (a) breach reporting to the Personal Information Protection Commission (PPC)
+#     and notice to affected individuals MANDATORY, (b) tightened cross-border transfer,
+#     and (c) added pseudonymously-processed and personally-referable information.
+#   - Article numbers below are from the PPC's consolidated English translation of the
+#     APPI as in force from 1 April 2023 (japaneselawtranslation.go.jp view/4241).
+#   - A further triennial-review amendment (Act No. 56 of 2026) was promulgated
+#     17 July 2026 and enters into force within two years of promulgation; its exact
+#     commencement is set by Cabinet Order and most detail is left to future rules.
+#     See DP-10. Dates verified 2026-12-01 (web search + PPC/JLT primary text).
+# Not legal advice. See docs/jp/data-protection.md. Regulator: ppc.go.jp
+
+- id: DP-01
+  domain: data-protection
+  jurisdiction: JP
+  title: "Purpose of use is specified as far as possible"
+  requirement: >
+    A personal-information-handling business operator must specify the purpose of
+    using personal information as far as possible, and must not use it beyond the
+    scope of the specified purpose without the individual's consent. The privacy
+    policy / notice must state concrete purposes of use, not a vague catch-all.
+  test: >
+    Read the privacy policy. FAIL if no purpose of use is stated, or purposes are so
+    broad ("for our business") that the individual cannot foresee how data is used.
+  evidence: Privacy-policy text; any purpose-of-use notice shown at collection.
+  statute: Act on the Protection of Personal Information (APPI), Act No. 57 of 2003
+  citation: Art 17 (specifying purpose of use); Art 18 (restriction on use beyond purpose)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: State concrete purposes of use in the policy; keep use within them or obtain consent.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en
+    - https://www.ppc.go.jp/en/legal/
+  verification: "verified 2026-12-01 (Art 17 purpose-specification read from PPC consolidated APPI translation, in force 1 Apr 2023); Art 18 use-restriction cross-reference from recall"
+
+- id: DP-02
+  domain: data-protection
+  jurisdiction: JP
+  title: "Purpose of use notified or publicly announced on acquisition"
+  requirement: >
+    On acquiring personal information, the operator must promptly notify the individual
+    of, or publicly announce, the purpose of use (unless it was announced in advance).
+    Where information is obtained directly in writing/electronically (e.g. a web form),
+    the purpose must be expressly shown to the individual beforehand.
+  test: >
+    FAIL if a signup/checkout/contact form collects personal data with no purpose-of-use
+    notice shown at or before collection and no publicly announced privacy policy.
+  evidence: Collection forms; placement and timing of the purpose-of-use notice.
+  statute: Act on the Protection of Personal Information (APPI)
+  citation: Art 21 (notice or public announcement of purpose of use on acquisition)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Show or link the purpose of use at the point of collection; publish the privacy policy.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en
+  verification: "verified 2026-12-01 (Art 21 read from PPC consolidated APPI translation)"
+
+- id: DP-03
+  domain: data-protection
+  jurisdiction: JP
+  title: "Consent obtained before acquiring special care-required personal information"
+  requirement: >
+    An operator must not acquire "special care-required personal information"
+    (sensitive data: race, creed, social status, medical history, criminal record,
+    victim-of-crime facts, etc.) without the individual's prior consent, save for
+    limited statutory exceptions.
+  test: >
+    FAIL if the service collects sensitive categories (health, religion, criminal
+    record, etc.) without an explicit prior consent step and a lawful basis.
+  evidence: What categories are collected; the consent mechanism for sensitive data.
+  statute: Act on the Protection of Personal Information (APPI)
+  citation: Art 20, para 2 (restriction on acquiring special care-required personal information); Art 2, para 3 (definition)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add explicit prior consent before collecting any sensitive category, or stop collecting it.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en
+  verification: "verified 2026-12-01 (Art 20(2) acquisition restriction read from PPC consolidated APPI translation); Art 2(3) definition reference from recall"
+
+- id: DP-04
+  domain: data-protection
+  jurisdiction: JP
+  title: "Data breach reported to the PPC (mandatory since Apr 2022)"
+  requirement: >
+    Since the 1 April 2022 amendment, reporting a leak/loss/damage of personal data to
+    the Personal Information Protection Commission is mandatory where the incident is
+    one of: (i) special care-required personal information; (ii) data likely to cause
+    property damage; (iii) a breach caused by an intentional/malicious act (e.g.
+    ransomware, unauthorised access); or (iv) a breach affecting more than 1,000
+    individuals. A preliminary report is due promptly (guidance: within 3-5 days) and a
+    definite report within 30 days (60 days in certain cases - confirm which trigger).
+  test: >
+    FAIL if the operator has no breach-response procedure that triggers a PPC report in
+    the four mandatory scenarios within the required timelines.
+  evidence: Incident-response / breach procedure; evidence of PPC reporting pathway.
+  statute: Act on the Protection of Personal Information (APPI)
+  citation: Art 26, para 1 (report to the PPC); APPI Enforcement Rules (triggers, 3-5 day / 30-60 day deadlines)
+  severity: critical
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Adopt a breach procedure that reports qualifying incidents to the PPC within the deadlines.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en
+    - https://www.ppc.go.jp/en/
+  verification: "Art 26(1) verified 2026-12-01 (PPC consolidated APPI translation); four triggers, 3-5 day preliminary and 30-day (60 in certain cases) final deadlines from web search (secondary: DLA Piper) - which trigger gets 60 days is NOT confirmed; verify day counts against the PPC Enforcement Rules/guidelines"
+
+- id: DP-05
+  domain: data-protection
+  jurisdiction: JP
+  title: "Affected individuals notified of a qualifying breach"
+  requirement: >
+    In the same mandatory scenarios as DP-04, the operator must also notify the affected
+    individuals of the breach, promptly and according to the circumstances. If direct
+    notice is difficult, it must take substitute measures (e.g. public announcement plus
+    an enquiry channel) to protect the individuals' rights and interests.
+  test: >
+    FAIL if the breach procedure reports to the PPC but has no step to notify affected
+    individuals (or a substitute measure where notice is impracticable).
+  evidence: Breach procedure's individual-notification step; any substitute-notice plan.
+  statute: Act on the Protection of Personal Information (APPI)
+  citation: Art 26, para 2 (notification to the principal / affected individual)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Add prompt individual notification (or a substitute measure) to the breach procedure.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en
+    - https://www.ppc.go.jp/en/
+  verification: "verified 2026-12-01 (Art 26(2) read from PPC consolidated APPI translation); 'promptly, no fixed deadline' from web search (secondary)"
+
+- id: DP-06
+  domain: data-protection
+  jurisdiction: JP
+  title: "Cross-border transfer rests on a valid basis"
+  requirement: >
+    Providing personal data to a third party in a foreign country requires one of:
+    (a) the individual's consent given after information about the destination country
+    and its protections; (b) transfer to a country recognised as having an equivalent
+    system (the EEA and the UK are designated); or (c) the recipient having established
+    standards equivalent to APPI with ongoing measures to ensure continued compliance.
+  test: >
+    FAIL if personal data is sent to overseas processors/affiliates with no consent
+    (with the required cross-border information), no adequacy designation, and no
+    APPI-equivalent safeguard and monitoring in place.
+  evidence: Data-flow map of overseas transfers; consent text; processor safeguards.
+  statute: Act on the Protection of Personal Information (APPI)
+  citation: Art 28 (restriction on provision to a third party in a foreign country)
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Base each overseas transfer on informed consent, an adequacy designation (EEA/UK), or equivalent safeguards with monitoring.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en
+    - https://www.ppc.go.jp/en/
+  verification: "verified 2026-12-01 (Art 28 cross-border restriction read from PPC consolidated APPI translation); the EEA/UK adequacy-equivalence designations are from recall - confirm the current designated-country list on the PPC"
+
+- id: DP-07
+  domain: data-protection
+  jurisdiction: JP
+  title: "Individual can obtain disclosure, correction and cessation of retained data"
+  requirement: >
+    An individual may demand disclosure of their retained personal data (including in an
+    electromagnetic/printed form they specify), correction/addition/deletion of inaccurate
+    data, and cessation of use or third-party provision where the data is mishandled or no
+    longer needed. The operator must respond without delay and name how to make a request.
+  test: >
+    FAIL if the privacy policy names no route to request disclosure/correction/cessation,
+    or the operator does not act on such requests.
+  evidence: The policy's data-subject request procedure; a test request if feasible.
+  statute: Act on the Protection of Personal Information (APPI)
+  citation: Art 33 (disclosure); Art 34 (correction); Art 35 (cessation of use / provision)
+  severity: medium
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a request route for disclosure, correction and cessation and respond without delay.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en
+  verification: "verified 2026-12-01 (Arts 33-35 read from PPC consolidated APPI translation)"
+
+- id: DP-08
+  domain: data-protection
+  jurisdiction: JP
+  title: "Pseudonymously processed information handled under its own regime"
+  requirement: >
+    "Pseudonymously processed information" (data processed so an individual cannot be
+    identified without collation with other information) introduced in the 2022 amendment
+    is subject to specific duties: process per PPC standards, do not re-identify, control
+    deleted-information/added codes, and restrict third-party provision. If an operator
+    relies on this category (e.g. for analytics/AI), the duties must be met.
+  test: >
+    FLAG if the operator claims to use pseudonymised data to relax obligations but cannot
+    show it meets the pseudonymously-processed-information standards and no-re-identification rule.
+  evidence: Whether pseudonymised data is used; the processing/standard applied.
+  statute: Act on the Protection of Personal Information (APPI)
+  citation: Art 41 (pseudonymously processed information - duties); Art 2, para 5 (definition)
+  severity: low
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Apply the pseudonymously-processed-information standards and no-re-identification duty before relying on the category.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en
+  verification: "verified 2026-12-01 (Art 41 / Art 2(5) read from PPC consolidated APPI translation)"
+
+- id: DP-09
+  domain: data-protection
+  jurisdiction: JP
+  title: "Personally-referable (personal-related) information transfers confirm recipient consent"
+  requirement: >
+    "Personally referable information" (information about a living individual that is not
+    itself personal information, personal data, etc. - e.g. cookie-linked browsing data)
+    may not be provided to a third party who is expected to acquire it as personal data
+    unless it is confirmed that the individual has consented to that acquisition. This
+    targets ad-tech data sharing (e.g. tag/DMP transfers).
+  test: >
+    FLAG if the site shares cookie/identifier-based user data with ad/analytics third
+    parties who will tie it to a person, without confirming the individual's consent.
+  evidence: Third-party tags/SDKs and data shared; consent handling for such transfers.
+  statute: Act on the Protection of Personal Information (APPI)
+  citation: Art 31 (provision of personally referable information to a third party); Art 2, para 7 (definition)
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Confirm the individual's consent before sharing personally-referable data with third parties who will acquire it as personal data.
+  sources:
+    - https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en
+  verification: "verified 2026-12-01 (Art 31 / Art 2(7) read from PPC consolidated APPI translation)"
+
+- id: DP-10
+  domain: data-protection
+  jurisdiction: JP
+  title: "Readiness for the 2026 APPI amendment (Act No. 56 of 2026)"
+  requirement: >
+    The triennial-review amendment (reported as Act No. 56 of 2026, promulgated 17 July
+    2026) tightens handling of
+    heightened-protection data (children under 16 require guardian consent; "specified
+    biometric personal information" gets transparency duties and cannot be shared on an
+    opt-out basis), adds an administrative monetary penalty (surcharge) for serious
+    large-scale violations, and relaxes consent for certain statistical/AI uses. It
+    enters into force within two years of promulgation on a date set by Cabinet Order,
+    with detail left to future rules.
+  test: >
+    FLAG if the operator handles children's data or biometric data, or large-scale
+    personal data, and has no plan to meet the new duties before the amendment commences.
+  evidence: Whether children's/biometric/large-scale data is handled; a readiness plan.
+  statute: Act Partially Amending the APPI and Other Laws, Act No. 56 of 2026
+  citation: Promulgated 17 Jul 2026; in force within 2 years of promulgation (date by Cabinet Order)
+  severity: low
+  enforceable_from: "2028-07-16"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Track the Cabinet Order commencement; prepare for children/biometric duties and the surcharge regime.
+  sources:
+    - https://www.ppc.go.jp/en/
+    - https://www.bakermckenzie.com/en/insight/publications/2026/05/japan-appi-reform-key-changes
+  verification: "unverified - Act No. 56 of 2026 and the 17 Jul 2026 promulgation are from a web-search summary (secondary); the fetched Baker McKenzie (May 2026) piece still describes a bill and says it enters into force within 2 years of promulgation with detail in future rules; enforceable_from 2028-07-16 is an outer-bound estimate, not a set date - confirm the Act number, promulgation and commencement on the PPC"

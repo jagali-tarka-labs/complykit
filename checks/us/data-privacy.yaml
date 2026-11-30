@@ -1,0 +1,345 @@
+# DATA PRIVACY domain (United States). Checks obey tools/schema.json. ID prefix DP-.
+# jurisdiction: US on every check.
+#
+# There is NO single federal consumer-privacy law. Privacy is a patchwork of:
+#   (a) ~24 state comprehensive consumer-privacy laws (as of Oct 2026) — California
+#       (CCPA as amended by CPRA) is the anchor; Virginia (VCDPA), Colorado (CPA),
+#       Connecticut (CTDPA), Utah (UCPA) led the first wave, followed by ~19 more.
+#       These share a COMMON core (notice, opt-outs, data-subject rights,
+#       non-discrimination) with state-specific variations. We write to the COMMON
+#       obligations and flag threshold/state-specific items as `indicator`.
+#   (b) sectoral federal laws — COPPA (children <13), HIPAA (health), GLBA (financial).
+# Applicability is threshold-based, so most "which law applies" questions are indicators.
+
+- id: DP-01
+  domain: data-privacy
+  jurisdiction: US
+  title: "Privacy notice meets the state comprehensive-privacy-law core"
+  requirement: >
+    State comprehensive privacy laws (CCPA/CPRA, VCDPA, CPA, CTDPA and the ~20-state
+    family) each require a clear privacy notice/policy disclosing the categories of
+    personal data collected, the purposes, categories of third parties/recipients,
+    whether data is sold or shared/used for targeted advertising, consumer rights,
+    and how to exercise them. California also requires disclosure of retention periods
+    and categories of sources.
+  test: >
+    Read the privacy policy. FAIL if there is no privacy notice, or if it omits
+    categories collected, purposes, sale/share or targeted-advertising disclosure,
+    the list of consumer rights, and a method to exercise them.
+  evidence: Full privacy-policy text; "last updated" date; linked rights-request mechanism.
+  statute: "California Consumer Privacy Act (as amended by CPRA); state comprehensive privacy acts (VA, CO, CT, et al.)"
+  citation: "Cal. Civ. Code s. 1798.100, 1798.130(a)(5); analogous state notice provisions"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Publish a privacy notice covering the state-law core; keep it current and version-dated.
+  sources:
+    - https://oag.ca.gov/privacy/ccpa
+    - https://cppa.ca.gov/regulations/
+  verification: "verified 2026-12-01 (CCPA/CPRA in force; ~24 states have comprehensive laws per MultiState Oct 2026)"
+
+- id: DP-02
+  domain: data-privacy
+  jurisdiction: US
+  title: "Do Not Sell or Share link and a working opt-out of sale/sharing"
+  requirement: >
+    Where a business sells personal information or shares it for cross-context
+    behavioral advertising, California requires a clear "Do Not Sell or Share My
+    Personal Information" link (and may use an Opt-Out Preference Signal / privacy
+    option). Most state laws provide an equivalent right to opt out of sale and of
+    targeted advertising. The opt-out must be functional, not merely a dead link.
+  test: >
+    If the site uses ad/analytics trackers or sells data, look for a "Do Not Sell or
+    Share My Personal Information" (or "Your Privacy Choices") link, usually in the
+    footer. FAIL if it is missing where selling/sharing occurs, or if clicking it does
+    nothing / does not stop the sale or sharing.
+  evidence: Footer links; opt-out flow; network/tracker behaviour before and after opt-out.
+  statute: "CCPA/CPRA; state comprehensive privacy acts"
+  citation: "Cal. Civ. Code s. 1798.120, 1798.135; state opt-out provisions"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Add a working "Your Privacy Choices" / Do-Not-Sell-or-Share control that actually suppresses sale/sharing.
+  sources:
+    - https://oag.ca.gov/privacy/ccpa
+    - https://cppa.ca.gov/regulations/
+  verification: "verified 2026-12-01 (s. 1798.120/.135; 'Your Privacy Choices' icon permitted under CPRA regs)"
+
+- id: DP-03
+  domain: data-privacy
+  jurisdiction: US
+  title: "Honor Global Privacy Control / Opt-Out Preference Signals"
+  requirement: >
+    California requires businesses to treat a user-enabled Opt-Out Preference Signal
+    (e.g., Global Privacy Control / GPC) as a valid request to opt out of sale/sharing.
+    Colorado and Connecticut require honoring a Universal Opt-Out Mechanism; several
+    other state laws mandate the same. The signal must be detected and acted on
+    automatically.
+  test: >
+    Visit with GPC enabled (e.g., a browser/extension that sends Sec-GPC: 1). FAIL if
+    the site continues to sell/share data or does not reflect an opt-out state for a
+    California/Colorado/Connecticut-style visitor despite the signal.
+  evidence: Request headers (Sec-GPC); opt-out state in UI/cookies; tracker behaviour with GPC on.
+  statute: "CCPA/CPRA regulations; Colorado Privacy Act; Connecticut Data Privacy Act"
+  citation: "Cal. Code Regs. tit. 11 (CCPA regs, opt-out preference signals); Colo. Rev. Stat. 6-1-1313; Conn. UOOM provisions"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Detect GPC/Sec-GPC and universal opt-out signals server- and client-side; wire them to the opt-out.
+  sources:
+    - https://oag.ca.gov/privacy/ccpa
+    - https://coag.gov/resources/colorado-privacy-act/
+  verification: "verified 2026-12-01 (CA requires honoring GPC; CO/CT require universal opt-out mechanism)"
+
+- id: DP-04
+  domain: data-privacy
+  jurisdiction: US
+  title: "Sensitive data: opt-out (California) / opt-in consent (most states)"
+  requirement: >
+    Sensitive personal data (precise geolocation, race/ethnicity, religion, health,
+    sexual orientation, biometric/genetic data, government IDs, children's data, etc.)
+    gets heightened treatment. California gives a right to Limit Use of Sensitive
+    Personal Information; Virginia, Colorado, Connecticut and most other state laws
+    require opt-in consent BEFORE processing sensitive data. The applicable rule
+    depends on the resident's state.
+  test: >
+    Identify any sensitive-data collection. For California visitors, flag if there is no
+    "Limit the Use of My Sensitive Personal Information" control where required. For
+    VA/CO/CT-style states, flag if sensitive data is processed without prior opt-in
+    consent. Routed to counsel because the correct mechanism is state-specific.
+  evidence: Data-collection inventory; consent/limit controls; which states' residents are served.
+  statute: "CCPA/CPRA; VCDPA; CPA; CTDPA and state analogs"
+  citation: "Cal. Civ. Code s. 1798.121; Va. Code 59.1-578(A)(5); Colo. Rev. Stat. 6-1-1308(7)"
+  severity: high
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: For sensitive data, add CA "Limit Use" control AND opt-in consent for opt-in states; confirm scope with counsel.
+  sources:
+    - https://oag.ca.gov/privacy/ccpa
+    - https://law.lis.virginia.gov/vacodefull/title59.1/chapter53/
+  verification: "verified 2026-12-01 (CA = opt-out/limit; most other states = opt-in for sensitive data)"
+
+- id: DP-05
+  domain: data-privacy
+  jurisdiction: US
+  title: "Data-subject rights (access, delete, correct, portability) are offered"
+  requirement: >
+    State comprehensive laws grant consumers rights to access/know, delete, correct,
+    and obtain a portable copy of their personal data, plus the right to opt out of
+    sale/sharing/targeted advertising. The business must give at least one designated
+    request method (California requires a toll-free number or online method for most
+    businesses) and respond within the statutory window (generally 45 days, extendable).
+  test: >
+    Look for a rights-request mechanism (web form, email, toll-free number). FAIL if
+    consumers cannot submit access/deletion/correction requests, or no method is
+    provided. Flag if only one method exists where two are required (CA).
+  evidence: Rights-request page/form; stated response timeline; identity-verification steps.
+  statute: "CCPA/CPRA; state comprehensive privacy acts"
+  citation: "Cal. Civ. Code s. 1798.100-.106, .130; analogous state rights provisions"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Provide an accessible rights-request flow (access/delete/correct/portability) and meet the 45-day response window.
+  sources:
+    - https://oag.ca.gov/privacy/ccpa
+    - https://cppa.ca.gov/regulations/
+  verification: "verified 2026-12-01 (access/delete/correct/portability common across state laws; 45-day default response)"
+
+- id: DP-06
+  domain: data-privacy
+  jurisdiction: US
+  title: "No discrimination or dark-pattern coercion for exercising privacy rights"
+  requirement: >
+    A business must not retaliate against or deny goods/services to a consumer for
+    exercising privacy rights, and consent/opt-out interfaces must not use dark
+    patterns. Under CPRA, consent obtained through a dark pattern is not valid consent.
+    Financial incentives for data are allowed only if disclosed and not unjust.
+  test: >
+    Exercise an opt-out/deletion and continue using the service. Flag if the user is
+    penalised, blocked, or charged differently without a disclosed, reasonable
+    incentive program, or if the opt-out UI uses confusing wording, unequal choices,
+    or extra friction (dark pattern).
+  evidence: Opt-out flow vs opt-in flow symmetry; any service denial or price change; consent UI copy.
+  statute: "CCPA/CPRA; state comprehensive privacy acts"
+  citation: "Cal. Civ. Code s. 1798.125; CPRA dark-pattern definition s. 1798.140(l)"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Keep opt-out as easy as opt-in; remove dark patterns; disclose any financial incentive program.
+  sources:
+    - https://oag.ca.gov/privacy/ccpa
+    - https://cppa.ca.gov/regulations/
+  verification: "verified 2026-12-01 (non-discrimination s. 1798.125; CPRA invalidates dark-pattern 'consent')"
+
+- id: DP-07
+  domain: data-privacy
+  jurisdiction: US
+  title: "Opt-out of targeted advertising and profiling"
+  requirement: >
+    Most state comprehensive laws give consumers the right to opt out of (1) targeted/
+    cross-context behavioral advertising and (2) profiling that produces legal or
+    similarly significant effects. The opt-out must be available and must suppress
+    behavioral-ad data flows.
+  test: >
+    If behavioral advertising runs (ad pixels, audience sharing), check for a
+    targeted-advertising opt-out (often via "Your Privacy Choices"/Do-Not-Sell-or-Share
+    or a dedicated control). FAIL if none exists; flag if profiling with significant
+    effects has no opt-out.
+  evidence: Ad/tracking tags; opt-out control; data flows before/after opt-out.
+  statute: "State comprehensive privacy acts (VA, CO, CT, et al.); CCPA/CPRA (sharing)"
+  citation: "Va. Code 59.1-577(A)(5); Colo. Rev. Stat. 6-1-1306; Cal. Civ. Code s. 1798.120 (sharing)"
+  severity: high
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app, marketplace]
+  remediation: Add a targeted-advertising/profiling opt-out and ensure it stops behavioral-ad data sharing.
+  sources:
+    - https://law.lis.virginia.gov/vacodefull/title59.1/chapter53/
+    - https://coag.gov/resources/colorado-privacy-act/
+  verification: "verified 2026-12-01 (targeted-ad + profiling opt-out common across state family)"
+
+- id: DP-08
+  domain: data-privacy
+  jurisdiction: US
+  title: "Determine which state privacy laws actually apply (thresholds)"
+  requirement: >
+    State laws apply based on thresholds that differ by state — e.g., California:
+    >$25M annual revenue, OR buy/sell/share personal data of 100,000+ consumers/
+    households, OR 50%+ revenue from selling data (threshold figures are CPI-adjusted).
+    Most other states: processing data of 100,000+ residents (or 25,000+ if 25%+/50%+
+    revenue from sale). Nonprofits and B2B/employee data are treated differently by
+    state. The patchwork makes applicability a counsel question.
+  test: >
+    Estimate residents' data processed and revenue against each state's threshold.
+    Flag for counsel review if the business is near or over any state's threshold, or
+    if it serves residents of multiple states. Not a pass/fail from the UI alone.
+  evidence: Data-volume estimates; revenue; states of customers; data-sale revenue share.
+  statute: "CCPA/CPRA and each state comprehensive privacy act (applicability sections)"
+  citation: "Cal. Civ. Code s. 1798.140(d) (CPI-adjusted thresholds); state applicability provisions"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Map data volumes and revenue to each state's thresholds with counsel; the patchwork is state-specific.
+  sources:
+    - https://oag.ca.gov/privacy/ccpa
+    - https://www.multistate.us/insider/2026/10/28/twenty-four-states-now-have-comprehensive-consumer-privacy-laws
+  verification: "verified 2026-12-01 (thresholds are CPI-adjusted and state-specific; ~24 states have ENACTED comprehensive laws per MultiState Oct 2026, fewer fully in effect)"
+
+- id: DP-09
+  domain: data-privacy
+  jurisdiction: US
+  title: "COPPA: verifiable parental consent for children under 13"
+  requirement: >
+    If a site/app/service is directed to children under 13, or the operator has actual
+    knowledge it collects personal data from under-13 users, COPPA requires a clear
+    children's privacy notice, verifiable parental consent BEFORE collection, a parental
+    right to review/delete, data minimization, and reasonable security. The 2025 amended
+    COPPA Rule (effective 23 Jun 2025; most provisions compliance by 22 Apr 2026) adds
+    separate consent for third-party disclosures (e.g., targeted ads, certain AI uses)
+    and new verifiable-consent methods.
+  test: >
+    If the service targets children or knowingly collects under-13 data, FAIL if there
+    is no children's notice and no verifiable parental consent mechanism before
+    collection, or if third-party disclosures lack separate consent (post-2025 amended Rule).
+  evidence: Child-directed status; age gate; parental-consent flow; children's privacy notice.
+  statute: "Children's Online Privacy Protection Act; COPPA Rule (16 CFR Part 312, amended 2025)"
+  citation: "15 U.S.C. 6501-6506; 16 CFR 312.4-312.5"
+  severity: critical
+  enforceable_from: "live"
+  type: hard
+  applies_to: [website, app]
+  remediation: Add an age screen, a children's notice, and verifiable parental consent before any under-13 data collection.
+  sources:
+    - https://www.ftc.gov/business-guidance/privacy-security/childrens-privacy
+    - https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule
+  verification: "verified 2026-12-01 (amended COPPA Rule eff. 2025-06-23; most compliance by 2026-04-22; new consent methods + separate 3rd-party consent)"
+
+- id: DP-10
+  domain: data-privacy
+  jurisdiction: US
+  title: "Data-broker registration and deletion (CA Delete Act / DROP, and TX/OR/VT)"
+  requirement: >
+    A business that knowingly collects and sells personal data of consumers with whom
+    it has no direct relationship is a "data broker" and must register in states that
+    require it (California, Texas, Oregon, Vermont). California's Delete Act adds the
+    Delete Request and Opt-out Platform (DROP): brokers must register, then access DROP
+    at least every 45 days to process consumer deletion requests (broker processing
+    duty began 1 Aug 2026).
+  test: >
+    If the business resells third-party personal data without a direct consumer
+    relationship, flag whether it has registered as a data broker in the relevant
+    states and whether it is processing CA DROP deletion requests. Counsel question;
+    not visible from a storefront alone.
+  evidence: Data-sourcing model; direct-relationship analysis; broker registrations; DROP processing.
+  statute: "California Delete Act (Data Broker Registration); Texas/Oregon/Vermont data-broker laws"
+  citation: "Cal. Civ. Code s. 1798.99.80 et seq. (Delete Act / DROP); state data-broker statutes"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app, marketplace]
+  remediation: Determine data-broker status with counsel; register where required; wire up CA DROP deletion processing.
+  sources:
+    - https://cppa.ca.gov/data_brokers
+    - https://cppa.ca.gov/regulations/pdf/data_broker_drop_reg.pdf
+  verification: "verified 2026-12-01 (DROP consumer portal opened 2026-01-01; broker processing duty from 2026-08-01)"
+
+- id: DP-11
+  domain: data-privacy
+  jurisdiction: US
+  title: "HIPAA applies only if handling protected health information"
+  requirement: >
+    HIPAA's Privacy and Security Rules apply to covered entities (health plans, most
+    providers, clearinghouses) and their business associates handling protected health
+    information (PHI). Most e-commerce sites are NOT covered entities. If the service is
+    a covered entity or business associate, it needs a Notice of Privacy Practices,
+    business-associate agreements, and the HIPAA Security Rule safeguards. General
+    consumer health apps are usually governed by FTC/state law, not HIPAA.
+  test: >
+    Determine whether the operator is a HIPAA covered entity or business associate
+    handling PHI. If yes, flag for counsel: HIPAA notice, BAAs, and Security Rule
+    controls. If no, note HIPAA does not apply (state health-data/consumer law may).
+  evidence: Nature of the business; whether PHI is created/received/maintained; BAAs.
+  statute: "Health Insurance Portability and Accountability Act; HIPAA Privacy/Security Rules"
+  citation: "45 CFR Parts 160, 164"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Confirm HIPAA covered-entity/business-associate status with counsel; if in scope, implement the Privacy/Security Rules.
+  sources:
+    - https://www.hhs.gov/hipaa/for-professionals/index.html
+  verification: "verified 2026-12-01 (HIPAA scope = covered entities / business associates only; most e-commerce not covered)"
+
+- id: DP-12
+  domain: data-privacy
+  jurisdiction: US
+  title: "GLBA applies only if a financial institution"
+  requirement: >
+    The Gramm-Leach-Bliley Act applies to "financial institutions" (lenders, money
+    transmitters, certain fintech, and businesses significantly engaged in financial
+    activities). In scope, it requires annual/initial privacy notices, opt-out of
+    certain data sharing, and the FTC Safeguards Rule (a written information-security
+    program with specified controls). Ordinary retailers are generally not financial
+    institutions.
+  test: >
+    Determine whether the operator is a GLBA financial institution. If yes, flag for
+    counsel: GLBA privacy notices, sharing opt-outs, and Safeguards Rule program. If no,
+    note GLBA does not apply.
+  evidence: Nature of financial activity; lending/money-transmission; data-sharing practices.
+  statute: "Gramm-Leach-Bliley Act; FTC Safeguards Rule; Privacy of Consumer Financial Information Rule"
+  citation: "15 U.S.C. 6801-6809; 16 CFR Part 314 (Safeguards); 16 CFR Part 313"
+  severity: medium
+  enforceable_from: "live"
+  type: indicator
+  applies_to: [website, app]
+  remediation: Confirm GLBA financial-institution status with counsel; if in scope, add GLBA notices and the Safeguards Rule program.
+  sources:
+    - https://www.ftc.gov/business-guidance/privacy-security/gramm-leach-bliley-act
+  verification: "verified 2026-12-01 (GLBA scope = financial institutions; Safeguards Rule updates in force)"
