@@ -3,6 +3,7 @@
 # Prefix: JW-. Not legal advice — verify with counsel.
 - id: JW-01
   domain: jewellery
+  jurisdiction: IN
   title: Gold jewellery is hallmarked where hallmarking is notified
   requirement: >
     In districts notified under the mandatory hallmarking order, gold jewellery
@@ -29,6 +30,7 @@
   verification: "verified 2026-12-01 (mandatory hallmarking w.e.f. 23 Jun 2021 per BIS blog; district + exemption lists change — do not hard-code a count; exemption list not read against primary order)"
 - id: JW-02
   domain: jewellery
+  jurisdiction: IN
   title: Each hallmarked article carries a 6-digit HUID
   requirement: >
     Since 1 July 2021 the hallmark consists of three marks — the BIS logo, the
@@ -52,6 +54,7 @@
   verification: "verified 2026-12-01 (3 marks incl. 6-digit HUID from 1 Jul 2021 per BIS blog; sale of hallmarked gold without HUID reportedly barred ~Apr 2023 per secondary sources — date not confirmed against the BIS order)"
 - id: JW-03
   domain: jewellery
+  jurisdiction: IN
   title: Invoice records the hallmark details of each article
   requirement: >
     The sale bill/invoice for hallmarked articles must state a description of
@@ -74,6 +77,7 @@
   verification: "verified 2026-12-01 (BIS FAQ Q18: invoice must show description, net weight, carat+fineness, hallmarking charges)"
 - id: JW-04
   domain: jewellery
+  jurisdiction: IN
   title: Purity grade is one of the six permitted caratages, stated accurately
   requirement: >
     Gold jewellery is hallmarked in six caratages — 14K, 18K, 20K, 22K, 23K and
@@ -96,6 +100,7 @@
   verification: "verified 2026-12-01 (BIS FAQ: six caratages 14/18/20/22/23/24K per IS 1417)"
 - id: JW-05
   domain: jewellery
+  jurisdiction: IN
   title: Purity marks used correctly — "916" is 22K gold, "92.5" is sterling silver
   requirement: >
     Fineness marks must describe the actual metal. 916 denotes 22-carat gold;
@@ -118,6 +123,7 @@
   verification: "verified 2026-12-01 (916=22K gold vs 925=sterling silver — metallurgical fact; false purity claim reasoned as a CPA misleading representation)"
 - id: JW-06
   domain: jewellery
+  jurisdiction: IN
   title: Making charges and wastage are disclosed before purchase
   requirement: >
     Making charges and any wastage percentage must be disclosed transparently so
@@ -139,6 +145,7 @@
   verification: "unverified - no primary source reviewed; reasoned under CPA 2019 unfair-trade-practice — escalate"
 - id: JW-07
   domain: jewellery
+  jurisdiction: IN
   title: Gold value, making charge, hallmark charge and GST are itemised on the invoice
   requirement: >
     The invoice must break out the gold value, the making charge, the hallmarking
@@ -162,6 +169,7 @@
   verification: "unverified - full component itemisation is good practice, not a confirmed statutory duty; BIS hallmark-charge line is the hard part (JW-03)"
 - id: JW-08
   domain: jewellery
+  jurisdiction: IN
   title: GST is applied at the correct rate on gold and making charges
   requirement: >
     GST on gold is 3%. The treatment of making charges is contested — many
@@ -185,6 +193,7 @@
   verification: "verified 2026-12-01 (gold 3% consistent; making-charge rate 5% vs 3%-composite disputed across sources — escalate)"
 - id: JW-09
   domain: jewellery
+  jurisdiction: IN
   title: Pre-packed jewellery sold online carries Legal Metrology declarations
   requirement: >
     Pre-packaged commodities, including packaged jewellery sold online, must
@@ -207,6 +216,7 @@
   verification: "verified 2026-12-01 (LMPC Rules 2011; applicability to custom/loose jewellery is fact-specific — treat as indicator)"
 - id: JW-10
   domain: jewellery
+  jurisdiction: IN
   title: Bill confirms the buyer can verify purity at a BIS centre
   requirement: >
     The bill should inform the consumer that the purity of hallmarked jewellery
@@ -227,6 +237,7 @@
   verification: "verified 2026-12-01 (BIS FAQ Q18: bill must state consumer may verify purity at a BIS-recognised centre)"
 - id: JW-11
   domain: jewellery
+  jurisdiction: IN
   title: Buy-back, exchange and old-gold deduction terms are disclosed
   requirement: >
     Buy-back, exchange and old-gold valuation terms — deductions for purity
@@ -248,6 +259,7 @@
   verification: "unverified - no primary source reviewed; opaque buy-back terms reasoned under CPA unfair-trade-practice — indicator"
 - id: JW-12
   domain: jewellery
+  jurisdiction: IN
   title: Stone/bead weight is not billed as gold weight
   requirement: >
     For stone-/kundan-/bead-studded jewellery, the non-gold weight must not be

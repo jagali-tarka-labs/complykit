@@ -28,8 +28,8 @@ except ImportError:
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKS_DIR = os.path.join(ROOT, "checks")
 
-REQUIRED = ["id", "domain", "title", "requirement", "test", "statute",
-            "severity", "enforceable_from", "type", "sources"]
+REQUIRED = ["id", "domain", "jurisdiction", "title", "requirement", "test",
+            "statute", "severity", "enforceable_from", "type", "sources"]
 SEVERITIES = {"critical", "high", "medium", "low"}
 TYPES = {"hard", "indicator"}
 ID_RE = re.compile(r"^[A-Z]{2,4}-[0-9]{2,3}$")
@@ -39,9 +39,12 @@ SEV_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 def load_checks():
     """Return (checks, errors). Each check gets a _file key for diagnostics."""
     checks, errors = [], []
-    files = sorted(glob.glob(os.path.join(CHECKS_DIR, "*.yaml")))
+    files = sorted(glob.glob(os.path.join(CHECKS_DIR, "**", "*.yaml"), recursive=True)
+                   + glob.glob(os.path.join(CHECKS_DIR, "*.yaml")))
+    files = sorted(set(files))
     for path in files:
         base = os.path.basename(path)
+        rel = os.path.relpath(path, CHECKS_DIR)
         if base.startswith("_"):      # _EXAMPLE.yaml etc. are format anchors
             continue
         try:
@@ -57,7 +60,7 @@ def load_checks():
             if not isinstance(chk, dict):
                 errors.append(f"{base}[{i}]: check must be a mapping")
                 continue
-            chk["_file"] = base
+            chk["_file"] = rel
             checks.append(chk)
     return checks, errors
 
@@ -73,11 +76,14 @@ def validate(checks):
         cid = chk.get("id", "")
         if cid and not ID_RE.match(cid):
             errors.append(f"{where}: id '{cid}' must match PREFIX-NN (e.g. DP-01)")
+        # IDs are unique within a jurisdiction (EU may also have a DP-01)
+        key = (chk.get("jurisdiction", "?"), cid)
         if cid:
-            if cid in seen:
-                errors.append(f"{where}: duplicate id, also in {seen[cid]}")
+            if key in seen:
+                errors.append(f"{where}: duplicate id in jurisdiction "
+                              f"'{key[0]}', also in {seen[key]}")
             else:
-                seen[cid] = chk.get("_file")
+                seen[key] = chk.get("_file")
         if chk.get("severity") not in SEVERITIES:
             errors.append(f"{where}: severity '{chk.get('severity')}' not in {sorted(SEVERITIES)}")
         if chk.get("type") not in TYPES:
@@ -96,19 +102,26 @@ def cmd_validate(_args):
         for e in errs:
             print("  •", e)
         return 1
+    juris = sorted({c.get("jurisdiction", "?") for c in checks})
     print(f"OK — {len(checks)} checks across "
-          f"{len({c['_file'] for c in checks})} files, all valid, IDs unique.")
+          f"{len({c['_file'] for c in checks})} files in "
+          f"{len(juris)} jurisdiction(s) [{', '.join(juris)}], "
+          f"all valid, IDs unique per jurisdiction.")
     return 0
 
 
 def cmd_stats(_args):
     checks, _ = load_checks()
-    by_domain, by_sev = {}, {}
+    by_domain, by_sev, by_jur = {}, {}, {}
     for c in checks:
         by_domain[c.get("domain", "?")] = by_domain.get(c.get("domain", "?"), 0) + 1
         by_sev[c.get("severity", "?")] = by_sev.get(c.get("severity", "?"), 0) + 1
+        by_jur[c.get("jurisdiction", "?")] = by_jur.get(c.get("jurisdiction", "?"), 0) + 1
     print(f"{len(checks)} checks total\n")
-    print("by domain:")
+    print("by jurisdiction:")
+    for j, n in sorted(by_jur.items()):
+        print(f"  {n:3}  {j}")
+    print("\nby domain:")
     for d, n in sorted(by_domain.items()):
         print(f"  {n:3}  {d}")
     print("\nby severity:")
@@ -120,19 +133,21 @@ def cmd_stats(_args):
 
 def cmd_checklist(args):
     checks, _ = load_checks()
-    checks.sort(key=lambda c: (c.get("domain", ""), SEV_ORDER.get(c.get("severity"), 9), c.get("id", "")))
+    checks.sort(key=lambda c: (c.get("jurisdiction", ""), c.get("domain", ""),
+                               SEV_ORDER.get(c.get("severity"), 9), c.get("id", "")))
     if args.format == "json":
         out = [{k: v for k, v in c.items() if k != "_file"} for c in checks]
         print(json.dumps(out, indent=2, ensure_ascii=False))
         return 0
     # markdown
-    print("# India Compliance Checklist\n")
-    print("> Auto-generated from `checks/*.yaml`. Not legal advice — verify with counsel.\n")
+    print("# Compliance Checklist\n")
+    print("> Auto-generated from `checks/**/*.yaml`. Not legal advice — verify with counsel.\n")
     cur = None
     for c in checks:
-        if c.get("domain") != cur:
-            cur = c.get("domain")
-            print(f"\n## {cur}\n")
+        key = (c.get("jurisdiction"), c.get("domain"))
+        if key != cur:
+            cur = key
+            print(f"\n## {key[0]} — {key[1]}\n")
         sev = c.get("severity", "?").upper()
         ef = c.get("enforceable_from", "?")
         flag = " _(indicator)_" if c.get("type") == "indicator" else ""

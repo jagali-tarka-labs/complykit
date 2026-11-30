@@ -7,6 +7,7 @@
 
 - id: PL-01
   domain: app-store
+  jurisdiction: IN
   title: "Google Play: working in-app account-deletion path"
   requirement: >
     An app that lets users create an account in-app must provide an in-app way
@@ -31,6 +32,7 @@
 
 - id: PL-02
   domain: app-store
+  jurisdiction: IN
   title: "Google Play: public web URL for account & data deletion that actually works"
   requirement: >
     Alongside in-app deletion, the developer must provide a publicly accessible
@@ -56,6 +58,7 @@
 
 - id: PL-03
   domain: app-store
+  jurisdiction: IN
   title: "Google Play: Data safety form complete and consistent with actual data use"
   requirement: >
     The Data safety section must be filled out completely and must accurately
@@ -81,6 +84,7 @@
 
 - id: PL-04
   domain: app-store
+  jurisdiction: IN
   title: "Google Play: app targets a current Android API level"
   requirement: >
     New apps and updates must target a recent Android API level; apps not
@@ -106,6 +110,7 @@
 
 - id: PL-05
   domain: app-store
+  jurisdiction: IN
   title: "Google Play: sensitive-permission prominent disclosure and consent"
   requirement: >
     Before requesting access to sensitive data/permissions, the app must show an
@@ -132,6 +137,7 @@
 
 - id: PL-06
   domain: app-store
+  jurisdiction: IN
   title: "Google Play: SMS/Call Log permissions restricted to default handler + declaration"
   requirement: >
     Access to the SMS or Call Log permission groups is limited to apps actively
@@ -156,6 +162,7 @@
 
 - id: PL-07
   domain: app-store
+  jurisdiction: IN
   title: "Google Play: Families / child-directed policy and content rating"
   requirement: >
     Apps targeting children must comply with the Families policy: an appropriate
@@ -181,6 +188,7 @@
 
 - id: PL-08
   domain: app-store
+  jurisdiction: IN
   title: "Google Play: India personal-loan apps on RBI list + NBFC/bank disclosure"
   requirement: >
     Personal-loan apps distributed in India must correspond to a regulated entity
@@ -206,6 +214,7 @@
 
 - id: PL-09
   domain: app-store
+  jurisdiction: IN
   title: "Google Play: financial-features / UPI declaration completed"
   requirement: >
     Apps providing financial services or facilitating payments (including UPI
@@ -230,6 +239,7 @@
 
 - id: PL-10
   domain: app-store
+  jurisdiction: IN
   title: "Apple App Store: in-app account deletion (Guideline 5.1.1(v))"
   requirement: >
     Apps submitted to the App Store that support account creation must also let
@@ -255,6 +265,7 @@
 
 - id: PL-11
   domain: app-store
+  jurisdiction: IN
   title: "Apple App Store: accurate App Privacy ('nutrition label') details"
   requirement: >
     Every app submission must provide App Privacy details disclosing the data the
@@ -279,6 +290,7 @@
 
 - id: PL-12
   domain: app-store
+  jurisdiction: IN
   title: "Apple App Store: App Tracking Transparency consent before tracking"
   requirement: >
     Apps that track users across apps/websites owned by other companies, or share

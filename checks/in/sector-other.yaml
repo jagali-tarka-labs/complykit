@@ -6,6 +6,7 @@
 # ─── DEP: gold savings / instalment / deposit schemes ───
 - id: DEP-01
   domain: gold-scheme
+  jurisdiction: IN
   title: Gold savings/instalment scheme states its regulatory status
   requirement: >
     A "pay instalments, redeem only as jewellery" gold savings scheme is a money
@@ -30,6 +31,7 @@
   verification: "verified 2026-12-01 (BUDS Act 2019 bans unregulated deposit schemes; gold-scheme lawfulness is structure-dependent — escalate)"
 - id: DEP-02
   domain: gold-scheme
+  jurisdiction: IN
   title: Chit-structured gold schemes are registered under the Chit Funds Act
   requirement: >
     If a gold/savings scheme is in substance a chit (subscribers contribute
@@ -52,6 +54,7 @@
   verification: "unverified - Chit Funds Act registration specifics not confirmed against primary text; verify with counsel"
 - id: DEP-03
   domain: gold-scheme
+  jurisdiction: IN
   title: Deposit red flags — guaranteed returns, long tenure, no cash refund
   requirement: >
     Features such as guaranteed returns/bonuses, tenure beyond ~12 months, or
@@ -77,6 +80,7 @@
 # ─── FD: food / FSSAI ───
 - id: FD-01
   domain: food
+  jurisdiction: IN
   title: Food business holds a valid FSSAI licence or registration
   requirement: >
     Every food business operator must obtain an FSSAI licence or registration
@@ -98,6 +102,7 @@
   verification: "verified 2026-12-01 (FSS Act 2006 s. 31 requires licence/registration before commencing a food business)"
 - id: FD-02
   domain: food
+  jurisdiction: IN
   title: 14-digit FSSAI number is displayed on invoices and receipts
   requirement: >
     By FSSAI order (Oct 2021) the 14-digit FSSAI licence/registration number must
@@ -118,6 +123,7 @@
   verification: "verified 2026-12-01 (FSSAI order 01.10.2021: 14-digit number on receipts/invoices/cash memos)"
 - id: FD-03
   domain: food
+  jurisdiction: IN
   title: E-commerce platform lists only FSSAI-licensed sellers and shows their numbers
   requirement: >
     An e-commerce food business must not list a seller without a valid FSSAI
@@ -140,6 +146,7 @@
   verification: "verified 2026-12-01 (e-commerce FBOs must list only FSSAI-licensed sellers; number-display reinforced by FSSAI advisories)"
 - id: FD-04
   domain: food
+  jurisdiction: IN
   title: Pre-packaged food carries the mandatory FSSAI labelling declarations
   requirement: >
     Pre-packaged food must carry the mandatory labelling declarations —
@@ -165,6 +172,7 @@
 # ─── HL: health / telemedicine / pharmacy ───
 - id: HL-01
   domain: health
+  jurisdiction: IN
   title: Teleconsultations are by a registered medical practitioner, not an AI platform
   requirement: >
     Under the Telemedicine Practice Guidelines 2020, only a registered medical
@@ -189,6 +197,7 @@
   verification: "verified 2026-12-01 (Telemedicine Practice Guidelines 2020: only RMPs consult/prescribe; AI platforms may not)"
 - id: HL-02
   domain: health
+  jurisdiction: IN
   title: Prescription-only drugs are sold only against a valid prescription, under licence
   requirement: >
     Schedule H, H1 and X drugs may be sold at retail only on the prescription of
@@ -211,6 +220,7 @@
   verification: "verified 2026-12-01 (D&C Rules r.65(9) prescription requirement; no dedicated e-pharmacy statute — existing D&C regime applies)"
 - id: HL-03
   domain: health
+  jurisdiction: IN
   title: Health data is handled as sensitive personal data (IT Act / SPDI Rules)
   requirement: >
     Medical records and health condition are sensitive personal data under the
@@ -233,6 +243,7 @@
   verification: "verified 2026-12-01 (SPDI Rules 2011 r.3 classes health records as sensitive; IT Act s.43A live until phased out ~May 2027)"
 - id: HL-04
   domain: health
+  jurisdiction: IN
   title: Health data processing meets DPDP consent and children's-data duties
   requirement: >
     Once DPDP duties are enforceable, health-data processing needs DPDP-standard
@@ -255,6 +266,7 @@
   verification: "verified 2026-12-01 (DPDP is a hard statute with no sensitive tier; children <18 need verifiable parental consent; duties phased to ~May 2027 — verify any healthcare carve-out in the DPDP Rules 2025)"
 - id: HL-05
   domain: health
+  jurisdiction: IN
   title: Medical devices are sold under the required CDSCO licence/registration
   requirement: >
     Notified medical devices are regulated under the Medical Devices Rules, 2017,
@@ -279,6 +291,7 @@
 # ─── ED: edtech ───
 - id: ED-01
   domain: edtech
+  jurisdiction: IN
   title: No false or guaranteed-outcome claims (100% selection, guaranteed rank)
   requirement: >
     False or exaggerated outcome claims — "100% selection", guaranteed rank or
@@ -303,6 +316,7 @@
   verification: "verified 2026-12-01 (misleading-ad bar is live under CPA 2019; CCPA Nov-2024 coaching guidelines support it and penalties imposed; applies to any advertiser — coaching-specific >50-student scope not independently confirmed for pure-online edtech)"
 - id: ED-02
   domain: edtech
+  jurisdiction: IN
   title: Fee-refund / course-exit policy is disclosed and fair
   requirement: >
     Fee, course duration, faculty credentials and the exit/refund policy must be
@@ -326,6 +340,7 @@
   verification: "verified 2026-12-01 (MoE 2024 framework is a model for states — indicator; ASCI guidelines are self-regulatory)"
 - id: ED-03
   domain: edtech
+  jurisdiction: IN
   title: Children's data (<18) is processed with verifiable parental consent
   requirement: >
     Edtech serving minors must, once DPDP duties are enforceable, obtain

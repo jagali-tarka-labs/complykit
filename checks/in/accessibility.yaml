@@ -22,6 +22,7 @@
 
 - id: AX-01
   domain: accessibility
+  jurisdiction: IN
   title: Images and non-text content have text alternatives (alt text)
   requirement: >
     Every informative image, icon and chart must carry a meaningful text
@@ -47,6 +48,7 @@
 
 - id: AX-02
   domain: accessibility
+  jurisdiction: IN
   title: Text and UI colour contrast meets WCAG AA ratios
   requirement: >
     Normal text must meet a 4.5:1 contrast ratio against its background; large
@@ -71,6 +73,7 @@
 
 - id: AX-03
   domain: accessibility
+  jurisdiction: IN
   title: All functionality is keyboard operable with a visible focus order
   requirement: >
     Every interactive control must be reachable and operable by keyboard alone,
@@ -95,6 +98,7 @@
 
 - id: AX-04
   domain: accessibility
+  jurisdiction: IN
   title: Form fields have programmatic labels and name/role/value
   requirement: >
     Inputs must have persistent, programmatically associated labels; errors must
@@ -120,6 +124,7 @@
 
 - id: AX-05
   domain: accessibility
+  jurisdiction: IN
   title: Audio and video have captions and text alternatives
   requirement: >
     Pre-recorded video with audio must carry synchronised captions; pre-recorded
@@ -144,6 +149,7 @@
 
 - id: AX-06
   domain: accessibility
+  jurisdiction: IN
   title: Mobile app screens work with the platform screen reader and gestures
   requirement: >
     App screens must be usable with TalkBack/VoiceOver: controls expose
@@ -170,6 +176,7 @@
 
 - id: AX-07
   domain: accessibility
+  jurisdiction: IN
   title: Accessibility statement and a reachable grievance/nodal contact
   requirement: >
     An organisation should publish an accessibility statement describing
@@ -194,6 +201,7 @@
 
 - id: AX-08
   domain: accessibility
+  jurisdiction: IN
   title: Private-sector digital property conforms to notified ICT accessibility standards
   requirement: >
     Private providers of goods/services delivered via websites and apps are

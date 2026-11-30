@@ -10,6 +10,7 @@
 # differ between sources after the renumbering; verify against the gazette.
 - id: IT-01
   domain: it-intermediary
+  jurisdiction: IN
   title: Rules, privacy policy and user agreement are published and accessible
   requirement: >
     An intermediary must prominently publish its rules and regulations, privacy policy
@@ -33,6 +34,7 @@
 
 - id: IT-02
   domain: it-intermediary
+  jurisdiction: IN
   title: Rules inform users of the categories of content they may not host
   requirement: >
     The rules/privacy policy/user agreement must inform users not to host, display, upload,
@@ -57,6 +59,7 @@
 
 - id: IT-03
   domain: it-intermediary
+  jurisdiction: IN
   title: A named, India-based Grievance Officer is published with contact details
   requirement: >
     An intermediary must publish the name and contact details of a Grievance Officer and
@@ -80,6 +83,7 @@
 
 - id: IT-04
   domain: it-intermediary
+  jurisdiction: IN
   title: Grievance mechanism meets the current acknowledgement and 7-day resolution window
   requirement: >
     The Grievance Officer must acknowledge a complaint promptly (24 hours under the 2021 Rules)
@@ -104,6 +108,7 @@
 
 - id: IT-05
   domain: it-intermediary
+  jurisdiction: IN
   title: Users are periodically informed of the rules and consequences of non-compliance
   requirement: >
     An intermediary must inform its users at least once a year, and on every significant
@@ -126,6 +131,7 @@
 
 - id: IT-06
   domain: it-intermediary
+  jurisdiction: IN
   title: Unlawful content is removed within 3 hours of a court or government order
   requirement: >
     On a court order or a written notification from an authorised government officer, an
@@ -151,6 +157,7 @@
 
 - id: IT-07
   domain: it-intermediary
+  jurisdiction: IN
   title: Non-consensual intimate imagery / deepfakes are removed on an expedited basis
   requirement: >
     On a complaint about content in the nature of non-consensual intimate imagery,
@@ -176,6 +183,7 @@
 
 - id: IT-08
   domain: it-intermediary
+  jurisdiction: IN
   title: User and registration records are retained for 180 days after cancellation
   requirement: >
     An intermediary must retain information collected for registration for 180 days after
@@ -200,6 +208,7 @@
 
 - id: IT-09
   domain: it-intermediary
+  jurisdiction: IN
   title: Intermediary vs seller classification is assessed, not assumed
   requirement: >
     A business must correctly classify itself: a first-party seller is not an "intermediary"
@@ -225,6 +234,7 @@
 
 - id: IT-10
   domain: it-intermediary
+  jurisdiction: IN
   title: Significant social media intermediary additional diligence (CCO, RGO, monthly report)
   requirement: >
     A Significant Social Media Intermediary (more than 50 lakh registered users in India)
@@ -250,6 +260,7 @@
 
 - id: IT-11
   domain: it-intermediary
+  jurisdiction: IN
   title: Users are told they can appeal a grievance decision to a Grievance Appellate Committee
   requirement: >
     Since the 2022 amendment (Rule 3A), a user dissatisfied with the Grievance Officer's
@@ -273,6 +284,7 @@
 
 - id: IT-12
   domain: it-intermediary
+  jurisdiction: IN
   title: Synthetically generated / AI content is labelled and traceable
   requirement: >
     The 2026 Amendment brought AI/synthetically generated information into the intermediary

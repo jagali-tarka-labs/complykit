@@ -5,6 +5,7 @@
 
 - id: MD-01
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Seller/entity legal identity and address disclosed
   requirement: >
     An e-commerce entity must prominently display its legal name, the address of
@@ -29,6 +30,7 @@
 
 - id: MD-02
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Customer-care contact details published
   requirement: >
     The entity must display customer-care contact details — a phone number and a
@@ -51,6 +53,7 @@
 
 - id: MD-03
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Grievance officer named with contact and statutory timelines
   requirement: >
     The entity must appoint a grievance officer and display their name, contact and
@@ -75,6 +78,7 @@
 
 - id: MD-04
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Grievance process gives complainant a copy of the recorded complaint
   requirement: >
     From the 2026 amendment, the grievance duty expands so the entity must give the
@@ -99,6 +103,7 @@
 
 - id: MD-05
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Sellers furnish GSTIN / MSME registration identifiers
   requirement: >
     From the 2026 amendment, sellers on a marketplace must furnish government-issued
@@ -121,6 +126,7 @@
 
 - id: MD-06
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Country of origin disclosed for goods
   requirement: >
     The entity/seller must disclose the country of origin of goods (and, for
@@ -145,6 +151,7 @@
 
 - id: MD-07
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Return, refund, exchange, cancellation and warranty terms published
   requirement: >
     The entity must provide, in a clear and accessible manner, its terms for return,
@@ -169,6 +176,7 @@
 
 - id: MD-08
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Total price shown with a breakup of all charges
   requirement: >
     The entity must display the total price of goods/services with a breakup,
@@ -193,6 +201,7 @@
 
 - id: MD-09
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Price reductions show the lowest price of the prior 30 days
   requirement: >
     From the 2026 amendment, where a price reduction is announced, the entity/seller
@@ -217,6 +226,7 @@
 
 - id: MD-10
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Sponsored / advertised listings clearly labelled
   requirement: >
     From the 2026 amendment, sponsored or paid listings must be clearly and
@@ -241,6 +251,7 @@
 
 - id: CP-01
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: No drip pricing — advertised price must be inclusive of all taxes
   requirement: >
     An advertised or displayed price claimed to be "inclusive of all taxes" must be
@@ -266,6 +277,7 @@
 
 - id: CP-02
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: No dark patterns in the interface
   requirement: >
     The platform must not deploy dark patterns — e.g. false urgency, basket
@@ -292,6 +304,7 @@
 
 - id: CP-03
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Annual dark-patterns self-audit with displayed certificate
   requirement: >
     From the 2026 amendment, every e-commerce entity must conduct a yearly self-audit
@@ -315,6 +328,7 @@
 
 - id: CP-04
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Trust badges match the actual policy
   requirement: >
     Badges and claims shown on listings or site chrome (e.g. "free shipping",
@@ -340,6 +354,7 @@
 
 - id: CP-05
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: No misleading advertisement or false discount claims
   requirement: >
     Advertisements, discount claims and endorsements must not give a false
@@ -364,6 +379,7 @@
 
 - id: CP-06
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: No blanket non-refundable / denial of return for defective goods
   requirement: >
     A blanket "all sales final / non-refundable" term, or refusal to accept return of
@@ -387,6 +403,7 @@
 
 - id: CP-07
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Mandatory-arbitration clause does not bar the consumer forum
   requirement: >
     A term forcing a consumer into binding arbitration cannot oust the jurisdiction
@@ -410,6 +427,7 @@
 
 - id: CP-08
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Jurisdiction-ouster clause does not bind the consumer
   requirement: >
     A consumer may file where they reside or work for gain; a term fixing an
@@ -434,6 +452,7 @@
 
 - id: CP-09
   domain: consumer-ecommerce
+  jurisdiction: IN
   title: Liability-cap clause void for deficiency / defect
   requirement: >
     A term capping or excluding the entity's liability (e.g. "liability limited to

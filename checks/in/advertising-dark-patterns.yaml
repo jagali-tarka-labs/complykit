@@ -8,6 +8,7 @@
 # annual self-audit + displayed compliance certificate from 1 Jan 2027 (see AD-14).
 - id: AD-01
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: False urgency (fabricated scarcity or countdowns)
   requirement: >
     No false or misleading representation of urgency or scarcity to pressure a purchase,
@@ -31,6 +32,7 @@
 
 - id: AD-02
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: Basket sneaking (items or charges added without consent)
   requirement: >
     An entity must not add items, services, donations, insurance or fees to the cart without
@@ -53,6 +55,7 @@
 
 - id: AD-03
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: Confirm shaming (guilt-tripping the decline option)
   requirement: >
     An entity must not use language or emotion to shame or guilt a user into an action,
@@ -75,6 +78,7 @@
 
 - id: AD-04
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: Forced action (coercing extra purchase, sign-up or data to proceed)
   requirement: >
     An entity must not force a user into an unrelated action - buying an extra product,
@@ -97,6 +101,7 @@
 
 - id: AD-05
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: Subscription trap (hard-to-cancel / opaque auto-renewal)
   requirement: >
     Cancelling a subscription must be as easy as subscribing; auto-renewal, the renewal price
@@ -121,6 +126,7 @@
 
 - id: AD-06
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: Interface interference (design that hides or misdirects)
   requirement: >
     The interface must not manipulate the user by visually obscuring, hiding or disguising
@@ -144,6 +150,7 @@
 
 - id: AD-07
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: Bait and switch (advertise one outcome, deliver another)
   requirement: >
     An entity must not advertise a particular product, price or outcome and then deliver a
@@ -167,6 +174,7 @@
 
 - id: AD-08
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: Drip pricing (mandatory charges hidden until checkout)
   requirement: >
     The total price, inclusive of all mandatory taxes and charges, must be disclosed up front;
@@ -190,6 +198,7 @@
 
 - id: AD-09
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: Disguised advertisement (ads or sponsored listings not labelled)
   requirement: >
     Advertisements and sponsored/paid-placement content must be distinctly identified and not
@@ -214,6 +223,7 @@
 
 - id: AD-10
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: Nagging (persistent, unwanted repeat prompts)
   requirement: >
     An entity must not persistently nag the user with repeated requests (notifications,
@@ -236,6 +246,7 @@
 
 - id: AD-11
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: Trick question (confusing or double-negative wording to misdirect)
   requirement: >
     An entity must not use confusing phrasing, double negatives, or deliberately ambiguous
@@ -259,6 +270,7 @@
 
 - id: AD-12
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: SaaS billing (recurring charges extracted through opaque billing)
   requirement: >
     An entity must not exploit a user by using opaque or hidden recurring billing to keep
@@ -281,6 +293,7 @@
 
 - id: AD-13
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: Rogue malware (ad/UI used to push malware or scareware)
   requirement: >
     An entity must not use ransomware or scareware, or disguise malware as an advertisement or
@@ -303,6 +316,7 @@
 
 - id: AD-14
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: Annual dark-pattern self-audit and displayed compliance certificate
   requirement: >
     From 1 January 2027, every e-commerce entity must comply with the Dark Patterns Guidelines,
@@ -328,6 +342,7 @@
 
 - id: AD-15
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: Influencer / paid endorsements carry a clear material-connection disclosure
   requirement: >
     Where a material connection exists between an advertiser and an endorser (payment, free
@@ -354,6 +369,7 @@
 
 - id: AD-16
   domain: advertising-dark-patterns
+  jurisdiction: IN
   title: Advertising claims are truthful and substantiated (no misleading advertisement)
   requirement: >
     An advertisement must not make false or misleading claims about a product/service, and

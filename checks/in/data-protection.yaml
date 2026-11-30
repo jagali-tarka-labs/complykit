@@ -11,6 +11,7 @@
 
 - id: DP-01
   domain: data-protection
+  jurisdiction: IN
   title: "Privacy policy reflects DPDP Act 2023, not only the IT Act"
   requirement: >
     A data fiduciary must give a notice covering the purpose of processing, the
@@ -36,6 +37,7 @@
 
 - id: DP-02
   domain: data-protection
+  jurisdiction: IN
   title: "Consent is free, specific, informed and by clear affirmative action"
   requirement: >
     Consent must be a free, specific, informed, unconditional and unambiguous
@@ -61,6 +63,7 @@
 
 - id: DP-03
   domain: data-protection
+  jurisdiction: IN
   title: "Consent withdrawal is as easy as giving consent"
   requirement: >
     A data principal may withdraw consent at any time, and the ease of doing so
@@ -85,6 +88,7 @@
 
 - id: DP-04
   domain: data-protection
+  jurisdiction: IN
   title: "Purpose limitation and data minimisation at collection"
   requirement: >
     Personal data may be processed only for the lawful purpose for which the
@@ -108,6 +112,7 @@
 
 - id: DP-05
   domain: data-protection
+  jurisdiction: IN
   title: "Data principal rights are published and exercisable"
   requirement: >
     A data fiduciary must enable the rights to access a summary of personal data
@@ -133,6 +138,7 @@
 
 - id: DP-06
   domain: data-protection
+  jurisdiction: IN
   title: "Grievance redressal mechanism is named with escalation to the Board"
   requirement: >
     A data fiduciary (and a consent manager) must provide a readily available
@@ -157,6 +163,7 @@
 
 - id: DP-07
   domain: data-protection
+  jurisdiction: IN
   title: "Children's data needs verifiable parental consent; no targeting"
   requirement: >
     Before processing a child's (under-18) personal data a fiduciary must obtain
@@ -183,6 +190,7 @@
 
 - id: DP-08
   domain: data-protection
+  jurisdiction: IN
   title: "Significant Data Fiduciary extra duties (if so notified)"
   requirement: >
     An entity notified by Government as a Significant Data Fiduciary must, once
@@ -209,6 +217,7 @@
 
 - id: DP-09
   domain: data-protection
+  jurisdiction: IN
   title: "CERT-In 6-hour cyber-incident reporting and log retention (live)"
   requirement: >
     Under the CERT-In Directions of 28 Apr 2022, any body corporate /
@@ -233,6 +242,7 @@
 
 - id: DP-10
   domain: data-protection
+  jurisdiction: IN
   title: "DPDP personal-data-breach intimation to Board and affected persons"
   requirement: >
     On becoming aware of a personal data breach the fiduciary must intimate each
@@ -257,6 +267,7 @@
 
 - id: DP-11
   domain: data-protection
+  jurisdiction: IN
   title: "Data retention limited; erasure on withdrawal or purpose served"
   requirement: >
     Personal data must be erased when consent is withdrawn or the purpose is no
@@ -282,6 +293,7 @@
 
 - id: DP-12
   domain: data-protection
+  jurisdiction: IN
   title: "Cross-border transfer respects Government restrictions"
   requirement: >
     Transfer of personal data outside India is permitted subject to any
@@ -306,6 +318,7 @@
 
 - id: DP-13
   domain: data-protection
+  jurisdiction: IN
   title: "No clause disclaiming responsibility for data breaches"
   requirement: >
     A data fiduciary is responsible for compliance for all personal data in its
@@ -331,6 +344,7 @@
 
 - id: DP-14
   domain: data-protection
+  jurisdiction: IN
   title: "Published privacy policy under SPDI Rule 4 (live baseline)"
   requirement: >
     Until s. 43A is omitted (on the DPDP 18-month date), a body corporate handling
@@ -356,6 +370,7 @@
 
 - id: DP-15
   domain: data-protection
+  jurisdiction: IN
   title: "Reasonable security practices (SPDI Rule 8 now; DPDP r. 6 from 2027)"
   requirement: >
     A body corporate must maintain reasonable security practices; IS/ISO/IEC
@@ -381,6 +396,7 @@
 
 - id: DP-16
   domain: data-protection
+  jurisdiction: IN
   title: "Cookie / consent banner meets DPDP consent quality"
   requirement: >
     India has no cookie-specific statute; consent for non-essential cookies and
@@ -406,6 +422,7 @@
 
 - id: DP-17
   domain: data-protection
+  jurisdiction: IN
   title: "No forced Aadhaar; no over-collection of Aadhaar / PAN"
   requirement: >
     A private entity cannot compel Aadhaar to authenticate a contract — Aadhaar
@@ -432,6 +449,7 @@
 
 - id: DP-18
   domain: data-protection
+  jurisdiction: IN
   title: "White-label / platform: processor vs fiduciary roles are contracted"
   requirement: >
     Where a platform processes personal data on a merchant's behalf (white-label

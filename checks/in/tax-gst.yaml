@@ -2,6 +2,7 @@
 # Rates and thresholds change; see verification field per check and docs/tax-gst.md.
 - id: TX-01
   domain: tax-gst
+  jurisdiction: IN
   title: GST registration obtained where threshold crossed or supply is inter-state / via e-commerce
   requirement: >
     A supplier must register under GST once aggregate turnover crosses the
@@ -31,6 +32,7 @@
 
 - id: TX-02
   domain: tax-gst
+  jurisdiction: IN
   title: GSTIN displayed on the storefront and on tax invoices
   requirement: >
     A registered person must display the GSTIN on the name board / business
@@ -57,6 +59,7 @@
 
 - id: TX-03
   domain: tax-gst
+  jurisdiction: IN
   title: Tax invoice carries all mandatory particulars (GSTIN, HSN, place of supply, tax split)
   requirement: >
     A tax invoice must contain the supplier and recipient GSTIN/name, invoice
@@ -83,6 +86,7 @@
 
 - id: TX-04
   domain: tax-gst
+  jurisdiction: IN
   title: Prices shown inclusive of all taxes — no drip pricing
   requirement: >
     The retail price displayed to a consumer must be the all-inclusive price
@@ -109,6 +113,7 @@
 
 - id: TX-05
   domain: tax-gst
+  jurisdiction: IN
   title: TCS under GST s.52 collected and remitted by the e-commerce operator
   requirement: >
     An e-commerce operator (ECO) must collect Tax Collected at Source on the net
@@ -136,6 +141,7 @@
 
 - id: TX-06
   domain: tax-gst
+  jurisdiction: IN
   title: E-invoicing (IRN) generated where turnover exceeds the threshold
   requirement: >
     A registered person whose aggregate turnover exceeded Rs 5 crore in any
@@ -161,6 +167,7 @@
 
 - id: TX-07
   domain: tax-gst
+  jurisdiction: IN
   title: GST on gold / jewellery charged at the correct rate (3% gold, making charges)
   requirement: >
     Gold and gold jewellery (HSN Chapter 71) attract 3% GST; this 3% rate was
@@ -190,6 +197,7 @@
 
 - id: TX-08
   domain: tax-gst
+  jurisdiction: IN
   title: TDS on e-commerce payments under s.194-O deducted by the operator
   requirement: >
     An e-commerce operator must deduct income-tax at source on the gross amount
@@ -217,6 +225,7 @@
 
 - id: TX-09
   domain: tax-gst
+  jurisdiction: IN
   title: Seller GSTIN / MSME disclosure to marketplace (CP E-Commerce Amendment Rules 2026)
   requirement: >
     From 1 January 2027, the Consumer Protection (E-Commerce) Amendment Rules
@@ -241,6 +250,7 @@
 
 - id: TX-10
   domain: tax-gst
+  jurisdiction: IN
   title: Place of supply determined correctly — IGST vs CGST+SGST
   requirement: >
     The tax charged must follow the place of supply: an inter-state supply bears
@@ -264,6 +274,7 @@
 
 - id: TX-11
   domain: tax-gst
+  jurisdiction: IN
   title: Composition-scheme taxpayers do not sell through e-commerce operators
   requirement: >
     A person paying tax under the composition scheme cannot supply goods through
@@ -287,6 +298,7 @@
 
 - id: TX-12
   domain: tax-gst
+  jurisdiction: IN
   title: GST rate applied matches the notified slab for the product's HSN
   requirement: >
     The GST rate charged must match the rate notified for the goods'/services'

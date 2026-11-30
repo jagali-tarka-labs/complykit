@@ -5,6 +5,7 @@
 # 'indicator'. They were the origin of this kit (a real jeweller audit).
 - id: TM-01
   domain: white-label-quality
+  jurisdiction: IN
   title: Policies adapted to the actual channel (not "mobile application" only)
   requirement: >
     Published policies must describe the service the customer actually uses. A
@@ -26,6 +27,7 @@
   verification: "reasoned under CPA 2019; no section expressly on point - indicator"
 - id: TM-02
   domain: white-label-quality
+  jurisdiction: IN
   title: No copy-paste / template bleed between policies
   requirement: >
     Each policy should be self-contained. Fragments of one policy pasted inside
@@ -47,6 +49,7 @@
   verification: "reasoned under CPA 2019 - indicator"
 - id: TM-03
   domain: white-label-quality
+  jurisdiction: IN
   title: No blank or placeholder template fields in published policies
   requirement: >
     A published policy with empty required sections (account deletion, FAQ,
@@ -68,6 +71,7 @@
   verification: "reasoned; account-deletion limb is a hard Play requirement (see PL-01)"
 - id: TM-04
   domain: white-label-quality
+  jurisdiction: IN
   title: Merchant's data role (fiduciary vs processor) stated on a white-label platform
   requirement: >
     When a business runs on a white-label SaaS, the privacy policy should state

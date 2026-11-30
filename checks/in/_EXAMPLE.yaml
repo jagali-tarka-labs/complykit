@@ -2,6 +2,7 @@
 # This file is the format anchor — domain writers copy this shape.
 - id: DP-01
   domain: data-protection
+  jurisdiction: IN
   title: Privacy policy reflects DPDP Act 2023, not only the IT Act
   requirement: >
     A data fiduciary must give a notice covering purpose, the rights of the data
