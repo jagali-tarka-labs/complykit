@@ -6,7 +6,8 @@ Every law a website, app, or SaaS platform touches in a market, turned into a st
 
 > ⚖️ **Not legal advice.** This is general compliance information — a way to find gaps faster and brief counsel better, not a substitute for a lawyer. Every check is a flag to verify against the current law and your facts. See [`DISCLAIMER.md`](DISCLAIMER.md).
 
-[![validate-checks](https://github.com/OWNER/compliance-kit/actions/workflows/validate.yml/badge.svg)](.github/workflows/validate.yml)
+<!-- Add the CI badge once pushed:
+[![validate-checks](https://github.com/<your-org>/compliance-kit/actions/workflows/validate.yml/badge.svg)](.github/workflows/validate.yml) -->
 
 ---
 

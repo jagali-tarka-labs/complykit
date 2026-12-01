@@ -1,12 +1,14 @@
 # Contributing
 
-This is a living compliance knowledge base for Indian digital businesses. PRs
-that add checks, correct a statute, or update an enforcement date are welcome.
+This is a living compliance knowledge base for digital businesses across 16
+jurisdictions. PRs that add checks, add a jurisdiction, correct a statute, or
+update an enforcement date are welcome.
 
 ## Adding or changing a check
 
-1. Checks live in `checks/<domain>.yaml` as a YAML list. Each check obeys
-   `tools/schema.json` — copy the shape in `checks/_EXAMPLE.yaml`.
+1. Checks live in `checks/<cc>/<domain>.yaml` (e.g. `checks/in/data-protection.yaml`)
+   as a YAML list. Each check obeys `tools/schema.json` — copy the shape in
+   `checks/in/_EXAMPLE.yaml`.
 2. Give it a stable ID: `PREFIX-NN` (e.g. `DP-07`). **Never reuse or renumber an
    existing ID** — other docs reference them. Retire, don't recycle.
 3. Fill every required field. In particular:

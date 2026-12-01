@@ -13,7 +13,8 @@
     "severity",
     "enforceable_from",
     "type",
-    "sources"
+    "sources",
+    "verification"
   ],
   "additionalProperties": false,
   "properties": {
