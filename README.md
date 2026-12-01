@@ -78,6 +78,17 @@ A check:
 
 These checks were built and cross-checked against primary sources where reachable, but **coverage of primary-source verification is uneven**. Each check carries a `verification` field stating what was actually confirmed; **~150 of 835 are stamped `unverified`** (article numbers from recall, or official sites that blocked automated access). The EU pack in particular is largely citation-from-structure pending an eur-lex pass. **Treat `unverified` checks as leads to confirm, and verify every `enforceable_from` date against the current Gazette/official text before relying on it.** Dates move fast — the repo is a starting map, not a compliance certificate.
 
+## Freshness & updates
+
+A compliance dataset rots: a check accurate today is wrong once a law's date passes and nobody re-reads it (dates here cluster in 2026-2027). `tools/freshness.py` detects what needs attention — checks whose `enforceable_from` date has **passed**, is **upcoming** (≤60 days), is **unverified**, or is **stale** (verified >180 days ago):
+
+```bash
+python3 tools/freshness.py report      # grouped, human-readable
+python3 tools/freshness.py json        # machine-readable
+```
+
+`.github/workflows/freshness.yml` runs this monthly and posts the flagged set to one living tracking issue. **The one rule: auto-detect, human-confirm — nothing automated ever edits a check's legal content.** Cadence, verification states, and how to clear an `unverified` check are in [`VERIFICATION.md`](VERIFICATION.md).
+
 ## Run it as a Claude skill
 
 [`skill/`](skill/) is a portable [Claude Code](https://claude.com/claude-code) skill (`india-legal-review`) that drives the India checklist against a live site or app. The same pattern extends to other jurisdictions. Copy `skill/` into `~/.claude/skills/`.

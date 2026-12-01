@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.0] — 2026-12-01
+- **Freshness spine.** `tools/freshness.py` detects checks whose `enforceable_from`
+  date has passed, is upcoming (≤60d), is unverified, or is stale (verified >180d
+  ago). Advisory by default; `--fail-on <flag>` gates CI; `--today` for testing.
+- `.github/workflows/freshness.yml` — monthly sweep posts the flagged set to one
+  living tracking issue (auto-detect, human-confirm; never edits a check).
+- `VERIFICATION.md` — verification states (verified/partly/unverified), what
+  "verified" requires, the no-auto-edit rule, re-verification cadence, and how to
+  clear an unverified check.
+
 ## [0.2.0] — 2026-12-01
 - **Multi-jurisdiction.** Added a required `jurisdiction` field and namespaced
   packs under `checks/<cc>/` + `docs/<cc>/`. Validator loads recursively and
