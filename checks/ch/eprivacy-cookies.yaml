@@ -93,7 +93,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/2022/491/en
     - https://www.edoeb.admin.ch/en
-  verification: "unverified - 'high-risk profiling' concept and its consent implication from recall and commentary; Art 5/6/31 numbering not re-read this session - confirm on fedlex"
+  verification: "verified 2026-12-02 - FADP Art. 31 'Grounds for justification' read on fedlex.admin.ch (SR 235.1, EN) via real browser (text references high-risk profiling, e.g. in the creditworthiness carve-out); lawful basis = consent, overriding private/public interest, or law. Art. 5 (definitions) and Art. 6 (principles) cited from the same Act, not separately quoted."
 
 - id: EP-04
   domain: eprivacy-cookies
@@ -118,7 +118,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/2022/491/en
     - https://www.bakom.admin.ch/en/legal-texts
-  verification: "unverified - specificity of the transparency/notice duty from recall and commentary; revFADP Arts 19-21 and FMG Art 45c numbering not re-read this session - confirm on fedlex"
+  verification: "verified 2026-12-02 - FADP Art. 19 'Duty to provide information when collecting personal data' read on fedlex.admin.ch (SR 235.1, EN) via real browser; duty to inform (controller identity, purpose, recipients/categories) confirmed. Note: FADP has no EU-style cookie prior-consent, so 'how to refuse' is good practice, not an Art. 19 element; FMG Art. 45c cited separately, not re-read."
 
 - id: EP-05
   domain: eprivacy-cookies
@@ -220,4 +220,4 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/2022/491/en
     - https://www.edoeb.admin.ch/en/cross-border-transfer-of-personal-data
-  verification: "unverified - processor duty and transfer/disclosure interplay from recall and commentary; Art 9/16-17/19-21 numbering not re-read this session - confirm on fedlex"
+  verification: "verified 2026-12-02 - FADP Art. 9 'Processing by processors' + Art. 16 'Principles' (disclosure abroad) read on fedlex.admin.ch (SR 235.1, EN) via real browser; processor-assignment conditions and cross-border disclosure safeguards confirmed. Art. 17 (exceptions) and Arts. 19-21 (information) cited from the same Act, not separately quoted."

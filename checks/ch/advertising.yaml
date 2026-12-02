@@ -118,7 +118,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
     - https://www.faire-werbung.ch/en/
-  verification: "unverified - advertising-identifiability principle (UWG + SFCC) from recall and commentary; exact basis not re-read this session - confirm with SFCC principles / fedlex"
+  verification: "verified 2026-12-02 - UCA (SR 241) Art. 3 'Unfair advertising and sales methods' read on fedlex.admin.ch (EN) via real browser; let. b (incorrect/misleading information about oneself/goods) is the statutory hook. Note: Swiss UCA has no standalone 'advertising must be labelled as such' rule, so surreptitious advertising is caught as misleading under let. b, not a dedicated identifiability clause."
 
 - id: AD-05
   domain: advertising
@@ -168,7 +168,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
     - https://www.seco.admin.ch/seco/en/home/Werbe_Geschaeftsmethoden.html
-  verification: "unverified - treatment of fake scarcity/urgency under UWG Art 2/3 from recall and general principle; not re-read against a specific decision this session - confirm on fedlex / SFCC"
+  verification: "verified 2026-12-02 - UCA (SR 241) Art. 3 read on fedlex.admin.ch (EN) via real browser; let. h catches 'particularly aggressive sales methods' that adversely affect the customer's freedom to decide. Art. 2 general-unfairness clause cited from the same Act, not separately quoted."
 
 - id: AD-07
   domain: advertising
@@ -193,7 +193,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
     - https://www.seco.admin.ch/seco/en/home/Werbe_Geschaeftsmethoden.html
-  verification: "unverified - fake-review treatment under UWG from recall and general principle; not re-read against a specific decision this session - confirm on fedlex / SFCC"
+  verification: "verified 2026-12-02 - UCA (SR 241) Art. 3 read on fedlex.admin.ch (EN) via real browser; let. b (incorrect/misleading information about oneself) + let. e (incorrect/misleading comparisons) cover fake or misleading testimonials/reviews. No standalone endorsement statute; caught as misleading."
 
 - id: AD-08
   domain: advertising
@@ -218,4 +218,4 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
     - https://www.seco.admin.ch/seco/en/home/Werbe_Geschaeftsmethoden.html
-  verification: "unverified - promotion/prize-draw transparency under UWG from recall and general principle; specific letter not re-read this session - confirm on fedlex / SFCC"
+  verification: "verified 2026-12-02 - UCA (SR 241) Art. 3 read on fedlex.admin.ch (EN) via real browser; let. g catches deceiving the customer as to the actual value of an offer by adding premiums (the premium/promotion hook). Prize-draw specifics may also engage lottery law; not separately pinpointed."

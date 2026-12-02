@@ -94,7 +94,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/2022/491/en
     - https://www.edoeb.admin.ch/en
-  verification: "unverified - right of access and the free/30-day default from recall and commentary; Art 25 DSG / Art 19 DPO numbering not re-read this session - confirm on fedlex"
+  verification: "verified 2026-12-02 - FADP Art. 25 'Right to information' read on fedlex.admin.ch (SR 235.1, EN) via real browser; access right + content list confirmed. Free-of-charge/30-day default sits in Art. 25 para 6 FADP + the Data Protection Ordinance (DPO) and was not separately pinpointed."
 
 - id: DP-04
   domain: data-protection
@@ -147,7 +147,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/2022/491/en
     - https://www.edoeb.admin.ch/en
-  verification: "unverified - DPIA / prior-consultation duty from recall and commentary; Art 22/23 DSG numbering not re-read this session - confirm on fedlex"
+  verification: "verified 2026-12-02 - FADP Art. 22 'Data protection impact assessment' read on fedlex.admin.ch (SR 235.1, EN) via real browser; DPIA required where processing is likely to result in a high risk. Art. 23 (prior consultation of the FDPIC) cited from the same Act, adjacent article not separately quoted."
 
 - id: DP-06
   domain: data-protection
@@ -256,7 +256,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/2022/491/en
     - https://www.edoeb.admin.ch/en
-  verification: "unverified - privacy by design/default duty from recall and commentary; Art 7 DSG numbering not re-read this session - confirm on fedlex"
+  verification: "verified 2026-12-02 - FADP Art. 7 'Data protection by design and data protection by default' read on fedlex.admin.ch (SR 235.1, EN) via real browser; by-design duty + suitable default settings confirmed verbatim."
 
 - id: DP-10
   domain: data-protection

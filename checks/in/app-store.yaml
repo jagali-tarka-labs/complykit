@@ -215,16 +215,18 @@
 - id: PL-09
   domain: app-store
   jurisdiction: IN
-  title: "Google Play: financial-features / UPI declaration completed"
+  title: "Google Play: financial-features declaration (+ India lending rules)"
   requirement: >
-    Apps providing financial services or facilitating payments (including UPI
-    flows) must complete Play's Financial Features declaration and meet the
-    applicable regional licensing/registration requirements for those features.
+    Any app with financial features must complete Play's Financial features
+    declaration in Play Console. India-specific: a personal-loan app may be
+    submitted only if it is on the RBI 'Digital Lending Apps deployed by
+    Regulated Entities' list, and an app that only provides a platform for
+    registered NBFCs/banks must disclose their names prominently in the listing.
   test: >
-    If the app offers financial services or payments (e.g. UPI, wallets, investing,
-    lending), verify the Financial Features declaration is completed and any
-    required licence/registration is held. FAIL otherwise. PASS, or N/A (pass) if
-    the app has no financial features.
+    If the app offers financial features, verify the Financial features
+    declaration is completed. For personal-loan apps, verify RBI-DLA listing and
+    prominent NBFC/bank disclosure. FAIL otherwise. PASS, or N/A (pass) if the app
+    has no financial features. (Google's policy text does not single out UPI.)
   evidence: Financial-features functionality; Play Console Financial features declaration; licensing/registration evidence.
   statute: Google Play Developer Program Policy - Financial Services / Financial features declaration
   citation: Google Play Financial Services policy (financial features declaration)
@@ -235,7 +237,7 @@
   remediation: Complete the Financial features declaration and attach the licences/registrations required for the offered features.
   sources:
     - https://support.google.com/googleplay/android-developer/answer/9876821
-  verification: "unverified - recalled: Financial features declaration & UPI specifics not retrieved (prior help-article id 11609850 404s); confirm scope/id in Play Console"
+  verification: "verified 2026-12-01 - Google Play Financial Services policy (support.google.com/googleplay/android-developer/answer/9876821) confirms the Financial features declaration duty + India personal-loan/NBFC rules (official page fetched 2026-12-01); no UPI-specific requirement in Google's text, so the 'UPI' claim was removed"
 
 - id: PL-10
   domain: app-store
@@ -286,7 +288,7 @@
   remediation: Update App Privacy answers to match all first- and third-party data collection, including SDKs.
   sources:
     - https://developer.apple.com/support/app-privacy-on-the-app-store
-  verification: "unverified - recalled: label mandate date (Dec 2020) from memory; requirement confirmed, date to verify at the cited Apple page"
+  verification: "verified 2026-12-01 requirement - Apple app-privacy-details + user-privacy-and-data-use pages confirm App Privacy disclosures are required to submit apps/updates (official pages fetched 2026-12-01); Apple's current pages state NO mandate date, so enforceable_from 2020-12-08 is historical and unconfirmed against primary text"
 
 - id: PL-12
   domain: app-store
@@ -311,4 +313,5 @@
   remediation: Gate cross-app/website tracking behind an ATT permission request; do not track before the user authorizes.
   sources:
     - https://developer.apple.com/documentation/apptrackingtransparency
-  verification: "unverified - recalled: ATT enforcement date (iOS 14.5, Apr 2021) from memory; requirement confirmed, date to verify at Apple docs"
+    - https://developer.apple.com/app-store/user-privacy-and-data-use/
+  verification: "verified 2026-12-01 - Apple user-privacy-and-data-use page confirms ATT permission is required to track users 'in iOS 14.5 or later' (official page fetched 2026-12-01); enforceable_from is the iOS 14.5 public-release date (version confirmed primary, calendar date not stated by Apple)"
