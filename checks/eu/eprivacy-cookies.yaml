@@ -41,7 +41,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/dir/2002/58/oj
     - https://curia.europa.eu/juris/liste.jsf?num=C-673/17
-  verification: "unverified - Art 5(3) ePrivacy and Planet49 (C-673/17, said 1 Oct 2019) from recall, not re-read this session - confirm on eur-lex/curia"
+  verification: "verified 2026-12-02 - Art. 5(3) (consolidated ePrivacy Directive 2002/58/EC as amended by 2009/136/EC, CELEX 02002L0058-20091219) read on eur-lex via real browser: storing/accessing information in terminal equipment 'only allowed on condition that the subscriber or user... has given his or her consent'. CJEU Planet49 (C-673/17) cited as confirming case law, not re-read."
 
 - id: EP-02
   domain: eprivacy-cookies
@@ -67,7 +67,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/dir/2002/58/oj
     - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en
-  verification: "unverified - Art 5(3) strictly-necessary exemption from recall; WP29 opinion 04/2012 not re-read this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - Art. 5(3) second sentence (consolidated ePrivacy Directive 2002/58/EC as amended by 2009/136/EC, CELEX 02002L0058-20091219) read on eur-lex via real browser: exemption for storage/access 'strictly necessary in order for the provider of an information society service' the user requested. WP29 04/2012 cited separately, not re-read."
 
 - id: EP-03
   domain: eprivacy-cookies
@@ -117,7 +117,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/dir/2002/58/oj
     - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-032022-deceptive-design-patterns-social-media_en
-  verification: "unverified - reject-as-easy-as-accept from EDPB deceptive-design guidelines 03/2022 and CNIL practice, not re-read this session - confirm on edpb.europa.eu"
+  verification: "verified 2026-12-02 - statutory base Art. 5(3) (consolidated ePrivacy Directive 2002/58/EC as amended by 2009/136/EC, CELEX 02002L0058-20091219) read on eur-lex via real browser requires valid consent (GDPR Art. 4(11)/7 standard, separately verified). The 'reject as easy as accept' specific is EDPB 03/2022 / CNIL interpretation (secondary), not verbatim in the Directive."
 
 - id: EP-05
   domain: eprivacy-cookies
@@ -141,7 +141,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/dir/2002/58/oj
     - https://curia.europa.eu/juris/liste.jsf?num=C-673/17
-  verification: "unverified - Planet49 (C-673/17) holding on pre-ticked boxes from recall, not re-read this session - confirm on curia.europa.eu"
+  verification: "verified 2026-12-02 - statutory base Art. 5(3) (consolidated ePrivacy Directive 2002/58/EC as amended by 2009/136/EC, CELEX 02002L0058-20091219) read on eur-lex via real browser requires consent; GDPR Art. 4(11) (separately verified) requires an unambiguous, affirmative act. 'No pre-ticked boxes' is the CJEU Planet49 (C-673/17) holding (case law, secondary), not re-read."
 
 - id: EP-06
   domain: eprivacy-cookies
@@ -166,7 +166,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/dir/2002/58/oj
     - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en
-  verification: "unverified - granularity from EDPB consent guidelines 05/2020, not re-read this session - confirm on edpb.europa.eu"
+  verification: "verified 2026-12-02 - statutory base Art. 5(3) (consolidated ePrivacy Directive 2002/58/EC as amended by 2009/136/EC, CELEX 02002L0058-20091219) read on eur-lex via real browser requires consent (GDPR Art. 7 standard, separately verified). Per-purpose granularity is EDPB 05/2020 guidance (secondary), not verbatim in the Directive."
 
 - id: EP-07
   domain: eprivacy-cookies
@@ -190,7 +190,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/dir/2002/58/oj
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
-  verification: "unverified - GDPR Art 7(3) withdrawal applied to cookie consent from recall - confirm on eur-lex"
+  verification: "verified 2026-12-02 - GDPR Art. 7(3) (withdrawal 'at any time... as easy to withdraw as to give', separately verified on eur-lex) applied to the Art. 5(3) consent (consolidated ePrivacy Directive 2002/58/EC as amended by 2009/136/EC, CELEX 02002L0058-20091219) read on eur-lex via real browser."
 
 - id: EP-08
   domain: eprivacy-cookies
@@ -214,7 +214,7 @@
   remediation: Publish a cookie policy listing each cookie's purpose, duration and third-party recipients; link it in the banner.
   sources:
     - https://eur-lex.europa.eu/eli/dir/2002/58/oj
-  verification: "unverified - Art 5(3) information requirement and GDPR Arts 13-14 from standard structure - confirm on eur-lex"
+  verification: "verified 2026-12-02 - Art. 5(3) (consolidated ePrivacy Directive 2002/58/EC as amended by 2009/136/EC, CELEX 02002L0058-20091219) read on eur-lex via real browser requires consent given 'having been provided with clear and comprehensive information'. GDPR Arts. 13-14 cited separately."
 
 - id: EP-09
   domain: eprivacy-cookies
@@ -239,7 +239,7 @@
   remediation: Collect consent or document the soft opt-in conditions; include a working unsubscribe and real sender in every message.
   sources:
     - https://eur-lex.europa.eu/eli/dir/2002/58/oj
-  verification: "unverified - Art 13 ePrivacy soft opt-in from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - Art. 13 (consolidated ePrivacy Directive 2002/58/EC as amended by 2009/136/EC, CELEX 02002L0058-20091219) read on eur-lex via real browser: soft opt-in where contact details obtained 'in the context of the sale of a product or a service', with the opportunity to object 'free of charge and in an easy manner' at collection and each message."
 
 - id: EP-10
   domain: eprivacy-cookies
