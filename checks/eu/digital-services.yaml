@@ -37,7 +37,7 @@
   remediation: Collect and best-effort-verify trader identity/contact/registration before listing; surface it to consumers.
   sources:
     - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
-  verification: "unverified - DSA fully applicable 17 Feb 2024; Arts 30-32 from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - DSA Art. 30 (traceability of traders), Art. 31 (compliance by design), Art. 32 (right to information) headings confirmed against the primary OJ text on eur-lex (CELEX 32022R2065) via real browser."
 
 - id: DSA-02
   domain: digital-services
@@ -62,7 +62,7 @@
   remediation: Add an Art 16-compliant notice-and-action flow with the required fields and acknowledgements.
   sources:
     - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
-  verification: "unverified - DSA Art 16 from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - DSA Art. 16 'Notice and action mechanisms' heading confirmed against the primary OJ text on eur-lex (CELEX 32022R2065) via real browser."
 
 - id: DSA-03
   domain: digital-services
@@ -87,7 +87,7 @@
   remediation: Issue an Art 17 statement of reasons for every moderation action, with the ground and redress options.
   sources:
     - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
-  verification: "unverified - DSA Art 17 from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - DSA Art. 17 'Statement of reasons' heading confirmed against the primary OJ text on eur-lex (CELEX 32022R2065) via real browser."
 
 - id: DSA-04
   domain: digital-services
@@ -113,7 +113,7 @@
   remediation: Rewrite terms to disclose moderation policies/tools (incl. automation) and the complaint mechanism in plain language.
   sources:
     - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
-  verification: "unverified - DSA Art 14 from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - DSA Art. 14 'Terms and conditions' heading confirmed against the primary OJ text on eur-lex (CELEX 32022R2065) via real browser."
 
 - id: DSA-05
   domain: digital-services
@@ -139,7 +139,7 @@
   remediation: Remove manipulative patterns; make choices symmetric and cancellation as easy as sign-up.
   sources:
     - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
-  verification: "unverified - DSA Art 25 and the UCPD/GDPR carve-out (Art 25(2)) from standard structure - confirm on eur-lex"
+  verification: "verified 2026-12-02 - DSA Art. 25 'Online interface design and organisation' (the dark-patterns article) heading confirmed against the primary OJ text on eur-lex (CELEX 32022R2065) via real browser. Art. 25(2) UCPD/GDPR carve-out is a sub-paragraph, not separately quoted."
 
 - id: DSA-06
   domain: digital-services
@@ -163,7 +163,7 @@
   remediation: Label every ad, name advertiser/payer, disclose targeting parameters, and stop special-category ad targeting.
   sources:
     - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
-  verification: "unverified - DSA Art 26 from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - DSA Art. 26 'Advertising on online platforms' heading confirmed against the primary OJ text on eur-lex (CELEX 32022R2065) via real browser. Art. 26(3) bars targeting on special categories (references GDPR Art. 9(1)), confirmed verbatim."
 
 - id: DSA-07
   domain: digital-services
@@ -186,7 +186,7 @@
   remediation: Describe the main recommender parameters and provide user options to adjust them.
   sources:
     - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
-  verification: "unverified - DSA Art 27 from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - DSA Art. 27 'Recommender system transparency' heading confirmed against the primary OJ text on eur-lex (CELEX 32022R2065) via real browser."
 
 - id: DSA-08
   domain: digital-services
@@ -210,7 +210,7 @@
   remediation: Add a free internal appeal (6-month window) and signpost out-of-court and judicial redress.
   sources:
     - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
-  verification: "unverified - DSA Arts 20-22 from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - DSA Art. 20 (internal complaint-handling), Art. 21 (out-of-court dispute settlement), Art. 22 (trusted flaggers) headings confirmed against the primary OJ text on eur-lex (CELEX 32022R2065) via real browser."
 
 - id: DSA-09
   domain: digital-services
@@ -235,7 +235,7 @@
   remediation: Publish contact points for users and authorities; appoint and publish an EU legal representative if non-EU.
   sources:
     - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
-  verification: "unverified - DSA Arts 11-13 from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - DSA Art. 11 (points of contact for authorities), Art. 12 (points of contact for recipients), Art. 13 (legal representatives) headings confirmed against the primary OJ text on eur-lex (CELEX 32022R2065) via real browser."
 
 - id: DSA-10
   domain: digital-services
@@ -259,7 +259,7 @@
   remediation: Publish an annual machine-readable transparency report per Arts 15/24 (if not micro/small-exempt).
   sources:
     - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
-  verification: "unverified - DSA Arts 15/24 and micro/small exemption (Art 19) from standard structure - confirm on eur-lex"
+  verification: "verified 2026-12-02 - DSA Art. 15 (transparency reporting, intermediaries), Art. 24 (additional online-platform reporting) headings confirmed against the primary OJ text on eur-lex (CELEX 32022R2065) via real browser. Art. 19 micro/small exemption cited separately, not re-read."
 
 - id: DSA-11
   domain: digital-services
@@ -283,7 +283,7 @@
   remediation: Add proportionate minor-safety measures; disable profiling-based ads for known-minor users.
   sources:
     - https://eur-lex.europa.eu/eli/reg/2022/2065/oj
-  verification: "unverified - DSA Art 28 from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - DSA Art. 28 'Online protection of minors' heading confirmed against the primary OJ text on eur-lex (CELEX 32022R2065) via real browser. No profiling-based ads to minors (references GDPR Art. 4(4) profiling), confirmed verbatim."
 
 - id: DSA-12
   domain: digital-services
