@@ -41,7 +41,7 @@
   remediation: Disclose all Art 6(1) items — tax-inclusive total, trader identity/address, withdrawal right — before order placement.
   sources:
     - https://eur-lex.europa.eu/eli/dir/2011/83/oj
-  verification: "unverified - CRD Art 6(1) from standard structure, not re-checked against primary this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - CRD Art. 6 'Information requirements for distance and off-premises contracts' heading confirmed against the primary consolidated Consumer Rights Directive (2011/83/EU, CELEX 02011L0083-20220528) on eur-lex via real browser."
 
 - id: CP-02
   domain: consumer-ecommerce
@@ -68,7 +68,7 @@
   remediation: Offer a 14-day no-reason withdrawal for eligible sales; drop reason requirements and unlawful fees.
   sources:
     - https://eur-lex.europa.eu/eli/dir/2011/83/oj
-  verification: "unverified - CRD Arts 9-16 (14-day withdrawal, Art 16 exceptions) from standard structure - confirm on eur-lex"
+  verification: "verified 2026-12-02 - CRD Art. 9 'Right of withdrawal' (14-day period confirmed), Art. 11 (exercise), Art. 16 'Exceptions from the right of withdrawal' confirmed against the primary consolidated Consumer Rights Directive (2011/83/EU, CELEX 02011L0083-20220528) on eur-lex via real browser."
 
 - id: CP-03
   domain: consumer-ecommerce
@@ -91,7 +91,7 @@
   remediation: Publish withdrawal instructions and the CRD Annex I model withdrawal form.
   sources:
     - https://eur-lex.europa.eu/eli/dir/2011/83/oj
-  verification: "unverified - CRD Art 11 + Annex I model form from standard structure - confirm on eur-lex"
+  verification: "verified 2026-12-02 - CRD Art. 11 'Exercise of the right of withdrawal' + Annex I model instructions/form (the 14-day model instructions reference confirmed) confirmed against the primary consolidated Consumer Rights Directive (2011/83/EU, CELEX 02011L0083-20220528) on eur-lex via real browser."
 
 - id: CP-04
   domain: consumer-ecommerce
@@ -115,7 +115,7 @@
   remediation: Label the final button "Order with obligation to pay" (or an equivalent unambiguous phrase).
   sources:
     - https://eur-lex.europa.eu/eli/dir/2011/83/oj
-  verification: "unverified - CRD Art 8(2) button-labelling from standard structure - confirm on eur-lex"
+  verification: "verified 2026-12-02 - CRD Art. 8(2): where an order entails an obligation to pay, the consumer's confirmation/button must make that explicit confirmed against the primary consolidated Consumer Rights Directive (2011/83/EU, CELEX 02011L0083-20220528) on eur-lex via real browser."
 
 - id: CP-05
   domain: consumer-ecommerce

@@ -36,7 +36,7 @@
   remediation: Remove or substantiate misleading claims; qualify "free"/"lowest"/comparative claims.
   sources:
     - https://eur-lex.europa.eu/eli/dir/2005/29/oj
-  verification: "unverified - UCPD Dir 2005/29 Art 6 from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - UCPD Art. 6 'Misleading actions' heading confirmed against the primary consolidated UCPD text (Dir 2005/29/EC, CELEX 02005L0029-20220528) on eur-lex via real browser."
 
 - id: AD-02
   domain: advertising
@@ -61,7 +61,7 @@
   remediation: Surface all Art 7(4) material information (tax-inclusive price, identity, delivery, withdrawal) in invitations to purchase.
   sources:
     - https://eur-lex.europa.eu/eli/dir/2005/29/oj
-  verification: "unverified - UCPD Art 7 (incl. Art 7(4)) from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - UCPD Art. 7 'Misleading omissions' heading confirmed against the primary consolidated UCPD text (Dir 2005/29/EC, CELEX 02005L0029-20220528) on eur-lex via real browser. Art. 7(4) invitation-to-purchase items is a sub-paragraph, not separately quoted."
 
 - id: AD-03
   domain: advertising
@@ -87,7 +87,7 @@
   remediation: Remove coercive/high-pressure tactics; make exercising rights (cancel, withdraw) free of obstruction.
   sources:
     - https://eur-lex.europa.eu/eli/dir/2005/29/oj
-  verification: "unverified - UCPD Arts 8-9 from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - UCPD Art. 8 'Aggressive commercial practices' + Art. 9 'Use of harassment, coercion and undue influence' headings confirmed against the primary consolidated UCPD text (Dir 2005/29/EC, CELEX 02005L0029-20220528) on eur-lex via real browser."
 
 - id: AD-04
   domain: advertising
@@ -139,7 +139,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/dir/2005/29/oj
     - https://eur-lex.europa.eu/eli/dir/2000/31/oj
-  verification: "unverified - advertorial UCPD Annex I point 11 and e-Commerce Art 6 from recall (adjacent point 11a=paid ranking confirmed vs eur-lex, but 11 not separately verified) - confirm on eur-lex"
+  verification: "verified 2026-12-02 - UCPD Annex I No 11 'Using editorial content in the media to promote a product where a trader has paid for the promotion without making that [clear]' confirmed against the primary consolidated UCPD text (Dir 2005/29/EC, CELEX 02005L0029-20220528) on eur-lex via real browser. e-Commerce Dir Art. 6 cited separately."
 
 - id: AD-06
   domain: advertising
@@ -163,7 +163,7 @@
   remediation: Require clear up-front disclosure (ad/paid/gifted) in every incentivised influencer or affiliate post.
   sources:
     - https://eur-lex.europa.eu/eli/dir/2005/29/oj
-  verification: "unverified - UCPD Art 7(2) commercial-intent and Annex I advertorial from recall; EC/CPC influencer guidance not re-read this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - UCPD Annex I No 11 (paid editorial) + Art. 7 'Misleading omissions' confirmed against the primary consolidated UCPD text (Dir 2005/29/EC, CELEX 02005L0029-20220528) on eur-lex via real browser. Art. 7(2) failure-to-identify-commercial-intent is a sub-paragraph; EC/CPC influencer guidance cited separately, not re-read."
 
 - id: AD-07
   domain: advertising
