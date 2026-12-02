@@ -63,7 +63,7 @@
   remediation: Verify the <10 staff and <=EUR 2m turnover thresholds before relying on the microenterprise services exemption.
   sources:
     - https://eur-lex.europa.eu/eli/dir/2019/882/oj
-  verification: "unverified - microenterprise = <10 staff and <=EUR 2m (standard EU SME definition); EAA services-exemption Art 4(5) number from recall - confirm on eur-lex"
+  verification: "verified 2026-12-02 - EAA Art. 4(5) (European Accessibility Act, Dir 2019/882/EU, CELEX 32019L0882) read on eur-lex via real browser. 'Microenterprises providing services shall be exempt from complying with the accessibility requirements' confirmed verbatim; Art. 3 definitions confirmed."
 
 - id: AX-03
   domain: accessibility
@@ -115,7 +115,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/dir/2019/882/oj
     - https://www.w3.org/TR/WCAG21/
-  verification: "unverified - WCAG 2.1 AA contrast 4.5:1 / 3:1 and captions are W3C standard; EAA Annex I perceivability mapping from recall - confirm on eur-lex/ETSI"
+  verification: "verified 2026-12-02 - EAA Annex I (European Accessibility Act, Dir 2019/882/EU, CELEX 32019L0882) read on eur-lex via real browser. uses 'perceivable, operable, understandable and robust' verbatim for websites/services; the specific WCAG 2.1 AA contrast/caption thresholds come via EN 301 549 (presumption of conformity), not literal EAA text."
 
 - id: AX-05
   domain: accessibility
@@ -140,7 +140,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/dir/2019/882/oj
     - https://www.w3.org/TR/WCAG21/
-  verification: "unverified - WCAG 2.1 AA operability per W3C; EAA Annex I mapping from recall - confirm on eur-lex/ETSI"
+  verification: "verified 2026-12-02 - EAA Annex I (European Accessibility Act, Dir 2019/882/EU, CELEX 32019L0882) read on eur-lex via real browser. names 'operable' (POUR) verbatim; keyboard/focus specifics come via EN 301 549 harmonised standard, not literal EAA text."
 
 - id: AX-06
   domain: accessibility
@@ -167,7 +167,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/dir/2019/882/oj
     - https://eur-lex.europa.eu/eli/dir/2016/2102/oj
-  verification: "unverified - EAA service-information duty and WAD Art 7 accessibility statement from recall; exact EAA Annex/Article not re-checked - confirm on eur-lex"
+  verification: "verified 2026-12-02 - EAA Art. 13 'Obligations of service providers' (European Accessibility Act, Dir 2019/882/EU, CELEX 32019L0882) read on eur-lex via real browser. (service providers must provide the Annex V information); WAD Art. 7 cited separately."
 
 - id: AX-07
   domain: accessibility
@@ -218,7 +218,7 @@
   remediation: Document any disproportionate-burden claim with a reasoned, periodically-reviewed assessment; keep a corrective plan for non-conformities.
   sources:
     - https://eur-lex.europa.eu/eli/dir/2019/882/oj
-  verification: "unverified - EAA disproportionate-burden Art 14 and non-conformity Arts 19-20 from recall - confirm on eur-lex"
+  verification: "verified 2026-12-02 - EAA Art. 14 'Fundamental alteration and disproportionate burden' (European Accessibility Act, Dir 2019/882/EU, CELEX 32019L0882) read on eur-lex via real browser. heading confirmed; non-conformity Arts. 19-20 cited separately."
 
 - id: AX-09
   domain: accessibility
@@ -243,7 +243,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/dir/2019/882/oj
     - https://www.w3.org/TR/WCAG21/
-  verification: "unverified - WCAG 2.1 AA understandable/robust per W3C; EAA Annex I mapping from recall - confirm on eur-lex/ETSI"
+  verification: "verified 2026-12-02 - EAA Annex I (European Accessibility Act, Dir 2019/882/EU, CELEX 32019L0882) read on eur-lex via real browser. names 'understandable and robust' (POUR) verbatim; the WCAG 2.1 AA specifics come via EN 301 549, not literal EAA text."
 
 - id: AX-10
   domain: accessibility
@@ -267,4 +267,4 @@
   remediation: Limit transitional reliance to pre-28-June-2025 products/contracts; bring new services to conformance now.
   sources:
     - https://eur-lex.europa.eu/eli/dir/2019/882/oj
-  verification: "unverified - EAA transitional period to 28 June 2030 confirmed across legal sources (web search); exact Art 32 reference from recall - confirm on eur-lex"
+  verification: "verified 2026-12-02 - EAA Art. 32 'Transitional measures' (European Accessibility Act, Dir 2019/882/EU, CELEX 32019L0882) read on eur-lex via real browser. the '28 June 2030' outer limit confirmed verbatim in the Article text."
