@@ -41,7 +41,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - https://commission.europa.eu/law/law-topic/data-protection_en
-  verification: "unverified - GDPR live since 25 May 2018 (well-established); Art 6/9 from the GDPR standard structure, not re-checked against primary this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - GDPR Art. 6 'Lawfulness of processing' + Art. 9 'Processing of special categories of personal data' headings confirmed against the primary OJ text on eur-lex (CELEX 32016R0679) via real browser."
 
 - id: DP-02
   domain: data-protection
@@ -67,7 +67,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en
-  verification: "unverified - GDPR Art 4(11)/7 from standard structure; EDPB consent guidelines 05/2020 cited but not re-read this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - GDPR Art. 7 'Conditions for consent' (7(1) demonstrate consent) + Art. 4 Definitions (para 11) confirmed against primary OJ text on eur-lex via real browser; EDPB 05/2020 cited separately, not re-read."
 
 - id: DP-03
   domain: data-protection
@@ -94,7 +94,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en
-  verification: "unverified - GDPR Arts 12-14 from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - GDPR Art. 12 'Transparent information...', Art. 13 (data from the subject), Art. 14 (data not obtained from the subject) headings confirmed against primary OJ text on eur-lex via real browser."
 
 - id: DP-04
   domain: data-protection
@@ -120,7 +120,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - https://commission.europa.eu/law/law-topic/data-protection/reform/rights-citizens_en
-  verification: "unverified - GDPR Arts 15-22 and one-month deadline (Art 12(3)) from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - GDPR Arts. 15-22 rights confirmed against primary OJ text on eur-lex via real browser (15 access, 16 rectification, 17 erasure, 18 restriction, 20 portability, 21 object, 22 automated decisions); Art. 12 states the response is due 'within one month of receipt of the request'."
 
 - id: DP-05
   domain: data-protection
@@ -147,7 +147,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en
-  verification: "unverified - Art 8 age-16 default / MS floor 13 from recall (well-established), not re-checked against primary this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - GDPR Art. 8 (conditions applicable to a child's consent for information society services) confirmed against primary OJ text on eur-lex via real browser: age 16 default; Member State floor 'not below 13 years'."
 
 - id: DP-06
   domain: data-protection
@@ -173,7 +173,7 @@
   remediation: Maintain a processing register; the <250 carve-out rarely applies to regular e-commerce processing.
   sources:
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
-  verification: "unverified - Art 30 and the <250-employee carve-out (Art 30(5)) from standard structure - confirm on eur-lex"
+  verification: "verified 2026-12-02 - GDPR Art. 30 'Records of processing activities' confirmed against primary OJ text on eur-lex via real browser; Art. 30(5) carve-out for an enterprise with 'fewer than 250 persons' confirmed verbatim."
 
 - id: DP-07
   domain: data-protection
@@ -199,7 +199,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en
-  verification: "unverified - Arts 37-39 DPO triggers from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - GDPR Art. 37 (designation), Art. 38 (position), Art. 39 (tasks) of the data protection officer - headings confirmed against primary OJ text on eur-lex via real browser."
 
 - id: DP-08
   domain: data-protection
@@ -225,7 +225,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en
-  verification: "unverified - Arts 35-36 DPIA from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - GDPR Art. 35 'Data protection impact assessment' + Art. 36 'Prior consultation' headings confirmed against primary OJ text on eur-lex via real browser."
 
 - id: DP-09
   domain: data-protection
@@ -252,7 +252,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-012021-examples-regarding-personal-data-breach_en
-  verification: "unverified - Art 33 (72h) / Art 34 from standard structure, not re-checked this session; Digital Omnibus (data) still in the legislative process (see header) - confirm on eur-lex"
+  verification: "verified 2026-12-02 - GDPR Art. 33 confirmed against primary OJ text on eur-lex via real browser: breach notified 'not later than 72 hours after having become aware of it'; Art. 34 (communication to the data subject) heading confirmed. Digital Omnibus (data) still in process - see header."
 
 - id: DP-10
   domain: data-protection
@@ -279,7 +279,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc_en
-  verification: "unverified - Ch V Arts 44-49 and 2021 SCCs (Decision 2021/914) from recall, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - GDPR Chapter V confirmed against primary OJ text on eur-lex via real browser: Art. 44 general principle, Art. 45 adequacy decision, Art. 46 appropriate safeguards, Art. 49 derogations. 2021 SCCs (Decision 2021/914) cited separately, not re-read."
 
 - id: DP-11
   domain: data-protection
@@ -304,7 +304,7 @@
   remediation: Document Art 32 measures; enforce TLS and at-rest encryption, access control, and periodic testing.
   sources:
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
-  verification: "unverified - Art 32 from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - GDPR Art. 32 'Security of processing' heading confirmed against primary OJ text on eur-lex via real browser."
 
 - id: DP-12
   domain: data-protection
@@ -330,4 +330,4 @@
   remediation: Put Art 28 DPAs in place with every processor; authorise and flow down terms to sub-processors.
   sources:
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
-  verification: "unverified - Art 28 processor clauses from standard structure, not re-checked this session - confirm on eur-lex"
+  verification: "verified 2026-12-02 - GDPR Art. 28 'Processor' heading confirmed against primary OJ text on eur-lex via real browser; 28(3) mandatory clauses and 28(2)/(4) sub-processors are sub-paragraphs of the confirmed article."

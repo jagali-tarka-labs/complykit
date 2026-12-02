@@ -264,4 +264,4 @@
   sources:
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - https://eur-lex.europa.eu/eli/dir/2002/58/oj
-  verification: "unverified - GDPR Art 7(1) demonstrability from recall; renewal cadence is DPA guidance, not a fixed statutory figure"
+  verification: "verified 2026-12-02 - GDPR Art. 7(1) ('the controller shall be able to demonstrate that the data subject has consented') confirmed against primary OJ text on eur-lex via real browser; renewal cadence remains DPA guidance, not a fixed statutory figure."
