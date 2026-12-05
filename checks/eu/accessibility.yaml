@@ -193,8 +193,7 @@
   remediation: For public-sector bodies, meet WCAG 2.1 AA and publish an accessibility statement with a feedback and enforcement route.
   sources:
     - https://eur-lex.europa.eu/eli/dir/2016/2102/oj
-  verification: "unverified - WAD 2016/2102 Arts 4/7 and the 23 June 2021 app date from recall, not re-checked this session - confirm on eur-lex"
-
+  verification: 'verified 2026-12-05 (primary: eur-lex 2016/2102 Art 4 ''perceivable, operable, understandable and robust''; Art 7 detailed accessibility statement + feedback mechanism)'
 - id: AX-08
   domain: accessibility
   jurisdiction: EU

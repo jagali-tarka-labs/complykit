@@ -246,8 +246,7 @@
   remediation: Publish a complete imprint; add an error-correction step and an order acknowledgement.
   sources:
     - https://eur-lex.europa.eu/eli/dir/2000/31/oj
-  verification: "unverified - e-Commerce Dir 2000/31 Arts 5-6, 10-11 from standard structure, not re-checked this session - confirm on eur-lex"
-
+  verification: 'verified 2026-12-05 (primary: eur-lex 2000/31/EC Art 5 ''General information... easily, directly and permanently accessible''; Art 6 commercial comms clearly identifiable; Art 10 pre-order info; Art 11 acknowledge receipt of order)'
 - id: CP-10
   domain: consumer-ecommerce
   jurisdiction: EU
@@ -272,8 +271,7 @@
   remediation: Stop consent-less geo-redirects; allow cross-border checkout and EU card payment per the Regulation.
   sources:
     - https://eur-lex.europa.eu/eli/reg/2018/302/oj
-  verification: "unverified - Geo-blocking Reg 2018/302 applicable since 3 Dec 2018 and Arts 3-5 from recall, not re-checked this session - confirm on eur-lex"
-
+  verification: 'verified 2026-12-05 (primary: eur-lex 2018/302 Art 3 access to online interfaces; Art 4 access to goods or services; Art 5 non-discrimination for reasons related to payment)'
 - id: CP-11
   domain: consumer-ecommerce
   jurisdiction: EU

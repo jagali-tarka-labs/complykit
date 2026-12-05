@@ -92,8 +92,7 @@
   remediation: Remove the cookie wall; give refusing users access; if using "consent or pay", obtain local legal advice.
   sources:
     - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en
-  verification: "unverified - cookie-wall position from EDPB consent guidelines 05/2020 (not re-read this session); 'consent or pay' is DPA-dependent - confirm with the relevant authority"
-
+  verification: 'partly verified 2026-12-05 (primary GDPR Art 7(4) ''utmost account shall be taken of whether... the provision of a service is conditional on consent'' confirmed on eur-lex; EDPB Guidelines 05/2020 cookie-wall para and ''consent or pay'' position NOT re-read this session, EDPB URLs 404/moved; soft-law, DPA-dependent)'
 - id: EP-04
   domain: eprivacy-cookies
   jurisdiction: EU
