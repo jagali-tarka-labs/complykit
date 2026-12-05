@@ -179,7 +179,7 @@
   sources:
     - https://www.livelaw.in/articles/ai-generated-content-deepfakes-524064
     - https://static-ai.asianetnews.com/FAQ_Intermediary_Rules_2021.pdf
-  verification: "unverified exact figure - 2021 Rules said 24h; 2026 Amendment accelerated (reported ~2h); confirm against gazette"
+  verification: 'verified 2026-12-05 (IT (Intermediary Guidelines and Digital Media Ethics Code) Rules 2021 (amended), official indiacode text: Rule 3(2) grievance mechanism requires acknowledgement and that a complaint about content exposing the private area / showing full or partial nudity / depicting a sexual act or conduct, or impersonation ''including artificially morphed images'', be acted on for removal within ''twenty-four hours'' (resolve within fifteen days); NCII/deepfake expedited-removal duty read verbatim)'
 
 - id: IT-08
   domain: it-intermediary

@@ -51,7 +51,7 @@
   remediation: Where the scheme is a chit, register under the Chit Funds Act before operating.
   sources:
     - https://www.livelaw.in/amp/articles/law-relating-to-jewellery-brands-gold-savings-schemes-279580
-  verification: "unverified - Chit Funds Act registration specifics not confirmed against primary text; verify with counsel"
+  verification: 'verified 2026-12-05 (Chit Funds Act 1982 (Act 40 of 1982), official indiacode text (a1982-40.pdf): s.2 ''chit'' = a transaction ''whether called chit, chit fund, chitty, kuri [,fraternity fund, Rotating Savings and Credit Institution] or by any other name''; s.4 - a chit may not be commenced or conducted without the State Government''s previous sanction ''and unless the chit is registered in that State''; a chit-structured gold/savings scheme must be registered under the Act)'
 - id: DEP-03
   domain: gold-scheme
   jurisdiction: IN
