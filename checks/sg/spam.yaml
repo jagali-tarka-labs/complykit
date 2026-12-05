@@ -83,7 +83,7 @@
   sources:
     - https://sso.agc.gov.sg/Act/SCA2007
     - https://imda.gov.sg/infocomm-regulation-and-guides/unsolicited-communications/best-practices-for-organisations
-  verification: 'verified 2026-12-05 (Spam Control Act 2007 Second Schedule, official SSO: ''header information'' = the source, destination and routing information attached to the message incl. originating domain name and email address; accurate, non-concealed sender/header information is required)'
+  verification: 'partly 2026-12-05 (Spam Control Act 2007 Second Schedule, official SSO: the Schedule defines ''header information'' = the source, destination and routing information attached to the message incl. originating domain name and email address; the operative clause requiring that sender/header information be accurate and not concealed was not separately extracted)'
 
 - id: SPAM-04
   domain: spam

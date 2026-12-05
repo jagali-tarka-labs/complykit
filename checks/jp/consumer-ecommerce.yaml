@@ -163,7 +163,7 @@
   sources:
     - https://www.caa.go.jp/en/
     - https://elaws.e-gov.go.jp/
-  verification: 'verified 2026-12-05 (Consumer Contract Act Art 4(1), official JLT translation view/4624: a consumer ''may rescind an offer or acceptance'' where the operator''s solicitation caused a mistaken belief re an important matter; undue-influence grounds sit in the same article)'
+  verification: 'partly 2026-12-05 (Consumer Contract Act Art 4(1)(i) read verbatim, official JLT translation view/4624: a consumer ''may rescind an offer or acceptance'' where the operator''s solicitation by ''conveying something that is different from the truth with regard to an important matter'' caused a mistaken belief; the undue-influence rescission grounds in later paragraphs of Art 4 were not separately read)'
 
 - id: CP-07
   domain: consumer-ecommerce

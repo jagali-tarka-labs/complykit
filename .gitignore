@@ -6,3 +6,4 @@ venv/
 *.egg-info/
 CHECKLIST.generated.md
 checks.generated.json
+.gstack/

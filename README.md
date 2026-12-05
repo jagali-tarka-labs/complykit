@@ -76,7 +76,9 @@ A check:
 
 ## Verification status — read this
 
-These checks were built and cross-checked against primary sources where reachable, but **coverage of primary-source verification is uneven**. Each check carries a `verification` field stating what was actually confirmed; **~150 of 835 are stamped `unverified`** (article numbers from recall, or official sites that blocked automated access). The EU pack in particular is largely citation-from-structure pending an eur-lex pass. **Treat `unverified` checks as leads to confirm, and verify every `enforceable_from` date against the current Gazette/official text before relying on it.** Dates move fast — the repo is a starting map, not a compliance certificate.
+Every check carries a `verification` field recording exactly what was confirmed, against which source, and when. **As of 2026-12-05: 777 of 835 checks are `verified` against primary or official text** — the Act, the Gazette/GSR, the regulator's own page, or an official translation, each with a pinpoint citation. **31 are `partly`** (the legal hook was read in primary text, but a sub-provision, a piece of regulator guidance, or a not-yet-in-force amendment was not). **27 remain `unverified`**: 23 because the official source is currently unreachable (Mexico's *diputados* and Indonesia's *peraturan* portals are down — see the **Deferred** table in [`VERIFICATION.md`](VERIFICATION.md)), plus 4 Indian subordinate rules that live on separate ministry portals.
+
+Two honest caveats: six Mexico privacy checks (`DP-02/06/07/10`, `EM-05/06`) still cite the **repealed 2010 LFPDPPP**; re-mapping them to the 2025 Act is pending while *diputados* is unreachable. And `verified` means *the cited provision was read in primary/official text* — still verify it against the current text for your own facts. **Treat `unverified`/`partly` as leads to confirm, and verify every `enforceable_from` date against the current Gazette/official text before relying on it.** Dates move fast — the repo is a starting map, not a compliance certificate.
 
 ## Freshness & updates
 

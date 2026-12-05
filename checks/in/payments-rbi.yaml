@@ -274,7 +274,7 @@
   remediation: Route cross-border collections through a PA-CB authorised provider or AD bank.
   sources:
     - https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
-  verification: 'verified 2026-12-05 (RBI Master Direction - Regulation of Payment Aggregators, RBI/DPSS/2025-26/141 dated 15 Sep 2025, rbi.org.in Id=12896, consolidating the 31 Oct 2023 PA-CB directions: a Payment Aggregator - Cross Border ''facilitates aggregation of cross-border payments for current account transactions ... for its onboarded merchants through e-commerce mode'' (inward/outward sub-categories) under RBI authorisation; FEMA requirements apply in addition)'
+  verification: 'partly 2026-12-05 (RBI Master Direction - Regulation of Payment Aggregators RBI/DPSS/2025-26/141 (rbi.org.in Id=12896), consolidating the 31 Oct 2023 PA-CB directions: a Payment Aggregator - Cross Border ''facilitates aggregation of cross-border payments for current account transactions ... for its onboarded merchants through e-commerce mode'' (read verbatim); the operative clause mandating RBI authorisation was not separately pinned; FEMA applies in addition)'
 
 - id: PAY-11
   domain: payments-rbi
