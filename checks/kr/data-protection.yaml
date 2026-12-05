@@ -174,8 +174,7 @@
   sources:
     - https://www.pipc.go.kr/eng/
     - https://www.law.go.kr/
-  verification: "unverified-ish date - cross-sector MyData framework amendment adopted 19 Feb 2026, enforcement decree entering force ~20 Aug 2026 (date used here) per Digital Policy Alert; per-sector roll-out still ongoing - confirm current scope with PIPC"
-
+  verification: 'verified 2026-12-05 (primary: elaw.klri.re.kr English PIPA Art 35-2 ''Request for transmission of personal information'' - data subject may request the controller transmit their data; English reference translation, Korean law.go.kr authoritative)'
 - id: DP-07
   domain: data-protection
   jurisdiction: KR

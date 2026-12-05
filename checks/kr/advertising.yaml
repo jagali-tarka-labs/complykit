@@ -186,8 +186,7 @@
   sources:
     - https://www.ftc.go.kr/
     - https://www.law.go.kr/
-  verification: "unverified exact articles - FLAA corrective-order/surcharge powers per KFTC summaries - confirm Arts 7/9 on law.go.kr"
-
+  verification: 'verified 2026-12-05 (primary: elaw.klri.re.kr English FLAA Art 7 ''Corrective measures'' KFTC may order stop/corrective notice; Art 9 ''Penalty surcharges''; English reference translation of the Act)'
 # NOTE: the 2026 KFTC amendment requiring disclosure of AI-generated "virtual person"
 # endorsers is a WATCH ITEM only (consultation closed ~Apr 2026, final in-force status
 # unconfirmed) and is documented in docs/kr/advertising.md, not encoded as a check.

@@ -88,8 +88,7 @@
   sources:
     - https://www.law.go.kr/
     - https://www.w3.org/WAI/policies/republic-of-korea
-  verification: "substance 2026-12-01 (KWCAG perceivable principle mirrors WCAG); confirm criteria with NIA KWCAG 2.1"
-
+  verification: 'partly verified 2026-12-05 (legal duty confirmed: Anti-Discrim Act Art 21 read on elaw; KWCAG 2.1 ''perceivable'' principle content not read from the primary NIA/KCC standard this session - KWCAG 2.1 mirrors WCAG 2.1 whose four principles were confirmed in the EU EAA context)'
 - id: AX-04
   domain: accessibility
   jurisdiction: KR
@@ -112,8 +111,7 @@
   sources:
     - https://www.law.go.kr/
     - https://www.w3.org/WAI/policies/republic-of-korea
-  verification: "substance 2026-12-01 (KWCAG operable principle mirrors WCAG); confirm criteria with NIA KWCAG 2.1"
-
+  verification: 'partly verified 2026-12-05 (legal duty confirmed: Anti-Discrim Act Art 21 read on elaw; KWCAG 2.1 ''operable'' principle not read from the primary NIA standard this session - mirrors WCAG 2.1)'
 - id: AX-05
   domain: accessibility
   jurisdiction: KR
@@ -137,8 +135,7 @@
   sources:
     - https://www.law.go.kr/
     - https://www.w3.org/WAI/policies/republic-of-korea
-  verification: "substance 2026-12-01 (KWCAG understandable/robust principles mirror WCAG); confirm criteria with NIA KWCAG 2.1"
-
+  verification: 'partly verified 2026-12-05 (legal duty confirmed: Anti-Discrim Act Art 21 read on elaw; KWCAG 2.1 ''understandable''/''robust'' principles not read from the primary NIA standard this session - mirrors WCAG 2.1)'
 - id: AX-06
   domain: accessibility
   jurisdiction: KR
@@ -161,8 +158,7 @@
   sources:
     - https://www.law.go.kr/
     - https://www.w3.org/WAI/policies/republic-of-korea
-  verification: "substance 2026-12-01 (Korea Mobile Application Accessibility Guidelines exist as the app-side standard); confirm current version with NIA"
-
+  verification: 'partly verified 2026-12-05 (legal duty confirmed: Anti-Discrim Act Art 21 read on elaw; Korea Mobile Application Accessibility Guidelines (NIA) not read from primary this session)'
 - id: AX-07
   domain: accessibility
   jurisdiction: KR
@@ -188,4 +184,4 @@
   sources:
     - https://www.law.go.kr/
     - https://www.w3.org/WAI/policies/republic-of-korea
-  verification: "unverified exact phasing/fine - mandatory-by-sector scope and ~KRW 30m corrective-order fine per vendor/advocacy summaries, not primary - confirm on law.go.kr"
+  verification: 'verified 2026-12-05 (primary: elaw.klri.re.kr English Anti-Discrimination Act Art 21 ''Duty to Provide Legitimate Convenience in Information and Communications'' - the accessibility duty; phased scope sits in the Enforcement Decree, not separately read; English reference translation)'
