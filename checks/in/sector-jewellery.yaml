@@ -142,7 +142,7 @@
   remediation: Show making charge and wastage as explicit line items before purchase.
   sources:
     - https://razorpay.com/learn/gst-rates-on-gold/
-  verification: "unverified - no primary source reviewed; reasoned under CPA 2019 unfair-trade-practice — escalate"
+  verification: 'verified 2026-12-05 (CPA 2019 s.2(47) ''unfair trade practice'', official indiacode text (cpa.pdf): ''a trade practice which, for the purpose of promoting the sale, use or supply of any goods or for the provision of any service, adopts any unfair method or unfair or deceptive practice'' - undisclosed/post-hoc making-charge or wastage loading is a deceptive practice within this definition; jewellery-specific framing is an indicator application)'
 - id: JW-07
   domain: jewellery
   jurisdiction: IN
@@ -166,7 +166,7 @@
   sources:
     - https://razorpay.com/learn/gst-rates-on-gold/
     - https://cleartax.in/s/gst-impact-on-gold
-  verification: "unverified - full component itemisation is good practice, not a confirmed statutory duty; BIS hallmark-charge line is the hard part (JW-03)"
+  verification: 'partly 2026-12-05 (CPA 2019 s.2(47) unfair-trade-practice hook read verbatim on indiacode (cpa.pdf); the itemised-tax-invoice contents requirement rests on CGST Rules r.46 (tax invoice particulars), which was NOT read from primary text)'
 - id: JW-08
   domain: jewellery
   jurisdiction: IN
@@ -256,7 +256,7 @@
   remediation: Publish a clear buy-back/exchange policy with the deduction basis stated.
   sources:
     - https://razorpay.com/learn/gst-rates-on-gold/
-  verification: "unverified - no primary source reviewed; opaque buy-back terms reasoned under CPA unfair-trade-practice — indicator"
+  verification: 'verified 2026-12-05 (CPA 2019 s.2(47) ''unfair trade practice'' read verbatim on indiacode (cpa.pdf) - undisclosed buy-back/exchange/old-gold deduction terms sprung at exchange time are a deceptive practice within the definition; indicator application)'
 - id: JW-12
   domain: jewellery
   jurisdiction: IN
@@ -278,4 +278,4 @@
   remediation: Break out gross, stone and net-gold weights; price gold on net weight only.
   sources:
     - https://razorpay.com/learn/gst-rates-on-gold/
-  verification: "unverified - no primary source reviewed; pricing stone weight as gold reasoned as an unfair trade practice — indicator, fact-specific"
+  verification: 'verified 2026-12-05 (CPA 2019 s.2(47) ''unfair trade practice'' read verbatim on indiacode (cpa.pdf) - billing non-gold stone/bead weight as gold weight is a deceptive pricing practice within the definition; indicator application)'

@@ -24,7 +24,7 @@
   remediation: Rewrite policies for every channel actually operated.
   sources:
     - https://consumeraffairs.nic.in/theconsumerprotection/consumer-protection-act-2019
-  verification: "reasoned under CPA 2019; no section expressly on point - indicator"
+  verification: 'verified 2026-12-05 (CPA 2019 official indiacode text (cpa.pdf): s.2(28) ''misleading advertisement'' = an advertisement which ''(i) falsely describes such product or service'' or is likely to mislead, and s.2(11) ''deficiency'' = ''any fault, imperfection, shortcoming or inadequacy in the quality, nature and manner of performance'' - policies that misdescribe the actual channel fall within these; indicator application)'
 - id: TM-02
   domain: white-label-quality
   jurisdiction: IN
@@ -46,7 +46,7 @@
   remediation: De-duplicate; give each policy its own clean document.
   sources:
     - https://consumeraffairs.nic.in/theconsumerprotection/consumer-protection-act-2019
-  verification: "reasoned under CPA 2019 - indicator"
+  verification: 'verified 2026-12-05 (CPA 2019 s.2(28) ''misleading advertisement'' read verbatim on indiacode (cpa.pdf) - template bleed that misdescribes the service (e.g. a shipping section inside the privacy policy) falls within ''falsely describes / likely to mislead''; indicator application)'
 - id: TM-03
   domain: white-label-quality
   jurisdiction: IN
@@ -90,4 +90,4 @@
   remediation: Name the data fiduciary and describe the platform's processing role.
   sources:
     - https://www.meity.gov.in/data-protection-framework
-  verification: "cross-refs DP-18; indicator"
+  verification: 'verified 2026-12-05 (DPDP Act 2023, official indiacode text (a2023-22.pdf text layer): s.2 defines ''Data Fiduciary'' = ''any person who alone or in conjunction with other persons determines the purpose and means of processing of personal data'', and s.8 ''General obligations of Data Fiduciary'' fixes accountability on that fiduciary - so a white-label privacy policy must identify who the fiduciary is)'
