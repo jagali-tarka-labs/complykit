@@ -219,8 +219,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
     - https://www.kmu.admin.ch/en/statutory-obligations-swiss-and-european-e-commerce-laws
-  verification: "unverified - UWG Art 8 abusive-GTC control and pre-contract availability from recall and commentary; article number not re-read this session - confirm on fedlex"
-
+  verification: 'verified 2026-12-05 (primary: fedlex UWG/LCD SR 241 Art 8 - acts unfairly who uses general terms and conditions providing ''a considerable and unjustified imbalance between contractual rights and contractual obligations to the prejudice of consumers'')'
 - id: CP-09
   domain: consumer-ecommerce
   jurisdiction: CH
@@ -245,4 +244,4 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/27/317_321_377/en
     - https://www.kmu.admin.ch/en/statutory-obligations-swiss-and-european-e-commerce-laws
-  verification: "unverified - CO warranty for defects and the 2-year consumer period (Art 210) from recall and commentary; article numbers not re-read this session - confirm on fedlex"
+  verification: 'verified 2026-12-05 (primary: fedlex CO/OR SR 220 Art 197 seller liable for warranty of quality and defects; Art 210 action for breach of warranty ''prescribes two years after delivery of the object to the buyer'')'

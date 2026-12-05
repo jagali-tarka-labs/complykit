@@ -129,8 +129,7 @@
   sources:
     - https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm
     - http://www.conar.org.br
-  verification: "CDC Art 36 verified 2026-12-01 (primary: planalto); CONAR influencer guide is self-regulation (not statute) — updated edition reported in force mid-2026, exact date unconfirmed (press sources conflicted)"
-
+  verification: 'verified 2026-12-05 (primary: planalto CDC Lei 8.078/1990 Art 36 ''A publicidade deve ser veiculada de tal forma que o consumidor, facil e imediatamente, a identifique como tal''; CONAR influencer guide is self-reg guidance, not binding law and not re-read this session)'
 - id: AD-06
   domain: advertising
   jurisdiction: BR
@@ -204,4 +203,4 @@
   remediation: Pre-clear sensitive campaigns against the CONAR code and its sector annexes.
   sources:
     - http://www.conar.org.br
-  verification: "unverified - CONAR code is private self-regulation, not statute; principles from public CONAR materials"
+  verification: 'partly verified 2026-12-05 (CONAR Codigo is self-regulatory, not statute; conar.org.br returns 403 so the code text was not re-read this session; statutory anchor CDC Art 36 (identification of advertising) confirmed on planalto - the binding backstop to the self-reg regime)'

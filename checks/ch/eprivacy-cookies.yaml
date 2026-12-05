@@ -67,8 +67,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - https://eur-lex.europa.eu/eli/dir/2002/58/oj
-  verification: "unverified - GDPR Art 3(2) extraterritorial scope and ePrivacy Art 5(3) from recall (cross-reference to the EU pack), not re-read this session - confirm on eur-lex"
-
+  verification: 'verified 2026-12-05 (primary: eur-lex GDPR Art 3 Territorial scope incl. Art 3(2) extraterritorial; ePrivacy 2002/58 consolidated Art 5(3) - storing/accessing information in terminal equipment ''only allowed on condition that the subscriber or user'' has consented)'
 - id: EP-03
   domain: eprivacy-cookies
   jurisdiction: CH
