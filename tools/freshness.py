@@ -39,9 +39,17 @@ def parse_iso(s):
 
 def status_of(verification):
     """verified / partly / unverified from the free-form verification string."""
-    v = (verification or "").lower()
+    v = (verification or "").lower().strip()
     if not v:
         return "unverified"
+    # Key on the LEADING state word, per the VERIFICATION.md convention that the
+    # verification string starts with its state. A trailing honest caveat that
+    # mentions "unverified"/"partly" (e.g. "...later amendments reported but
+    # unverified") must NOT flip an otherwise-verified check.
+    m = re.match(r"(unverified|partly|verified)\b", v)
+    if m:
+        return m.group(1)
+    # Fallback: words appearing anywhere (older strings without a leading state).
     if "unverified" in v:
         return "unverified"
     if "partly" in v:
