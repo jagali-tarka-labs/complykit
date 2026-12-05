@@ -219,7 +219,7 @@
   remediation: Keep any DLG within the RBI cap and in a permitted form; disclose to the RE.
   sources:
     - https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12848
-  verification: "unverified - Chapter VI text not read; 5% cap per secondary sources (2023 DLG guidance) - confirm current cap in the 2025 Directions"
+  verification: 'verified 2026-12-05 (RBI (Digital Lending) Directions 2025, RBI/2025-26/36 dated 8 May 2025, rbi.org.in Id=12848, Chapter VI ''Loss sharing arrangement in case of default'': DLG is a contractual arrangement guaranteeing the RE against default loss, capped at ''five per cent of the total amount disbursed out of that loan portfolio at any given time''; the 2023 DLG guidance is repealed and superseded by these Directions)'
 
 - id: PAY-09
   domain: payments-rbi
@@ -274,7 +274,7 @@
   remediation: Route cross-border collections through a PA-CB authorised provider or AD bank.
   sources:
     - https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
-  verification: "unverified - PA-CB circular not read in full; existence per secondary knowledge - confirm RBI PA-CB circular 31.10.2023"
+  verification: 'verified 2026-12-05 (RBI Master Direction - Regulation of Payment Aggregators, RBI/DPSS/2025-26/141 dated 15 Sep 2025, rbi.org.in Id=12896, consolidating the 31 Oct 2023 PA-CB directions: a Payment Aggregator - Cross Border ''facilitates aggregation of cross-border payments for current account transactions ... for its onboarded merchants through e-commerce mode'' (inward/outward sub-categories) under RBI authorisation; FEMA requirements apply in addition)'
 
 - id: PAY-11
   domain: payments-rbi
@@ -328,4 +328,4 @@
   remediation: Use a provider that stores all payment-system data in India per the 2018 circular.
   sources:
     - https://rbi.org.in/Scripts/NotificationUser.aspx?Id=11244&Mode=0
-  verification: "unverified - circular not re-read this session; well-established RBI 06.04.2018 data-localisation rule - confirm circular text"
+  verification: 'verified 2026-12-05 (RBI ''Storage of Payment System Data'', RBI/2017-18/153 DPSS.CO.OD No.2785/06.08.005/2017-2018 dated 6 Apr 2018, rbi.org.in Id=11244, read verbatim: ''the entire data relating to payment systems operated by them are stored in a system only in India'', including ''the full end-to-end transaction details / information collected / carried / processed as part of the payment'')'
