@@ -26,7 +26,7 @@
   remediation: Bring ads in line with the SCAP core principles; remove indecent or dishonest content.
   sources:
     - https://asas.org.sg/
-  verification: "unverified - SCAP core principles per ASAS; current SCAP text not read from primary source (confirm on asas.org.sg)"
+  verification: 'partly 2026-12-05 (SCAP is self-regulatory (ASAS/CASE), no force of law; the ''legal, decent, honest and truthful'' core principle is confirmed via ASAS''s own public statements and multiple legal commentaries, but the current full SCAP text was not read - only a 2008 edition is publicly linked and ASAS is reviewing the Code)'
 
 - id: AD-02
   domain: advertising
@@ -78,7 +78,7 @@
   sources:
     - https://asas.org.sg/
     - https://www.mddi.gov.sg/newsroom/mci-response-to-pq-on-safety-legal-nets-for-social-media/
-  verification: "partly verified 2026-12-01 - a govt parliamentary reply confirms undisclosed sponsored content breaches the SCAP/ASAS Code and ASAS will require amend/removal. UNVERIFIED: the governing guidelines version — the 2016 ASAS social-media guidelines are cited, but a 2025 ASAS guidelines update was reported and not read; confirm current text on asas.org.sg"
+  verification: 'partly 2026-12-05 (self-regulatory; a government parliamentary reply confirms undisclosed sponsored content breaches the SCAP/ASAS social-media guidelines, but the current guideline text was not read from an authoritative primary source)'
 
 - id: AD-04
   domain: advertising
@@ -153,7 +153,7 @@
   sources:
     - https://cms.law/en/sgp/legal-updates/singapore-regulator-introduces-conduct-requirements-for-digital-advertising-activities-of-fis-and-warns-finfluencers
     - https://asas.org.sg/
-  verification: "unverified - sector-specific; applicability and exact regulator rules depend on the product advertised (confirm per sector)"
+  verification: 'partly 2026-12-05 (sector advertising regimes are real - MAS guidelines (financial), Health Products Act/HSA, Tobacco (Control of Advertisements and Sale) Act - but applicability and exact rules are product-specific and the relevant sector-regulator texts were not read from primary sources; indicator only)'
 
 - id: AD-07
   domain: advertising
@@ -176,7 +176,7 @@
   remediation: Substantiate all comparisons; keep them fair and verifiable.
   sources:
     - https://asas.org.sg/
-  verification: "unverified - SCAP comparative-advertising rules per ASAS; primary SCAP text not read (confirm on asas.org.sg)"
+  verification: 'partly 2026-12-05 (comparative-advertising rules run through the self-regulatory SCAP plus CPFTA s.4 misleading-practice (read verbatim on SSO in the CP checks); the current SCAP comparative-advertising text itself was not read)'
 
 - id: AD-08
   domain: advertising
@@ -201,4 +201,4 @@
   remediation: Apply SCAP's children's-advertising provisions; age-gate restricted products.
   sources:
     - https://asas.org.sg/
-  verification: "unverified - SCAP children's-advertising provisions per ASAS; applicability is audience-specific (confirm current SCAP text)"
+  verification: 'partly 2026-12-05 (SCAP (self-regulatory) addresses advertising to children, and a separate MOH/industry Guidelines for Food Advertising to Children applies from 1 Jan 2015; applicability is audience-specific and the current SCAP children''s-advertising text was not read from primary source)'
