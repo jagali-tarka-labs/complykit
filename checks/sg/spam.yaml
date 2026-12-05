@@ -59,7 +59,7 @@
   sources:
     - https://sso.agc.gov.sg/Act/SCA2007
     - https://imda.gov.sg/infocomm-regulation-and-guides/unsolicited-communications/best-practices-for-organisations
-  verification: "unverified - <ADV> subject-marking requirement is standard SCA Second-Schedule guidance; exact wording not read from SSO (403) — confirm before relying"
+  verification: 'verified 2026-12-05 (Spam Control Act 2007 Second Schedule, official SSO: an unsolicited commercial electronic message must bear a subject-field title ''not false or misleading as to the content of the message'' and the letters ''<ADV>'' with a space before the title in the subject field, or first in the message where there is no subject field)'
 
 - id: SPAM-03
   domain: spam
@@ -83,7 +83,7 @@
   sources:
     - https://sso.agc.gov.sg/Act/SCA2007
     - https://imda.gov.sg/infocomm-regulation-and-guides/unsolicited-communications/best-practices-for-organisations
-  verification: "unverified - the sender-identification duty is standard SCA Second-Schedule content but was not read from a primary/PDPC source in this pass; confirm on SSO"
+  verification: 'verified 2026-12-05 (Spam Control Act 2007 Second Schedule, official SSO: ''header information'' = the source, destination and routing information attached to the message incl. originating domain name and email address; accurate, non-concealed sender/header information is required)'
 
 - id: SPAM-04
   domain: spam
