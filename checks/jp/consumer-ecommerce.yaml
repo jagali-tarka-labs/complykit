@@ -137,7 +137,7 @@
   remediation: Send marketing email/fax only to opted-in consumers; keep consent records. Cross-ref EM checks.
   sources:
     - https://www.japaneselawtranslation.go.jp/en/laws/view/4302/en
-  verification: "unverified - SCTA email/fax opt-in Arts 12-3/12-5 from recall - confirm article numbers on the SCTA translation"
+  verification: 'verified 2026-12-05 (SCTA Arts 12-3(1) and 12-5(1), official JLT translation view/4302: advertising to a mail-order consumer by e-mail or facsimile is prohibited ''without the consent of the advertising target'', subject to listed request/consent exceptions)'
 
 - id: CP-06
   domain: consumer-ecommerce
@@ -163,7 +163,7 @@
   sources:
     - https://www.caa.go.jp/en/
     - https://elaws.e-gov.go.jp/
-  verification: "unverified - Consumer Contract Act Art 4 from recall - confirm on e-Gov/CAA"
+  verification: 'verified 2026-12-05 (Consumer Contract Act Art 4(1), official JLT translation view/4624: a consumer ''may rescind an offer or acceptance'' where the operator''s solicitation caused a mistaken belief re an important matter; undue-influence grounds sit in the same article)'
 
 - id: CP-07
   domain: consumer-ecommerce
@@ -188,7 +188,7 @@
   sources:
     - https://www.caa.go.jp/en/
     - https://elaws.e-gov.go.jp/
-  verification: "unverified - Consumer Contract Act Arts 8-10 from recall - confirm on e-Gov/CAA"
+  verification: 'verified 2026-12-05 (Consumer Contract Act Arts 8-10, official JLT translation view/4624: Art 8(1) voids clauses fully exempting the operator''s damages liability, Art 9(1) voids cancellation penalties exceeding average damages, Art 10 voids clauses unilaterally prejudicing the consumer against the Civil Code good-faith principle)'
 
 - id: CP-08
   domain: consumer-ecommerce
@@ -238,4 +238,4 @@
   sources:
     - https://www.japaneselawtranslation.go.jp/en/laws/view/4302/en
     - https://www.caa.go.jp/en/
-  verification: "unverified - SCTA mail-order 8-day default return (Art 15-3) from recall; no statutory cooling-off for mail order confirmed by web search - confirm article number on SCTA translation"
+  verification: 'verified 2026-12-05 (SCTA Art 15-3(1), official JLT translation view/4302: mail-order purchaser may withdraw/cancel within eight days of delivery UNLESS the seller ''had indicated special provisions on withdrawal of an offer or cancellation'' in its advertisement; no separate statutory cooling-off for mail order)'

@@ -267,4 +267,4 @@
   sources:
     - https://www.ppc.go.jp/en/
     - https://www.bakermckenzie.com/en/insight/publications/2026/05/japan-appi-reform-key-changes
-  verification: "unverified - Act No. 56 of 2026 and the 17 Jul 2026 promulgation are from a web-search summary (secondary); the fetched Baker McKenzie (May 2026) piece still describes a bill and says it enters into force within 2 years of promulgation with detail in future rules; enforceable_from 2028-07-16 is an outer-bound estimate, not a set date - confirm the Act number, promulgation and commencement on the PPC"
+  verification: 'partly 2026-12-05 (2026 APPI triennial amendment: the Act number, 17 Jul 2026 promulgation and within-2-years commencement come from secondary legal summaries (Baker McKenzie May 2026 still described a bill); not confirmed against PPC primary text; enforceable_from 2028-07-16 is an outer-bound estimate, not a set date)'

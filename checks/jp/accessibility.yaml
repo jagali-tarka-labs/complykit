@@ -86,7 +86,7 @@
   sources:
     - https://www.japaneselawtranslation.go.jp/en/laws/view/3052/en
     - https://www.cao.go.jp/
-  verification: "unverified - practical corollary of the 1 Apr 2024 accommodation duty, not a separately numbered provision"
+  verification: 'partly 2026-12-05 (reasonable-accommodation legal duty confirmed via AX-01 (Disability Discrimination Act, in force 1 Apr 2024); a reachable accommodation/contact route is a practical corollary, not a separately numbered provision, so no primary article to pinpoint)'
 
 - id: AX-04
   domain: accessibility
@@ -229,4 +229,4 @@
   remediation: Publish a JIS X 8341-3:2016 conformance statement with scope, level, method and a feedback route.
   sources:
     - https://www.soumu.go.jp/
-  verification: "unverified - JIS conformance-statement practice and MIC public-sector guidance from recall/web search - confirm on soumu.go.jp"
+  verification: 'partly 2026-12-05 (JIS X 8341-3:2016 conformance-statement practice and MIC public-sector accessibility guidance; not a numbered private-sector legal provision and the primary MIC guidance text was not read)'

@@ -61,7 +61,7 @@
   remediation: Log the time, method and scope of each recipient's marketing consent and retain it.
   sources:
     - https://www.japaneselawtranslation.go.jp/en/laws/view/3767/en
-  verification: "unverified - the Act itself has no consent-record article (confirmed by reading the official translation); record-keeping is MIC guidance / good practice to evidence the Art 2(ii)(a) consent - confirm the MIC guideline"
+  verification: 'partly 2026-12-05 (Specified Electronic Mail Act Art 2 item (ii)(a) read from official JLT translation view/3767: opt-in basis is a recipient who ''notified the sender of the request or of the consent ... prior to the transmission''; the consent-record-keeping duty is MIC guidance/good practice, not an article, and was not read)'
 
 - id: EM-03
   domain: e-marketing
@@ -175,7 +175,7 @@
   remediation: Confirm an opt-in exception's conditions before relying on it; respect any stated refusal.
   sources:
     - https://www.japaneselawtranslation.go.jp/en/laws/view/3767/en
-  verification: "unverified - the consent/request carve-out is Art 2(ii)(a) (read from the official translation); the transaction/published-address exceptions sit in the MIC Order, not the Act body - confirm the MIC Order"
+  verification: 'partly 2026-12-05 (Specified Electronic Mail Act Art 2 item (ii)(a) consent/request carve-out read from official JLT translation view/3767; the transaction/published-address exceptions sit in the MIC Order, not the Act body, and were not read)'
 
 - id: EM-08
   domain: e-marketing
@@ -198,4 +198,4 @@
   remediation: Where a mail-order seller, satisfy both the Specified Electronic Mail Act and the SCTA email/fax opt-in.
   sources:
     - https://www.japaneselawtranslation.go.jp/en/laws/view/4302/en
-  verification: "unverified - SCTA email/fax opt-in Arts 12-3/12-5 from recall - confirm on SCTA translation"
+  verification: 'verified 2026-12-05 (SCTA Arts 12-3(1)/12-5(1), official JLT translation view/4302: a separate e-mail/fax advertising opt-in binds mail-order sellers on top of the Specified Electronic Mail Act; cross-ref CP-05)'
