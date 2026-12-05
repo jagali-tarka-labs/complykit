@@ -217,7 +217,7 @@
   remediation: Re-rate PECR exposure at UK GDPR fine levels; prioritise cookie/marketing remediation accordingly.
   sources:
     - https://ico.org.uk/about-the-ico/what-we-do/legislation-we-cover/data-use-and-access-act-2025/
-  verification: "unverified - DUAA reportedly raises the PECR fine ceiling to UK GDPR levels (£17.5m/4%); not confirmed on fetched ICO/GOV.UK pages — confirm against the Act/ICO before relying"
+  verification: 'partly 2026-12-05 (DUAA 2025 Schedule 13 read on legislation.gov.uk: it applies the DPA 2018 Part 6 enforcement provisions - incl. s.157 ''maximum amount of penalty'' and s.159 - to PECR enforcement, so PECR breaches now carry the DPA 2018/UK GDPR-level maximum; the specific GBP 17.5m/4% figure sits in DPA 2018 s.157 (not re-read here) and the commencement/in-force date (cited 2026-02-05) was not confirmed from primary text)'
 
 - id: EP-10
   domain: eprivacy-cookies

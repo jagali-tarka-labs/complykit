@@ -218,7 +218,7 @@
   remediation: "Adopt an NDB runbook: assess within 30 days, notify the OAIC and individuals of eligible breaches."
   sources:
     - https://www.oaic.gov.au/privacy/notifiable-data-breaches
-  verification: "unverified - NDB scheme established (Part IIIC); 22-Feb-2018 commencement and ss.26WE-26WL numbers cited from recall, OAIC page not opened (403 to automated fetch)"
+  verification: 'partly 2026-12-05 (Privacy Act 1988 Part IIIC ''Notifiable data breaches'' confirmed present in the official Federal Register compilation (legislation.gov.au), incl. the eligible-data-breach / 26WE structure; the operative section bodies (ss 26WE-26WL, 30-day assessment) were NOT read - the register serves provision bodies via a lazy-loading SPA and the plain-HTML AustLII mirror is behind a Cloudflare challenge (not bypassed); section numbers and the 22-Feb-2018 commencement remain from secondary/recall)'
 
 - id: DP-09
   domain: data-protection
