@@ -92,8 +92,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - PIPL Art 24 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn PIPL 第二十四条 automated decision-making must ensure transparency and fair outcomes, marketing opt-out / non-targeted option, right to explanation; Chinese text)'
 - id: ALG-04
   domain: content-algorithm
   jurisdiction: CN

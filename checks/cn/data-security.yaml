@@ -85,8 +85,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - CSL in force 1 Jun 2017; MLPS 2.0 ~Dec 2019; Art 21 and grading detail from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn CSL 2025-amended 第二十三条 - state graded network-security protection system (网络安全等级保护制度); MLPS 2.0 implementing GB standards not separately read; NOTE 2025 amendment renumbered 2016 Art 21 to Art 23)'
 - id: DS-04
   domain: data-security
   jurisdiction: CN
@@ -110,8 +109,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - CSL Art 21 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn CSL 第二十三条 lists operator security-protection obligations incl. network-log retention not less than six months (六个月); 2016 Art 21 renumbered to 23 in the 2025 amendment)'
 - id: DS-05
   domain: data-security
   jurisdiction: CN
@@ -136,8 +134,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - CSL Art 24 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn CSL 第二十六条 real-identity-information requirement for network access / publishing services (真实身份信息); 2016 Art 24 renumbered to 26)'
 - id: DS-06
   domain: data-security
   jurisdiction: CN
@@ -162,8 +159,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - CSL Art 37 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn CSL 第三十九条 - CIIO operators must store PI and important data collected in PRC domestically (境内存储); cross-border needs security assessment; 2016 Art 37 renumbered to 39)'
 - id: DS-07
   domain: data-security
   jurisdiction: CN
@@ -187,8 +183,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - CSL Art 42 / DSL Art 29 / PIPL Art 57 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn CSL 第四十四条 operators must not leak/tamper/destroy collected PI and must meet breach-response duties; DSL Art 29 + PIPL breach rules referenced; 2016 Art 42 renumbered to 44)'
 - id: DS-08
   domain: data-security
   jurisdiction: CN
@@ -214,8 +209,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - CSL Arts 22-23 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn CSL 第二十四条 network products/services security (no malicious programs, remedial measures) + 第二十五条 critical network equipment safety certification; 2016 Arts 22-23 renumbered to 24-25)'
 - id: DS-09
   domain: data-security
   jurisdiction: CN

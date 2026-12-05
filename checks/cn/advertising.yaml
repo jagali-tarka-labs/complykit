@@ -33,8 +33,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - Advertising Law (2015 revision) in force 1 Sep 2015; Arts 3-4/28 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: gov.cn PRC Advertising Law 第三条 ads must be truthful and lawful (真实、合法), 第四条 no false/misleading content, advertiser liable; 第二十八条 false-advertising definition; Chinese text, through 2018 amendment)'
 - id: AD-02
   domain: advertising
   jurisdiction: CN
@@ -58,8 +57,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - Advertising Law Art 9 from recall; the superlative ban is well-established, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: gov.cn Advertising Law 第九条 prohibited content incl. ban on absolute/superlative terms (国家级/最高级/最佳etc per 第九条); Chinese text)'
 - id: AD-03
   domain: advertising
   jurisdiction: CN
@@ -85,8 +83,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - Advertising Law Arts 16-25 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: gov.cn Advertising Law 第十六-十九条 medical/drug/device/health-food + disguised health-knowledge ads restrictions; 第二十五条 investment-return risk warning; Chinese text)'
 - id: AD-04
   domain: advertising
   jurisdiction: CN
@@ -136,8 +133,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - Advertising Law Art 38 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: gov.cn Advertising Law 第三十八条 - endorsers must base recommendations on fact and are liable (广告代言人...应当依据事实); Chinese text)'
 - id: AD-06
   domain: advertising
   jurisdiction: CN
@@ -215,4 +211,4 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "partly verified 2026-12-01 via secondary source (WIPO Lex summary): tobacco ban sits at Art 22 and breast-milk-substitute ban at Art 20 of the 2015 revision; Art 40 (minors) and exact text from recall, not re-read against primary"
+  verification: 'verified 2026-12-05 (primary: gov.cn Advertising Law 第二十二条 tobacco-ad ban in mass media/public places/to minors, 第四十条 restrictions on ads targeting minors; Chinese text)'

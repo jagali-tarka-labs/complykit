@@ -37,8 +37,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - PIPL in force 1 Nov 2021 (well-established); Arts 17-18 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn official Chinese PIPL 第七条 openness/transparency principle, 第十七条/第十八条 notice duties; verified against Chinese text)'
 - id: DP-02
   domain: data-protection
   jurisdiction: CN
@@ -64,8 +63,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - PIPL Arts 28-31 from recall; sensitive-PI separate-consent rule well-established, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn PIPL 第二十八条 sensitive-PI definition, 第二十九条 separate consent for sensitive PI, 第三十一条 minors under 14 need guardian consent; Chinese text)'
 - id: DP-03
   domain: data-protection
   jurisdiction: CN
@@ -90,8 +88,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - PIPL Arts 23/25 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn PIPL 第二十三条 provision to third party (notice+separate consent), 第二十五条 no public disclosure without separate consent; Chinese text)'
 - id: DP-04
   domain: data-protection
   jurisdiction: CN
@@ -117,8 +114,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - PIPL Art 39 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn PIPL 第三十九条 cross-border transfer requires notice + separate consent; Chinese text)'
 - id: DP-05
   domain: data-protection
   jurisdiction: CN
@@ -177,8 +173,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - PIPL Arts 44-50 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn PIPL 第四十四-五十条 data-subject rights - know/decide, access/copy (第四十五), correction (第四十六), deletion (第四十七), explanation (第四十八), request-handling mechanism (第五十); Chinese text)'
 - id: DP-07
   domain: data-protection
   jurisdiction: CN
@@ -204,8 +199,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - PIPL Arts 15-16 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn PIPL 第十五条 right to withdraw consent, 第十六条 cannot refuse product/service for refusing/withdrawing consent; Chinese text)'
 - id: DP-08
   domain: data-protection
   jurisdiction: CN
@@ -258,8 +252,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - PIPL Arts 55-56 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn PIPL 第五十五条 PIPIA triggers, 第五十六条 PIPIA required contents; Chinese text)'
 - id: DP-10
   domain: data-protection
   jurisdiction: CN
@@ -284,4 +277,4 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - PIPL Arts 3/53 from recall, not re-checked against primary this session"
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn PIPL 第三条 extraterritorial scope (processing outside PRC of PRC persons), 第五十三条 overseas processor must set up local representative; Chinese text)'
