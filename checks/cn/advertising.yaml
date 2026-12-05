@@ -185,8 +185,7 @@
   sources:
     - https://morganlewis.com/pubs/2023/04/new-measures-for-online-advertising-in-china-what-you-need-to-know
     - http://www.cac.gov.cn/
-  verification: "partly verified 2026-12-01: Internet Advertising Measures in force 1 May 2023 (secondary sources); the one-click-close duty and its Art 10 placement are from recall, not separately confirmed this session"
-
+  verification: 'verified 2026-12-05 (primary: gov.cn Measures for Administration of Internet Advertising (2023) 第十条 pop-up ads must show clear close mark and allow one-click close (一键关闭); 第十一条 no deceptive inducement to click; Chinese text)'
 - id: AD-08
   domain: advertising
   jurisdiction: CN

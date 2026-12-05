@@ -176,8 +176,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "corrected 2026-12-01: the Algorithm Provisions do NOT mandate real-identity verification (DigiChina translation shows only Art 7 user-registration management); real-name duty rests on CSL Art 24 (from recall) and the Deep Synthesis Provisions - confirm against primary"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn Deep Synthesis Provisions 第九条 real-identity verification of users + 第十六条 add label/mark to generated/edited content (标识); CSL 第二十六条 real-name (2016 Art 24); Chinese text)'
 - id: ALG-07
   domain: content-algorithm
   jurisdiction: CN
@@ -230,4 +229,4 @@
   sources:
     - https://digichina.stanford.edu/work/translation-internet-information-service-algorithmic-recommendation-management-provisions-effective-march-1-2022/
     - http://www.cac.gov.cn/
-  verification: "partly verified 2026-12-01 via DigiChina translation: Art 6 (content governance), Art 13 (no fake news) and Art 14 (no ranking/search manipulation) confirmed; the full Arts 6-15 range cited from recall"
+  verification: 'verified 2026-12-05 (primary: gov.cn Algorithmic Recommendation Provisions (2022) 第六-十五条 - 第七 algorithm-security responsibility & review, 第八 periodic audit no manipulation, 第十五 no unreasonable restriction of other providers; Chinese text)'

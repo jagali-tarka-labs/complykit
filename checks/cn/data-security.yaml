@@ -35,8 +35,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - DSL in force 1 Sep 2021 (well-established); Art 21 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn DSL 第二十一条 - state categorised and graded data-protection system (数据分类分级保护制度), important-data catalogues; Chinese text)'
 - id: DS-02
   domain: data-security
   jurisdiction: CN

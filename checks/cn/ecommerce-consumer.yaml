@@ -33,8 +33,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - ECL in force 1 Jan 2019; Arts 10-11/15 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn E-Commerce Law 第十条 market-entity registration duty, 第十五条 continuous display of business licence/permits on homepage; Chinese text)'
 - id: CP-02
   domain: ecommerce-consumer
   jurisdiction: CN
@@ -59,8 +58,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - ECL Arts 27-34 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn ECL 第二十七条 platform must verify/record seller identity, 第二十八条 report seller info to market regulator, 第三十二条 fair platform rules; Chinese text)'
 - id: CP-03
   domain: ecommerce-consumer
   jurisdiction: CN
@@ -85,8 +83,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - ECL Arts 17/19 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn ECL 第十七条 full/truthful/accurate/timely disclosure, 第十九条 tied/bundled sales must be conspicuously flagged, not default-set; Chinese text)'
 - id: CP-04
   domain: ecommerce-consumer
   jurisdiction: CN
@@ -218,8 +215,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - ECL Arts 17/39 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn ECL 第十七条 truthful info, 第三十九条 credit-evaluation system - must not delete consumer reviews (不得删除...评价); Chinese text)'
 - id: CP-09
   domain: ecommerce-consumer
   jurisdiction: CN
@@ -244,8 +240,7 @@
   sources:
     - http://www.cac.gov.cn/
     - https://www.gov.cn/
-  verification: "unverified - ECL Art 38 from recall, not re-checked against primary this session"
-
+  verification: 'verified 2026-12-05 (primary: cac.gov.cn ECL 第三十八条 platform that knows/should know a seller''s goods/services endanger safety bears joint liability (life/health); Chinese text)'
 - id: CP-10
   domain: ecommerce-consumer
   jurisdiction: CN
