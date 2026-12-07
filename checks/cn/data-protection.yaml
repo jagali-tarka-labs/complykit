@@ -146,7 +146,7 @@
   sources:
     - https://www.mofo.com/resources/insights/240326-chinas-data-regulator-significantly-relaxes-cbdt-regime
     - http://www.cac.gov.cn/
-  verification: "verified 2026-12-01 via a secondary source (MoFo law-firm analysis read in full) — 2024 Provisions in force 22 Mar 2024; thresholds >1M / 100k-1M / <100k PI and >10k / <10k sensitive PI; confirm exact figures against the CAC text"
+  verification: "partly 2026-12-01 via a secondary source (MoFo law-firm analysis read in full) — 2024 Provisions in force 22 Mar 2024; thresholds >1M / 100k-1M / <100k PI and >10k / <10k sensitive PI; confirm exact figures against the CAC text"
 
 - id: DP-06
   domain: data-protection
@@ -226,7 +226,7 @@
   sources:
     - https://www.china-briefing.com/news/china-issues-new-regulations-on-network-data-security-management-effective-january-1-2025/
     - http://www.cac.gov.cn/
-  verification: "verified 2026-12-01 via secondary sources — Network Data Security Management Regs in force 1 Jan 2025; >10M-person officer/annual-report duty; PIPL Art 52 threshold delegated to CAC (from recall)"
+  verification: "partly 2026-12-01 via secondary sources — Network Data Security Management Regs in force 1 Jan 2025; >10M-person officer/annual-report duty; PIPL Art 52 threshold delegated to CAC (from recall)"
 
 - id: DP-09
   domain: data-protection

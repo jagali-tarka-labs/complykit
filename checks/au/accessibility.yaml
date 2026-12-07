@@ -33,7 +33,7 @@
   sources:
     - https://humanrights.gov.au/our-work/disability-rights/world-wide-web-access-disability-discrimination-act-advisory-notes
     - https://www.legislation.gov.au/C2004A04426/latest/text
-  verification: "verified 2026-12-01 (DDA s.24 services duty; AHRC Advisory Notes reference WCAG; s.11 unjustifiable-hardship number from recall)"
+  verification: "partly 2026-12-01 (DDA s.24 services duty; AHRC Advisory Notes reference WCAG; s.11 unjustifiable-hardship number from recall)"
 
 - id: AX-02
   domain: accessibility

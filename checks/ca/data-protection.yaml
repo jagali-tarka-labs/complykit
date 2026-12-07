@@ -61,7 +61,7 @@
   sources:
     - https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/
     - https://laws-lois.justice.gc.ca/eng/acts/P-8.6/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: DP-03
   domain: data-protection
@@ -87,7 +87,7 @@
   sources:
     - https://www.priv.gc.ca/en/privacy-topics/access-to-personal-information/
     - https://laws-lois.justice.gc.ca/eng/acts/P-8.6/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: DP-04
   domain: data-protection
@@ -139,7 +139,7 @@
   sources:
     - https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/
     - https://laws-lois.justice.gc.ca/eng/acts/P-8.6/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: DP-06
   domain: data-protection
@@ -164,7 +164,7 @@
   sources:
     - https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/
     - https://laws-lois.justice.gc.ca/eng/acts/P-8.6/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: DP-07
   domain: data-protection
@@ -244,7 +244,7 @@
   sources:
     - https://www.cai.gouv.qc.ca/protection-renseignements-personnels/
     - https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1
-  verification: "verified 2026-12-01 for portability (live 2024-09-22, confirmed this session); de-indexing/cessation date and s.28.1 citation from pre-2026 knowledge — verify with counsel"
+  verification: "partly 2026-12-01 for portability (live 2024-09-22, confirmed this session); de-indexing/cessation date and s.28.1 citation from pre-2026 knowledge — verify with counsel"
 
 - id: DP-10
   domain: data-protection

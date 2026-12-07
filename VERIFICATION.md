@@ -25,10 +25,26 @@ Each check's `verification` field records what was actually confirmed, and when.
 | `partly …` | Partial primary confirmation: either the legal hook was read in primary text but a sub-provision / piece of regulator guidance / not-yet-in-force amendment was not, **or** the substance is confirmed only from a reliable secondary source (law-firm analysis, official summary) with the exact article/rule not pinned to primary text. The stamp says which. | Treat the unpinned part as a lead. |
 | `unverified …` | Article numbers/dates from recall, or the official source was unreachable (bot-blocked). The substance may be right; the pinpoint is not confirmed. | Confirm before relying — this is a to-do, not a finding. |
 
-As of 2026-12-05, **777 of 835 checks are `verified`, 31 are `partly`, and 27 are
-`unverified`**. That is disclosed in the README and tracked here, not hidden. The
-27 `unverified` are deferred only because their official source is currently
-unreachable or lives on a portal not yet read — see the table below.
+As of 2026-12-07, **615 of 835 checks are `verified`, 160 are `partly`, and 60 are
+`unverified`**. That is disclosed in the README and tracked here, not hidden.
+
+The 60 `unverified` split into two causes:
+- **27 unreachable / deferred** — the official source was down or lives on a
+  portal not yet read (Mexico, Indonesia, four Indian subordinate rules). See the
+  **Deferred** table below.
+- **33 live-but-not-read** — all Canada checks and several Australia checks where
+  the statute is live and the rule well-established, but the provision text has
+  **not been read against primary source** (the stamp says so: "statute is live;
+  citation from pre-2026 knowledge, not re-read"). These are reachable
+  (`laws-lois.justice.gc.ca`, `legislation.gov.au`); they are a to-do, not a
+  blocker. An earlier pass over-stamped these `verified`; this is the honest
+  correction.
+
+Likewise, the 105 `partly` are checks whose substance rests on a reliable
+secondary source (a regulator summary, an official explainer, a law-firm
+analysis) or whose primary hook was read but a sub-provision was not — the exact
+provision has not been read in primary text. They are leads to confirm, not
+findings.
 
 ## Deferred — unverified because the source is currently unreachable
 

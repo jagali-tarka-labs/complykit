@@ -59,7 +59,7 @@
   sources:
     - https://www.china-briefing.com/news/china-issues-new-regulations-on-network-data-security-management-effective-january-1-2025/
     - http://www.cac.gov.cn/
-  verification: "verified 2026-12-01 via secondary sources — Network Data Security Management Regs in force 1 Jan 2025; DSL Arts 27/30 from recall"
+  verification: "partly 2026-12-01 via secondary sources — Network Data Security Management Regs in force 1 Jan 2025; DSL Arts 27/30 from recall"
 
 - id: DS-03
   domain: data-security
@@ -235,4 +235,4 @@
   sources:
     - https://www.loc.gov/item/global-legal-monitor/2026-01-08/china-amended-cybersecurity-law-takes-effect/
     - http://www.cac.gov.cn/
-  verification: "verified 2026-12-01 via secondary sources (Library of Congress, DLA Piper) — CSL amendment passed 28 Oct 2025, in force 1 Jan 2026; article-level detail not re-checked against primary"
+  verification: "partly 2026-12-01 via secondary sources (Library of Congress, DLA Piper) — CSL amendment passed 28 Oct 2025, in force 1 Jan 2026; article-level detail not re-checked against primary"

@@ -38,7 +38,7 @@
   sources:
     - https://www.japaneselawtranslation.go.jp/en/laws/view/3052/en
     - https://www.caa.go.jp/en/
-  verification: "verified 2026-12-01 (private-sector reasonable-accommodation duty in force 1 Apr 2024 - web search, multiple sources incl. Cabinet Office); exact article from recall - confirm on JLT/cao.go.jp"
+  verification: "partly 2026-12-01 (private-sector reasonable-accommodation duty in force 1 Apr 2024 - web search, multiple sources incl. Cabinet Office); exact article from recall - confirm on JLT/cao.go.jp"
 
 - id: AX-02
   domain: accessibility
@@ -62,7 +62,7 @@
   remediation: Remove disability-based access refusals/conditions that lack a legitimate, proportionate reason.
   sources:
     - https://www.japaneselawtranslation.go.jp/en/laws/view/3052/en
-  verification: "verified 2026-12-01 (unjust-discriminatory-treatment prohibition is a pre-existing legal duty - web search); Art 8(1) number from recall - confirm on JLT"
+  verification: "partly 2026-12-01 (unjust-discriminatory-treatment prohibition is a pre-existing legal duty - web search); Art 8(1) number from recall - confirm on JLT"
 
 - id: AX-03
   domain: accessibility
@@ -111,7 +111,7 @@
   sources:
     - https://www.japaneselawtranslation.go.jp/en/laws/view/3052/en
     - https://www.cao.go.jp/
-  verification: "verified 2026-12-01 (environmental improvement remains a best-efforts duty - web search); Art 5 number from recall - confirm on JLT"
+  verification: "partly 2026-12-01 (environmental improvement remains a best-efforts duty - web search); Art 5 number from recall - confirm on JLT"
 
 - id: AX-05
   domain: accessibility
@@ -136,7 +136,7 @@
   sources:
     - https://www.soumu.go.jp/
     - https://www.w3.org/TR/WCAG20/
-  verification: "verified 2026-12-01 (JIS X 8341-3:2016 = ISO/IEC 40500:2012 = WCAG 2.0, current edition, level AA - web search incl. JSA/soumu; NOT WCAG 2.1/2.2)"
+  verification: "partly 2026-12-01 (JIS X 8341-3:2016 = ISO/IEC 40500:2012 = WCAG 2.0, current edition, level AA - web search incl. JSA/soumu; NOT WCAG 2.1/2.2)"
 
 - id: AX-06
   domain: accessibility

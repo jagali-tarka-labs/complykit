@@ -115,7 +115,7 @@
   remediation: Instruct creators to disclose ads, require it in contracts, and monitor compliance.
   sources:
     - https://www.caa.go.jp/en/
-  verification: "verified 2026-12-01 (advertiser-responsibility design of the stealth rule confirmed by web search); CAA operational-standards detail - confirm on CAA"
+  verification: "partly 2026-12-01 (advertiser-responsibility design of the stealth rule confirmed by web search); CAA operational-standards detail - confirm on CAA"
 
 - id: AD-05
   domain: advertising

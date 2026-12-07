@@ -34,7 +34,7 @@
   sources:
     - https://www.ftc.go.kr/
     - https://www.law.go.kr/
-  verification: "verified substance 2026-12-01 (FLAA bans false/exaggerated/deceptive/unfair ads, KFTC/practitioner summaries); Art 3 number from recall - confirm on law.go.kr"
+  verification: "partly 2026-12-01 (FLAA bans false/exaggerated/deceptive/unfair ads, KFTC/practitioner summaries); Art 3 number from recall - confirm on law.go.kr"
 
 - id: AD-02
   domain: advertising
@@ -58,7 +58,7 @@
   sources:
     - https://www.ftc.go.kr/
     - https://www.law.go.kr/
-  verification: "verified substance 2026-12-01 (FLAA substantiation duty, KFTC summaries); Art 5 number from recall - confirm on law.go.kr"
+  verification: "partly 2026-12-01 (FLAA substantiation duty, KFTC summaries); Art 5 number from recall - confirm on law.go.kr"
 
 - id: AD-03
   domain: advertising
@@ -83,7 +83,7 @@
   sources:
     - https://www.ftc.go.kr/
     - https://www.law.go.kr/
-  verification: "verified substance 2026-12-01 (FLAA important-information disclosure regime, KFTC summaries); Art 4 number from recall - confirm on law.go.kr"
+  verification: "partly 2026-12-01 (FLAA important-information disclosure regime, KFTC summaries); Art 4 number from recall - confirm on law.go.kr"
 
 - id: AD-04
   domain: advertising

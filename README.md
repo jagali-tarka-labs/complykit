@@ -49,6 +49,7 @@ A reverse-engineering audit of one Indian jeweller's storefront (running on a wh
 ## Quickstart
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate   # recommended (avoids PEP 668 on recent Python)
 pip install -r tools/requirements.txt
 
 python3 tools/validate.py validate              # schema + per-jurisdiction unique-ID check (CI runs this)
@@ -76,7 +77,7 @@ A check:
 
 ## Verification status — read this
 
-Every check carries a `verification` field recording exactly what was confirmed, against which source, and when. **As of 2026-12-05: 777 of 835 checks are `verified` against primary or official text** — the Act, the Gazette/GSR, the regulator's own page, or an official translation, each with a pinpoint citation. **31 are `partly`** (the legal hook was read in primary text, but a sub-provision, a piece of regulator guidance, or a not-yet-in-force amendment was not). **27 remain `unverified`**: 23 because the official source is currently unreachable (Mexico's *diputados* and Indonesia's *peraturan* portals are down — see the **Deferred** table in [`VERIFICATION.md`](VERIFICATION.md)), plus 4 Indian subordinate rules that live on separate ministry portals.
+Every check carries a `verification` field recording exactly what was confirmed, against which source, and when. **As of 2026-12-07: 615 of 835 checks are `verified` against primary or official text** — the Act, the Gazette/GSR, the regulator's own page, or an official translation, each read with a pinpoint citation. **160 are `partly`** (the substance was confirmed from a reliable secondary source — a regulator summary or explainer, an official-language compendium, or law-firm analysis — but the exact provision was not read in primary text, or the hook was read in primary text while a sub-provision / piece of guidance / not-yet-in-force amendment was not). **60 remain `unverified`**, from two distinct causes: **27** because the official source is currently unreachable (Mexico's *diputados* and Indonesia's *peraturan* portals, plus 4 Indian subordinate-rule portals — see the **Deferred** table in [`VERIFICATION.md`](VERIFICATION.md)); and **33** (all Canada checks and several Australia checks) where the statute is live and the rule well-established but the provision text has **not yet been read against primary source** — those are honest to-dos, reachable and simply not done, not findings.
 
 Two honest caveats: six Mexico privacy checks (`DP-02/06/07/10`, `EM-05/06`) still cite the **repealed 2010 LFPDPPP**; re-mapping them to the 2025 Act is pending while *diputados* is unreachable. And `verified` means *the cited provision was read in primary/official text* — still verify it against the current text for your own facts. **Treat `unverified`/`partly` as leads to confirm, and verify every `enforceable_from` date against the current Gazette/official text before relying on it.** Dates move fast — the repo is a starting map, not a compliance certificate.
 

@@ -40,7 +40,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/2022/491/en
     - https://www.bakom.admin.ch/en/legal-texts
-  verification: "verified 2026-12-01 (no EU-style prior-consent cookie mandate in CH; transparency + opt-out model via revFADP and the Telecommunications Act — edoeb/bakom and legal commentary, web search); FMG Art 45c number from recall, confirm on fedlex (SR 784.10)"
+  verification: "partly 2026-12-01 (no EU-style prior-consent cookie mandate in CH; transparency + opt-out model via revFADP and the Telecommunications Act — edoeb/bakom and legal commentary, web search); FMG Art 45c number from recall, confirm on fedlex (SR 784.10)"
 
 - id: EP-02
   domain: eprivacy-cookies
@@ -169,7 +169,7 @@
   sources:
     - https://www.bakom.admin.ch/en/when-is-mass-sending-allowed
     - https://www.fedlex.admin.ch/eli/cc/2022/491/en
-  verification: "verified 2026-12-01 (UWG Art 3(1)(o) requires an easy opt-out in each marketing message — bakom.admin.ch); revFADP consent-withdrawal detail from recall, confirm on fedlex"
+  verification: "partly 2026-12-01 (UWG Art 3(1)(o) requires an easy opt-out in each marketing message — bakom.admin.ch); revFADP consent-withdrawal detail from recall, confirm on fedlex"
 
 - id: EP-07
   domain: eprivacy-cookies

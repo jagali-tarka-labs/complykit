@@ -43,8 +43,6 @@ check ID that catches it, so you can see the checklist doing real work.
 
 ## How it was produced
 
-Static read of the shipped JS bundle + a headless crawl + the platform's own
-public API response (which over-shared: owner PII, payment config, and all policy
-texts in one 67 KB blob). The legal review was then generalized into the checks in
-this repo. The over-sharing and the expired TLS certificate were separate security
-findings, out of scope for this legal example.
+A static read of the storefront and its shipped code, with the policy texts the
+platform exposed, generalized into the sourced checks in this repo. Any security
+findings about the platform itself are out of scope for this legal example.

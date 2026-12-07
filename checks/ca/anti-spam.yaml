@@ -53,7 +53,7 @@
   sources:
     - https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en
     - https://laws-lois.justice.gc.ca/eng/acts/E-1.6/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: CASL-03
   domain: anti-spam
@@ -79,7 +79,7 @@
   sources:
     - https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en
     - https://laws-lois.justice.gc.ca/eng/acts/E-1.6/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: CASL-04
   domain: anti-spam
@@ -105,7 +105,7 @@
   sources:
     - https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en
     - https://laws-lois.justice.gc.ca/eng/acts/E-1.6/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: CASL-05
   domain: anti-spam
@@ -129,7 +129,7 @@
   sources:
     - https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en
     - https://laws-lois.justice.gc.ca/eng/acts/C-34/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: CASL-06
   domain: anti-spam
@@ -179,7 +179,7 @@
   sources:
     - https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en
     - https://laws-lois.justice.gc.ca/eng/acts/E-1.6/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: CASL-08
   domain: anti-spam

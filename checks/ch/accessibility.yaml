@@ -41,7 +41,7 @@
   sources:
     - https://www.bit.admin.ch/en/accessibility-in-the-federal-administration
     - https://www.fedlex.admin.ch/eli/cc/2003/667/en
-  verification: "verified 2026-12-01 (federal administration must meet eCH-0059 v3 / WCAG 2.1 AA under BehiG; public-sector focus — bit.admin.ch, ebgb.admin.ch, web search); exact BehiG article numbers from recall, confirm on fedlex (SR 151.3)"
+  verification: "partly 2026-12-01 (federal administration must meet eCH-0059 v3 / WCAG 2.1 AA under BehiG; public-sector focus — bit.admin.ch, ebgb.admin.ch, web search); exact BehiG article numbers from recall, confirm on fedlex (SR 151.3)"
 
 - id: AX-02
   domain: accessibility
@@ -68,7 +68,7 @@
   sources:
     - https://www.ebg.admin.ch/en/accessibility-in-the-federal-administration
     - https://www.fedlex.admin.ch/eli/cc/2003/667/en
-  verification: "verified 2026-12-01 (no in-force Swiss blanket private web-accessibility mandate; BehiG focuses on public/public-service and non-discrimination — web search across federal and legal sources); exact BehiG provisions from recall, confirm on fedlex"
+  verification: "partly 2026-12-01 (no in-force Swiss blanket private web-accessibility mandate; BehiG focuses on public/public-service and non-discrimination — web search across federal and legal sources); exact BehiG provisions from recall, confirm on fedlex"
 
 - id: AX-03
   domain: accessibility

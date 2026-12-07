@@ -92,7 +92,7 @@
   sources:
     - https://www.dlapiperdataprotection.com/?c=ID&t=law
     - https://www.nortonrosefulbright.com/en/knowledge/publications/31bce8f0/highlights-of-indonesias-personal-data-protection-law
-  verification: "verified 2026-12-01 (rights arts. 5-13 enumerated consistently across DLA Piper, Norton Rose)"
+  verification: "partly 2026-12-01 (rights arts. 5-13 enumerated consistently across DLA Piper, Norton Rose)"
 
 - id: DP-04
   domain: data-protection
@@ -119,7 +119,7 @@
   sources:
     - https://conventuslaw.com/report/pdp-law-and-data-breach-notification-requirements-in-indonesia/
     - https://www.rajahtannasia.com/viewpoints/pdp-law-updates-the-pdp-implementing-regulation-is-out-and-it-clarifies-some-key-questions-under-indonesias-pdp-law/
-  verification: "verified 2026-12-01 (Art. 46 72h / 3x24h to subject + agency confirmed; GR 33/2026 clarifies clock begins once failure established with certainty)"
+  verification: "partly 2026-12-01 (Art. 46 72h / 3x24h to subject + agency confirmed; GR 33/2026 clarifies clock begins once failure established with certainty)"
 
 - id: DP-05
   domain: data-protection
@@ -148,7 +148,7 @@
   sources:
     - https://chambers.com/practice-guides/guides/data-protection-privacy-2026/indonesia/law-and-practice
     - https://www.dlapiperdataprotection.com/?c=ID&t=law
-  verification: "verified 2026-12-01 (Art. 53 three triggers confirmed; 'and'→'and/or' per Constitutional Court Decision 151/PUU-XXII/2024 — verify decision text with counsel)"
+  verification: "partly 2026-12-01 (Art. 53 three triggers confirmed; 'and'→'and/or' per Constitutional Court Decision 151/PUU-XXII/2024 — verify decision text with counsel)"
 
 - id: DP-06
   domain: data-protection
@@ -174,7 +174,7 @@
   sources:
     - https://www.nortonrosefulbright.com/en/knowledge/publications/31bce8f0/highlights-of-indonesias-personal-data-protection-law
     - https://www.dlapiperdataprotection.com/?c=ID&t=law
-  verification: "verified 2026-12-01 (Art. 4 specific-data categories and Art. 34 DPIA confirmed across Norton Rose, DLA Piper)"
+  verification: "partly 2026-12-01 (Art. 4 specific-data categories and Art. 34 DPIA confirmed across Norton Rose, DLA Piper)"
 
 - id: DP-07
   domain: data-protection
@@ -200,7 +200,7 @@
   sources:
     - https://fpf.org/blog/indonesias-personal-data-protection-bill-overview-key-takeaways-and-context/
     - https://www.dlapiperdataprotection.com/?c=ID&t=law
-  verification: "verified 2026-12-01 (children's-data parental-consent duty confirmed; exact age threshold defined by implementing rule — verify in GR 33/2026)"
+  verification: "partly 2026-12-01 (children's-data parental-consent duty confirmed; exact age threshold defined by implementing rule — verify in GR 33/2026)"
 
 - id: DP-08
   domain: data-protection
@@ -227,7 +227,7 @@
   sources:
     - https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/asia-pacific/indonesia/topics/key-data-and-cybersecurity-laws
     - https://www.rajahtannasia.com/viewpoints/pdp-law-updates-the-pdp-implementing-regulation-is-out-and-it-clarifies-some-key-questions-under-indonesias-pdp-law/
-  verification: "verified 2026-12-01 (Art. 56 adequacy/safeguards/consent cascade confirmed; GR 33/2026 details the mechanism — verify)"
+  verification: "partly 2026-12-01 (Art. 56 adequacy/safeguards/consent cascade confirmed; GR 33/2026 details the mechanism — verify)"
 
 - id: DP-09
   domain: data-protection
@@ -254,7 +254,7 @@
   sources:
     - https://www.dlapiperdataprotection.com/?c=ID&t=law
     - https://www.nortonrosefulbright.com/en/knowledge/publications/31bce8f0/highlights-of-indonesias-personal-data-protection-law
-  verification: "verified 2026-12-01 (controller/processor split and processor-on-instruction confirmed; exact articles per standard PDP Law structure — verify subsection numbers)"
+  verification: "partly 2026-12-01 (controller/processor split and processor-on-instruction confirmed; exact articles per standard PDP Law structure — verify subsection numbers)"
 
 - id: DP-10
   domain: data-protection
@@ -280,4 +280,4 @@
   sources:
     - https://www.dlapiperdataprotection.com/?c=ID&t=law
     - https://cms.law/en/int/legal-updates/compliance-with-indonesia-s-personal-data-protection-law-by-october-2024
-  verification: "verified 2026-12-01 (erasure/destruction duties confirmed; article numbers per PDP Law structure — verify art. 43 subsection)"
+  verification: "partly 2026-12-01 (erasure/destruction duties confirmed; article numbers per PDP Law structure — verify art. 43 subsection)"

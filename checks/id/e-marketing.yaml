@@ -34,7 +34,7 @@
   sources:
     - https://www.rajahtannasia.com/viewpoints/pdp-law-updates-the-pdp-implementing-regulation-is-out-and-it-clarifies-some-key-questions-under-indonesias-pdp-law/
     - https://www.nortonrosefulbright.com/en/knowledge/publications/31bce8f0/highlights-of-indonesias-personal-data-protection-law
-  verification: "verified 2026-12-01 (PDP Law consent/lawful-basis applies to marketing; soft opt-in / legitimate-interest scope under GR 33/2026 — verify)"
+  verification: "partly 2026-12-01 (PDP Law consent/lawful-basis applies to marketing; soft opt-in / legitimate-interest scope under GR 33/2026 — verify)"
 
 - id: EM-02
   domain: e-marketing
@@ -58,7 +58,7 @@
   sources:
     - https://www.dlapiperdataprotection.com/?c=ID&t=law
     - https://www.nortonrosefulbright.com/en/knowledge/publications/31bce8f0/highlights-of-indonesias-personal-data-protection-law
-  verification: "verified 2026-12-01 (withdraw-consent / object rights confirmed; applied to marketing opt-out — exact articles per PDP Law structure)"
+  verification: "partly 2026-12-01 (withdraw-consent / object rights confirmed; applied to marketing opt-out — exact articles per PDP Law structure)"
 
 - id: EM-03
   domain: e-marketing
@@ -83,7 +83,7 @@
   sources:
     - https://www.rajahtannasia.com/viewpoints/pdp-law-updates-the-pdp-implementing-regulation-is-out-and-it-clarifies-some-key-questions-under-indonesias-pdp-law/
     - https://www.dlapiperdataprotection.com/?c=ID&t=law
-  verification: "verified 2026-12-01 (purpose-limitation principle confirmed; exact article number per PDP Law structure — verify art. 16)"
+  verification: "partly 2026-12-01 (purpose-limitation principle confirmed; exact article number per PDP Law structure — verify art. 16)"
 
 - id: EM-04
   domain: e-marketing
@@ -109,7 +109,7 @@
   sources:
     - https://www.makarim.com/news/second-amendment-to-indonesia-s-ite-law-what-s-changed
     - https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/asia-pacific/indonesia/topics/key-data-and-cybersecurity-laws
-  verification: "verified 2026-12-01 (no dedicated anti-spam statute; control via EIT prohibited-content + PDP basis — flag for counsel; verify sectoral telecom/OTT spam rules)"
+  verification: "partly 2026-12-01 (no dedicated anti-spam statute; control via EIT prohibited-content + PDP basis — flag for counsel; verify sectoral telecom/OTT spam rules)"
 
 - id: EM-05
   domain: e-marketing
@@ -159,7 +159,7 @@
   sources:
     - https://www.rajahtannasia.com/viewpoints/pdp-law-updates-the-pdp-implementing-regulation-is-out-and-it-clarifies-some-key-questions-under-indonesias-pdp-law/
     - https://www.dlapiperdataprotection.com/?c=ID&t=law
-  verification: "verified 2026-12-01 (no cookie-specific statute; tracker consent derived from PDP basis — verify treatment of online identifiers under GR 33/2026)"
+  verification: "partly 2026-12-01 (no cookie-specific statute; tracker consent derived from PDP basis — verify treatment of online identifiers under GR 33/2026)"
 
 - id: EM-07
   domain: e-marketing
@@ -184,7 +184,7 @@
   sources:
     - https://fpf.org/blog/indonesias-personal-data-protection-bill-overview-key-takeaways-and-context/
     - https://www.dlapiperdataprotection.com/?c=ID&t=law
-  verification: "verified 2026-12-01 (children's-data parental-consent duty confirmed; child-targeting restriction inferred — flag for counsel; age threshold per implementing rule)"
+  verification: "partly 2026-12-01 (children's-data parental-consent duty confirmed; child-targeting restriction inferred — flag for counsel; age threshold per implementing rule)"
 
 - id: EM-08
   domain: e-marketing

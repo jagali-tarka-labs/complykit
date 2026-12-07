@@ -27,7 +27,7 @@
   sources:
     - https://www.acma.gov.au/avoid-sending-spam
     - https://www.legislation.gov.au/C2004A01214/latest/text
-  verification: "verified 2026-12-01 (Spam Act s.16 consent requirement; Schedule 2 consent meaning from recall)"
+  verification: "unverified 2026-12-01 (Spam Act s.16 consent requirement; Schedule 2 consent meaning from recall)"
 
 - id: SPAM-02
   domain: spam-telemarketing
@@ -101,7 +101,7 @@
   remediation: Stop harvesting/buying addresses; build lists from first-party consent only.
   sources:
     - https://www.acma.gov.au/avoid-sending-spam
-  verification: "verified 2026-12-01 (Spam Act address-harvesting prohibition; Part 3 section numbers from recall)"
+  verification: "unverified 2026-12-01 (Spam Act address-harvesting prohibition; Part 3 section numbers from recall)"
 
 - id: SPAM-05
   domain: spam-telemarketing
@@ -127,7 +127,7 @@
   sources:
     - https://www.acma.gov.au/telemarketing-and-e-marketing-common-issues-and-mistakes
     - https://www.donotcall.gov.au/
-  verification: "verified 2026-12-01 (DNCR Act prohibition; s.11/s.12A section numbers from recall)"
+  verification: "unverified 2026-12-01 (DNCR Act prohibition; s.11/s.12A section numbers from recall)"
 
 - id: SPAM-06
   domain: spam-telemarketing
@@ -179,7 +179,7 @@
   remediation: Confirm the exemption truly fits; keep identification and, where required, unsubscribe.
   sources:
     - https://www.acma.gov.au/avoid-sending-spam
-  verification: "verified 2026-12-01 (designated-message concept per Spam Act; Schedule 1 reference from recall)"
+  verification: "unverified 2026-12-01 (designated-message concept per Spam Act; Schedule 1 reference from recall)"
 
 - id: SPAM-08
   domain: spam-telemarketing

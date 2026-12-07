@@ -36,7 +36,7 @@
   sources:
     - https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-quick-reference
     - https://www.legislation.gov.au/C2004A03712/latest/text
-  verification: "verified 2026-12-01 (APP 1 contents per OAIC quick reference; APPs-live-since-12-Mar-2014 date from recall, OAIC page not opened — 403 to automated fetch)"
+  verification: "partly 2026-12-01 (APP 1 contents per OAIC quick reference; APPs-live-since-12-Mar-2014 date from recall, OAIC page not opened — 403 to automated fetch)"
 
 - id: DP-02
   domain: data-protection
@@ -62,7 +62,7 @@
   remediation: Add a short collection notice (or link) at every point personal information is collected.
   sources:
     - https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-5-app-5-notification-of-the-collection-of-personal-information
-  verification: "verified 2026-12-01 (APP 5 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall))"
+  verification: "partly 2026-12-01 (APP 5 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall))"
 
 - id: DP-03
   domain: data-protection
@@ -88,7 +88,7 @@
   remediation: Trim collection to what is necessary; obtain explicit consent before collecting sensitive information.
   sources:
     - https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-3-app-3-collection-of-solicited-personal-information
-  verification: "verified 2026-12-01 (APP 3 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall))"
+  verification: "partly 2026-12-01 (APP 3 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall))"
 
 - id: DP-04
   domain: data-protection
@@ -116,7 +116,7 @@
   remediation: Limit secondary uses; add a working opt-out to all APP 7 direct marketing (also meet the Spam Act — see SPAM-).
   sources:
     - https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-7-app-7-direct-marketing
-  verification: "verified 2026-12-01 (APP 6/7 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall); APP 7.8 Spam Act/DNCR carve-out confirmed via ACMA direct-marketing guidance search; subclause number from recall)"
+  verification: "partly 2026-12-01 (APP 6/7 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall); APP 7.8 Spam Act/DNCR carve-out confirmed via ACMA direct-marketing guidance search; subclause number from recall)"
 
 - id: DP-05
   domain: data-protection
@@ -142,7 +142,7 @@
   remediation: Disclose overseas transfers; bind overseas recipients to APP-equivalent handling by contract.
   sources:
     - https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-8-app-8-cross-border-disclosure-of-personal-information
-  verification: "verified 2026-12-01 (APP 8 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall); s.16C section number from recall)"
+  verification: "partly 2026-12-01 (APP 8 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall); s.16C section number from recall)"
 
 - id: DP-06
   domain: data-protection
@@ -167,7 +167,7 @@
   remediation: Publish an access/correction route; respond within 30 days; do not charge to make a correction.
   sources:
     - https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-12-app-12-access-to-personal-information
-  verification: "verified 2026-12-01 (APP 12/13 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall))"
+  verification: "partly 2026-12-01 (APP 12/13 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall))"
 
 - id: DP-07
   domain: data-protection
@@ -192,7 +192,7 @@
   remediation: Apply reasonable technical and organisational security; destroy or de-identify data no longer needed.
   sources:
     - https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-11-app-11-security-of-personal-information
-  verification: "verified 2026-12-01 (APP 11 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall))"
+  verification: "partly 2026-12-01 (APP 11 per OAIC APP guidelines (chapter page not opened — 403 to automated fetch; APP content and subclause numbers from recall))"
 
 - id: DP-08
   domain: data-protection
@@ -247,7 +247,7 @@
   sources:
     - https://www.legislation.gov.au/C2024A00128/asmade/text
     - https://www.oaic.gov.au/privacy/privacy-legislation/privacy-reforms
-  verification: "verified 2026-12-01 (commencement 10 Dec 2026 per legislation.gov.au s.2 table item 7; APP 1.7/1.8 numbering from recall)"
+  verification: "partly 2026-12-01 (commencement 10 Dec 2026 per legislation.gov.au s.2 table item 7; APP 1.7/1.8 numbering from recall)"
 
 - id: DP-10
   domain: data-protection
@@ -275,7 +275,7 @@
   sources:
     - https://www.oaic.gov.au/privacy/privacy-registers/privacy-codes/childrens-online-privacy-code
     - https://www.legislation.gov.au/C2024A00128/asmade/text
-  verification: "verified 2026-12-01 (Code NOT yet registered — still 'Privacy (Children's Online Privacy) Code 2026' exposure draft; OAIC consulted on exposure draft Mar-Jun 2026; registration targeted by 10 Dec 2026, the 24-month deadline from 10 Dec 2024 assent; s.26GC number from recall)"
+  verification: "partly 2026-12-01 (Code NOT yet registered — still 'Privacy (Children's Online Privacy) Code 2026' exposure draft; OAIC consulted on exposure draft Mar-Jun 2026; registration targeted by 10 Dec 2026, the 24-month deadline from 10 Dec 2024 assent; s.26GC number from recall)"
 
 - id: DP-11
   domain: data-protection

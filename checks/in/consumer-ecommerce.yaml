@@ -49,7 +49,7 @@
   sources:
     - https://www.barandbench.com/law-firms/view-point/consumer-protection-e-commerce-amendment-rules-2026-from-consumer-disclosure-to-platform-governance
     - https://nyaaya.org/legal-explainer/consumer-complaints-against-e-commerce-platforms/
-  verification: "verified 2026-12-01 (Consumer Protection (E-Commerce) Rules 2020; exact rule number not confirmed)"
+  verification: "partly 2026-12-01 (Consumer Protection (E-Commerce) Rules 2020; exact rule number not confirmed)"
 
 - id: MD-03
   domain: consumer-ecommerce
@@ -74,7 +74,7 @@
   sources:
     - https://nyaaya.org/legal-explainer/consumer-complaints-against-e-commerce-platforms/
     - https://www.barandbench.com/law-firms/view-point/consumer-protection-e-commerce-amendment-rules-2026-from-consumer-disclosure-to-platform-governance
-  verification: "verified 2026-12-01 (Consumer Protection (E-Commerce) Rules 2020, r.4(4)-(5) per Nyaaya explainer)"
+  verification: "partly 2026-12-01 (Consumer Protection (E-Commerce) Rules 2020, r.4(4)-(5) per Nyaaya explainer)"
 
 - id: MD-04
   domain: consumer-ecommerce
@@ -122,7 +122,7 @@
   remediation: Collect GSTIN/MSME registration from sellers at onboarding and surface seller tax identity per the rule.
   sources:
     - https://www.barandbench.com/law-firms/view-point/consumer-protection-e-commerce-amendment-rules-2026-from-consumer-disclosure-to-platform-governance
-  verification: "verified 2026-12-01 as notified 9 Sep 2026, effective 1 Jan 2027; GSTIN/MSME provision attributed to law-firm analysis — verify r.6(5)(j) against Gazette (GSR)"
+  verification: "partly 2026-12-01 as notified 9 Sep 2026, effective 1 Jan 2027; GSTIN/MSME provision attributed to law-firm analysis — verify r.6(5)(j) against Gazette (GSR)"
 
 - id: MD-06
   domain: consumer-ecommerce
@@ -147,7 +147,7 @@
   sources:
     - https://www.barandbench.com/law-firms/view-point/consumer-protection-e-commerce-amendment-rules-2026-from-consumer-disclosure-to-platform-governance
     - https://www.livelaw.in/consumer-cases/government-amends-e-commerce-rules-to-strengthen-consumer-protection-550184
-  verification: "verified 2026-12-01 (country-of-origin disclosure; 2026 express rule numbers r.6(5)(d)/4(6) from law-firm analysis — verify against Gazette GSR)"
+  verification: "partly 2026-12-01 (country-of-origin disclosure; 2026 express rule numbers r.6(5)(d)/4(6) from law-firm analysis — verify against Gazette GSR)"
 
 - id: MD-07
   domain: consumer-ecommerce
@@ -172,7 +172,7 @@
   sources:
     - https://nyaaya.org/legal-explainer/consumer-complaints-against-e-commerce-platforms/
     - https://www.lkslaw.com/insights/news/e-commerce-consumer-protection-e-commerce-rules-2020-notified
-  verification: "verified 2026-12-01 (substance per LKS/Nyaaya; 2020 Rules; exact rule number not confirmed)"
+  verification: "partly 2026-12-01 (substance per LKS/Nyaaya; 2020 Rules; exact rule number not confirmed)"
 
 - id: MD-08
   domain: consumer-ecommerce
@@ -197,7 +197,7 @@
   sources:
     - https://www.lkslaw.com/insights/news/e-commerce-consumer-protection-e-commerce-rules-2020-notified
     - https://inc42.com/buzz/ccpa-penalises-firstcry-for-misleading-ads-unfair-trade-practices/
-  verification: "verified 2026-12-01 (Consumer Protection (E-Commerce) Rules 2020; exact rule number not confirmed)"
+  verification: "partly 2026-12-01 (Consumer Protection (E-Commerce) Rules 2020; exact rule number not confirmed)"
 
 - id: MD-09
   domain: consumer-ecommerce
@@ -273,7 +273,7 @@
   sources:
     - https://inc42.com/buzz/ccpa-penalises-firstcry-for-misleading-ads-unfair-trade-practices/
     - https://www.storyboard18.com/advertising/ccpa-slaps-rs-2-lakh-fine-on-firstcry-for-misleading-ads-unfair-trade-practices-81643.htm
-  verification: "verified 2026-12-01 (CCPA order fining FirstCry Rs 2 lakh, Sept 2025, for drip pricing)"
+  verification: "partly 2026-12-01 (CCPA order fining FirstCry Rs 2 lakh, Sept 2025, for drip pricing)"
 
 - id: CP-02
   domain: consumer-ecommerce
@@ -300,7 +300,7 @@
   sources:
     - https://www.outlookbusiness.com/news/inside-indias-dark-pattern-crackdown-why-zepto-bookmyshow-and-others-are-under-ccpa-scanner
     - https://asiaiplaw.com/index.php/section/in-depth/misleading-ads-and-dark-patterns-evolving-jurisprudence-in-india
-  verification: "verified 2026-12-01 (Dark Patterns Guidelines 2023; CCPA enforcement actions through 2025)"
+  verification: "partly 2026-12-01 (Dark Patterns Guidelines 2023; CCPA enforcement actions through 2025)"
 
 - id: CP-03
   domain: consumer-ecommerce

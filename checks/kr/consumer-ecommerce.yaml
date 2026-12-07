@@ -162,7 +162,7 @@
   sources:
     - https://www.ftc.go.kr/
     - https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=69592
-  verification: "verified substance 2026-12-01 (refund-on-withdrawal is an E-Commerce Act duty per FTC/practitioner summaries); Art 18 number + exact refund-day count from recall, NOT in the fetched text - confirm on law.go.kr"
+  verification: "partly 2026-12-01 (refund-on-withdrawal is an E-Commerce Act duty per FTC/practitioner summaries); Art 18 number + exact refund-day count from recall, NOT in the fetched text - confirm on law.go.kr"
 
 - id: CP-07
   domain: consumer-ecommerce

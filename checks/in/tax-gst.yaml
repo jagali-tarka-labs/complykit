@@ -28,7 +28,7 @@
   sources:
     - https://cleartax.in/s/gst-registration-limits-increased
     - https://cleartax.in/s/gst-registration-for-ecommerce
-  verification: "verified 2026-12-01 (secondary sources; confirm thresholds against CGST Act ss.22-24 & Notif 34/2023-CT)"
+  verification: "partly 2026-12-01 (secondary sources; confirm thresholds against CGST Act ss.22-24 & Notif 34/2023-CT)"
 
 - id: TX-02
   domain: tax-gst
@@ -137,7 +137,7 @@
   sources:
     - https://cleartax.in/s/tcs-under-goods-and-services-tax
     - https://www.taxmann.com/post/blog/what-is-tcs-tax-collected-at-source-under-gst/
-  verification: "verified 2026-12-01 (0.5% per secondary sources citing Notif 15/2024-CT eff 10.07.2024; confirm notification text)"
+  verification: "partly 2026-12-01 (0.5% per secondary sources citing Notif 15/2024-CT eff 10.07.2024; confirm notification text)"
 
 - id: TX-06
   domain: tax-gst
@@ -163,7 +163,7 @@
   sources:
     - https://tallysolutions.com/gst/e-invoicing-threshold/
     - https://busy.in/gst/e-invoicing-turnover-limit-vs-gst-threshold-whats-the-difference-and-why-it-matters/
-  verification: "verified 2026-12-01 (Rs 5 cr threshold per secondary sources; a Rs 2 cr cut is proposed but not notified — confirm on GST portal)"
+  verification: "partly 2026-12-01 (Rs 5 cr threshold per secondary sources; a Rs 2 cr cut is proposed but not notified — confirm on GST portal)"
 
 - id: TX-07
   domain: tax-gst
@@ -193,7 +193,7 @@
   sources:
     - https://razorpay.com/learn/gst-rates-on-gold/
     - https://tallysolutions.com/gst/how-to-calculate-gst-on-gold/
-  verification: "verified 2026-12-01 (3% gold rate confirmed; making-charge 5% treatment DISPUTED across sources — flagged, confirm CBIC circular)"
+  verification: "partly 2026-12-01 (3% gold rate confirmed; making-charge 5% treatment DISPUTED across sources — flagged, confirm CBIC circular)"
 
 - id: TX-08
   domain: tax-gst
@@ -221,7 +221,7 @@
   sources:
     - https://www.incometaxindia.gov.in/w/section-194-o-6
     - https://blog.tdsman.com/2026/11/tds-on-e-commerce-transactions-section-3931-194o/
-  verification: "verified 2026-12-01 (0.1% rate & Rs 5 lakh exemption per sources; s.393 renumbering per secondary sources — confirm Income-tax Act 2025 text)"
+  verification: "partly 2026-12-01 (0.1% rate & Rs 5 lakh exemption per sources; s.393 renumbering per secondary sources — confirm Income-tax Act 2025 text)"
 
 - id: TX-09
   domain: tax-gst
@@ -294,7 +294,7 @@
   remediation: Exit the composition scheme before selling via a TCS e-commerce operator or inter-state.
   sources:
     - https://cleartax.in/s/gst-registration-for-ecommerce
-  verification: "verified 2026-12-01 (CGST s.10 composition restrictions)"
+  verification: "partly 2026-12-01 (CGST s.10 composition restrictions)"
 
 - id: TX-12
   domain: tax-gst
@@ -318,4 +318,4 @@
   remediation: Map each SKU to its correct HSN and notified GST rate.
   sources:
     - https://www.angelone.in/news/market-updates/why-gold-is-taxed-at-3-gst-under-gst-2-0-when-slabs-are-5-and-18
-  verification: "verified 2026-12-01 (GST 2.0 slabs eff 22.09.2025 per secondary sources; confirm per-HSN rate on GST portal)"
+  verification: "partly 2026-12-01 (GST 2.0 slabs eff 22.09.2025 per secondary sources; confirm per-HSN rate on GST portal)"

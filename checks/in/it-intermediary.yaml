@@ -30,7 +30,7 @@
   sources:
     - https://trilegal.com/knowledge-repository/information-technology-rules-2021/
     - https://wilmap.stanford.edu/entries/information-technology-intermediary-guidelines-and-digital-media-ethics-code-rules-2021
-  verification: "verified 2026-12-01 (2021 Rules, in force; sub-rule letter from commentary)"
+  verification: "partly 2026-12-01 (2021 Rules, in force; sub-rule letter from commentary)"
 
 - id: IT-02
   domain: it-intermediary
@@ -55,7 +55,7 @@
   sources:
     - https://trilegal.com/knowledge-repository/information-technology-rules-2021/
     - https://www.cyrilshroff.com/wp-content/uploads/2021/02/Client-Alert-Information-Technology.pdf
-  verification: "verified 2026-12-01 (sub-rule letter from commentary)"
+  verification: "partly 2026-12-01 (sub-rule letter from commentary)"
 
 - id: IT-03
   domain: it-intermediary
@@ -79,7 +79,7 @@
   sources:
     - https://trilegal.com/knowledge-repository/information-technology-rules-2021/
     - https://static-ai.asianetnews.com/FAQ_Intermediary_Rules_2021.pdf
-  verification: "verified 2026-12-01"
+  verification: "partly 2026-12-01"
 
 - id: IT-04
   domain: it-intermediary
@@ -127,7 +127,7 @@
   remediation: Add an annual/on-change notice reminding users of the rules and consequences.
   sources:
     - https://trilegal.com/knowledge-repository/information-technology-rules-2021/
-  verification: "verified 2026-12-01 (sub-rule letter from commentary)"
+  verification: "partly 2026-12-01 (sub-rule letter from commentary)"
 
 - id: IT-06
   domain: it-intermediary
@@ -153,7 +153,7 @@
   sources:
     - https://www.livelaw.in/articles/ai-generated-content-deepfakes-524064
     - https://www.barandbench.com/news/law-policy/centre-amends-it-rules-to-regulate-ai-generated-content-takedown-timelines-reduced
-  verification: "verified 2026-12-01 (2026 Amendment cut 36h->3h; pre-amendment figure was 36h)"
+  verification: "partly 2026-12-01 (2026 Amendment cut 36h->3h; pre-amendment figure was 36h)"
 
 - id: IT-07
   domain: it-intermediary
@@ -204,7 +204,7 @@
   sources:
     - https://trilegal.com/knowledge-repository/information-technology-rules-2021/
     - https://static-ai.asianetnews.com/FAQ_Intermediary_Rules_2021.pdf
-  verification: "verified 2026-12-01 (180-day retention; sub-rule letter from commentary)"
+  verification: "partly 2026-12-01 (180-day retention; sub-rule letter from commentary)"
 
 - id: IT-09
   domain: it-intermediary
@@ -230,7 +230,7 @@
   sources:
     - https://wilmap.stanford.edu/entries/information-technology-intermediary-guidelines-and-digital-media-ethics-code-rules-2021
     - https://trilegal.com/knowledge-repository/information-technology-rules-2021/
-  verification: "verified 2026-12-01"
+  verification: "partly 2026-12-01"
 
 - id: IT-10
   domain: it-intermediary
@@ -256,7 +256,7 @@
   sources:
     - https://www.mondaq.com/india/social-media/1050302/highlights-information-technology-intermediary-guidelines-and-digital-media-ethics-code-rules-2021
     - https://trilegal.com/knowledge-repository/information-technology-rules-2021/
-  verification: "verified 2026-12-01 (threshold 50 lakh users; sub-rule letters from commentary)"
+  verification: "partly 2026-12-01 (threshold 50 lakh users; sub-rule letters from commentary)"
 
 - id: IT-11
   domain: it-intermediary

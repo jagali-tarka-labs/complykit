@@ -38,7 +38,7 @@
   sources:
     - https://www.law.go.kr/
     - https://www.w3.org/WAI/policies/republic-of-korea
-  verification: "verified substance 2026-12-01 (Anti-Discrimination Act bans disability discrimination in electronic info/services, per W3C WAI & vendor/advocacy summaries, not re-read from primary this session); confirm Art 20/21 on law.go.kr"
+  verification: "partly 2026-12-01 (Anti-Discrimination Act bans disability discrimination in electronic info/services, per W3C WAI & vendor/advocacy summaries, not re-read from primary this session); confirm Art 20/21 on law.go.kr"
 
 - id: AX-02
   domain: accessibility
@@ -64,7 +64,7 @@
   sources:
     - https://www.law.go.kr/
     - https://www.w3.org/WAI/policies/republic-of-korea
-  verification: "verified substance 2026-12-01 (KWCAG / KS X OT 0003 is the national standard per vendor/advocacy & W3C WAI summaries, not re-read from primary this session); version 2.1 vs 2.2 contested - confirm current edition with NIA"
+  verification: "partly 2026-12-01 (KWCAG / KS X OT 0003 is the national standard per vendor/advocacy & W3C WAI summaries, not re-read from primary this session); version 2.1 vs 2.2 contested - confirm current edition with NIA"
 
 - id: AX-03
   domain: accessibility

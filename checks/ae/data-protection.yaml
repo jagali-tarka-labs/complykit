@@ -235,7 +235,7 @@
   sources:
     - https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/uae
     - https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
-  verification: "verified 2026-12-01 (no evidence of issuance — DLA Piper UAE chapter, updated 27 Jan 2025, states the regs were not published as of 6 Jan 2025; Chambers Data Protection & Privacy 2026 also reports them outstanding; no official portal confirmation either way)"
+  verification: "partly 2026-12-01 (no evidence of issuance — DLA Piper UAE chapter, updated 27 Jan 2025, states the regs were not published as of 6 Jan 2025; Chambers Data Protection & Privacy 2026 also reports them outstanding; no official portal confirmation either way)"
 
 - id: DP-09
   domain: data-protection

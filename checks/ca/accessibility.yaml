@@ -57,7 +57,7 @@
   sources:
     - https://www.ontario.ca/laws/regulation/110191
     - https://www.ontario.ca/page/accessibility-laws
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: AX-03
   domain: accessibility
@@ -83,7 +83,7 @@
   sources:
     - https://www.ontario.ca/laws/regulation/110191
     - https://www.ontario.ca/page/accessibility-laws
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: AX-04
   domain: accessibility

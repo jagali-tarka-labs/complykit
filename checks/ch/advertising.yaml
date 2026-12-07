@@ -39,7 +39,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
     - https://www.seco.admin.ch/seco/en/home/Werbe_Geschaeftsmethoden.html
-  verification: "verified 2026-12-01 (UWG prohibits incorrect/misleading advertising statements — SECO / legal commentary, web search); Art 3(1)(b) letter from recall, confirm on fedlex"
+  verification: "partly 2026-12-01 (UWG prohibits incorrect/misleading advertising statements — SECO / legal commentary, web search); Art 3(1)(b) letter from recall, confirm on fedlex"
 
 - id: AD-02
   domain: advertising
@@ -65,7 +65,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
     - https://www.seco.admin.ch/seco/en/home/Werbe_Geschaeftsmethoden.html
-  verification: "verified 2026-12-01 (UWG Art 3(1)(e): comparative advertising unlawful if inaccurate, misleading, needlessly disparaging or imitating — Chambers Advertising & Marketing / legal commentary, web search); letter numbering from recall"
+  verification: "partly 2026-12-01 (UWG Art 3(1)(e): comparative advertising unlawful if inaccurate, misleading, needlessly disparaging or imitating — Chambers Advertising & Marketing / legal commentary, web search); letter numbering from recall"
 
 - id: AD-03
   domain: advertising
@@ -93,7 +93,7 @@
   sources:
     - https://www.kmu.admin.ch/en/price-labeling
     - https://cms.law/en/che/legal-updates/advertising-discount-pricing-in-swiss-retail-seco-provides-guidance-on-the-revised-price-indication-ordinance
-  verification: "verified 2026-12-01 (PBV regulates comparative/discount price indications; SECO self-comparison discount guidance in force 1 Jan 2025 — SECO / CMS, web search); Arts 16-17 OIP numbering from recall, confirm on fedlex"
+  verification: "partly 2026-12-01 (PBV regulates comparative/discount price indications; SECO self-comparison discount guidance in force 1 Jan 2025 — SECO / CMS, web search); Arts 16-17 OIP numbering from recall, confirm on fedlex"
 
 - id: AD-04
   domain: advertising
@@ -144,7 +144,7 @@
   sources:
     - https://www.faire-werbung.ch/en/
     - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
-  verification: "verified 2026-12-01 (SFCC is self-regulatory with no sanctioning power and treats identifiability as applying to social-media/influencer posts — Chambers / swissinfo, web search); exact principle wording from recall"
+  verification: "partly 2026-12-01 (SFCC is self-regulatory with no sanctioning power and treats identifiability as applying to social-media/influencer posts — Chambers / swissinfo, web search); exact principle wording from recall"
 
 - id: AD-06
   domain: advertising

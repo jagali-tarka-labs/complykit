@@ -91,7 +91,7 @@
   sources:
     - https://www.makarim.com/news/second-amendment-to-indonesia-s-ite-law-what-s-changed
     - https://www.globalcompliancenews.com/2019/11/07/indonesia-new-regulation-electronic-systems-transactions-20191028/
-  verification: "verified 2026-12-01 (PSE content/takedown duties confirmed; exact GR 71/2019 article numbers for takedown — verify against text)"
+  verification: "partly 2026-12-01 (PSE content/takedown duties confirmed; exact GR 71/2019 article numbers for takedown — verify against text)"
 
 - id: ESO-04
   domain: electronic-systems
@@ -117,7 +117,7 @@
   sources:
     - https://resourcehub.bakermckenzie.com/en/resources/global-data-privacy-and-cybersecurity-handbook/asia-pacific/indonesia/topics/data-localizationresidency
     - https://www.globalcompliancenews.com/2019/11/07/indonesia-new-regulation-electronic-systems-transactions-20191028/
-  verification: "verified 2026-12-01 (only public-scope PSE must onshore under GR 71/2019; private may host abroad unless sectoral — confirmed Baker McKenzie; exact arts. 20-21 numbers verify against text)"
+  verification: "partly 2026-12-01 (only public-scope PSE must onshore under GR 71/2019; private may host abroad unless sectoral — confirmed Baker McKenzie; exact arts. 20-21 numbers verify against text)"
 
 - id: ESO-05
   domain: electronic-systems
@@ -143,7 +143,7 @@
   sources:
     - https://www.makarim.com/news/second-amendment-to-indonesia-s-ite-law-what-s-changed
     - https://conventuslaw.com/report/indonesia-the-revamped-electronic-information-and-transaction-law
-  verification: "verified 2026-12-01 (UU 1/2024 requires Indonesian-domiciled electronic-certification providers — confirmed Makarim, Conventus; verify art. 13 subsection)"
+  verification: "partly 2026-12-01 (UU 1/2024 requires Indonesian-domiciled electronic-certification providers — confirmed Makarim, Conventus; verify art. 13 subsection)"
 
 - id: ESO-06
   domain: electronic-systems
@@ -169,7 +169,7 @@
   sources:
     - https://www.makarim.com/news/second-amendment-to-indonesia-s-ite-law-what-s-changed
     - https://conventuslaw.com/report/indonesia-the-revamped-electronic-information-and-transaction-law
-  verification: "verified 2026-12-01 (UU 1/2024 addresses international electronic contracts / Indonesian law — confirmed; verify arts. 18-20)"
+  verification: "partly 2026-12-01 (UU 1/2024 addresses international electronic contracts / Indonesian law — confirmed; verify arts. 18-20)"
 
 - id: ESO-07
   domain: electronic-systems
@@ -195,7 +195,7 @@
   sources:
     - https://www.globalcompliancenews.com/2019/11/07/indonesia-new-regulation-electronic-systems-transactions-20191028/
     - https://www.abnrlaw.com/en/news/indonesia-issues-important-new-regulation-on-electronic-network-and-information-systems
-  verification: "verified 2026-12-01 (GR 71/2019 reliability/security duties confirmed; exact article numbers verify against text)"
+  verification: "partly 2026-12-01 (GR 71/2019 reliability/security duties confirmed; exact article numbers verify against text)"
 
 - id: ESO-08
   domain: electronic-systems
@@ -246,4 +246,4 @@
   sources:
     - https://voi.id/en/amp/489699
     - https://rri.co.id/en/national/2737064/ministry-calls-25-private-pses-to-complete-registration
-  verification: "verified 2026-12-01 (warning→blocking sanction ladder confirmed; Komdigi warnings + blocking threats Sep 2026)"
+  verification: "partly 2026-12-01 (warning→blocking sanction ladder confirmed; Komdigi warnings + blocking threats Sep 2026)"

@@ -28,7 +28,7 @@
   sources:
     - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
     - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
-  verification: "verified 2026-12-01 (name per notified Annexure 1; Guidelines enforced)"
+  verification: "partly 2026-12-01 (name per notified Annexure 1; Guidelines enforced)"
 
 - id: AD-02
   domain: advertising-dark-patterns
@@ -51,7 +51,7 @@
   sources:
     - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
     - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
-  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+  verification: "partly 2026-12-01 (name per notified Annexure 1)"
 
 - id: AD-03
   domain: advertising-dark-patterns
@@ -74,7 +74,7 @@
   sources:
     - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
     - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
-  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+  verification: "partly 2026-12-01 (name per notified Annexure 1)"
 
 - id: AD-04
   domain: advertising-dark-patterns
@@ -97,7 +97,7 @@
   sources:
     - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
     - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
-  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+  verification: "partly 2026-12-01 (name per notified Annexure 1)"
 
 - id: AD-05
   domain: advertising-dark-patterns
@@ -122,7 +122,7 @@
   sources:
     - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
     - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
-  verification: "verified 2026-12-01 (name per notified Annexure 1; auto-renewal transparency folded in)"
+  verification: "partly 2026-12-01 (name per notified Annexure 1; auto-renewal transparency folded in)"
 
 - id: AD-06
   domain: advertising-dark-patterns
@@ -146,7 +146,7 @@
   sources:
     - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
     - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
-  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+  verification: "partly 2026-12-01 (name per notified Annexure 1)"
 
 - id: AD-07
   domain: advertising-dark-patterns
@@ -170,7 +170,7 @@
   sources:
     - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
     - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
-  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+  verification: "partly 2026-12-01 (name per notified Annexure 1)"
 
 - id: AD-08
   domain: advertising-dark-patterns
@@ -194,7 +194,7 @@
   sources:
     - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
     - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
-  verification: "verified 2026-12-01 (name per Annexure 1; CCPA fined FirstCry Rs 2 lakh for hidden/drip charges)"
+  verification: "partly 2026-12-01 (name per Annexure 1; CCPA fined FirstCry Rs 2 lakh for hidden/drip charges)"
 
 - id: AD-09
   domain: advertising-dark-patterns
@@ -219,7 +219,7 @@
   sources:
     - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
     - https://www.scconline.com/blog/post/2026/09/14/consumer-protection-e-commerce-amendment-rules-2026-explained/
-  verification: "verified 2026-12-01 (2023 Guideline live now; 2026 Amendment adds explicit sponsored-listing disclosure from 2027-01-01)"
+  verification: "partly 2026-12-01 (2023 Guideline live now; 2026 Amendment adds explicit sponsored-listing disclosure from 2027-01-01)"
 
 - id: AD-10
   domain: advertising-dark-patterns
@@ -242,7 +242,7 @@
   sources:
     - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
     - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
-  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+  verification: "partly 2026-12-01 (name per notified Annexure 1)"
 
 - id: AD-11
   domain: advertising-dark-patterns
@@ -266,7 +266,7 @@
   sources:
     - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
     - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
-  verification: "verified 2026-12-01 (official name 'Trick Question' per Annexure 1; brief said 'trick wording')"
+  verification: "partly 2026-12-01 (official name 'Trick Question' per Annexure 1; brief said 'trick wording')"
 
 - id: AD-12
   domain: advertising-dark-patterns
@@ -289,7 +289,7 @@
   sources:
     - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
     - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
-  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+  verification: "partly 2026-12-01 (name per notified Annexure 1)"
 
 - id: AD-13
   domain: advertising-dark-patterns
@@ -312,7 +312,7 @@
   sources:
     - https://taxguru.in/corporate-law/guidelines-prevention-regulation-dark-patterns-2023.html
     - https://www.policyedge.in/p/ccpa-dark-pattern-cases-bring-20-lakh-in-penalties-and-interface-changes
-  verification: "verified 2026-12-01 (name per notified Annexure 1)"
+  verification: "partly 2026-12-01 (name per notified Annexure 1)"
 
 - id: AD-14
   domain: advertising-dark-patterns
@@ -338,7 +338,7 @@
   sources:
     - https://www.scconline.com/blog/post/2026/09/14/consumer-protection-e-commerce-amendment-rules-2026-explained/
     - https://internetfreedom.in/a-certificate-is-not-compliance-and-the-e-commerce-amendment-rules-2026-forget-that/
-  verification: "verified 2026-12-01 (duty confirmed from Khaitan client alert; effective 1 Jan 2027; no audit format prescribed; exact sub-rule unconfirmed)"
+  verification: "partly 2026-12-01 (duty confirmed from Khaitan client alert; effective 1 Jan 2027; no audit format prescribed; exact sub-rule unconfirmed)"
 
 - id: AD-15
   domain: advertising-dark-patterns
@@ -365,7 +365,7 @@
   sources:
     - https://www.mondaq.com/india/advertising-marketing-branding/1201534/ccpa-releases-guidelines-for-prevention-of-misleading-advertisements-and-endorsements-for-misleading-advertisements-2022
     - https://www.ascionline.in/social/wp-content/uploads/2025/04/ASCI-Influencer-Guidelines.pdf
-  verification: "verified 2026-12-01 (2022 CCPA Guidelines are statutory and require material-connection disclosure; ASCI adds self-reg detail)"
+  verification: "partly 2026-12-01 (2022 CCPA Guidelines are statutory and require material-connection disclosure; ASCI adds self-reg detail)"
 
 - id: AD-16
   domain: advertising-dark-patterns
@@ -391,4 +391,4 @@
   sources:
     - https://www.mondaq.com/india/advertising-marketing-branding/1201534/ccpa-releases-guidelines-for-prevention-of-misleading-advertisements-and-endorsements-for-misleading-advertisements-2022
     - https://taxguru.in/corporate-law/centre-releases-endorsement-guidelines-celebs-social-media-influencers.html
-  verification: "verified 2026-12-01 (2022 CCPA Guidelines: substantiation + disclaimer rules; CCPA may penalise/order corrective ads)"
+  verification: "partly 2026-12-01 (2022 CCPA Guidelines: substantiation + disclaimer rules; CCPA may penalise/order corrective ads)"

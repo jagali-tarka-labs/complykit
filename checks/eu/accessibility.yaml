@@ -38,7 +38,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/dir/2019/882/oj
     - https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/union-equality-strategy-rights-persons-disabilities-2021-2030/european-accessibility-act_en
-  verification: "verified 2026-12-01 (EAA applies from 28 June 2025 and e-commerce services in scope - confirmed across EC and multiple legal sources, web search); Art 2/31 numbers from recall"
+  verification: "partly 2026-12-01 (EAA applies from 28 June 2025 and e-commerce services in scope - confirmed across EC and multiple legal sources, web search); Art 2/31 numbers from recall"
 
 - id: AX-02
   domain: accessibility

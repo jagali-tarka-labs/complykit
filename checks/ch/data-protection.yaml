@@ -40,7 +40,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/2022/491/en
     - https://www.kmu.admin.ch/kmu/en/home/fakten-und-trends/digitalisierung/datenschutz/neues-datenschutzgesetz-revdsg.html
-  verification: "verified 2026-12-01 (revFADP in force 1 Sep 2023 and a proactive information duty — kmu.admin.ch, edoeb.admin.ch); exact Art 19-21 numbering from recall, confirm on fedlex"
+  verification: "partly 2026-12-01 (revFADP in force 1 Sep 2023 and a proactive information duty — kmu.admin.ch, edoeb.admin.ch); exact Art 19-21 numbering from recall, confirm on fedlex"
 
 - id: DP-02
   domain: data-protection
@@ -69,7 +69,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/2022/491/en
     - https://www.edoeb.admin.ch/en
-  verification: "verified 2026-12-01 (no general legal-basis/consent requirement for private controllers — edoeb/legal commentary, web search); Art 6/31 numbering from recall, confirm on fedlex"
+  verification: "partly 2026-12-01 (no general legal-basis/consent requirement for private controllers — edoeb/legal commentary, web search); Art 6/31 numbering from recall, confirm on fedlex"
 
 - id: DP-03
   domain: data-protection
@@ -121,7 +121,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/2022/491/en
     - https://www.fedlex.admin.ch/eli/cc/2022/568/en
-  verification: "verified 2026-12-01 (records-of-processing duty with a small-business carve-out exists — edoeb/commentary); exact Art 12 DSG number and the DPO <250/high-risk wording from recall, confirm on fedlex (SR 235.11)"
+  verification: "partly 2026-12-01 (records-of-processing duty with a small-business carve-out exists — edoeb/commentary); exact Art 12 DSG number and the DPO <250/high-risk wording from recall, confirm on fedlex (SR 235.11)"
 
 - id: DP-05
   domain: data-protection
@@ -174,7 +174,7 @@
   sources:
     - https://www.fedlex.admin.ch/eli/cc/2022/491/en
     - https://www.edoeb.admin.ch/en
-  verification: "verified 2026-12-01 (Art 24: notify FDPIC as soon as possible, high-risk threshold, no 72h deadline, data subjects informed if needed — FDPIC Art 24 guide / edoeb, web search)"
+  verification: "partly 2026-12-01 (Art 24: notify FDPIC as soon as possible, high-risk threshold, no 72h deadline, data subjects informed if needed — FDPIC Art 24 guide / edoeb, web search)"
 
 - id: DP-07
   domain: data-protection
@@ -202,7 +202,7 @@
   sources:
     - https://www.edoeb.admin.ch/en/cross-border-transfer-of-personal-data
     - https://www.admin.ch/gov/en/start/documentation/media-releases.msg-id-102054.html
-  verification: "verified 2026-12-01 (adequacy list in Annex 1 DPO decided by the Federal Council; US added for Swiss-US DPF-certified recipients, in force 15 Sep 2024 — admin.ch media release, edoeb, bj.admin.ch); Art 16-17 numbering from recall"
+  verification: "partly 2026-12-01 (adequacy list in Annex 1 DPO decided by the Federal Council; US added for Swiss-US DPF-certified recipients, in force 15 Sep 2024 — admin.ch media release, edoeb, bj.admin.ch); Art 16-17 numbering from recall"
 
 - id: DP-08
   domain: data-protection
@@ -285,4 +285,4 @@
   sources:
     - https://www.edoeb.admin.ch/en/criminal-law
     - https://www.fedlex.admin.ch/eli/cc/2022/491/en
-  verification: "verified 2026-12-01 (criminal fines up to CHF 250,000 on individuals for intentional breaches, Arts 60-63; direct corporate fine <=CHF 50,000 under Art 64; cantonal, complaint-based — edoeb criminal-law page, onlinekommentar, legal commentary)"
+  verification: "partly 2026-12-01 (criminal fines up to CHF 250,000 on individuals for intentional breaches, Arts 60-63; direct corporate fine <=CHF 50,000 under Art 64; cantonal, complaint-based — edoeb criminal-law page, onlinekommentar, legal commentary)"

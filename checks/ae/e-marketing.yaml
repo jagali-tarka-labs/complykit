@@ -32,7 +32,7 @@
   sources:
     - https://tdra.gov.ae
     - https://u.ae/en/Resources/Cyber-laws
-  verification: "verified 2026-12-01 (TDRA RUEC/Mobile Spam Policy require opt-in consent per secondary legal sources; one older source described opt-out for pre-existing mobile customers, so the exact consent model should be confirmed against the current RUEC text on tdra.gov.ae — hence indicator)"
+  verification: "partly 2026-12-01 (TDRA RUEC/Mobile Spam Policy require opt-in consent per secondary legal sources; one older source described opt-out for pre-existing mobile customers, so the exact consent model should be confirmed against the current RUEC text on tdra.gov.ae — hence indicator)"
 
 - id: EM-02
   domain: e-marketing

@@ -81,7 +81,7 @@
   remediation: Remove "no refund" / guarantee-excluding terms; state consumer-guarantee rights accurately.
   sources:
     - https://www.accc.gov.au/consumers/buying-products-and-services/consumer-rights-and-guarantees
-  verification: "verified 2026-12-01 (consumer guarantees non-excludable; s.64 anti-exclusion; section ranges from recall)"
+  verification: "unverified 2026-12-01 (consumer guarantees non-excludable; s.64 anti-exclusion; section ranges from recall)"
 
 - id: CP-04
   domain: consumer
@@ -185,7 +185,7 @@
   remediation: Advertise only reasonably available stock; take payment only with reasonable grounds to supply.
   sources:
     - https://www.accc.gov.au/business/advertising-and-promotions/bait-advertising
-  verification: "verified 2026-12-01 (ACL ss.35-36 bait advertising / accepting payment; section numbers from recall)"
+  verification: "unverified 2026-12-01 (ACL ss.35-36 bait advertising / accepting payment; section numbers from recall)"
 
 - id: CP-08
   domain: consumer
@@ -211,7 +211,7 @@
   remediation: State the consumer's choice of remedy for major failures; do not undersell statutory rights.
   sources:
     - https://www.accc.gov.au/consumers/repair-replace-refund-cancel
-  verification: "verified 2026-12-01 (consumer-guarantee remedies; s.259/Part 3-2 numbering from recall)"
+  verification: "unverified 2026-12-01 (consumer-guarantee remedies; s.259/Part 3-2 numbering from recall)"
 
 - id: CP-09
   domain: consumer
@@ -237,7 +237,7 @@
   sources:
     - https://www.accc.gov.au/business/selling-products-and-services/country-of-origin-claims
     - https://www.productsafety.gov.au/
-  verification: "verified 2026-12-01 (ACL country-of-origin and mandatory-standards regime; exact section numbers from recall)"
+  verification: "unverified 2026-12-01 (ACL country-of-origin and mandatory-standards regime; exact section numbers from recall)"
 
 - id: CP-10
   domain: consumer

@@ -65,7 +65,7 @@
   sources:
     - https://www.kmu.admin.ch/kmu/en/home/savoir-pratique/gestion-pme/e-commerce/creer-son-site/obligations-legales-en-ch-et-dans-lue.html
     - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
-  verification: "verified 2026-12-01 (UWG Art 3(1)(s) requires indicating the technical steps to the contract — kmu.admin.ch / seco.admin.ch); sub-paragraph numbering from recall"
+  verification: "partly 2026-12-01 (UWG Art 3(1)(s) requires indicating the technical steps to the contract — kmu.admin.ch / seco.admin.ch); sub-paragraph numbering from recall"
 
 - id: CP-03
   domain: consumer-ecommerce
@@ -89,7 +89,7 @@
   sources:
     - https://www.kmu.admin.ch/kmu/en/home/savoir-pratique/gestion-pme/e-commerce/creer-son-site/obligations-legales-en-ch-et-dans-lue.html
     - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
-  verification: "verified 2026-12-01 (UWG Art 3(1)(s) requires technical means to detect/correct input errors before ordering — kmu.admin.ch / seco.admin.ch); sub-paragraph numbering from recall"
+  verification: "partly 2026-12-01 (UWG Art 3(1)(s) requires technical means to detect/correct input errors before ordering — kmu.admin.ch / seco.admin.ch); sub-paragraph numbering from recall"
 
 - id: CP-04
   domain: consumer-ecommerce
@@ -113,7 +113,7 @@
   sources:
     - https://www.kmu.admin.ch/kmu/en/home/savoir-pratique/gestion-pme/e-commerce/creer-son-site/obligations-legales-en-ch-et-dans-lue.html
     - https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/en
-  verification: "verified 2026-12-01 (UWG Art 3(1)(s) requires confirming the order without delay by electronic means — kmu.admin.ch / seco.admin.ch); sub-paragraph numbering from recall"
+  verification: "partly 2026-12-01 (UWG Art 3(1)(s) requires confirming the order without delay by electronic means — kmu.admin.ch / seco.admin.ch); sub-paragraph numbering from recall"
 
 - id: CP-05
   domain: consumer-ecommerce
@@ -166,7 +166,7 @@
   sources:
     - https://www.kmu.admin.ch/en/price-labeling
     - https://www.fedlex.admin.ch/eli/cc/1979/80_80_80/en
-  verification: "verified 2026-12-01 (PBV/OIP: delivery total shown with the price, link allowed where space is limited; clear/legible display — kmu.admin.ch / seco.admin.ch); Arts 7-8 numbering from recall"
+  verification: "partly 2026-12-01 (PBV/OIP: delivery total shown with the price, link allowed where space is limited; clear/legible display — kmu.admin.ch / seco.admin.ch); Arts 7-8 numbering from recall"
 
 - id: CP-07
   domain: consumer-ecommerce
@@ -193,7 +193,7 @@
   sources:
     - https://www.kmu.admin.ch/en/statutory-obligations-swiss-and-european-e-commerce-laws
     - https://www.fedlex.admin.ch/eli/cc/27/317_321_377/en
-  verification: "verified 2026-12-01 (no general online withdrawal right in CH; CO Art 40a ff. covers doorstep/phone sales only — kmu.admin.ch, ch.ch); Art 40a-40f numbering from recall"
+  verification: "partly 2026-12-01 (no general online withdrawal right in CH; CO Art 40a ff. covers doorstep/phone sales only — kmu.admin.ch, ch.ch); Art 40a-40f numbering from recall"
 
 - id: CP-08
   domain: consumer-ecommerce

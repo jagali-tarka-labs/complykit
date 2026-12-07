@@ -190,7 +190,7 @@
   sources:
     - https://eur-lex.europa.eu/eli/dir/2024/825/oj
     - https://commission.europa.eu/topics/consumers/consumer-rights-and-complaints/sustainable-consumption_en
-  verification: "verified 2026-12-01 (Dir (EU) 2024/825: transposition 27 Mar 2026, national measures apply 27 Sep 2026 with no transition - web search/EC); amended UCPD Art 6/Annex I detail from recall"
+  verification: "partly 2026-12-01 (Dir (EU) 2024/825: transposition 27 Mar 2026, national measures apply 27 Sep 2026 with no transition - web search/EC); amended UCPD Art 6/Annex I detail from recall"
 
 - id: AD-08
   domain: advertising

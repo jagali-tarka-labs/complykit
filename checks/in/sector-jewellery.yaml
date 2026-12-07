@@ -51,7 +51,7 @@
   sources:
     - https://services.bis.gov.in/php/BIS_2.0/BISBlog/?p=560
     - https://en.vikaspedia.in/viewcontent/social-welfare/social-awareness/consumer-education/hallmarking-of-jewellery/sale-of-hallmarked-gold-without-huid-prohibited
-  verification: "verified 2026-12-01 (3 marks incl. 6-digit HUID from 1 Jul 2021 per BIS blog; sale of hallmarked gold without HUID reportedly barred ~Apr 2023 per secondary sources — date not confirmed against the BIS order)"
+  verification: "partly 2026-12-01 (3 marks incl. 6-digit HUID from 1 Jul 2021 per BIS blog; sale of hallmarked gold without HUID reportedly barred ~Apr 2023 per secondary sources — date not confirmed against the BIS order)"
 - id: JW-03
   domain: jewellery
   jurisdiction: IN
@@ -190,7 +190,7 @@
   sources:
     - https://razorpay.com/learn/gst-rates-on-gold/
     - https://cleartax.in/s/gst-impact-on-gold
-  verification: "verified 2026-12-01 (gold 3% consistent; making-charge rate 5% vs 3%-composite disputed across sources — escalate)"
+  verification: "partly 2026-12-01 (gold 3% consistent; making-charge rate 5% vs 3%-composite disputed across sources — escalate)"
 - id: JW-09
   domain: jewellery
   jurisdiction: IN

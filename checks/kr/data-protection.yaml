@@ -41,7 +41,7 @@
   sources:
     - https://www.pipc.go.kr/eng/
     - https://www.law.go.kr/
-  verification: "verified substance 2026-12-01 (consent + notice-at-collection duty, PIPC/practitioner summaries); Art 15 number from recall - confirm on law.go.kr"
+  verification: "partly 2026-12-01 (consent + notice-at-collection duty, PIPC/practitioner summaries); Art 15 number from recall - confirm on law.go.kr"
 
 - id: DP-02
   domain: data-protection
@@ -68,7 +68,7 @@
   sources:
     - https://www.pipc.go.kr/eng/
     - https://www.law.go.kr/
-  verification: "verified substance 2026-12-01 (separate/unbundled consent + no service-gating, PIPC/practitioner summaries); Arts 16(3)/22/23 numbers from recall - confirm on law.go.kr"
+  verification: "partly 2026-12-01 (separate/unbundled consent + no service-gating, PIPC/practitioner summaries); Arts 16(3)/22/23 numbers from recall - confirm on law.go.kr"
 
 - id: DP-03
   domain: data-protection
@@ -95,7 +95,7 @@
   sources:
     - https://www.pipc.go.kr/eng/
     - https://www.law.go.kr/
-  verification: "verified substance 2026-12-01 (duty to publish a privacy/processing policy, PIPC/practitioner summaries); Art 30 number + full mandatory list from recall - confirm on law.go.kr"
+  verification: "partly 2026-12-01 (duty to publish a privacy/processing policy, PIPC/practitioner summaries); Art 30 number + full mandatory list from recall - confirm on law.go.kr"
 
 - id: DP-04
   domain: data-protection
@@ -121,7 +121,7 @@
   sources:
     - https://www.pipc.go.kr/eng/
     - https://www.law.go.kr/
-  verification: "verified substance 2026-12-01 (access/correction/deletion/suspension rights, PIPC/practitioner summaries); Arts 35-37 numbers + response-time rule from recall - confirm on law.go.kr"
+  verification: "partly 2026-12-01 (access/correction/deletion/suspension rights, PIPC/practitioner summaries); Arts 35-37 numbers + response-time rule from recall - confirm on law.go.kr"
 
 - id: DP-05
   domain: data-protection
@@ -203,7 +203,7 @@
   sources:
     - https://www.pipc.go.kr/eng/
     - https://www.law.go.kr/
-  verification: "verified substance 2026-12-01 (DLA Piper: notify subjects within 72h; report PIPC within 72h if >=1,000 subjects, sensitive/unique ID, or external intrusion; 2026 'possibility of breach' trigger in force ~11 Sep 2026); Art 34 number from recall"
+  verification: "partly 2026-12-01 (DLA Piper: notify subjects within 72h; report PIPC within 72h if >=1,000 subjects, sensitive/unique ID, or external intrusion; 2026 'possibility of breach' trigger in force ~11 Sep 2026); Art 34 number from recall"
 
 - id: DP-08
   domain: data-protection
@@ -230,7 +230,7 @@
   sources:
     - https://www.pipc.go.kr/eng/
     - https://www.law.go.kr/
-  verification: "verified substance 2026-12-01 (DLA Piper: 2023 PIPA added cross-border grounds beyond consent - policy disclosure, certification, PIPC adequacy); Art 28-8 number from recall"
+  verification: "partly 2026-12-01 (DLA Piper: 2023 PIPA added cross-border grounds beyond consent - policy disclosure, certification, PIPC adequacy); Art 28-8 number from recall"
 
 - id: DP-09
   domain: data-protection
@@ -256,7 +256,7 @@
   sources:
     - https://www.pipc.go.kr/eng/
     - https://www.law.go.kr/
-  verification: "verified substance 2026-12-01 (DLA Piper: RRN processing prohibited even with consent unless a statute requires/permits); Arts 24/24-2 numbers from recall"
+  verification: "partly 2026-12-01 (DLA Piper: RRN processing prohibited even with consent unless a statute requires/permits); Arts 24/24-2 numbers from recall"
 
 - id: DP-10
   domain: data-protection
@@ -282,4 +282,4 @@
   sources:
     - https://www.pipc.go.kr/eng/
     - https://www.law.go.kr/
-  verification: "verified substance 2026-12-01 (CPO designation + safety-measure duty; CPO non-designation fine up to KRW 10m, DLA Piper); Arts 29/31 numbers from recall - confirm on law.go.kr"
+  verification: "partly 2026-12-01 (CPO designation + safety-measure duty; CPO non-designation fine up to KRW 10m, DLA Piper); Arts 29/31 numbers from recall - confirm on law.go.kr"

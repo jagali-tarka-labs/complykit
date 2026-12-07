@@ -33,7 +33,7 @@
   sources:
     - https://competition-bureau.canada.ca/deceptive-marketing-practices
     - https://laws-lois.justice.gc.ca/eng/acts/C-34/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: CP-02
   domain: consumer-ecommerce
@@ -133,7 +133,7 @@
   sources:
     - https://competition-bureau.canada.ca/deceptive-marketing-practices
     - https://laws-lois.justice.gc.ca/eng/acts/C-34/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: CP-06
   domain: consumer-ecommerce
@@ -158,7 +158,7 @@
   sources:
     - https://www.ontario.ca/laws/statute/02c30
     - https://ised-isde.canada.ca/site/office-consumer-affairs/en/connected-consumer/online-shopping
-  verification: "verified 2026-12-01 (Ontario CPA 2002 + O.Reg 17/05 live). Ontario CPA 2023 had not been proclaimed in force per early-2025 sources; a 2026 proclamation was not reconfirmed this session — verify commencement. Provincial section numbers from pre-2026 knowledge"
+  verification: "unverified 2026-12-01 (Ontario CPA 2002 + O.Reg 17/05 live). Ontario CPA 2023 had not been proclaimed in force per early-2025 sources; a 2026 proclamation was not reconfirmed this session — verify commencement. Provincial section numbers from pre-2026 knowledge"
 
 - id: CP-07
   domain: consumer-ecommerce

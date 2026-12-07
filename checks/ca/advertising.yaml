@@ -27,7 +27,7 @@
   sources:
     - https://competition-bureau.canada.ca/deceptive-marketing-practices
     - https://laws-lois.justice.gc.ca/eng/acts/C-34/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: AD-02
   domain: advertising
@@ -54,7 +54,7 @@
   sources:
     - https://competition-bureau.canada.ca/deceptive-marketing-practices
     - https://adstandards.ca/code/the-code-online/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: AD-03
   domain: advertising
@@ -79,7 +79,7 @@
   sources:
     - https://competition-bureau.canada.ca/deceptive-marketing-practices
     - https://laws-lois.justice.gc.ca/eng/acts/C-34/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: AD-04
   domain: advertising
@@ -103,7 +103,7 @@
   sources:
     - https://competition-bureau.canada.ca/deceptive-marketing-practices
     - https://laws-lois.justice.gc.ca/eng/acts/C-34/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: AD-05
   domain: advertising
@@ -154,7 +154,7 @@
   sources:
     - https://competition-bureau.canada.ca/deceptive-marketing-practices
     - https://laws-lois.justice.gc.ca/eng/acts/C-34/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: AD-07
   domain: advertising
@@ -178,7 +178,7 @@
   sources:
     - https://competition-bureau.canada.ca/deceptive-marketing-practices
     - https://laws-lois.justice.gc.ca/eng/acts/C-34/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
 
 - id: AD-08
   domain: advertising
@@ -203,4 +203,4 @@
   sources:
     - https://competition-bureau.canada.ca/deceptive-marketing-practices
     - https://laws-lois.justice.gc.ca/eng/acts/C-34/
-  verification: "verified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"
+  verification: "unverified 2026-12-01 that the statute is live; section citation from established pre-2026 knowledge, not re-read this session"

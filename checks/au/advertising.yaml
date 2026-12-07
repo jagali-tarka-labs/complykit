@@ -25,7 +25,7 @@
   remediation: Hold substantiation for every claim before it runs; withdraw unsubstantiated claims.
   sources:
     - https://www.accc.gov.au/business/advertising-and-promotions/managing-advertising-and-selling-risks
-  verification: "verified 2026-12-01 (ACL ss.18/29 advertising; s.219 substantiation-notice number from recall)"
+  verification: "unverified 2026-12-01 (ACL ss.18/29 advertising; s.219 substantiation-notice number from recall)"
 
 - id: AD-02
   domain: advertising
@@ -52,7 +52,7 @@
   sources:
     - https://www.accc.gov.au/about-us/publications/influencers-and-the-australian-consumer-law
     - https://aana.com.au/self-regulation/codes-guidelines/code-of-ethics/
-  verification: "verified 2026-12-01 (ACCC influencer position under ACL; AANA clause 2.7 number from recall)"
+  verification: "unverified 2026-12-01 (ACCC influencer position under ACL; AANA clause 2.7 number from recall)"
 
 - id: AD-03
   domain: advertising
@@ -77,7 +77,7 @@
   remediation: Publish only genuine reviews; disclose incentives; do not selectively suppress negatives.
   sources:
     - https://www.accc.gov.au/business/advertising-and-promotions/managing-online-reviews
-  verification: "verified 2026-12-01 (ACCC position on fake reviews under ACL s.29; subsection from recall)"
+  verification: "unverified 2026-12-01 (ACCC position on fake reviews under ACL s.29; subsection from recall)"
 
 - id: AD-04
   domain: advertising
@@ -101,7 +101,7 @@
   remediation: Base "was" prices on genuine recent selling prices; avoid permanent "sales".
   sources:
     - https://www.accc.gov.au/business/pricing/comparing-prices-and-sales
-  verification: "verified 2026-12-01 (ACL price-representation rules; s.29(1)(i) subsection from recall)"
+  verification: "unverified 2026-12-01 (ACL price-representation rules; s.29(1)(i) subsection from recall)"
 
 - id: AD-05
   domain: advertising
