@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>complykit — explore 835 compliance checks</title>
+<meta name="description" content="Browse 835 machine-readable compliance checks across 16 jurisdictions and a 208-country privacy-law index. Each check names the statute, test, severity, date and source.">
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1a1a1a; --muted:#5f6368; --line:#e4e4e0;
+  --accent:#2a5bd7; --accent-ink:#ffffff;
+  --crit:#c0152f; --high:#d4621a; --med:#b8860b; --low:#8a8f98;
+  --ok:#1f8a4c; --partly:#b8860b; --unv:#8a8f98;
+  --s-in_force:#1f8a4c; --s-partial:#2a9d8f; --s-enacted_not_in_force:#3b6fd4;
+  --s-sectoral_only:#c58a14; --s-draft_bill:#d4621a; --s-none:#9aa0a6;
+  --radius:10px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121315; --panel:#1b1d20; --ink:#e9eaec; --muted:#9aa0a6; --line:#2a2d31;
+  --accent:#6c8cff; --accent-ink:#0b0c0e;
+  --crit:#ff5c6e; --high:#ff954d; --med:#e3b341; --low:#8a8f98;
+  --ok:#43c977; --partly:#e3b341; --unv:#8a8f98;
+}}
+:root[data-theme="dark"]{
+  --bg:#121315; --panel:#1b1d20; --ink:#e9eaec; --muted:#9aa0a6; --line:#2a2d31;
+  --accent:#6c8cff; --accent-ink:#0b0c0e;
+  --crit:#ff5c6e; --high:#ff954d; --med:#e3b341; --low:#8a8f98;
+  --ok:#43c977; --partly:#e3b341; --unv:#8a8f98;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.5;padding-bottom:4rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line);background:var(--panel)}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand .dot{color:var(--accent)}
+.toolbtns{display:flex;gap:8px;align-items:center}
+.ghlink{font-size:13px;border:1px solid var(--line);padding:6px 10px;border-radius:8px;color:var(--ink)}
+.themebtn{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;
+  padding:6px 9px;cursor:pointer;font-size:13px}
+.hero{padding:30px 0 22px}
+.hero h1{font-size:clamp(24px,5vw,38px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+.hero p.lead{font-size:clamp(15px,2.4vw,18px);color:var(--muted);margin:0 0 20px;max-width:70ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stat .n{font-size:clamp(20px,4vw,28px);font-weight:700;letter-spacing:-.02em}
+.stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+.honesty{margin-top:18px;background:var(--panel);border:1px solid var(--line);
+  border-left:3px solid var(--accent);border-radius:var(--radius);padding:12px 14px;font-size:14px;color:var(--muted)}
+.honesty b{color:var(--ink)}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:24px;overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);
+  padding:11px 12px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+section.tab{display:none;padding-top:20px}
+section.tab.active{display:block}
+.disc{font-size:12px;color:var(--muted);margin:6px 0 0}
+/* explore */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.toolbar input[type="search"]{flex:1 1 220px;min-width:180px}
+.toolbar input,.toolbar select{font:inherit;color:var(--ink);background:var(--panel);
+  border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.toolbar .reset{cursor:pointer;background:none;border:1px solid var(--line);color:var(--muted);
+  border-radius:8px;padding:8px 10px;font:inherit}
+.count{font-size:13px;color:var(--muted);margin-bottom:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px 14px;margin-bottom:10px}
+.card .hrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.chip{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;letter-spacing:.02em}
+.chip.id{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.chip.cc{background:var(--accent);color:var(--accent-ink)}
+.chip.sev{color:#fff}
+.sev-critical{background:var(--crit)} .sev-high{background:var(--high)}
+.sev-medium{background:var(--med)} .sev-low{background:var(--low)}
+.chip.type{background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.chip.tier{border:1px solid currentColor;background:none}
+.tier-verified{color:var(--ok)} .tier-partly{color:var(--partly)} .tier-unverified{color:var(--unv)}
+.card h3{margin:0 0 6px;font-size:15px;line-height:1.35}
+.card .meta{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card .meta b{color:var(--ink);font-weight:600}
+.card details{margin-top:6px}
+.card summary{cursor:pointer;font-size:13px;color:var(--accent);list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card details .body{font-size:13.5px;margin-top:6px;color:var(--ink)}
+.card details .body p{margin:4px 0}
+.card .src{margin-top:7px;font-size:12px;word-break:break-word}
+.card .src a{margin-right:10px}
+.empty{color:var(--muted);padding:24px 0;text-align:center}
+/* world status */
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.legend .li{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.legend .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.statusblock{margin-bottom:20px}
+.statusblock h3{font-size:14px;margin:0 0 9px;display:flex;align-items:center;gap:8px}
+.statusblock h3 .sw{width:11px;height:11px;border-radius:3px}
+.statusblock h3 .c{color:var(--muted);font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.tile{border-radius:7px;padding:7px 4px;text-align:center;cursor:pointer;color:#fff;
+  font-family:var(--mono);font-size:12px;font-weight:700;border:0}
+.tile:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#cdetail{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;margin-bottom:16px;font-size:14px;display:none}
+#cdetail.show{display:block}
+#cdetail h4{margin:0 0 4px} #cdetail .k{color:var(--muted);font-size:12.5px}
+/* self-check */
+.selfwrap textarea{width:100%;min-height:200px;font:14px/1.5 var(--sans);color:var(--ink);
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;resize:vertical}
+.selfwrap .go{margin-top:10px;background:var(--accent);color:var(--accent-ink);border:0;
+  border-radius:8px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.selfwrap .go:disabled{opacity:.5;cursor:default}
+.warnbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--high);
+  border-radius:var(--radius);padding:11px 13px;font-size:13px;color:var(--muted);margin-bottom:14px}
+.result{margin-top:16px}
+.rline{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rmark{font-weight:700;font-size:13px;flex:0 0 72px}
+.rmark.flag{color:var(--high)} .rmark.ok{color:var(--ok)}
+.rline .rt{font-size:14px} .rline .rt .cid{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.summ{font-size:14px;margin:12px 0;font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0;color:var(--muted);font-size:13px}
+.prose{max-width:72ch} .prose h3{margin:18px 0 6px} .prose p{margin:8px 0;color:var(--muted)}
+.prose p b,.prose li b{color:var(--ink)} .prose ul{color:var(--muted);padding-left:18px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap brandrow">
+  <div class="brand">comply<span class="dot">kit</span></div>
+  <div class="toolbtns">
+    <a class="ghlink" id="ghlink" href="https://github.com/jagali-tarka-labs/complykit" target="_blank" rel="noopener">GitHub ★</a>
+    <button class="themebtn" id="themebtn" title="Toggle theme" aria-label="Toggle light/dark theme">◑</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1 id="h1">Compliance law as data you can check</h1>
+    <p class="lead" id="lead"></p>
+    <div class="stats" id="stats"></div>
+    <div class="honesty" id="honesty"></div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="explore">Explore checks</button>
+    <button role="tab" aria-selected="false" data-tab="world">Privacy world status</button>
+    <button role="tab" aria-selected="false" data-tab="self">Self-check</button>
+    <button role="tab" aria-selected="false" data-tab="about">About</button>
+  </nav>
+
+  <section class="tab active" id="tab-explore">
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Search id, title, test, statute…" autocomplete="off">
+      <select id="f-cc"><option value="">All jurisdictions</option></select>
+      <select id="f-domain"><option value="">All domains</option></select>
+      <select id="f-sev"><option value="">Any severity</option><option>critical</option><option>high</option><option>medium</option><option>low</option></select>
+      <select id="f-tier"><option value="">Any verification</option><option value="verified">verified</option><option value="partly">partly</option><option value="unverified">unverified</option></select>
+      <select id="f-type"><option value="">Any type</option><option value="hard">hard</option><option value="indicator">indicator</option></select>
+      <button class="reset" id="reset">Reset</button>
+    </div>
+    <div class="count" id="count"></div>
+    <div id="list"></div>
+  </section>
+
+  <section class="tab" id="tab-world">
+    <p class="disc">One honest row per country/territory. Where a country has no comprehensive law, it says so instead of inventing one. Not legal advice.</p>
+    <div class="legend" id="legend"></div>
+    <div id="cdetail"></div>
+    <div id="worldblocks"></div>
+  </section>
+
+  <section class="tab" id="tab-self">
+    <div class="selfwrap">
+      <div class="warnbox"><b>Rough keyword screen, not an audit.</b> This runs a small set of
+        text heuristics in your browser — nothing is uploaded. It cannot read your site, judge
+        context, or confirm compliance. A missing keyword is a <i>lead to check</i>, not a
+        verdict. India + general web checks only. <b>Not legal advice.</b></div>
+      <label for="policy" style="font-size:13px;color:var(--muted)">Paste your privacy policy / terms / refund text:</label>
+      <textarea id="policy" placeholder="Paste the text of your policy here…"></textarea>
+      <button class="go" id="runcheck">Screen the text</button>
+      <div class="result" id="selfresult"></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-about">
+    <div class="prose" id="about"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  complykit · MIT · <a href="https://github.com/jagali-tarka-labs/complykit" target="_blank" rel="noopener">github.com/jagali-tarka-labs/complykit</a>
+  · Not legal advice — a map to find gaps faster and brief counsel better.
+</div></footer>
+
+<script type="application/json" id="data">/*__DATA__*/</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const M = DATA.meta, CHECKS = DATA.checks, INDEX = DATA.index;
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = Math.round(100*M.verified/M.checks);
+
+/* ---------- theme ---------- */
+(function(){
+  const saved = (()=>{try{return localStorage.getItem("ck-theme")}catch(e){return null}})();
+  if(saved) document.documentElement.setAttribute("data-theme",saved);
+  $("#themebtn").onclick = ()=>{
+    const cur = document.documentElement.getAttribute("data-theme");
+    const mq = window.matchMedia("(prefers-color-scheme:dark)").matches;
+    const next = cur ? (cur==="dark"?"light":"dark") : (mq?"light":"dark");
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem("ck-theme",next)}catch(e){}
+  };
+})();
+
+/* ---------- hero ---------- */
+$("#lead").textContent =
+  `Every law a website, app, or SaaS touches in a market, turned into a stable-ID check that names the statute, the exact test, the severity, the in-force date, and a source. ${M.checks} checks across ${M.jurisdictions} jurisdictions, plus a ${M.countries}-country privacy-law index.`;
+const statDefs = [
+  [M.checks, "machine-readable checks"],
+  [M.jurisdictions, "deep jurisdictions"],
+  [M.countries, "countries in privacy index"],
+  [pct+"%", "verified vs primary text"],
+];
+$("#stats").innerHTML = statDefs.map(([n,l])=>`<div class="stat"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`).join("");
+$("#honesty").innerHTML =
+  `<b>Honest verification.</b> ${M.verified} of ${M.checks} checks are read against primary or official text with a pinpoint cite. ${M.partly} are <b>partly</b> (substance from a reliable secondary source). ${M.unverified} stay <b>unverified</b> and say why. An earlier pass over-claimed; this is the corrected count — a dataset you can’t trust is worse than none.`;
+
+/* ---------- explore ---------- */
+const domains = [...new Set(CHECKS.map(c=>c.domain))].sort();
+const ccs = [...new Set(CHECKS.map(c=>c.cc))].sort();
+$("#f-cc").insertAdjacentHTML("beforeend", ccs.map(c=>`<option>${esc(c)}</option>`).join(""));
+$("#f-domain").insertAdjacentHTML("beforeend", domains.map(d=>`<option>${esc(d)}</option>`).join(""));
+
+function cardHTML(c){
+  const srcs = c.src.length ? `<div class="src">`+c.src.map((s,i)=>`<a href="${esc(s)}" target="_blank" rel="noopener">source ${i+1} ↗</a>`).join("")+`</div>` : "";
+  return `<div class="card">
+    <div class="hrow">
+      <span class="chip id">${esc(c.id)}</span>
+      <span class="chip cc">${esc(c.cc)}</span>
+      <span class="chip sev sev-${esc(c.sev)}">${esc(c.sev)}</span>
+      <span class="chip type">${esc(c.type)}</span>
+      <span class="chip tier tier-${esc(c.vt)}">${esc(c.vt)}</span>
+    </div>
+    <h3>${esc(c.title)}</h3>
+    <div class="meta"><b>${esc(c.statute)}</b> · ${esc(c.domain)} · in force: ${esc(c.ef)}</div>
+    <details><summary>requirement · test · verification</summary>
+      <div class="body">
+        <p><b>Requirement.</b> ${esc(c.req)}</p>
+        <p><b>Test.</b> ${esc(c.test)}</p>
+        <p><b>Verification.</b> ${esc(c.vtext)}</p>
+      </div>
+      ${srcs}
+    </details>
+  </div>`;
+}
+function applyFilters(){
+  const q = $("#q").value.trim().toLowerCase();
+  const cc=$("#f-cc").value, dm=$("#f-domain").value, sv=$("#f-sev").value, ti=$("#f-tier").value, ty=$("#f-type").value;
+  let out = CHECKS.filter(c=>{
+    if(cc&&c.cc!==cc)return false;
+    if(dm&&c.domain!==dm)return false;
+    if(sv&&c.sev!==sv)return false;
+    if(ti&&c.vt!==ti)return false;
+    if(ty&&c.type!==ty)return false;
+    if(q){const hay=(c.id+" "+c.title+" "+c.req+" "+c.test+" "+c.statute+" "+c.domain).toLowerCase();if(!hay.includes(q))return false;}
+    return true;
+  });
+  $("#count").textContent = `${out.length} of ${CHECKS.length} checks`;
+  const list=$("#list");
+  if(!out.length){list.innerHTML=`<div class="empty">No checks match. <a href="#" id="clr">Clear filters</a></div>`;
+    $("#clr").onclick=e=>{e.preventDefault();resetF()};return;}
+  const CAP=400;
+  let html = out.slice(0,CAP).map(cardHTML).join("");
+  if(out.length>CAP) html += `<div class="empty">Showing first ${CAP}. Narrow the filters to see the rest.</div>`;
+  list.innerHTML = html;
+}
+function resetF(){["#q","#f-cc","#f-domain","#f-sev","#f-tier","#f-type"].forEach(s=>$(s).value="");applyFilters();}
+["#q","#f-cc","#f-domain","#f-sev","#f-tier","#f-type"].forEach(s=>$(s).addEventListener("input",applyFilters));
+$("#reset").onclick=resetF;
+applyFilters();
+
+/* ---------- world status ---------- */
+const STORDER=["in_force","partial","enacted_not_in_force","sectoral_only","draft_bill","none"];
+const STLABEL={in_force:"In force",partial:"Partial",enacted_not_in_force:"Enacted, not in force",sectoral_only:"Sectoral only",draft_bill:"Draft bill",none:"No law"};
+const stColor=s=>getComputedStyle(document.documentElement).getPropertyValue("--s-"+s)||"#888";
+$("#legend").innerHTML = STORDER.map(s=>`<span class="li"><span class="sw" style="background:var(--s-${s})"></span>${esc(STLABEL[s])} · ${M.status[s]||0}</span>`).join("");
+const byStatus={}; INDEX.forEach(r=>{(byStatus[r.status]=byStatus[r.status]||[]).push(r)});
+$("#worldblocks").innerHTML = STORDER.filter(s=>byStatus[s]).map(s=>{
+  const rows=byStatus[s].slice().sort((a,b)=>String(a.country).localeCompare(String(b.country)));
+  const tiles=rows.map((r,i)=>`<button class="tile" style="background:var(--s-${s})" data-st="${esc(s)}" data-i="${INDEX.indexOf(r)}" title="${esc(r.country)} — ${esc(r.law)}">${esc(r.code)}</button>`).join("");
+  return `<div class="statusblock"><h3><span class="sw" style="background:var(--s-${s})"></span>${esc(STLABEL[s])} <span class="c">· ${rows.length}</span></h3><div class="tiles">${tiles}</div></div>`;
+}).join("");
+$("#worldblocks").addEventListener("click",e=>{
+  const t=e.target.closest(".tile"); if(!t)return;
+  const r=INDEX[+t.dataset.i]; const d=$("#cdetail");
+  d.innerHTML=`<h4>${esc(r.country)} <span class="k">(${esc(r.code)})</span></h4>
+    <div><b>${esc(r.law)}</b></div>
+    <div class="k">Status: ${esc(STLABEL[r.status]||r.status)} · in force: ${esc(r.in_force||"—")} · GDPR model: ${esc(r.gdpr_model||"—")}${r.deep_pack?" · deep pack ✓":""}</div>
+    <div class="k">Regulator: ${esc(r.regulator||"—")}</div>
+    ${r.notes?`<div class="k" style="margin-top:4px">${esc(r.notes)}</div>`:""}
+    ${r.source?`<div style="margin-top:6px"><a href="${esc(r.source)}" target="_blank" rel="noopener">source ↗</a></div>`:""}`;
+  d.classList.add("show"); d.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* ---------- self-check (heuristic) ---------- */
+const RULES=[
+  {id:"DP-01 (IN)",label:"Mentions the DPDP Act 2023",re:/dpdp|digital personal data protection/i,want:true},
+  {id:"MD-03 (IN)",label:"Names a Grievance Officer",re:/grievance officer|grievance redressal/i,want:true},
+  {id:"DP-01",label:"States purpose of data collection",re:/purpose(s)? (of|for which)|why we collect|purpose of processing/i,want:true},
+  {id:"DP-xx",label:"Describes a lawful basis / consent",re:/consent|lawful basis|legitimate interest/i,want:true},
+  {id:"DP-xx",label:"Lists user data rights (access/erase/correct)",re:/right to (access|erasure|rectif|delete)|data subject rights|your rights/i,want:true},
+  {id:"DP-xx",label:"Offers a way to withdraw consent",re:/withdraw(al)? (of )?consent|opt[- ]?out/i,want:true},
+  {id:"DP-xx",label:"States a data retention period",re:/retention|retain(ed)? for|how long we (keep|store)/i,want:true},
+  {id:"EP-xx",label:"Has a cookie / tracking notice",re:/cookie|tracking|pixel|local storage/i,want:true},
+  {id:"DP-xx",label:"Gives a privacy/data contact or DPO",re:/data protection officer|dpo|privacy@|contact us.*(privacy|data)/i,want:true},
+  {id:"TX-02 (IN)",label:"Shows a GSTIN (if charging GST in India)",re:/gstin|gst\s*(no|number|identification)/i,want:true,soft:true},
+  {id:"MD-03 (IN)",label:"Avoids a personal Gmail as official contact",re:/@gmail\.com/i,want:false},
+  {id:"CP-09",label:"No blanket 'non-refundable' with no exceptions",re:/non[- ]?refundable/i,want:false,soft:true},
+  {id:"CP-08",label:"No one-sided forced-arbitration-only clause",re:/binding arbitration|arbitration.*(sole|only|exclusive)/i,want:false,soft:true},
+  {id:"PL-01",label:"Describes an account-deletion method (Play policy)",re:/delete (your )?account|account deletion|request deletion/i,want:true},
+];
+$("#runcheck").onclick=()=>{
+  const txt=$("#policy").value||""; const out=$("#selfresult");
+  if(txt.trim().length<40){out.innerHTML=`<div class="summ">Paste more text (at least a paragraph) to screen it.</div>`;return;}
+  let flags=0;
+  const lines=RULES.map(r=>{
+    const found=r.re.test(txt);
+    const ok = r.want ? found : !found;
+    if(!ok) flags++;
+    const mark = ok?`<div class="rmark ok">PRESENT</div>`:`<div class="rmark flag">${r.soft?"REVIEW":"MISSING"}</div>`;
+    const note = ok ? "" : (r.want?" — not found in the text.":" — this pattern appears; check it against the rule.");
+    return `<div class="rline">${mark}<div class="rt">${esc(r.label)}<span class="cid"> · ${esc(r.id)}</span>${esc(note)}</div></div>`;
+  }).join("");
+  out.innerHTML=`<div class="summ">${flags} of ${RULES.length} heuristics flagged for review. These are leads, not findings — open the matching check in Explore and verify against the current law.</div>${lines}`;
+};
+
+/* ---------- about ---------- */
+$("#about").innerHTML=`
+  <h3>What this is</h3>
+  <p>complykit turns the laws a digital business touches into <b>machine-readable checks</b>: ${M.checks} of them across ${M.jurisdictions} jurisdictions, plus a ${M.countries}-country index of data-protection law. Each check is a stable-ID record naming the statute, the exact failing test, a severity, the in-force date, and a source. It validates in CI.</p>
+  <h3>The verification tiers</h3>
+  <ul>
+    <li><b>verified</b> — primary/official text (the Act, gazette, regulator page, or official translation) was read, with a pinpoint citation. ${M.verified} checks.</li>
+    <li><b>partly</b> — substance confirmed from a reliable secondary source (regulator summary, official explainer, law-firm analysis), or the hook read but a sub-provision not. ${M.partly} checks.</li>
+    <li><b>unverified</b> — recall-based or the official source was unreachable; the stamp says which. ${M.unverified} checks.</li>
+  </ul>
+  <p>An earlier pass over-stamped some checks <b>verified</b>; that was caught and the count corrected down. Shipping ${M.verified} that hold up beats a bigger number that doesn't.</p>
+  <h3>Use it</h3>
+  <p>It is <b>not legal advice</b> and the author is not a lawyer — it's a way to find gaps faster and brief counsel better. The most valuable contribution is verifying an <b>unverified</b> check against primary text, adding a jurisdiction, or correcting an enforcement date. <a href="https://github.com/jagali-tarka-labs/complykit" target="_blank" rel="noopener">Repo, data, and CONTRIBUTING ↗</a></p>`;
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute("aria-selected", x===b));
+    document.querySelectorAll('section.tab').forEach(s=>s.classList.remove("active"));
+    $("#tab-"+b.dataset.tab).classList.add("active");
+  };
+});
+</script>
+</body>
+</html>

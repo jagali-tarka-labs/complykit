@@ -8,6 +8,8 @@ Every law a website, app, or SaaS platform touches in a market, turned into a st
 
 [![validate-checks](https://github.com/jagali-tarka-labs/complykit/actions/workflows/validate.yml/badge.svg)](https://github.com/jagali-tarka-labs/complykit/actions/workflows/validate.yml)
 
+**▶ [Explore all 835 checks + the 208-country privacy map, in your browser →](https://jagali-tarka-labs.github.io/complykit/)** (no install; filter, search, and screen your own policy text)
+
 ---
 
 ## Coverage
