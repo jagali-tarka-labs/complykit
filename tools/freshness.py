@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-compliance-kit freshness detector.
+complykit freshness detector.
 
 A compliance dataset rots: a check accurate today is wrong once a law's date
 passes and nobody re-reads it. This tool DETECTS what needs attention. It never
@@ -149,7 +149,7 @@ def cmd_json(args):
 
 
 def main():
-    p = argparse.ArgumentParser(description="compliance-kit freshness detector")
+    p = argparse.ArgumentParser(description="complykit freshness detector")
     # positional command (not subparsers) so option order never matters:
     # both `freshness.py json --today X` and `freshness.py --today X json` work.
     p.add_argument("cmd", nargs="?", choices=["report", "json"], default="report")

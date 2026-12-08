@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-compliance-kit validator & runner.
+complykit validator & runner.
 
 Commands:
   validate   — load every checks/<cc>/*.yaml, enforce the schema contract
@@ -272,7 +272,7 @@ def cmd_checklist(args):
 
 
 def main():
-    p = argparse.ArgumentParser(description="compliance-kit validator & runner")
+    p = argparse.ArgumentParser(description="complykit validator & runner")
     sub = p.add_subparsers(dest="cmd")
     sub.add_parser("validate")
     sub.add_parser("stats")
